@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 38af73fd-ca95-48e3-9965-81f4cfe29996
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 
 MetaDescription: Use when-clause contexts in {% data variables.product.prodname_vscode_shortname %} to control keybindings, commands, menus, and views.
 ---
@@ -268,7 +268,7 @@ Context name | True when
 `activeEditorIsNotPreview` | True when the active editor in a group is not in preview mode.
 `activeEditorIsPinned` | True when the active editor in a group is pinned.
 `inSearchEditor` | True when focus is inside a search editor.
-`activeWebviewPanelId` | The id of the currently active [webview panel](/api/extension-guides/webview).
+`activeWebviewPanelId` | The view type of the currently active [webview panel](/api/extension-guides/webview); this matches the first argument to `window.createWebviewPanel`. See [editor title actions](/api/extension-guides/webview#editor-title-actions).
 `activeCustomEditorId` | The id of the currently active [custom editor](/api/extension-guides/custom-editors).
 **Configuration settings contexts** |
 `config.editor.minimap.enabled` | True when the setting `editor.minimap.enabled` is `true`.

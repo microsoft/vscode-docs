@@ -1,6 +1,6 @@
 ---
 ContentId: 48bcead9-78df-4695-9d8e-e17a8a598a7a
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Scaffold, debug, and deploy a hosted agent with GitHub Copilot CLI, Agent Inspector, and Microsoft Foundry.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 Keywords:
@@ -121,7 +121,7 @@ If any file role looks unclear here, stop and resolve it before deployment. Ambi
 
 ## Step 3: Verify Creation and Setup of Tools
 
-Now that you saw what was scaffolded at high level, let's dive into the tools that were setup as part of the scaffold.
+Now that you saw what was scaffolded at a high level, let's dive into the tools that were set up as part of the scaffold.
 
 In your open project, open the `toolbox.yaml` file and confirm that at least two tools were created: one for Microsoft Learn MCP and one for web search.
 
@@ -194,9 +194,9 @@ As you test prompts, watch the event timeline and trace views to confirm that re
 
 > TIP: After one clean trace, force a prompt that cannot be answered well without retrieval so tool wiring gets a real stress test.
 
-## Step 7: Follow up prompt to confirm retrieval behavior
+## Step 7: Follow-up prompt to confirm retrieval behavior
 
-At this point, the Agent is started and it's asking you follow up questions. Now we want to answer something back while also ensuring the agent is actually using the retrieval tools we configured.
+At this point, the Agent is started and it's asking you follow-up questions. Now we want to answer something back while also ensuring the agent is actually using the retrieval tools we configured.
 
 Type a prompt like so:
 
@@ -257,7 +257,7 @@ Success target: you can explain the full path from prompt input to hosted output
 If you want to go deeper after this chapter, the best path is to pair platform guidance with hosted-agent deployment references. This gives you production context and practical next steps for what to do next.
 Use the links below as a practical continuation path.
 
-- **GitHub Copilot in Visual Studio Code**: [Review Copilot workflows in Visual Studio Code docs](https://code.visualstudio.com/docs/copilot/overview).
+- **GitHub Copilot in Visual Studio Code**: [Review Copilot workflows in Visual Studio Code docs](https://code.visualstudio.com/docs/agents/overview).
 - **Azure AI Foundry overview**: [Understand the broader Azure AI Foundry platform and workflows](https://learn.microsoft.com/azure/ai-foundry/).
 - **Azure AI Agents overview**: [Review hosted-agent concepts and lifecycle guidance](https://learn.microsoft.com/azure/ai-services/agents/overview).
 - **Azure Developer CLI documentation**: [Use azd for repeatable setup and deployment workflows](https://learn.microsoft.com/azure/developer/azure-developer-cli/).

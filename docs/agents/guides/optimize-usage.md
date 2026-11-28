@@ -1,11 +1,13 @@
 ---
 ContentId: 68b741af-14cf-4d42-9289-c06c61dd09f5
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Reduce AI credit usage in {% data variables.product.prodname_vscode_shortname %} with efficient models, scoped tools, and focused context.
 ---
 # Optimize AI credit usage in {% data variables.product.prodname_vscode_shortname %}
 
 Each GitHub Copilot plan includes a monthly allowance of [AI credits](https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals). Different actions consume credits at different rates, based on the model and the number of tokens processed. This guide covers practical ways to get the most out of your AI credits in {% data variables.product.prodname_vscode %}.
+
+**Project:** Any workspace. **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}.
 
 ## Choose models based on evidence
 
@@ -39,7 +41,7 @@ Thinking effort controls how much reasoning a model applies to each request. Hig
 
 For most tasks, the defaults are sufficient. Only increase thinking effort for genuinely complex problems like architectural planning or multi-step debugging.
 
-For more information, see [configure thinking effort](/docs/agent-customization/language-models.md#configure-thinking-effort).
+For more information, see [configure thinking effort](/docs/agent-customization/language-models.md#configure-thinking-effort-and-context-size).
 
 ## Start new chats for new tasks
 
@@ -132,10 +134,8 @@ Use these measurements as an optimization loop:
 1. Repeat the task and compare the results.
 1. Keep the configuration that meets your quality threshold at the lowest cost.
 
-## Related content
+## Next steps
 
 * [AI credits and model costs](/docs/agents/concepts/language-models.md#ai-credits-and-model-costs)
 * [Choose and configure language models](/docs/agent-customization/language-models.md)
-* [Best practices for GitHub Copilot](/docs/agents/best-practices.md)
-* [GitHub Copilot plans](https://docs.github.com/en/copilot/get-started/plans)
-* [Usage-based billing](https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals)
+* [Best practices for using AI in {% data variables.product.prodname_vscode_shortname %}](/docs/agents/best-practices.md)

@@ -1,6 +1,6 @@
 ---
 ContentId: 87225324-0ae8-4dd8-bce1-bb38ec4f29b1
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Explore a codebase with an agent in {% data variables.product.prodname_vscode_shortname %}, trace a behavior, and verify explanations against source code.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:
@@ -16,6 +16,8 @@ Before you change an unfamiliar project, you need to know where its behavior is 
 In this guide, you investigate one behavior in an existing repository without editing it. You finish with a map of the relevant code, supporting source references, and a list of questions to resolve before making a change.
 
 ## Prerequisites
+
+**Project:** Your repository. **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
 
 * [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).
 * Open the repository you want to explore in {% data variables.product.prodname_vscode_shortname %}.

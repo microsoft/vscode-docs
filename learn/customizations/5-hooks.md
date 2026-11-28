@@ -1,6 +1,6 @@
 ---
 ContentId: a6b7c8d9-e0f1-2a3b-4c5d-6e7f8a9b0c1d
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Run hooks at specific points in an agent's workflow in {% data variables.product.prodname_vscode_shortname %} to automate tasks and validate changes.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 ---
@@ -20,7 +20,7 @@ This guide breaks down what hooks are, how they work, and how to use them to aut
 Before you start: you'll need VS Code Insiders installed and the GitHub Copilot and GitHub Copilot Chat extensions set up and signed in.
 
 - [Download VS Code](https://code.visualstudio.com/)
-- [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agent-native/overview#_step-1-set-up-copilot)
+- [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot#_set-up-github-copilot)
 
 ## What are hooks?
 

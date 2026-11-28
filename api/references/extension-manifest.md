@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: C4F184A5-A804-4B0B-9EBA-AFE83B88EE49
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: At the core of Visual Studio Code's extensibility model is an extension (plug-in) manifest file where your extension declares its extension type(s), activation rules, and runtime resources.
@@ -303,8 +303,8 @@ There are several Node.js modules available on npmjs to help with writing VS Cod
 
 - [vscode-nls](https://www.npmjs.com/package/vscode-nls) - Support for externalization and localization.
 - [vscode-uri](https://www.npmjs.com/package/vscode-uri) - The URI implementation used by VS Code and its extensions.
-- [jsonc-parser](https://www.npmjs.com/package/jsonc-parser) - A scanner and fault tolerant parser to process JSON with or without comments.
-- [request-light](https://www.npmjs.com/package/request-light) - A light weight Node.js request library with proxy support
+- [jsonc-parser](https://www.npmjs.com/package/jsonc-parser) - A scanner and fault-tolerant parser to process JSON with or without comments.
+- [request-light](https://www.npmjs.com/package/request-light) - A lightweight Node.js request library with proxy support
 - [vscode-extension-telemetry](https://www.npmjs.com/package/@vscode/extension-telemetry) - Consistent telemetry reporting for VS Code extensions.
 - [vscode-languageclient](https://www.npmjs.com/package/vscode-languageclient) - Easily integrate language servers adhering to the [language server protocol](https://microsoft.github.io/language-server-protocol).
 

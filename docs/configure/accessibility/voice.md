@@ -1,6 +1,6 @@
 ---
 ContentId: e3bf9098-7b2f-4b23-9e0f-3d2094bad80a
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Use Voice Mode for spoken agent conversations and built-in dictation for speech input in {% data variables.product.prodname_vscode %}.
 ---
 # Voice support
@@ -26,7 +26,7 @@ When `setting(agents.voice.handsFree)` is enabled, Voice Mode starts listening a
 
 Voice Mode can use an OpenAI Live model with your own API key. This Experimental option uses your OpenAI account and incurs OpenAI usage charges. Your account and organization policies must permit client BYOK.
 
-1. [Add an OpenAI model from the built-in provider](/docs/agent-customization/language-models.md#add-a-model-from-a-built-in-provider) and enter your OpenAI API key.
+1. [Add an OpenAI model from the built-in provider](/docs/agent-customization/model-providers.md#add-a-model-from-a-built-in-provider) and enter your OpenAI API key.
 
 1. Set `setting(agents.voice.useBYOKVoiceModel)` to an OpenAI Live model ID that your key can access, such as `gpt-live-1`. Model access depends on your OpenAI account and key.
 

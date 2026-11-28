@@ -1,6 +1,6 @@
 ---
 ContentId: 9d8f3a2b-5c6e-4f7a-8b9c-1d2e3f4a5b6c
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Use chat prompts in {% data variables.product.prodname_vscode_shortname %} to explore code, build features, refactor, debug, and test.
 ---
 # Prompt examples
@@ -203,7 +203,7 @@ By building on earlier responses, the AI maintains context from the previous ste
 
 ## Schedule follow-up work
 
-These examples use the {% data variables.copilot.agents_window %}. For a one-time reminder in the same conversation, enable [Send Later](/docs/agents/run/agents-window.md#send-a-request-later) `feature(agents-window-send-later)` with a supported local desktop Agent Host, then ask:
+These examples use the {% data variables.copilot.agents_window %}. For a one-time reminder in the same conversation, enable [Send Later](/docs/agents/run/automations.md#send-a-request-later) `feature(agents-window-send-later)` with a supported local desktop Agent Host, then ask:
 
 ```prompt
 In 30 minutes, remind me in this chat to review the test results.

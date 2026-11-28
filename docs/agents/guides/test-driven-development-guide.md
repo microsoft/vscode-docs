@@ -1,6 +1,6 @@
 ---
 ContentId: a9c5f4d2-8e91-4b3a-9d2c-7f1e3b8a6c4d
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Practice test-driven development with AI in {% data variables.product.prodname_vscode_shortname %}, using failing tests and review checkpoints.
 Keywords:
 - ai
@@ -21,6 +21,8 @@ This guide shows you how to use an agent in {% data variables.product.prodname_v
 If you want to cover behavior that already exists rather than develop new behavior, start with [Test existing code with AI](/docs/agents/guides/test-code-with-ai.md).
 
 ## Prerequisites
+
+**Project:** Your repository with working tests. **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
 
 * [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).
 * Open your repository in {% data variables.product.prodname_vscode_shortname %}.

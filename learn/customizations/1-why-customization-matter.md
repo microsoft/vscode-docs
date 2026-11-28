@@ -1,6 +1,6 @@
 ---
 ContentId: b1c2d3e4-f5a6-7b8c-9d0e-1f2a3b4c5d6e
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Learn why GitHub Copilot agent customization in VS Code matters, and how to get started with the Agent Customizations view for more consistent AI results.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 ---
@@ -23,7 +23,7 @@ This guide covers what agent customization is, why it matters, and how to use th
 Before you start: you'll need VS Code Insiders installed and the GitHub Copilot and GitHub Copilot Chat extensions set up and signed in.
 
 - [Download VS Code](https://code.visualstudio.com/)
-- [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agent-native/overview#_step-1-set-up-copilot)
+- [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot#_set-up-github-copilot)
 
 ## What is agent customization?
 

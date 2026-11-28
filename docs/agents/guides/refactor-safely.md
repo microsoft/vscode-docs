@@ -1,6 +1,6 @@
 ---
 ContentId: b8e2024a-7618-4a7c-a2ee-8618b4530f89
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Refactor code with an agent in {% data variables.product.prodname_vscode_shortname %} while preserving behavior through focused changes and regression checks.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:
@@ -18,6 +18,8 @@ In this guide, you define a bounded refactor in your own repository, establish r
 For a symbol rename or a supported method extraction, prefer the editor's [language-aware refactoring actions](/docs/editing/refactoring.md). Use an agent when the task also needs investigation, design decisions, or coordinated edits that those actions don't cover.
 
 ## Prerequisites
+
+**Project:** Your repository. **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
 
 * [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).
 * Open a trusted repository with a working development environment.

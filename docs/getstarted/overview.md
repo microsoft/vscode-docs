@@ -1,6 +1,6 @@
 ---
 ContentId: FC5262F3-D91D-4665-A5D2-BCBCCF66E53A
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Download and install {% data variables.product.prodname_vscode %} on Windows, macOS, or Linux, then choose a starting path.
 MetaSocialImage: images/overview/vscode-overview.png
 ---
@@ -73,7 +73,7 @@ To try AI, follow the [{% data variables.product.prodname_copilot %} setup guide
         <i class="codicon codicon-book" aria-hidden="true"></i>
         <div>
             <p><strong>Get to know {% data variables.product.prodname_vscode_shortname %}</strong></p>
-            <p>Understand how projects, language tools, and optional AI fit together.</p>
+            <p>Explore the code editor, language tools, and built-in AI agents.</p>
         </div>
     </a>
     <a class="card" href="/docs/editing/getting-started/editor-tutorial">

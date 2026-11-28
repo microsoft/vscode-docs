@@ -1,6 +1,6 @@
 ---
 ContentId: 1e2d3c4b-5a6f-4d7e-8c9b-0a1b2c3d4e06
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Start Claude and Codex agent sessions in VS Code and choose local or cloud workflows for coding tasks.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 Keywords:
@@ -24,7 +24,7 @@ Third-party agents let you use provider-specific agent experiences inside VS Cod
 Before you start, install VS Code, enable AI features, and sign in to GitHub Copilot. For cloud partner agents, follow the GitHub documentation to enable third-party coding agents for your account. You do not need the provider's VS Code extension for cloud partner agents. For local Codex sessions, install the OpenAI Codex extension.
 
 * [Download VS Code](https://code.visualstudio.com/)
-* [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/copilot/overview#_step-1-set-up-copilot)
+* [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot#_set-up-github-copilot)
 
 ## Choose the session type
 
@@ -147,6 +147,6 @@ You now have the four course topics covered. Review the tool choices, MCP server
 
 ## Learn more
 
-* [Third-party agents in Visual Studio Code](https://code.visualstudio.com/docs/copilot/agents/third-party-agents)
-* [Agents overview](https://code.visualstudio.com/docs/copilot/agents/overview)
-* [Security considerations](https://code.visualstudio.com/docs/copilot/security)
+* [Third-party agents in Visual Studio Code](https://code.visualstudio.com/docs/agents/run/agent-harnesses)
+* [Agents overview](https://code.visualstudio.com/docs/agents/overview)
+* [Security considerations](https://code.visualstudio.com/docs/agents/run/security)

@@ -1,6 +1,6 @@
 ---
 ContentId: 8fbfb21b-d9ec-439a-8f3e-e96d5ab7ffad
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Add a feature to an existing project with an agent in {% data variables.product.prodname_vscode_shortname %}, from a reviewed plan to a tested change.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:
@@ -20,6 +20,8 @@ The example adds an optional title filter to a paginated issues API. Adapt the p
 For a practice project, complete [Fix an API bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md) first, then continue with its `pagination-bug` repository and `issues-api.js` file. Finish and commit the pagination fix before adding the filter, rather than using the buggy starting version.
 
 ## Prerequisites
+
+**Project:** Your repository (or the completed sample from [Fix an API bug](/docs/agents/guides/fix-a-bug-with-agents.md)). **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
 
 * [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).
 * Open a trusted repository with a working development environment and existing tests.

@@ -1,6 +1,6 @@
 ---
 ContentId: 3f9e2b7d-6a8c-4d1e-9f2a-8c4b5d7e9f1a
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Validate a web app with AI browser tools in {% data variables.product.prodname_vscode_shortname %}, reproduce a defect, and verify the fix.
 Keywords:
 - ai
@@ -22,6 +22,8 @@ In this guide, you build a calculator, validate it against explicit acceptance c
 These interactive checks provide feedback during development. They don't automatically create a saved test suite or prove that the entire app is correct.
 
 ## Prerequisites
+
+**Project:** Sample web app (no build step). **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
 
 * [Install {% data variables.product.prodname_vscode %}](/download).
 * [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).

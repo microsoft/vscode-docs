@@ -1,6 +1,6 @@
 ---
 ContentId: 7a2e1d9c-4b8f-4a3d-8e0c-2f5d6b7c8a02
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Install, use, and configure MCP servers to give agents in {% data variables.product.prodname_vscode_shortname %} focused external capabilities.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 Keywords:
@@ -23,7 +23,7 @@ MCP servers connect agents to external tools and data sources. In this guide, yo
 Before you start, install {% data variables.product.prodname_vscode_shortname %}, enable AI features, and sign in to {% data variables.product.prodname_copilot %}. To use the [Customization Marketplace (Preview)](/docs/agent-customization/overview.md#discover-and-install-existing-customizations-preview) in this lesson, select the **Copilot** harness from the **Session Target** control in a new chat. Check the [harness requirements](/docs/agents/run/agent-harnesses.md#copilot) if it isn't available.
 
 * [Download VS Code](https://code.visualstudio.com/)
-* [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/copilot/overview#_step-1-set-up-copilot)
+* [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot#_set-up-github-copilot)
 
 ## Start with a concrete server
 
@@ -167,7 +167,7 @@ Next, you will see how agent plugins package skills, agents, hooks, and MCP serv
 
 ## Learn more
 
-* [Add and manage MCP servers in VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers)
-* [MCP configuration reference](https://code.visualstudio.com/docs/copilot/reference/mcp-configuration)
-* [MCP sandbox configuration](https://code.visualstudio.com/docs/copilot/reference/mcp-configuration#sandbox-configuration)
+* [Add and manage MCP servers in VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
+* [MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+* [MCP sandbox configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration#sandbox-configuration)
 * [Use tools with agents](https://code.visualstudio.com/docs/agents/run/tools)

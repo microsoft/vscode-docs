@@ -1,6 +1,6 @@
 ---
 ContentId: a7b8c9d0-1e2f-3a4b-5c6d-7e8f9a0b1c2d
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Understand AI limitations, data handling, approvals, and isolation in {% data variables.product.prodname_vscode_shortname %}.
 Keywords:
 - copilot
@@ -44,7 +44,7 @@ Treat AI-generated output as a draft that requires your judgment. For nondetermi
 
 Agents can read files, edit code, run terminal commands, and call external services. {% data variables.product.prodname_vscode_shortname %}'s trust model layers several control mechanisms so you remain in charge of what reaches your codebase:
 
-* **Review before integrating.** Agents can save edits directly in the session folder or worktree. Inspect the changes in a diff before you commit, merge, or create a pull request. For supported sessions, [checkpoints](/docs/agents/run/review-code-edits.md#edit-requests-and-restore-checkpoints) restore affected workspace files and chat to an earlier point.
+* **Review before integrating.** Agents can save edits directly in the session folder or worktree. Inspect the changes in a diff before you commit, merge, or create a pull request. For supported sessions, [checkpoints](/docs/agents/run/review-code-edits.md#restore-a-checkpoint) restore affected workspace files and chat to an earlier point.
 * **Review actions that need confirmation.** With [Manual permissions](/docs/agents/run/approvals.md#permission-levels) in {% data variables.product.prodname_copilot_short %} sessions, runtime decisions, rules, and saved approvals can permit actions automatically. Other actions require confirmation. [Sensitive-file approval](/docs/agents/run/review-code-edits.md#require-approval-before-sensitive-edits) adds review for supported edits, but isn't a filesystem restriction or a guarantee of prompts in every permission mode.
 * **Constrain autonomy.** Choose the [available tools](/docs/agents/run/tools.md#manage-available-tools) and the [permission level](/docs/agents/run/approvals.md#permission-levels) appropriate for the task. Making a tool available and approving a specific use of that tool are separate decisions.
 * **Restrict process access.** [Agent sandboxing](#agent-sandboxing) limits the file system and network resources that covered processes can access. It complements approval checks rather than replacing them.
@@ -110,27 +110,23 @@ Sandbox restrictions apply to covered processes even when their actions are auto
 
 ### How sandboxing works
 
-Sandboxing enforces two types of isolation:
+Sandboxing enforces two types of isolation on covered processes:
 
-* **File system isolation** limits read and write access to configured paths. It protects sensitive locations, such as SSH keys and shell configuration, and applies to child processes such as package managers and build scripts.
-* **Network isolation** blocks outbound connections or, where supported, limits them to configured domains. Domain-filtering capabilities vary by terminal implementation and platform.
+* **File system isolation** limits read and write access to configured paths, protecting sensitive locations such as SSH keys and shell configuration across child processes.
+* **Network isolation** blocks outbound connections or, where supported, restricts them to configured domains.
 
-Terminal and child-process restrictions use operating system protections. Other supported operations can use checks inside the process that runs the agent. The implementation and supported restrictions depend on the platform and harness. Check the [platform prerequisites](/docs/agents/run/agent-sandboxing.md#check-platform-availability) on the machine where commands run.
+Supported protections and platform prerequisites depend on the operating system and harness. See [Configure agent sandboxing](/docs/agents/run/agent-sandboxing.md#check-platform-availability) for platform details and setup.
 
 ### What sandboxing does not cover
 
-Agent sandboxing is an added layer for the processes it covers. It is not a virtual machine or user-account boundary, a standalone security boundary, or a replacement for endpoint security. The sandbox does not protect credentials that you explicitly inject. Developer-tool configuration and caches, allowed paths, unrestricted or local network access, unsandboxed fallback, and bypass also weaken its isolation.
-
-Built-in and other non-process tools are not covered by the process sandbox. The agent's read, edit, and write tools use {% data variables.product.prodname_vscode_shortname %}'s permission system directly.
-
-Use the [review flow](/docs/agents/run/review-code-edits.md) and [sensitive file protection](/docs/agents/run/review-code-edits.md#require-approval-before-sensitive-edits) to control these operations.
+Agent sandboxing adds an isolation layer for covered shell and server processes, not a virtual machine, user-account boundary, or replacement for endpoint security. Built-in file tools stay outside the process sandbox and use {% data variables.product.prodname_vscode_shortname %}'s permission system, [review flow](/docs/agents/run/review-code-edits.md), and [sensitive file protection](/docs/agents/run/review-code-edits.md#require-approval-before-sensitive-edits).
 
 Other forms of isolation serve different purposes:
 
-* A [Git worktree](/docs/agents/concepts/agent-harnesses.md#relate-execution-environments-and-code-isolation) separates code changes. It doesn't restrict commands, network access, or access to other files.
-* A [Dev Container](/docs/agents/run/agents-window.md#run-a-session-in-a-dev-container) provides a containerized development environment. Its access to the host and network depends on mounts, permissions, and networking configuration.
+* A [Git worktree](/docs/agents/concepts/agent-harnesses.md#relate-execution-environments-and-code-isolation) separates code changes, not command or network access.
+* A [Dev Container](/docs/agents/run/dev-containers.md) provides a containerized development environment whose host and network access depend on its container configuration.
 
-Neither replaces the applicable permission controls or your review of the result.
+Neither replaces permission controls or your review of the result. For detailed exclusions and caveats, see [Configure agent sandboxing](/docs/agents/run/agent-sandboxing.md).
 
 ## Related resources
 

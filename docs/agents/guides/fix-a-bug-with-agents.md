@@ -1,6 +1,6 @@
 ---
 ContentId: b850af5c-5578-4981-a810-62050e0abfb8
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Fix an API bug with an agent in {% data variables.product.prodname_vscode_shortname %}, add regression tests, and verify the result.
 Keywords:
 - ai
@@ -22,6 +22,8 @@ If you already have a bug to investigate, [apply the workflow to your own projec
 > The sample API fits in one file and uses only built-in Node.js modules, so you can focus on the debugging workflow. The same process applies when request handling, application logic, and tests are spread across a larger project.
 
 ## Prerequisites
+
+**Project:** Sample Node.js API (or your own repository). **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
 
 To complete this tutorial, you need:
 

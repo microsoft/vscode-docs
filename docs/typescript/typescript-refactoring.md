@@ -1,6 +1,6 @@
 ---
 ContentId: ff7a9f28-26b2-4ac6-8c16-1a16182bb6ca
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Learn about TypeScript refactorings supported by {% data variables.product.prodname_vscode %}.
 ---
 # Refactoring TypeScript
@@ -47,7 +47,7 @@ Available TypeScript refactorings include:
 
    ![Converting a named import to a namespace import](images/refactoring/refactor-convert-import.gif)
 
-* **Convert between default export and named export** - Convert from using a `export default` and having a named export (`export const Foo = ...`).
+* **Convert between default export and named export** - Convert from using an `export default` and having a named export (`export const Foo = ...`).
 
 * **Convert parameters to destructured object** - Rewrite a function that takes a long list of arguments to take a single arguments object.
 

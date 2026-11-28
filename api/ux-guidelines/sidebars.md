@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 05bd995d-946e-4046-8816-c6d50dccb1b4
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: UX guidelines for the Side Bar in a Visual Studio Code extension.
@@ -33,7 +33,7 @@ Many extensions choose to contribute Views and/or View Containers to the Primary
 
 ## Secondary Sidebar
 
-As the name implies, the Secondary Sidebar is normally considered a auxiliary location for Views. While extensions cannot contribute Views directly to it by default, users can drag Views from the Primary Sidebar or the Panel to customize their layout.
+As the name implies, the Secondary Sidebar is normally considered an auxiliary location for Views. While extensions cannot contribute Views directly to it by default, users can drag Views from the Primary Sidebar or the Panel to customize their layout.
 
 ![Example of the secondary sidebar](images/examples/secondary-sidebar.png)
 

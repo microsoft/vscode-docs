@@ -1,6 +1,6 @@
 ---
 ContentId: a0c8df3a-3079-4396-8eff-c8afe4c97683
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Expose Spring Boot operations as MCP tools and call them from GitHub Copilot in Visual Studio Code.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 ---
@@ -221,9 +221,9 @@ deleting the row, and asserting each result along the way.
 ## Learn more
 
 - [Model Context Protocol](https://modelcontextprotocol.io) — the specification and its core concepts.
-- [MCP servers in Visual Studio Code](https://code.visualstudio.com/docs/copilot/chat/mcp-servers) — configuration, trust, and tool management.
+- [MCP servers in Visual Studio Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers) — configuration, trust, and tool management.
 - [Spring AI reference documentation](https://docs.spring.io/spring-ai/reference/) — the MCP server starter and its annotations.
-- [Use agent mode in Visual Studio Code](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) — how tool selection and confirmation work.
+- [Use agent mode in Visual Studio Code](https://code.visualstudio.com/docs/agents/overview) — how tool selection and confirmation work.
 - [Demo source on GitHub](https://github.com/microsoft/github-copilot-java-mcp-demo) — the sample used in every chapter.
 
 ---

@@ -1,6 +1,6 @@
 ---
 ContentId: 71e2c9c1-fb19-469a-9620-877d4b08fb0d
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Customize the {% data variables.product.prodname_vscode %} layout with side bars, panels, editor groups, toolbars, and interface density.
 ---
 # Custom Layout
@@ -360,7 +360,7 @@ The commands related to editor group locking:
 * **View: Unlock Editor Group** - Unlock the active locked editor group.
 * **View: Toggle Editor Group Lock** - Lock or unlock the active editor group.
 
-You must have more that one editor group for these commands to be available.
+You must have more than one editor group for these commands to be available.
 
 ## Next steps
 

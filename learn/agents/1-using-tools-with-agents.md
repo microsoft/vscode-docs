@@ -1,6 +1,6 @@
 ---
 ContentId: 5d7a2a1e-9f1c-4d2a-8c6a-1c2a8f7d4a01
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Practice choosing agent tools, tool sets, approvals, and sandboxing settings for focused AI workflows in VS Code.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 Keywords:
@@ -24,7 +24,7 @@ Tools are how agents act on your request. They search your workspace, read files
 Before you start, install VS Code, enable AI features, and sign in to GitHub Copilot. You also need access to any extra tools you want to try, such as MCP servers or extensions that contribute tools.
 
 * [Download VS Code](https://code.visualstudio.com/)
-* [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/copilot/overview#_step-1-set-up-copilot)
+* [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot#_set-up-github-copilot)
 
 ## Start with a task
 
@@ -117,7 +117,7 @@ Tool sets solve the problem of repeatedly rebuilding the same tool selection. Th
 
 ## Limit tools for a custom agent
 
-When you build a [custom agent](https://code.visualstudio.com/docs/copilot/customization/custom-agents), you can list the tools and tool sets it has access to in the `tools` field of the agent's Markdown frontmatter:
+When you build a [custom agent](https://code.visualstudio.com/docs/agent-customization/custom-agents), you can list the tools and tool sets it has access to in the `tools` field of the agent's Markdown frontmatter:
 
 ```yaml
 ---
@@ -182,6 +182,6 @@ Now that you know how to use tools, the next course shows how MCP servers add ex
 ## Learn more
 
 * [Use tools with agents](https://code.visualstudio.com/docs/agents/run/tools)
-* [Tools concepts](https://code.visualstudio.com/docs/copilot/concepts/tools)
-* [Agent sandboxing](https://code.visualstudio.com/docs/copilot/concepts/trust-and-safety#agent-sandboxing)
+* [Tools concepts](https://code.visualstudio.com/docs/agents/concepts/tools)
+* [Agent sandboxing](https://code.visualstudio.com/docs/agents/concepts/trust-and-safety#agent-sandboxing)
 * [Agent approvals and permissions](https://code.visualstudio.com/docs/agents/run/approvals#permission-levels)

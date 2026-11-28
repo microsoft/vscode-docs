@@ -1,6 +1,6 @@
 ---
 ContentId: 243B79C2-819F-4257-B80D-2CD9CCB04C84
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Setting up additional components to use with {% data variables.product.prodname_vscode %}.
 ---
 # Additional components and tools
@@ -14,7 +14,7 @@ If you are used to working with larger, monolithic development tools (IDEs), you
 Here are a few commonly installed components:
 
 * [Git](https://git-scm.com/download) - {% data variables.product.prodname_vscode_shortname %} has built-in support for source code control using Git but requires Git to be installed separately.
-* [Node.js (includes npm)](https://nodejs.org/) - A cross platform runtime for building and running JavaScript applications.
+* [Node.js (includes npm)](https://nodejs.org/) - A cross-platform runtime for building and running JavaScript applications.
 * [TypeScript](https://www.typescriptlang.org) - The TypeScript compiler, `tsc`, for transpiling TypeScript to JavaScript.
 
 You'll find the components above mentioned often in our documentation and walkthroughs.

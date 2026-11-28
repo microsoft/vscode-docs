@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: adddd33e-2de6-4146-853b-34d0d7e6c1f1
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Use the Webview API to create fully customizable views within Visual Studio Code.
@@ -594,6 +594,31 @@ The following video formats can be used in webviews:
 - VP8
 
 For video files, make sure that both the video and audio track's media formats are supported. Many `.mp4` files for example use `H.264` for video and `AAC` audio. VS Code will be able to play the video part of the `mp4`, but since `AAC` audio is not supported there won't be any sound. Instead you need to use `mp3` for the audio track.
+
+### Editor title actions
+
+To add a command to a webview panel's editor title, contribute it to `editor/title` and use `activeWebviewPanelId` to match the panel's view type. The view type is the first argument passed to [`window.createWebviewPanel`](/api/references/vscode-api#window.createWebviewPanel):
+
+```json
+"contributes": {
+  "menus": {
+    "editor/title": [
+      {
+        "command": "catCoding.doRefactor",
+        "when": "activeWebviewPanelId == 'catCoding'",
+        "group": "navigation"
+      }
+    ]
+  },
+  "commands": [
+    {
+      "command": "catCoding.doRefactor",
+      "title": "Refactor",
+      "category": "Cat Coding"
+    }
+  ]
+}
+```
 
 ### Context menus
 

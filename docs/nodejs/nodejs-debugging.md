@@ -1,6 +1,6 @@
 ---
 ContentId: 3AC4DBB5-1469-47FD-9CC2-6C94684D4A9D
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Debug Node.js applications in {% data variables.product.prodname_vscode %} with auto attach, launch configurations, breakpoints, and source maps.
 MetaSocialImage: ../debugtest/images/debugging/debugging-social.png
 ---
@@ -439,7 +439,7 @@ Here are some things to try when your breakpoints turn gray:
 
 ### Overriding source map paths
 
-The debugger uses `sourceMapPathOverrides` to implement custom sourcemap-to-disk path mapping. Good defaults are in place for most tools, but in advanced cases you may need to customize it. The default paths overrides is an object map that looks like this:
+The debugger uses `sourceMapPathOverrides` to implement custom sourcemap-to-disk path mapping. Good defaults are in place for most tools, but in advanced cases you may need to customize it. The default path overrides form an object map that looks like this:
 
 ```js
 {

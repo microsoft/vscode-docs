@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: C83BB647-A37E-45CE-BA4C-837B397C2ABE
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Control when {% data variables.product.prodname_vscode_shortname %} extensions load with activation events for commands, languages, views, and other features.
@@ -215,7 +215,7 @@ For example, the declaration of `onAuthenticationRequest` below:
 ]
 ```
 
-will cause the extension to be activated when VS Code needs retrieve an `AuthenticationSession` of type `github`.
+will cause the extension to be activated when VS Code needs to retrieve an `AuthenticationSession` of type `github`.
 
 > **Note**: Beginning with VS Code 1.74.0, authentication providers contributed by your extension do not require a corresponding `onAuthenticationRequest` activation event declaration for your extension to be activated.
 

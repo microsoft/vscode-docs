@@ -46,10 +46,10 @@
   "latest": [
     {
       "type": "release",
-      "title": "VS Code 1.147 release",
-      "description": "Schedule local agent requests with Send Later and try browser integration.",
-      "link": "/updates/v1_147",
-      "image": "/assets/updates/1_147/release-highlights.webp"
+      "title": "VS Code 1.148 release",
+      "description": "Keep agents awake while they work, create isolated Dev Containers, and clean up remote worktrees.",
+      "link": "/updates/v1_148",
+      "image": "/assets/updates/1_148/release-highlights.webp"
     },
     {
       "type": "documentation",
@@ -60,10 +60,10 @@
     },
     {
       "type": "blog",
-      "title": "VS Code Wrapped: GitHub Universe 2026",
-      "description": "Catch up on a year of VS Code, from parallel agents to continuous work across apps and environments.",
-      "link": "/blogs/2026/10/28/vscode-wrapped",
-      "image": "/assets/blogs/2026/10/28/social-image.png"
+      "title": "The Copilot harness: Building on a shared foundation",
+      "description": "Learn why VS Code is moving from the Local harness to the Copilot harness.",
+      "link": "/blogs/2026/11/18/copilot-harness",
+      "image": "/assets/blogs/2026/11/18/copilot-harness-social-image.png"
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 ContentId: 9c8b7a6d-5e4f-4c3b-9a2d-1f0e2d3c4b05
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Practice installing, reviewing, using, and recommending agent plugins for repeatable AI workflows in VS Code.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 Keywords:
@@ -24,7 +24,7 @@ Agent plugins bundle multiple customizations into one installable package. In th
 Before you start, install VS Code, enable AI features, and sign in to GitHub Copilot. Then enable support for agent plugins with `setting(chat.plugins.enabled)`.
 
 * [Download VS Code](https://code.visualstudio.com/)
-* [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/copilot/overview#_step-1-set-up-copilot)
+* [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot#_set-up-github-copilot)
 
 ## Start with the problem plugins solve
 
@@ -168,9 +168,9 @@ The last course in this series shows how to use third-party agents like Claude a
 
 ## Learn more
 
-* [Agent plugins in VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-plugins)
-* [Customize AI in Visual Studio Code](https://code.visualstudio.com/docs/copilot/concepts/customization)
-* [Use agent skills in VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills)
-* [Use custom agents in VS Code](https://code.visualstudio.com/docs/copilot/customization/custom-agents)
-* [Use hooks in VS Code](https://code.visualstudio.com/docs/copilot/customization/hooks)
-* [Add and manage MCP servers in VS Code](https://code.visualstudio.com/docs/copilot/customization/mcp-servers)
+* [Agent plugins in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-plugins)
+* [Customize AI in Visual Studio Code](https://code.visualstudio.com/docs/agents/concepts/customization)
+* [Use agent skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills)
+* [Use custom agents in VS Code](https://code.visualstudio.com/docs/agent-customization/custom-agents)
+* [Use hooks in VS Code](https://code.visualstudio.com/docs/agent-customization/hooks)
+* [Add and manage MCP servers in VS Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers)

@@ -1,6 +1,6 @@
 ---
 ContentId: 62894B41-CC33-400A-8A56-8C761C77B4C7
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Configure accessibility in {% data variables.product.prodname_vscode %} with screen reader mode, keyboard navigation, visual aids, and audio cues.
 ---
 # Accessibility
@@ -101,7 +101,7 @@ One of the best approaches to selecting the best colors for a specific condition
 
 ![Color wheel highlighting complementary colors for regular vision, deuteranopia, protanopia, tritanopia and monochromacy](images/accessibility/accessibility-color-wheels.png)
 
->**Note**: For more information on finding complementary colors, access the color blind simulator and interactive color wheel at [Adobe Color](https://color.adobe.com/create/color-accessibility).
+>**Note**: For more information on finding complementary colors, access the color-blind simulator and interactive color wheel at [Adobe Color](https://color.adobe.com/create/color-accessibility).
 
 ## Dim unfocused editors and terminals
 

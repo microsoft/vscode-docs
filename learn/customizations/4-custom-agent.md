@@ -1,6 +1,6 @@
 ---
 ContentId: f5a6b7c8-d9e0-1f2a-3b4c-5d6e7f8a9b0c
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Learn how to create and use custom agents with GitHub Copilot to define AI roles, maintain consistency, and build specialized workflows in VS Code.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 ---
@@ -20,7 +20,7 @@ This guide breaks down what custom agents are, how they work, and how to use the
 Before you start: you'll need VS Code Insiders installed and the GitHub Copilot and GitHub Copilot Chat extensions set up and signed in.
 
 - [Download VS Code](https://code.visualstudio.com/)
-- [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agent-native/overview#_step-1-set-up-copilot)
+- [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot#_set-up-github-copilot)
 
 ## What are custom agents?
 

@@ -1,6 +1,6 @@
 ---
 ContentId: e4f5a6b7-c8d9-0e1f-2a3b-4c5d6e7f8a9b
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Learn how to create and use agent skills in VS Code to automate workflows, extend GitHub Copilot capabilities, and reduce repetitive tasks.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 ---
@@ -20,7 +20,7 @@ This guide breaks down what agent skills are, how they work, and how to use them
 Before you start: you'll need VS Code Insiders installed and the GitHub Copilot and GitHub Copilot Chat extensions set up and signed in.
 
 - [Download VS Code](https://code.visualstudio.com/)
-- [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/agent-native/overview#_step-1-set-up-copilot)
+- [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot#_set-up-github-copilot)
 
 ## What are agent skills?
 

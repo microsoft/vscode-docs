@@ -1,6 +1,6 @@
 ---
 ContentId: F5EA1A52-1EF2-4127-ABA6-6CEF5447C608
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Expand your development workflow with task integration in {% data variables.product.prodname_vscode %}.
 ---
 # Integrate with External Tools via Tasks
@@ -504,18 +504,17 @@ Below is an example of a custom task configuration that passes the current opene
 }
 ```
 
-Similarly, you can reference your project's configuration settings by prefixing the name with **${config:**. For example, `${config:python.formatting.autopep8Path}` returns the Python extension setting `formatting.autopep8Path`.
+Similarly, you can reference configuration settings by prefixing the name with **${config:**. For example, `${config:editor.wordWrap}` returns the value of the `editor.wordWrap` setting.
 
-Below is an example of a custom task configuration, which executes autopep8 on the current file using the autopep8 executable defined by the `python.formatting.autopep8Path` setting:
+The following custom task prints the current value of the word wrap setting:
 
 ```json
 {
-    "label": "autopep8 current file",
-    "type": "process",
-    "command": "${config:python.formatting.autopep8Path}",
+    "label": "Show word wrap setting",
+    "type": "shell",
+    "command": "echo",
     "args": [
-        "--in-place",
-        "${file}"
+        "Word wrap: ${config:editor.wordWrap}"
     ]
 }
 ```
@@ -997,7 +996,7 @@ You can then use the task as a `prelaunchTask` in your `launch.json` file:
 }
 ```
 
-For more on background tasks, go to [Background / watching tasks](/docs/debugtest/tasks.md#background--watching-tasks).
+For more on background tasks, go to [Background / watching tasks](/docs/debugtest/tasks.md#background-watching-tasks).
 
 ### Why do I get "command not found" when running a task?
 

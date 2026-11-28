@@ -1,6 +1,6 @@
 ---
 ContentId: 9a8f0a40-f4f9-4d2b-b7b2-c1d54ef4c006
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Build a URL shortener with agent mode in VS Code using FastAPI, sqlite3, planning, autopilot, review tools, and forking.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 ---
@@ -165,7 +165,7 @@ Watch for future sections covering MCP, custom instructions and skills, and more
 * [Choose and use an agent harness in VS Code](https://code.visualstudio.com/docs/agents/run/agent-harnesses)
 * [Planning with agents in VS Code](https://code.visualstudio.com/docs/agents/run/planning)
 * [Reviewing AI-generated code edits in VS Code](https://code.visualstudio.com/docs/agents/run/review-code-edits)
-* [Checkpoints and editing requests in VS Code](https://code.visualstudio.com/docs/agents/run/review-code-edits#_edit-requests-and-restore-checkpoints)
+* [Checkpoints and editing requests in VS Code](https://code.visualstudio.com/docs/agents/run/review-code-edits#_restore-a-checkpoint)
 * [Agent Logs and Chat Debug view](https://code.visualstudio.com/docs/chat/chat-debug-view)
 * [FastAPI](https://fastapi.tiangolo.com/)
 * [Python sqlite3](https://docs.python.org/3/library/sqlite3.html)

@@ -1,6 +1,6 @@
 ---
 ContentId: 9bbbe55d-cf81-428f-8a9f-4f60280cb874
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Improve productivity in {% data variables.product.prodname_vscode %} with editing, navigation, source control, debugging, and keyboard shortcut tips.
 ---
 # {% data variables.product.prodname_vscode %} tips and tricks
@@ -419,7 +419,7 @@ Specify the full path to the browser executable as the settings value. Alternati
 
 ### Combine multiple logs into a single view
 
-The Output panel shows the output of various services. Each services typically has their own log. To analyze related log information from multiple services, you can combine multiple logs into a single _compound log_.
+The Output panel shows the output of various services. Each service typically has its own log. To analyze related log information from multiple services, you can combine multiple logs into a single _compound log_.
 
 Select **Create Compound Log...** from the overflow menu of the Output panel.
 

@@ -1,6 +1,6 @@
 ---
 ContentId: 1e9a832b-694f-4ab6-85ce-cf4af9e71870
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 FeatureStatus: cloud-sessions
 MetaDescription: Explore a private repository in a cloud session, then continue the same session from a terminal with {% data variables.copilot.copilot_cli_short %}.
 MetaSocialImage: images/agents-overview/hero-copilot-cli-dark.png
@@ -83,6 +83,8 @@ You can use the same computer or another computer with {% data variables.copilot
     Sign in with the same {% data variables.product.prodname_github %} account you used to start the cloud session.
 
 1. Type `/sessions` to view the list of sessions. Use `kbstyle(right)` to select the **Remote** tab.
+
+    {% data variables.copilot.copilot_cli_short %} lists both remote-machine sessions and cloud-hosted sessions under the **Remote** tab.
 
 1. Choose the cloud session you started in {% data variables.product.prodname_vscode_shortname %}. Match its title and repository to the task from the previous section.
 

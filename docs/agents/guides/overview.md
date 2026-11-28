@@ -1,6 +1,6 @@
 ---
 ContentId: a73cc399-b974-4639-9965-497749172539
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Find agent tutorials and guides for {% data variables.product.prodname_vscode_shortname %} by task, from a first app to testing and project workflows.
 MetaSocialImage: ../images/agents-overview/chat-view-expanded.png
 ---
@@ -34,12 +34,14 @@ New to AI coding? Start by exploring your own code without changing it, or use a
     <a class="card" href="/docs/agents/agents-tutorial">
         <i class="codicon codicon-mortar-board" aria-hidden="true"></i>
         <div>
-            <p><strong>Build an app step by step</strong></p>
-            <p>Extended tutorial. Build a portfolio page in the {% data variables.copilot.agents_window %}, then continue the session in the {% data variables.copilot.chat_view %} to refine it.</p>
+            <p><strong>Build, refine, and commit an app</strong></p>
+            <p>Extended tutorial. Build a portfolio page in the {% data variables.copilot.agents_window %}, refine it in the {% data variables.copilot.chat_view %}, and review and commit your changes.</p>
             <p>Sample project. Requires Git.</p>
         </div>
     </a>
 </div>
+
+For a change to a single function, [try a focused edit with inline chat](/docs/chat/inline-chat.md#try-a-focused-edit). Compare the result with four expected outputs without starting an agent task.
 
 Already use AI coding tools? Follow the [experienced-agent fast track](#experienced-agent-fast-track) to bring your workflow to {% data variables.product.prodname_vscode_shortname %}.
 
@@ -54,27 +56,36 @@ Or jump to a task:
 
 * [Explore a codebase](/docs/agents/guides/explore-a-codebase.md): trace a behavior without editing files and verify explanations against source references. **Setup:** your repository, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}.
 
-* [Add a feature](/docs/agents/guides/add-a-feature.md): plan, implement, and test a change. **Setup:** your repository with a working development environment and tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}.
-
 * [Fix an API bug](/docs/agents/guides/fix-a-bug-with-agents.md): reproduce a pagination bug, add a regression test, and review the fix. **Setup:** sample project, Node.js 22 or later, and Git.
+
+* [Debug a runtime failure](/docs/agents/guides/debug-runtime-failure.md): pair an agent in the {% data variables.copilot.chat_view %} with the debugger, stack traces, and logpoints to confirm a root cause and verify a fix. **Setup:** your repository with a reproducible failure and debugger extension, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}.
+
+* [Add a feature](/docs/agents/guides/add-a-feature.md): continue the bug tutorial by adding filtering to the same pagination API, or plan, implement, and test a feature in your own project. **Setup:** the fixed sample or your repository with working tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}.
 
 * [Refactor safely](/docs/agents/guides/refactor-safely.md): change code structure in reviewable steps while preserving existing behavior. **Setup:** your repository, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}.
 
+* [Review a pull request](/docs/agents/guides/review-pull-request.md): inspect a pull request diff, address review comments or failing CI checks in an isolated worktree, verify fixes, and sync the branch. **Setup:** your {% data variables.product.prodname_github %}-backed repository, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.agents_window %}.
+
 * [Work with Jupyter notebooks](/docs/agents/guides/notebooks-with-ai.md): create or edit a notebook, run cells, and review results. **Setup:** your data, the Jupyter extension, and a notebook kernel.
+
+If the change is already written, [review uncommitted changes with AI](/docs/sourcecontrol/staging-commits.md#review-code-changes-with-ai) before you commit.
 
 ## Test and validate
 
-* [Add tests to existing code](/docs/agents/guides/test-code-with-ai.md): generate and run tests, then review assertions, failures, and coverage. **Setup:** your project, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}.
+Choose the testing workflow that fits your starting point:
 
-* [Validate a web app with browser tools](/docs/agents/guides/browser-agent-testing-guide.md): build a calculator, reproduce a defect, and verify the fix against explicit acceptance criteria. **Setup:** sample web app, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}.
-
-* [Practice test-driven development](/docs/agents/guides/test-driven-development-guide.md): write a failing test, implement behavior, and refactor with a review checkpoint between phases. **Setup:** your repository with working tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. Custom agents are optional.
+| Goal | Guide | Setup |
+|------|-------|-------|
+| Add tests to existing behavior | [Add tests to existing code](/docs/agents/guides/test-code-with-ai.md) | Your project, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
+| Build new behavior test-first (red-green-refactor) | [Practice test-driven development](/docs/agents/guides/test-driven-development-guide.md) | Your repository with working tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
+| Validate interactive web UI flows | [Validate a web app with browser tools](/docs/agents/guides/browser-agent-testing-guide.md) | Sample web app, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
+| Reproduce a defect with a regression test | [Fix an API bug](/docs/agents/guides/fix-a-bug-with-agents.md) | Sample project (or your own repository), Node.js 22 or later, and Git. |
 
 ## Customize and coordinate agents
 
-* [Adapt agents to your project](/docs/agents/guides/customize-copilot-guide.md): share project instructions, then add skills or custom agents where needed. **Setup:** your repository.
+* [Adapt agents to your project](/docs/agents/guides/customize-copilot-guide.md): start with one project convention the agent keeps missing. Add instructions, then compare the result on the same task. **Setup:** your repository, {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude_short %}, or {% data variables.product.prodname_openai_codex_short %}.
 
-* [Set up a context engineering workflow](/docs/agents/guides/context-engineering-guide.md): connect project context, planning, and implementation with instructions, custom agents, and prompt files. **Setup:** your repository, Local harness `feature(local-harness)` in the {% data variables.copilot.chat_view %}.
+* [Set up a context engineering workflow](/docs/agents/guides/context-engineering-guide.md): combine custom instructions, Agent Skills, and planning and TDD custom agents for repeatable feature delivery. **Setup:** your repository, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}.
 
 * [Run independent tasks in parallel](/docs/agents/guides/delegate-two-tasks.md): work in separate Git worktrees, review each result, then integrate and retest. **Setup:** your Git repository, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.agents_window %}. Complete one agent task first.
 
@@ -88,7 +99,7 @@ Or jump to a task:
 
 * [Reduce AI credit usage](/docs/agents/guides/optimize-usage.md): compare model costs and results, focus context, and scope tools to reduce unnecessary usage.
 
-* [Find prompt examples](/docs/agents/guides/prompt-examples.md): adapt prompts for exploring code, building features, debugging, and testing.
+If you already know your task and need a prompt to adapt, browse the [prompt examples](/docs/agents/guides/prompt-examples.md).
 
 ## Experienced-agent fast track
 
@@ -96,7 +107,7 @@ If you already use AI coding tools but are new to {% data variables.product.prod
 
 1. [Open your repository as a workspace](/docs/getstarted/overview.md#open-your-code).
 
-1. Connect your existing account by following the [setup for your agent harness](/docs/agents/run/agent-harnesses.md#requirements-and-setup), or [connect a model with your own API key](/docs/agent-customization/language-models.md#bring-your-own-language-model-key).
+1. Connect your existing account by following the [setup for your agent harness](/docs/agents/run/agent-harnesses.md#requirements-and-setup), or [connect a model with your own API key](/docs/agent-customization/model-providers.md#bring-your-own-language-model-key).
 
 1. Use the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) to work alongside your editor, tests, and debugger, or the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md) to coordinate tasks across multiple projects.
 

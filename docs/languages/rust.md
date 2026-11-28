@@ -1,6 +1,6 @@
 ---
 ContentId: 643d022e-9370-4ca5-bccd-c3a583c5df75
-DateApproved: 11/18/2026
+DateApproved: 11/25/2026
 MetaDescription: Learn about {% data variables.product.prodname_vscode %} editor features (code completion, debugging, snippets, linting) for Rust.
 ---
 # Rust in {% data variables.product.prodname_vscode %}
@@ -106,7 +106,7 @@ cargo build
 
 ![Cargo build output in the integrated terminal](images/rust/cargo-build.png)
 
-You will now have `target\debug` folder with build output include an executable called `hello_world.exe`.
+You will now have a `target\debug` folder with build output including an executable called `hello_world.exe`.
 
 ### Running Hello World
 
