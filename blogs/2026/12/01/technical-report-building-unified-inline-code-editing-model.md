@@ -16,17 +16,13 @@ December 1, 2026 by [Julia Gong](https://linkedin.com/in/juliagong), [Ben Ligget
 
 _One model. Three kinds of edits. The full story behind how we built it._
 
-In [part one](https://code.visualstudio.com/blogs/2026/09/16/building-the-github-copilot-inline-suggestions-model-part-one) and [part two](https://code.visualstudio.com/blogs/2026/09/23/building-the-github-copilot-inline-suggestions-model-part-two) of our blog series, we described how we unified three separate code editing models (completions, next edit suggestions, and long-distance next edit suggestions) into a single model behind the new GitHub Copilot inline suggestions experience. The full details of that unification process are now published on arXiv in our technical report, **Building a Unified Inline Code Editing Model for GitHub Copilot**.
+In [part one](https://code.visualstudio.com/blogs/2026/09/16/building-the-github-copilot-inline-suggestions-model-part-one) and [part two](https://code.visualstudio.com/blogs/2026/09/23/building-the-github-copilot-inline-suggestions-model-part-two) of our blog series, we described how we unified three separate code editing models (completions, next edit suggestions, and long-distance next edit suggestions) into a single model behind the new GitHub Copilot inline suggestions experience. The full details of that unification process are now published on arXiv in our technical report, **[Building a Unified Inline Code Editing Model for GitHub Copilot](https://arxiv.org/abs/2611.33314)**.
 
-## Inside the report
+## Inside the technical report
 
 The report follows the full journey of unifying nearby and long-distance edits and bringing code completion into the same model, sharing both the resulting approaches and the iterative process and experiments that led us to them. It covers the details behind data bootstrapping and curation, supervised fine-tuning, reinforcement learning and grader design, offline and online A/B evaluation, model selection, and more. We also present several ablation experiments along the way on the training recipe and end-to-end experience in the editor. The report closes by analyzing our process and results from several quantitative perspectives and sharing future directions.
 
-## Read the technical report
-
-For the methods, experiments, results, and lessons behind the unified model, read the full report on arXiv.
-
-**[Building a Unified Inline Code Editing Model for GitHub Copilot](https://arxiv.org/abs/2611.33314)**
+Read the [full report on arXiv](https://arxiv.org/abs/2611.33314).
 
 ## Try it out
 
