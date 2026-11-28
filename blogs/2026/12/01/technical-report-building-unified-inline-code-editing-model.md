@@ -1,6 +1,6 @@
 ---
 Tags: [GitHub Copilot, Models, Engineering]
-Order: 143
+Order: 144
 TOCTitle: Unified Inline Suggestions Model Technical Report
 PageTitle: "Technical report on the unified {% data variables.product.prodname_copilot %} inline suggestions model"
 MetaDescription: "Explore the full technical report on training, evaluation, and editor design behind {% data variables.product.prodname_copilot %}'s new unified inline code editing model."
