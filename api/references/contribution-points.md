@@ -32,6 +32,7 @@ MetaDescription: Extend {% data variables.product.prodname_vscode_shortname %} w
 - [`languageModelChatProviders`](/api/references/contribution-points#contributes.languageModelChatProviders)
 - [`languageModelTools`](/api/references/contribution-points#contributes.languageModelTools)
 - [`localizations`](/api/references/contribution-points#contributes.localizations)
+- [`mcpServerDefinitionProviders`](/api/references/contribution-points#contributes.mcpServerDefinitionProviders)
 - [`menus`](/api/references/contribution-points#contributes.menus)
 - [`notebookRenderer`](/api/references/contribution-points#contributes.notebookRenderer)
 - [`notebooks`](/api/references/contribution-points#contributes.notebooks)
@@ -1060,6 +1061,33 @@ Each entry in the `localizations` array supports the following properties:
   - `id` - Identifier of VS Code or the extension that the translation targets. Use `"vscode"` for VS Code itself, or `publisherId.extensionName` for an extension.
   - `path` - Relative path to the JSON file containing the translations for the language.
 
+## contributes.mcpServerDefinitionProviders
+
+Contribute Model Context Protocol (MCP) server definition providers. Define each provider collection in `contributes.mcpServerDefinitionProviders`, then register its implementation with `vscode.lm.registerMcpServerDefinitionProvider` in your extension activation.
+
+Here is an example `mcpServerDefinitionProviders` contribution:
+
+```json
+{
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "exampleProvider",
+        "label": "Example MCP Server Provider"
+      }
+    ]
+  }
+}
+```
+
+Each entry in the `mcpServerDefinitionProviders` array supports the following properties:
+
+- `id` - (required) Unique identifier for the MCP server collection, matching the ID passed to `vscode.lm.registerMcpServerDefinitionProvider`.
+- `label` - (required) Human-readable display name for the collection.
+- `when` - (optional) A [when clause](/api/references/when-clause-contexts) controlling when the collection is enabled.
+
+See the [MCP extension guide](/api/extension-guides/ai/mcp#register-an-mcp-server-in-your-extension) for implementation details.
+
 ## contributes.menus
 
 Contribute a menu item for a command to the editor or Explorer. The menu item definition contains the command that should be invoked when selected and the condition under which the item should show. The latter is defined with the `when` clause, which uses the key bindings [when clause contexts](/api/references/when-clause-contexts).
@@ -1165,7 +1193,7 @@ Here's a command menu item:
 }
 ```
 
-![menus extension point example](images/contribution-points/menus.png)
+The `resourceLangId == markdown` condition matches the language of the editor's resource, so this menu item applies to Markdown source files. It does not identify a Markdown preview webview. To add an action to a webview panel's title, use `activeWebviewPanelId`; see [Editor title actions in the Webview guide](/api/extension-guides/webview#editor-title-actions).
 
 Similarly, here's a command menu item added to a particular view. The example below contributes to an arbitrary view like the terminal:
 
