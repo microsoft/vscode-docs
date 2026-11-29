@@ -1,12 +1,14 @@
 ---
 ContentId: 6e9a4f2c-8b1d-4d7a-9c3e-5f2a8b4d1e67
-DateApproved: 11/26/2026
+DateApproved: 11/29/2026
 MetaDescription: Run agent sessions inside project or standalone Dev Containers on this computer or a remote host in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: ../images/agents-window/agents-window-ui-annotated.png
 Keywords:
 - dev containers
 - agents
 - docker
+- wsl
+- wsl containers
 - container
 - isolated environment
 - agents window
@@ -21,11 +23,33 @@ Choose the starting point that fits your task:
 * [Create a container without a project](#create-a-container-without-a-project-experimental) for a fresh Ubuntu workspace.
 * [Ask the agent to continue in a new container](#ask-the-agent-to-continue-in-a-new-container-experimental) to hand off a task to a new session.
 
+## Choose a container engine (Experimental)
+
+On Windows, use [WSL containers](https://learn.microsoft.com/windows/wsl/wsl-container) instead of Docker to run Dev Containers in the {% data variables.copilot.agents_window %}. WSL containers are part of Windows Subsystem for Linux (WSL). Their `wslc` CLI runs Linux containers without requiring Docker Desktop.
+
+Install **one** of the following container engines on the host that runs the container, with its CLI on `PATH`. Docker isn't required when you use WSL containers (`wslc`).
+
+* [Install and run Docker](/docs/devcontainers/containers.md#installation).
+* On Windows, use WSL 2.9.3 or later, which includes `wslc`.
+
+Choose the engine for new containers with `setting(chat.agentHost.devContainer.containerEngine)`:
+
+* `docker` (default): Prefer Docker.
+* `wslc`: Prefer WSL containers on Windows.
+* `ask`: Prompt you to choose when you create a container interactively and both engines are available.
+
+If the preferred engine isn't available on the host, the other available engine is used. Existing containers keep their engine, so changing the setting doesn't migrate them or prompt you to choose again when you reconnect.
+
+WSL containers run on Windows hosts. A WSL distribution used as a remote host is a Linux host and still requires Docker.
+
+> [!IMPORTANT]
+> Terminal sandboxing isn't supported inside WSL containers. If your task requires [sandboxing in Dev Containers](/docs/agents/run/agent-sandboxing.md#use-sandboxing-in-dev-containers), use Docker.
+
 ## Use your project's Dev Container
 
 Before starting:
 
-* [Install and run Docker](/docs/devcontainers/containers.md#installation) on the host that contains the folder, with its CLI on `PATH`.
+* [Set up a container engine](#choose-a-container-engine-experimental) on the host that contains the folder.
 * Add a [Dev Container configuration](/docs/devcontainers/create-dev-container.md) at `.devcontainer/devcontainer.json` or `.devcontainer.json`.
 * For remote folders, [configure the connection](/docs/agents/run/remote-agent-sessions.md) to a host that supports Dev Container sessions.
 
@@ -43,9 +67,9 @@ Restarting an existing container is different from rebuilding or replacing it. T
 
 ## Create a container without a project (Experimental)
 
-Create a standalone Ubuntu container when you need a fresh workspace without an existing project folder or `devcontainer.json`. Its files stay in a Docker volume on the machine that runs the container.
+Create a standalone Ubuntu container when you need a fresh workspace without an existing project folder or `devcontainer.json`. Its files stay in a container volume on the machine that runs the container.
 
-Before starting, [install and run Docker](/docs/devcontainers/containers.md#installation) on the intended host, with its CLI on `PATH`. For a remote host, [connect to it](/docs/agents/run/remote-agent-sessions.md) first. For WSL, Docker must be available inside the distribution.
+Before starting, [set up a container engine](#choose-a-container-engine-experimental) on the intended host. For a remote host, [connect to it](/docs/agents/run/remote-agent-sessions.md) first.
 
 Enable `setting(chat.agentHost.devContainer.environments.enabled)`, which is off by default. Keep `setting(chat.agentHost.devContainer.enabled)` and `setting(chat.remoteAgentHostsEnabled)` enabled.
 
@@ -61,9 +85,9 @@ Enable `setting(chat.agentHost.devContainer.environments.enabled)`, which is off
 Standalone containers persist independently of their sessions. The idle timeout and session cleanup described for project-configured containers don't apply. Disconnecting or marking a session as done doesn't delete the container's files.
 
 > [!CAUTION]
-> To remove a standalone container, use **Delete** on its row in **Remote Environments**. This deletes the container and its Docker volumes, including workspace files. Save any work you need elsewhere first. Sessions that ran in the deleted container can no longer continue.
+> To remove a standalone container, use **Delete** on its row in **Remote Environments**. This deletes the container and its volumes, including workspace files. Save any work you need elsewhere first. Sessions that ran in the deleted container can no longer continue.
 
-To edit or debug the workspace in the main editor window, select **Open in Editor** to open the container workspace and continue a supported session. This requires the Dev Containers extension pre-release, version 0.478.0 or later. For a container on WSL, **Open in Editor** is available only when this computer's Docker engine can access the environment's volume, such as with a shared Docker Desktop engine. A separate Docker engine running only inside WSL isn't supported.
+For a container that uses Docker, select **Open in Editor** to edit or debug the workspace in the main editor window and continue a supported session. This requires the Dev Containers extension pre-release, version 0.478.0 or later. For a container on WSL, **Open in Editor** is available only when this computer's Docker engine can access the environment's volume, such as with a shared Docker Desktop engine. A separate Docker engine running only inside WSL isn't supported.
 
 ## Ask the agent to continue in a new container (Experimental)
 
