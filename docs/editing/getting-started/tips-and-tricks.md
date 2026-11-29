@@ -43,7 +43,7 @@ Extensions can also contribute walkthroughs. You can also directly open a walkth
 
 If you are looking to improve your code editing skills, open the **Interactive Editor Playground**. Try out {% data variables.product.prodname_vscode_shortname %}'s [code editing features](/docs/editing/codebasics.md), like multi-cursor editing, [IntelliSense](/docs/editing/intellisense.md), Snippets, [Emmet](/docs/languages/emmet.md), and more.
 
-Open the Welcome page from the **Help** > **Editor Playground** menu or use the **Help: Interactive Editor Playground** command from the Command Palette (`kb(workbench.action.showCommands)`).
+Open the Interactive Editor Playground from the **Help** > **Editor Playground** menu or use the **Help: Interactive Editor Playground** command from the Command Palette (`kb(workbench.action.showCommands)`).
 
 ![Interactive editor playground](../images/tips-and-tricks/interactive_playground.png)
 
