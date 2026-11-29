@@ -17,8 +17,6 @@ const {prepareGitDemo, verifyGitDemo} = require('./capture-git');
 
 const PREPARED_SESSION_READINESS_TIMEOUT = 15 * 60 * 1000;
 
-const PREPARED_SESSION_READINESS_TIMEOUT = 15 * 60 * 1000;
-
 /* eslint-disable security/detect-non-literal-fs-filename -- The runner owns a newly created private run directory. */
 
 function validatePng(bytes, width, height) {
