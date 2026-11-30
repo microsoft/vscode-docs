@@ -72,13 +72,13 @@ You can click the information button (`i`) to see a flyout with more documentati
 
 ### Go to Definition, Peek definition
 
-Through the TypeScript language service, {% data variables.product.prodname_vscode_shortname %} can also provide type definition information in the editor through **Go to Definition** (`kb(editor.action.revealDefinition)`) or **Peek Definition** (`kb(editor.action.peekDefinition)`). Open the `src\main.ts` file and put the cursor over `App` in the `bootstrapApplication(App, appConfig)` call, right-click and select **Peek Definition**. A [Peek window](/docs/editing/editingevolved.md#peek) will open showing the `App` class definition from `app.ts`.
+Through the TypeScript language service, {% data variables.product.prodname_vscode_shortname %} can also provide type definition information in the editor through **Go to Definition** (`kb(editor.action.revealDefinition)`) or **Peek Definition** (`kb(editor.action.peekDefinition)`). Open the `src\main.ts` file and put the cursor over `App` in the `bootstrapApplication(App, appConfig)` call, right-click and select **Peek** > **Peek Definition**. A [Peek window](/docs/editing/editingevolved.md#peek) will open showing the `App` class definition from `app.ts`.
 
 ![angular peek definition](images/angular/peek-definition.png)
 
 Press `kbstyle(Escape)` to close the Peek window.
 
->**Note**: If your project uses NgModules instead of standalone components, open `app.module.ts` and put the cursor over `AppComponent` in the `bootstrap` property declaration to peek its definition in `app.component.ts`.
+>**Note**: If your project uses NgModules instead of standalone components, open `app-module.ts` (or `app.module.ts` in older Angular projects) and put the cursor over `App` (or `AppComponent`) in the `bootstrap` property declaration to peek its definition in `app.ts` (or `app.component.ts`).
 
 ## Hello World
 
@@ -119,7 +119,7 @@ To set a breakpoint in `app.ts`, select the gutter to the left of the line numbe
 
 ### Configure the debugger
 
-Newer versions of the Angular CLI automatically create a `.vscode/launch.json` [debugger](/docs/debugtest/debugging.md) configuration file configured for Chrome at `http://localhost:4200/`.
+Newer versions of the Angular CLI automatically create a `.vscode/launch.json` [debugger](/docs/debugtest/debugging.md) configuration file configured for Chrome at `http://localhost:4200/` with a `preLaunchTask` (`npm: start`) that starts the dev server automatically. If you use that generated configuration as-is, stop the `ng serve` terminal from earlier before starting the debugger (or remove `"preLaunchTask"` to attach against the running server).
 
 If your project does not have a `launch.json` file yet, open the **Run and Debug** view (`kb(workbench.view.debug)`), select the **create a launch.json file** link, choose **Web App (Edge)** from the **Select debugger** dropdown list, and change the `url` port from `8080` to `4200`. If `.vscode/launch.json` already exists and you want to debug with Edge instead of Chrome, update it to look like this:
 
