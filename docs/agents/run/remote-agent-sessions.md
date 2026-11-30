@@ -386,7 +386,9 @@ The agent can discover connected hosts, start remote sessions, inspect their sta
 
 For repository work, specify an existing trusted folder on the target machine, either directly or in a new Git worktree. The tools don't clone or copy the coordinating session's workspace to the remote machine. If you don't specify a workspace, the remote session starts without one.
 
-Normal approval requirements still apply to delegated work and messages. Review the selected host, folder, and worktree before you approve a tool call, especially when the agent uses automatic placement.
+Normal approval requirements still apply to delegated work and messages. Review the selected host, folder, worktree, and inherited model shown in the approval prompt before proceeding, especially when the agent uses automatic placement.
+
+Unless the agent requests a different model, the remote session inherits the originating chat's model and model options (such as reasoning effort and context window) when the target agent offers that model, and otherwise uses the host default. If the originating chat uses a model router, it passes on the resolved model and options. The remote session also inherits the originating chat's permissions and mode where supported (across different agents, only default and allow-all permissions map). Unsupported settings fall back to default permissions and interactive mode rather than remembered new-session selections. Host policies still apply, and delegation rejects hosts that start only in autopilot unless the originating chat uses autopilot.
 
 Keep the coordinating {% data variables.copilot.agents_window %} open and connected while delegated work runs so messages can flow between sessions. A remote session's final response isn't forwarded automatically. Ask the remote agent to send the result back to the originating chat, as in the example above.
 

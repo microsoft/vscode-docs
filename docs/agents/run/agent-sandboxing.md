@@ -125,6 +125,8 @@ Terminal sandboxing isn't supported inside [WSL containers](/docs/agents/run/dev
 
 When sandboxing is on for a new [Dev Container session that uses Docker](/docs/agents/run/dev-containers.md), {% data variables.product.prodname_vscode_shortname %} adds Docker options that let the sandbox run inside the container. A default container doesn't have all of these capabilities. Recreate an existing container with sandboxing on if it was started without them.
 
+Sandboxed Dev Container sessions receive only your Git `user.name` and `user.email`, not forwarded Git credentials, SSH agent, or GPG agent. Because sessions in a container share its Agent Host environment, enabling sandboxing on any session in that container withholds credential forwarding from all sessions on that host. See [Git configuration and credentials](/docs/agents/run/dev-containers.md#git-configuration-and-credentials).
+
 > [!CAUTION]
 > These Docker options relax the container's isolation from the host. Commands that the agent runs still run inside the sandbox, but other processes in the container don't gain that protection automatically.
 

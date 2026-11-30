@@ -111,9 +111,24 @@ Create a Dev Container on this computer for a Python command-line tool,
 then continue implementing the tool in a new session there.
 ```
 
-Review the container host and the new-session approval before proceeding. By default, the agent creates the container on the current session's host when it supports containers, otherwise on this computer. Name a connected host in your request when its location matters.
+Review the container host and the **Create Remote Session** approval before proceeding. The approval shows the model and reasoning effort that the new session inherits from the current chat. By default, the agent creates the container on the current session's host when it supports containers, otherwise on this computer. Name a connected host in your request when its location matters.
 
-The agent starts a new session in the container and links to it from the original conversation. It passes a task summary, not the full conversation history, and doesn't copy the original project's files into the new workspace. The container appears in **Remote Environments** and follows the same persistence and deletion rules as a manually created standalone container.
+The agent starts a new session in the container and links to it from the original conversation. Unless you ask for a different model, the new session inherits the current chat's model and model options (such as reasoning effort and context window) when the target agent offers that model, and otherwise falls back to the host default. It also inherits the current chat's permissions and mode where supported, falling back to default permissions and interactive mode instead of remembered new-session selections. The agent passes a task summary rather than the full conversation history and doesn't copy the original project's files into the new workspace. The container appears in **Remote Environments** and follows the same persistence and deletion rules as a manually created standalone container.
+
+## Git configuration and credentials
+
+By default, Dev Container sessions in the {% data variables.copilot.agents_window %} without terminal sandboxing receive your Git setup from the computer running the client, similar to [sharing Git credentials in the Dev Containers extension](/remote/advancedcontainers/sharing-git-credentials.md):
+
+* The Agent Host copies your Git configuration when the container doesn't already have its own, and removes unavailable local editors, credential helpers, or signing programs automatically.
+* The Agent Host forwards your Git credentials, SSH agent, and GPG agent to processes it starts so `git push`, private HTTPS or SSH operations, and signed commits work without re-authenticating inside the container.
+* For Dev Containers running on an SSH, Tunnel, or WSL host, the Git identity, configuration, and credentials come from the computer running the client rather than the remote container host.
+
+The Agent Host doesn't forward Docker credentials, displays, or ports.
+
+To disable Git configuration, credential, SSH agent, and GPG agent forwarding for unsandboxed Dev Containers, turn off `setting(chat.agentHost.devContainer.credentialForwarding.enabled)` (Experimental, on by default). When this setting is off, Dev Container sessions receive only your Git `user.name` and `user.email`. Turning the setting off closes active forwarded connections immediately, and turning it back on takes effect the next time a Dev Container connects.
+
+> [!NOTE]
+> Sessions with [terminal sandboxing](/docs/agents/run/agent-sandboxing.md#use-sandboxing-in-dev-containers) receive only your Git `user.name` and `user.email`. Because all sessions in a container share its Agent Host environment, turning sandboxing on for any session in that container withholds Git credentials, SSH agent, and GPG agent forwarding from all sessions on that host.
 
 ## Related resources
 
