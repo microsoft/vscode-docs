@@ -140,19 +140,25 @@ The agent reads your comments, makes the requested edits, and resolves each comm
 
 `feature(agents-window-pr-comments)`
 
-In the {% data variables.copilot.agents_window %}, publish review comments to a session's open GitHub pull request when it uses the {% data variables.product.prodname_copilot_short %} or Claude harness, or the [experimental Codex integration](/docs/agents/run/agent-harnesses.md#codex).
+In the {% data variables.copilot.agents_window %}, publish review comments to a session's open {% data variables.product.prodname_github %} pull request when it uses the {% data variables.product.prodname_copilot_short %} or Claude harness, or the [experimental Codex integration](/docs/agents/run/agent-harnesses.md#codex).
 
 1. Enable the `setting(chat.experimental.agentsWindowPRComments)` setting.
 
-1. Open a changed file from the **Changes** view and select a range of code.
+1. Open a changed file from the **Changes** view.
 
-1. Select **Add Feedback** and enter your comment.
+1. Start a comment on lines that are part of the pull request diff, and enter your comment:
 
-1. Select **Add PR Comment** to publish the review comment. If the session is associated with multiple pull requests, the action identifies the target as `owner/repository#number`.
+    * With the default inline feedback input, select a range of code in the diff and enter your comment in the inline feedback box.
+    * With the experimental editor comment widget (`setting(chat.experimental.agentsWindowEditorComments)`), select **+** in the editor gutter on a line or selection and enter your comment.
 
-The selected range must contain only lines that are part of the pull request diff. If the range isn't eligible, {% data variables.product.prodname_vscode_shortname %} reports that a pull request comment can't be added to the line.
+1. Select **Add PR Comment** to publish the review comment. If the session is associated with multiple pull requests, select the target pull request (`owner/repository#number`).
 
-**Add PR Comment** publishes the comment to GitHub and doesn't send it to the agent. To request a code change, add the comment as feedback and select **Submit Feedback**.
+Only lines that are part of the pull request diff are eligible for pull request comments. With `setting(chat.experimental.agentsWindowEditorComments)` enabled, **Add PR Comment** appears only on eligible lines, and other lines offer only **Add Feedback**. With the default inline feedback input, selecting **Add PR Comment** on an ineligible range reports that a pull request comment can't be added to the line.
+
+> [!NOTE]
+> When `setting(chat.experimental.agentsWindowEditorComments)` is enabled and another comment provider such as the [{% data variables.product.prodname_github %} Pull Requests extension](/docs/sourcecontrol/github.md) handles commenting on that line, {% data variables.product.prodname_vscode_shortname %} hides **Add PR Comment** inside the Agent Feedback thread. Use the extension's commenting option from the editor gutter instead.
+
+**Add PR Comment** publishes the comment to {% data variables.product.prodname_github %} and doesn't send it to the agent. To request a code change, add the comment as feedback and select **Submit Feedback**.
 
 ### Get a second opinion with Rubber Duck
 

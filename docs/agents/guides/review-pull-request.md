@@ -79,9 +79,9 @@ When you spot an issue in the diff, choose whether you want the agent to edit th
 | Your role | Action in **Changes** | What happens |
 |-----------|-----------------------|--------------|
 | Author updating your own pull request (or an agent-generated branch) | Select lines in the diff, add inline feedback, and select **Submit Feedback**. | Sends all inline comments to the agent, which edits the files in the worktree and resolves each comment. |
-| Reviewer commenting on a teammate's pull request | Select lines in the diff, select **Add Feedback**, and select **Add PR Comment** `feature(agents-window-pr-comments)`. | Publishes the review comment to {% data variables.product.prodname_github %} without changing files or sending a prompt to the agent. |
+| Reviewer commenting on a teammate's pull request | Add a comment on eligible pull request diff lines and select **Add PR Comment** `feature(agents-window-pr-comments)`. | Publishes the review comment to {% data variables.product.prodname_github %} without changing files or sending a prompt to the agent. |
 
-For detailed steps and settings for **Add PR Comment** (`setting(chat.experimental.agentsWindowPRComments)`), see [Provide feedback and request revisions](/docs/agents/run/review-code-edits.md#provide-feedback-and-request-revisions).
+For detailed steps, line eligibility, and settings for **Add PR Comment** (`setting(chat.experimental.agentsWindowPRComments)`), see [Add pull request review comments](/docs/agents/run/review-code-edits.md#add-pull-request-review-comments).
 
 ## 4. Address review comments and failing CI checks
 
