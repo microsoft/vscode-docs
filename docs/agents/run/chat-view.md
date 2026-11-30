@@ -7,7 +7,7 @@ MetaDescription: Use AI beside your code in the {% data variables.copilot.chat_v
 
 The {% data variables.copilot.chat_view %} runs agents beside your code in the main {% data variables.product.prodname_vscode %} window. Use it when you want to collaborate over code in the current workspace while keeping the editor, debugger, tests, terminals, extensions, and notebooks available alongside the conversation.
 
-Start with a question about your project, ask for a change when you're ready, and inspect the result alongside your code. This article shows how to start a session, work with the agent, and arrange chat around your editor. To compare this approach with coordinating tasks in the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md), see [Choose how you work](/docs/agents/overview.md#choose-how-you-work).
+Start with a question about your project, ask for a change when you're ready, and inspect the result alongside your code. This article shows how to open the {% data variables.copilot.chat_view %}, start a session, customize the layout around your editor, and isolate parallel tasks in worktrees. To compare this approach with coordinating tasks in the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md), see [Choose how you work](/docs/agents/overview.md#choose-how-you-work).
 
 <div class="docs-action" data-show-in-doc="false" data-show-in-sidebar="true" title="Get started with agents">
 Follow a hands-on tutorial to build an app with AI agents in {% data variables.product.prodname_vscode_shortname %}.
@@ -23,42 +23,126 @@ Follow a hands-on tutorial to build an app with AI agents in {% data variables.p
     * For models provided by {% data variables.product.prodname_copilot %}, [set up {% data variables.product.prodname_copilot %} in {% data variables.product.prodname_vscode_shortname %}](/docs/setup/copilot.md).
     * To use {% data variables.product.prodname_anthropic_claude %}, {% data variables.product.prodname_openai_codex %}, or your own model credentials for supported workflows, review the [agent harness authentication options](/docs/agents/run/agent-harnesses.md#requirements-and-setup) and [language model setup](/docs/agent-customization/language-models.md).
 
+> [!NOTE]
+> {% data variables.product.prodname_anthropic_claude_short %} and {% data variables.product.prodname_openai_codex_short %} harnesses are disabled when [{% data variables.product.prodname_copilot_short %} enterprise-managed settings apply](/docs/enterprise/manage-ai-settings.md#claude-and-codex-availability), unless your administrator explicitly permits them. Contact the IT team that deployed the settings to discuss access.
+
 ## Open the {% data variables.copilot.chat_view %}
 
 The {% data variables.copilot.chat_view %} opens in the Secondary Side Bar, next to your editor. To open the {% data variables.copilot.chat_view %}, use one of the following methods:
 
-* Select the **Chat** menu in the {% data variables.product.prodname_vscode_shortname %} title bar, and then select **Open Chat**.
+* Select the **Toggle Chat** icon in the {% data variables.product.prodname_vscode_shortname %} title bar, or open its dropdown menu and select **Open Chat**.
 
 * Use the keyboard shortcut `kb(workbench.action.chat.open)`.
 
 * Run `code chat` from the command line to start chat from outside {% data variables.product.prodname_vscode_shortname %}. Learn more about [starting chat from the command line](/docs/configure/command-line.md#start-chat-from-the-command-line).
 
-## Start a session
+## Interface overview
 
-> [!NOTE]
-> Claude and Codex harnesses are disabled when [{% data variables.product.prodname_copilot_short %} enterprise-managed settings apply](/docs/enterprise/manage-ai-settings.md#claude-and-codex-availability), unless your administrator explicitly permits them. Contact the IT team that deployed the settings to discuss access.
+The {% data variables.copilot.chat_view %} keeps the agent beside your code so you can prompt, inspect diffs, and edit in the same window. Each session is a saved conversation for a task in the current workspace, so you can leave and return later. Sessions from other workspaces aren't listed here. Use the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md) to work across projects.
+
+The {% data variables.copilot.chat_view %} has three main areas:
+
+* **Sessions list**: at the top or side of the view, where you find, switch between, and manage sessions for the current workspace. Learn more about [finding and resuming sessions](/docs/agents/run/sessions/manage-sessions.md#find-and-resume-a-session).
+
+* **Chat conversation**: in the center, where you read responses, inspect tool activity, and open changed files.
+
+* **Chat input**: at the bottom, where you enter prompts, attach context, and configure how the session runs.
+
+At narrower widths, the sessions list appears when no conversation is open and switches to the conversation once you select or start a chat. Widen the view to show both side by side.
+
+![Screenshot showing the {% data variables.copilot.chat_view %} in side-by-side layout with the sessions list, conversation, and chat input controls.](../images/chat-view/chat-view-overview-202611301.png)
+
+> [!TIP]
+> To inspect a chat response with a keyboard or screen reader, run **Open Accessible View** (`kb(editor.action.accessibleView)`). Learn more about the [Accessible View](/docs/configure/accessibility/accessibility.md#accessible-view).
+
+## Start a session
 
 1. Open the project you want to work on and select **New Chat** (`+`) or press `kb(workbench.action.chat.newChat)`.
 
-1. Before you send the first prompt, choose a **Session Target**, **Agent**, **Language model**, and **Permissions** in the chat input. Available choices depend on your account, installed providers, and organization policies.
+1. Keep the default input settings to start right away, or adjust the controls at the bottom of the chat input before sending your first prompt. Available choices depend on your account, installed providers, and organization policies.
 
-    For a first coding task, follow the [agents quickstart](/docs/agents/quickstart.md) with **Copilot**, **Agent**, **Auto**, and **Manual permissions**. To use another setup, [compare agent harnesses](/docs/agents/run/agent-harnesses.md#compare-agent-harnesses).
+    | Control | Example value | What it chooses |
+    |---------|---------------|-----------------|
+    | **Session Target** | **Copilot** | The [agent harness](/docs/agents/run/agent-harnesses.md#compare-agent-harnesses) (the runtime, tools, and workflow around the model). |
+    | **Agent** | **Agent** | The built-in or custom agent role that determines how requests are handled. |
+    | **Language model** | **Auto** or **Copilot Fusion** | The AI model used for responses. **Auto** picks a model for you. |
+    | **Permissions** | **Manual permissions** | Whether tool actions and terminal commands ask for your approval before running. |
 
-1. Enter a question or describe the task, and press `kb(workbench.action.chat.submit)`.
+    For a first coding task, follow the [agents quickstart](/docs/agents/quickstart.md) with **Copilot**, **Agent**, **Auto**, and **Manual permissions**.
 
-### Start a {% data variables.copilot.copilot_cli_short %} session
+1. Enter a question or describe the task, and press `kb(workbench.action.chat.submit)`. For example, start with a read-only question about your workspace:
 
-To start a new {% data variables.copilot.copilot_cli %} conversation from the editor, use one of these options:
+    ```prompt
+    Explain how authentication works in this project and list the key files.
+    ```
 
-* Open the **{% data variables.copilot.copilot_cli %}** terminal profile.
-* Run **Chat: New {% data variables.copilot.copilot_cli_short %} Session** from the Command Palette (`kb(workbench.action.showCommands)`).
-* Enter `copilot` in an integrated terminal.
+Once a session is running, use [chat interaction controls](/docs/chat/chat-overview.md) to attach context, steer or stop requests, and navigate responses, and see [Review and revert agent changes](/docs/agents/run/review-code-edits.md) to inspect diffs or keep and undo edits. In a [remote workspace](/docs/remote/remote-overview.md), the session uses that project's remote files and tools automatically.
 
-If the CLI isn't installed, `copilot` offers to install it. You can also add the command to PATH during [macOS configuration](/docs/setup/mac.md#configure-path-with-vs-code) or [Windows setup](/docs/setup/windows.md#set-up-the-copilot-command).
+## Customize the {% data variables.copilot.chat_view %} layout
 
-The new session appears in the sessions list. To continue an existing conversation instead, use [Resume in Terminal](/docs/agents/run/sessions/manage-sessions.md#use-copilot-cli-from-the-terminal), where available.
+You can open chats in several places within the main {% data variables.product.prodname_vscode_shortname %} window:
 
-If you already have a conversation running in the CLI, [continue it in the {% data variables.copilot.chat_view %}](/docs/agents/run/sessions/manage-sessions.md#continue-a-cli-session-in-vs-code-experimental) with `/code` (Experimental).
+* **Side bar** (default): select **New Chat** (`+`) > **New Chat**, or run the **Chat: New Chat** command. Best for keeping chat visible alongside your code.
+
+* **Editor tab**: select **New Chat** (`+`) > **New Chat Editor**, or run the **Chat: New Chat Editor** command. Best for giving chat more space or comparing sessions side by side.
+
+* **Separate window**: select **New Chat** (`+`) > **New Chat Window**, or run the **Chat: New Chat Window** command. Best for multi-monitor setups.
+
+You can also adjust the {% data variables.copilot.chat_view %} within the workbench:
+
+* **Maximize or restore**: select **Maximize Secondary Side Bar** in the {% data variables.copilot.chat_view %} title bar to expand chat across the window, or select it again to restore the previous size.
+* **Hide while work runs**: press `kb(workbench.action.toggleAuxiliaryBar)` to hide or show the Secondary Side Bar without interrupting an active session.
+* **Move the view**: drag the **Chat** view tab to the Primary Side Bar or Panel to dock it where you prefer.
+
+### Sessions list layout
+
+Use the orientation toggle in the top-right corner of the **Sessions** header or `setting(chat.viewSessions.orientation)` to switch how the sessions list appears:
+
+* **Stacked** (`stacked`): The sessions list displays above the chat input when no conversation is open. Select a session to open it, then use the back button to return to the list.
+* **Side by Side** (`sideBySide`, default): The sessions list stays visible next to the conversation when the view is wide enough, falling back to stacked when narrow.
+
+To hide or show the list, right-click in an empty chat and toggle **Show Sessions**, or configure `setting(chat.viewSessions.enabled)`. For filters, session actions, and switching between nested chats within a multi-chat session, see [Manage agent sessions](/docs/agents/run/sessions/manage-sessions.md).
+
+### Open session chats in another area (Experimental)
+
+By default, selecting a session opens its conversation inside the {% data variables.copilot.chat_view %}. To open conversations in another area of a local editor window instead, select **More Actions** (`...`) > **Show Chat In** in the {% data variables.copilot.chat_view %} title bar, or configure `setting(chat.viewSessions.openChatIn)`:
+
+* **Chat Panel** (`chatPanel`, default): Open the conversation in the {% data variables.copilot.chat_view %}.
+* **Chat Area** (`chatArea`): Open the conversation in a dedicated chat area beside the {% data variables.copilot.chat_view %}, which then shows only the sessions list. Requires `setting(chat.viewSessions.orientation)` set to `sideBySide`.
+* **Editor Area** (`editorArea`): Open the conversation as an editor tab, revealing an already-open tab when selected again. In {% data variables.product.prodname_vscode_shortname %} Insiders, new chats also open as editors and the {% data variables.copilot.chat_view %} shows only the sessions list.
+
+Switch back to `chatPanel` to return to the default layout or work with [legacy Local harness](/docs/agents/run/agent-harnesses.md) sessions.
+
+### Session status indicator (Experimental)
+
+Use `setting(chat.agentsControl.enabled)` to control how the agent status indicator appears in the title-bar command center so you can check sessions without switching views:
+
+* `compact` (default): Replaces the command center search box with a compact agent status indicator and unified chat control.
+* `badge`: Shows the agent status as a badge next to the command center.
+* `hidden`: Hides the agent status indicator from the title bar.
+
+Any value other than `hidden` automatically enables `setting(window.commandCenter)`. Showing unread and in-progress session counts also requires `setting(chat.viewSessions.enabled)`.
+
+![Screenshot showing the compact agent status indicator highlighted in the title-bar command center.](../images/chat-view/chat-view-status-indicator-2026113001.png)
+
+When sessions have unread replies or running agents, status badges appear inside the indicator:
+
+* Select the **unread sessions badge** to filter the sessions list to conversations with new messages.
+* Select the **in-progress sessions badge** to filter to sessions with running agents.
+* Select the **Toggle Chat** dropdown icon for chat and session management options.
+
+## Continue in another interface
+
+When you want to coordinate work across projects, move from the editor window to the {% data variables.copilot.agents_window %} without restarting supported tasks:
+
+* **Hand off the active session**: For a supported {% data variables.product.prodname_copilot_short %} session, select **More Actions** (`...`) > **Open in Agents Window** in the {% data variables.copilot.chat_view %} title bar.
+* **Open the workspace in the {% data variables.copilot.agents_window %}**: Select **Open in Agents** in the application title bar, then select an existing supported session from the sessions list.
+
+Review the [supported session types and continuation steps](/docs/agents/run/sessions/manage-sessions.md#continue-between-the-chat-view-and-agents-window) first: [legacy Local harness](/docs/agents/run/agent-harnesses.md) sessions and sessions from the {% data variables.product.prodname_openai_codex %} extension remain editor-only.
+
+To work from a terminal instead, [start a {% data variables.copilot.copilot_cli_short %} session](/docs/agents/run/sessions/manage-sessions.md#start-a-copilot-cli-session) or [continue a CLI session in {% data variables.product.prodname_vscode_shortname %}](/docs/agents/run/sessions/manage-sessions.md#continue-a-cli-session-in-vs-code-experimental).
+
+You can also keep using [inline suggestions](/docs/editing/ai-powered-suggestions.md) as you type, or use [inline chat](/docs/chat/inline-chat.md) for a focused edit. These approaches complement the conversation rather than replace it.
 
 ## Work in separate worktrees
 
@@ -75,111 +159,29 @@ This workflow requires {% data variables.product.prodname_vscode_shortname %} In
 
 If the **Work in Parallel** callout appears, choose **Use New Worktree** to separate the task's changes, or **Continue in Folder** to share the folder. Later new chats use your answer as their default.
 
-### Switch between locations
+### Switch between your folder and worktrees
 
-Open a chat from the sessions list to work in its location. Explorer and Source Control show that location's files, changes, and branch. To switch locations directly, select **Folder Location** in the Status Bar, then choose the original folder or an entry under **Worktrees**. Check the location and branch before editing or committing.
+With editor worktree support enabled, a single editor window switches between your original project folder and any session worktree. Explorer and Source Control always show the files, changes, and Git branch for the active folder or worktree.
+
+You can switch in two ways:
+
+* **Switch from a chat**: Open a chat from the sessions list to switch the editor to that chat's folder or worktree.
+* **Switch from the Status Bar**: Select **Folder Location** in the Status Bar and choose your original folder or an entry under **Worktrees**. The {% data variables.copilot.chat_view %} reopens the last unarchived chat used there.
+
+Check the active folder or worktree in the Status Bar before editing files or committing changes.
 
 ![Screenshot showing the Folder Location menu with two worktrees and the current worktree identified in the menu and Status Bar.](../images/chat-view/editor-worktree-location-2026112301.png)
 
+Switching between your folder and a worktree only changes what the editor shows. It doesn't merge changes. When a task is ready, [review and integrate the worktree changes](/docs/agents/run/worktrees.md#review-and-integrate-changes), and [clean up inactive worktrees](/docs/agents/run/worktrees.md#clean-up-session-worktrees) when you no longer need them.
+
 > [!IMPORTANT]
-> Existing terminals keep their working directories when the editor changes location. Check a terminal's directory before running commands, or open a new terminal in the current location. A user-initiated location switch asks you to stop affected debug sessions and tasks with **Stop and Switch**. Automatic location changes can leave them running in the previous location.
-
-Switching locations doesn't integrate changes. When the task is ready, [review and integrate the worktree changes](/docs/agents/run/worktrees.md#review-and-integrate-changes).
-
-To reclaim disk space afterward, run **Chat: Open Worktree Cleanup** without leaving the editor window. Follow [Clean up session worktrees](/docs/agents/run/worktrees.md#clean-up-session-worktrees) to review what is preserved before removing worktrees.
-
-## Work with the agent
-
-Keep the code and its checks beside the conversation as you work:
-
-1. **Provide relevant context**: Point to the files, symbols, or behavior you want to discuss, and describe the outcome you need. Learn how to [add context to a request](/docs/chat/copilot-chat-context.md).
-
-1. **Ask for an explanation or a change**: For example, ask where a behavior is implemented before requesting a fix. Follow the [codebase exploration guide](/docs/agents/guides/explore-a-codebase.md) for a read-only task, or the [add a feature guide](/docs/agents/guides/add-a-feature.md) to plan and implement a change in your own project.
-
-1. **Review and steer the work**: Inspect the agent's responses, proposed actions, and changes while using your editor, terminal, debugger, and tests. In a {% data variables.product.prodname_copilot_short %} harness session, expand the working set `feature(editor-working-set)` above the chat input to review tracked edits and use **Keep** or **Undo**. Edits are already saved; **Keep** clears their pending-review state. You can also select a changed file in the response to inspect its diff. For revisions, approvals, and sending a correction while work is running, see [Use chat](/docs/chat/chat-overview.md).
-
-1. **Validate before integrating**: Check the agent's test results and run the relevant checks yourself. See [Review AI-generated code edits](/docs/agents/run/review-code-edits.md) for feedback, checkpoints, and recovery.
-
-The {% data variables.product.prodname_copilot_short %} working set works without Git, but only lists changes made through tracked edit tools, not terminal commands. Review other changed files separately. See [review controls by harness and interface](/docs/agents/run/review-code-edits.md#configure-review-controls) for the complete workflow.
-
-To show a changed-files summary after each request, enable `setting(chat.checkpoints.showFileChanges)`. Supported tools depend on your harness and installed extensions. For example, you can [work with Jupyter notebooks](/docs/agents/guides/notebooks-with-ai.md) with the required tools installed. In a [remote workspace](/docs/remote/remote-overview.md), the session uses that project's remote context and tools.
-
-If your project is on another machine, see [Work in a remote workspace](/docs/agents/run/remote-agent-sessions.md#work-in-a-remote-workspace). To make sessions on this machine reachable from other clients, see [Make a host available for remote access](/docs/agents/run/remote-agent-sessions.md#make-a-host-available-for-remote-access).
-
-## Continue in another interface
-
-When you want to coordinate work across projects, select **Open in Agents** in the application title bar, then select your existing supported session from the sessions list. You don't have to start the task again. Review the [supported session types and continuation steps](/docs/agents/run/sessions/manage-sessions.md#continue-between-the-chat-view-and-agents-window) first: Local sessions and sessions from the OpenAI Codex extension remain editor-only.
-
-You can also keep using [inline suggestions](/docs/editing/ai-powered-suggestions.md) as you type, or use [inline chat](/docs/chat/inline-chat.md) for a focused edit. These approaches complement the conversation rather than replace it.
-
-## Layout options
-
-With the default chat layout, the {% data variables.copilot.chat_view %} offers several options within the main {% data variables.product.prodname_vscode_shortname %} window. Choose the layout that best fits your workflow:
-
-* **Side bar** (default): select **New Chat (+)** > **New Chat**, or run the **Chat: New Chat** command. Best for keeping chat visible alongside your code.
-
-* **Editor tab**: select **New Chat (+)** > **New Chat Editor**, or run the **Chat: New Chat Editor** command. Best for giving chat more space or comparing sessions side by side.
-
-* **Separate window**: select **New Chat (+)** > **New Chat Window**, or run the **Chat: New Chat Window** command. Best for multi-monitor setups.
-
-### Open session chats in another area (Experimental)
-
-In {% data variables.product.prodname_vscode_shortname %} Insiders, use `setting(chat.viewSessions.openChatIn)` to choose where conversations open when you select a session in a local editor window:
-
-* `chatPanel` (default): Open the conversation in the {% data variables.copilot.chat_view %}.
-* `chatArea`: Open the conversation in a dedicated chat area beside the {% data variables.copilot.chat_view %}, keeping it separate from your code editors.
-* `editorArea`: Open the conversation as an editor tab. Selecting an already-open session reveals its tab.
-
-Keep `setting(chat.viewSessions.orientation)` set to `sideBySide`. With either alternate layout, the {% data variables.copilot.chat_view %} shows the sessions list rather than the open conversation.
-
-Use `chatPanel` to return to the default layout or work with Local harness sessions.
-
-## Interface overview
-
-The {% data variables.copilot.chat_view %} keeps the agent next to your code, so you can prompt, review, and edit in the same window. With the default chat layout, it has the following main areas:
-
-1. **Sessions list**: at the top of the view, where you can view and manage your sessions for the current workspace. Learn more about the [sessions list](/docs/agents/run/sessions/manage-sessions.md#find-and-resume-a-session).
-
-1. **Chat conversation**: in the center, where you see the conversation history and the agent's responses, including the changes it makes to your code.
-
-1. **Chat input**: at the bottom, where you type prompts and configure the session with the **Session Target**, **Agent**, **Language model**, and **Permissions** controls.
-
-![Screenshot showing the {% data variables.copilot.chat_view %} with the sessions list, conversation, and chat input.](../images/agents-overview/chat-view-expanded.png)
-
-> [!TIP]
-> To inspect a chat response with a keyboard or screen reader, run **Open Accessible View** (`kb(editor.action.accessibleView)`). Learn more about the [Accessible View](/docs/configure/accessibility/accessibility.md#accessible-view).
-
-### Sessions list layout
-
-With the default chat layout, use the toggle control in the top-right corner of the {% data variables.copilot.chat_view %} to switch between two layouts:
-
-* **Compact**: The sessions list and conversation share the same panel. Select a session to open it, then use the back button to return to the list.
-* **Side-by-side**: The sessions list stays visible next to the conversation. Select a session to open its details. Use `setting(chat.viewSessions.orientation)` to configure the orientation.
-
-To hide or show the list, right-click in an empty chat and toggle **Show Sessions**, or use `setting(chat.viewSessions.enabled)`. For filters and session actions, see [Find and resume a session](/docs/agents/run/sessions/manage-sessions.md#find-and-resume-a-session).
-
-### Switch chats within a session
-
-With a harness that supports multiple chats, a session can contain a main chat and nested sessions. In the **Sessions** view, expand the main chat row and select a nested session to open its conversation.
-
-You can continue nested sessions created in the {% data variables.copilot.agents_window %} without starting a new conversation. For creation steps, navigation options, and interface-specific controls, see [Run multiple chats in a session](/docs/agents/run/sessions/manage-sessions.md#run-multiple-chats-in-a-session).
-
-## Session status indicator (Experimental)
-
-Use `setting(chat.agentsControl.enabled)` to show a session status indicator in the title-bar command center. It provides access to sessions without switching views.
-
-![Screenshot showing the session status indicator in the command center with unread and in-progress badges.](../images/agents-overview/agent-status-indicator-v2.png)
-
-* Select the **unread sessions badge** to filter the sessions list to conversations with new messages.
-* Select the **in-progress sessions badge** to filter to sessions with running agents.
-* Select the **sparkle icon** for chat and session management options.
-
-## View sessions on the welcome page
-
-Set `setting(workbench.startupEditor)` to `agentSessionsWelcomePage` to show recent sessions, an embedded chat widget for new tasks, and quick actions on the welcome page at startup. The startup page opens when no editors are restored from the previous session.
+> Switching the editor to another folder or worktree doesn't move running terminals, tasks, or debug sessions:
+>
+> * **Terminals**: Existing terminals keep their previous working directory. Check a terminal's directory before running commands, or open a new terminal after switching.
+> * **Debug sessions and tasks**: When you switch manually by opening a chat or selecting **Folder Location**, {% data variables.product.prodname_vscode_shortname %} prompts you to stop affected debug sessions and tasks with **Stop and Switch**. When the editor switches automatically (for example, right after a new chat creates its worktree), existing debug sessions and tasks can remain running in the previous folder.
 
 ## Next steps
 
-* [Chat interaction controls](/docs/chat/chat-overview.md) - send and steer requests, add context, and navigate a conversation.
-* [Manage agent sessions](/docs/agents/run/sessions/manage-sessions.md) - organize, archive, and fork sessions.
-* [Use the {% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md) - work with agents across multiple projects.
+* [Work with chat messages and responses](/docs/chat/chat-overview.md): send and steer requests, add context, and navigate a conversation.
+* [Manage agent sessions](/docs/agents/run/sessions/manage-sessions.md): organize, archive, fork, and continue sessions across interfaces.
+* [Use the {% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md): work with agents across multiple projects.

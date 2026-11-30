@@ -51,9 +51,7 @@ To modify a setting in {% data variables.product.prodname_vscode_shortname %} wi
 
 ## Welcome page
 
-By default, {% data variables.product.prodname_vscode_shortname %} shows a welcome page when you start it. The welcome page provides quick access to common tasks such as opening recent projects, cloning repositories, and installing extensions.
-
-You can customize what {% data variables.product.prodname_vscode_shortname %} shows when you start it. If you frequently work with agent sessions, set the `setting(workbench.startupEditor)` setting to `agentSessionsWelcomePage` to show a welcome page with recent sessions, embedded chat, and quick actions. Learn more about the [Agent Sessions Welcome Page](/docs/agents/run/chat-view.md#view-sessions-on-the-welcome-page).
+By default, {% data variables.product.prodname_vscode_shortname %} shows a welcome page when you start it. The welcome page provides quick access to common tasks such as opening recent projects, cloning repositories, and installing extensions. You can change what opens at startup with the `setting(workbench.startupEditor)` setting.
 
 Get more details about [configuring settings in {% data variables.product.prodname_vscode_shortname %}](/docs/configure/settings.md), such as configuring language-specific settings or syncing settings across machines.
 
