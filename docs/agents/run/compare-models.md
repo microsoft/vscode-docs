@@ -45,7 +45,7 @@ Model comparison is on by default. If **Compare Models** isn't shown for an elig
 
 1. Add between two and 10 models.
 
-    Choose from the models available to your agent harnesses. When available, you can mix {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude %}, and {% data variables.product.prodname_openai_codex %} attempts. [Copilot Fusion](/docs/agent-customization/language-models.md#use-copilot-fusion) and its supported effort tiers are also available. **Auto** isn't available for comparisons.
+    Choose from the models available to your agent harnesses. When available, you can mix {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude %}, and {% data variables.product.prodname_openai_codex %} attempts. [Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) and its supported effort tiers are also available. **Auto** isn't available for comparisons.
 
     For models that support thinking effort, add the same model more than once and select a different effort for each attempt.
 
