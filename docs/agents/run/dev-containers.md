@@ -65,6 +65,17 @@ Idle containers stop after five minutes when no session is working, waiting for 
 
 Restarting an existing container is different from rebuilding or replacing it. To keep container-stored chat sessions across replacements, enable `setting(chat.agentHost.devContainer.stateVolume.enabled)` before creating the container. See [Preserve chat sessions across rebuilds](/docs/devcontainers/create-dev-container.md#preserve-chat-sessions-across-rebuilds) `feature(dev-container-state-volume)`, especially the warning about the first rebuild of an existing container.
 
+### Continue chats from Dev Container editor windows
+
+To continue a supported chat that you started in an editor window opened with **Dev Containers: Reopen in Container**, select **Open in Agents Window** from the {% data variables.copilot.chat_view %} **...** menu. The {% data variables.copilot.agents_window %} connects to the running container and opens that chat. This works for folders on this computer or on a connected SSH, Tunnel, or WSL host that use the folder's default Dev Container configuration. Containers without a source folder (such as volume or cloned repository containers) aren't supported, and containers using another configuration file or Docker host open the source folder instead.
+
+To discover and list chats from running folder Dev Containers automatically in the {% data variables.copilot.agents_window %}, enable the experimental `setting(chat.agentHost.devContainer.discovery.enabled)` setting (off by default, requires `setting(chat.agentHost.devContainer.enabled)` and `setting(chat.remoteAgentHostsEnabled)`):
+
+* Running folder Dev Containers on this computer and on connected SSH, Tunnel, or WSL hosts appear in the **Dev Containers** group of **Manage Remote Environments**. For a remote host, connect to that host first.
+* Running containers for folders you already trust connect automatically so their chats appear in the sessions list. Discovery never starts a stopped container.
+* If you disconnect a container, it stays disconnected across refreshes until you select **Connect** (which prompts for folder trust if needed) or the container stops.
+* Only containers using the folder's default Dev Container configuration are discovered.
+
 ## Create a container without a project (Experimental)
 
 Create a standalone Ubuntu container when you need a fresh workspace without an existing project folder or `devcontainer.json`. Its files stay in a container volume on the machine that runs the container.
