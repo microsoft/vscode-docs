@@ -1,6 +1,6 @@
 ---
 ContentId: 33e63aa1-1d8f-4d23-9733-1475f8c9f502
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Choose and configure language models for chat, inline editing, and utility tasks in {% data variables.product.prodname_vscode_shortname %}.
 Keywords:
 - language models

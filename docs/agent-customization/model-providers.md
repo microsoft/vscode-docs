@@ -1,6 +1,6 @@
 ---
 ContentId: 8c5d9e2a-4f1b-4b7e-9a3c-6d2f8e1a4b90
-DateApproved: 11/26/2026
+DateApproved: 12/2/2026
 MetaDescription: Add BYOK model providers, custom API endpoints, and on-device or local models in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: images/language-models/language-models-editor.png
 Keywords:
