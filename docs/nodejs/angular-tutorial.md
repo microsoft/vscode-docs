@@ -1,6 +1,6 @@
 ---
 ContentId: f6b7b0c2-ccbe-4e5f-8f2e-6c1ecea52f69
-DateApproved: 11/25/2026
+DateApproved: 11/30/2026
 MetaDescription: Angular TypeScript tutorial showing IntelliSense, debugging, and code navigation support in the {% data variables.product.prodname_vscode %} editor.
 MetaSocialImage: images/angular/Welcome-to-app.png
 ---
@@ -39,7 +39,7 @@ cd my-app
 ng serve
 ```
 
-You should see "Welcome to app!!" on [http://localhost:4200](http://localhost:4200) in your browser. We'll leave the web server running while we look at the application with {% data variables.product.prodname_vscode_shortname %}.
+You should see "Hello, my-app" on [http://localhost:4200](http://localhost:4200) in your browser. We'll leave the web server running while we look at the application with {% data variables.product.prodname_vscode_shortname %}.
 
 To open your Angular application in {% data variables.product.prodname_vscode_shortname %}, open another terminal (or command prompt) and navigate to the `my-app` folder and type `code .`:
 
@@ -50,7 +50,7 @@ code .
 
 ### Syntax highlighting and bracket matching
 
-Now expand the `src\app` folder and select the `app.component.ts` file. You'll notice that {% data variables.product.prodname_vscode_shortname %} has syntax highlighting for the various source code elements and, if you put the cursor on a parenthesis, the matching bracket is also selected.
+Now expand the `src\app` folder and select the `app.ts` file. You'll notice that {% data variables.product.prodname_vscode_shortname %} has syntax highlighting for the various source code elements and, if you put the cursor on a parenthesis, the matching bracket is also selected.
 
 ![angular bracket matching](images/angular/bracket-matching.png)
 
@@ -60,7 +60,7 @@ As you hover your mouse over text in the file, you'll see that {% data variables
 
 ![angular decorator hover](images/angular/decorator-hover.png)
 
-As you start typing in `app.component.ts`, you'll see smart suggestions and code snippets.
+As you start typing in `app.ts`, you'll see smart suggestions and code snippets.
 
 ![angular suggestions](images/angular/suggestions.png)
 
@@ -72,30 +72,34 @@ You can click the information button (`i`) to see a flyout with more documentati
 
 ### Go to Definition, Peek definition
 
-Through the TypeScript language service, {% data variables.product.prodname_vscode_shortname %} can also provide type definition information in the editor through **Go to Definition** (`kb(editor.action.revealDefinition)`) or **Peek Definition** (`kb(editor.action.peekDefinition)`). Open the `app.module.ts` file and put the cursor over `AppComponent` in the `bootstrap` property declaration, right click and select **Peek Definition**. A [Peek window](/docs/editing/editingevolved.md#peek) will open showing the `AppComponent` definition from `app.component.ts`.
+Through the TypeScript language service, {% data variables.product.prodname_vscode_shortname %} can also provide type definition information in the editor through **Go to Definition** (`kb(editor.action.revealDefinition)`) or **Peek Definition** (`kb(editor.action.peekDefinition)`). Open the `src\main.ts` file and put the cursor over `App` in the `bootstrapApplication(App, appConfig)` call, right-click and select **Peek Definition**. A [Peek window](/docs/editing/editingevolved.md#peek) will open showing the `App` class definition from `app.ts`.
 
 ![angular peek definition](images/angular/peek-definition.png)
 
 Press `kbstyle(Escape)` to close the Peek window.
 
+>**Note**: If your project uses NgModules instead of standalone components, open `app.module.ts` and put the cursor over `AppComponent` in the `bootstrap` property declaration to peek its definition in `app.component.ts`.
+
 ## Hello World
 
-Let's update the sample application to "Hello World". Go back to the `app.component.ts` file and change the `title` string in `AppComponent` to "Hello World".
+Let's update the sample application to "Hello World". Go back to the `src\app\app.ts` file and change the `title` signal value in `App` to "Hello World".
 
 ```ts
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
+  imports: [RouterOutlet],
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  styleUrl: './app.css',
+  templateUrl: './app.html',
 })
-export class AppComponent {
-  title = 'Hello World';
+export class App {
+  protected readonly title = signal('Hello World');
 }
 ```
 
-Once you save the `app.component.ts` file, the running instance of the server will update the web page and you'll see "Welcome to Hello World!!".
+Once you save the `app.ts` file, the running instance of the server will update the web page and you'll see "Hello, Hello World".
 
 >**Tip**: {% data variables.product.prodname_vscode_shortname %} supports Auto Save, which by default saves your files after a delay. Check the **Auto Save** option in the **File** menu to turn on Auto Save or directly configure the `files.autoSave` user [setting](/docs/configure/settings.md).
 
@@ -109,15 +113,15 @@ To debug the client side Angular code, we'll use the built-in JavaScript debugge
 
 ### Set a breakpoint
 
-To set a breakpoint in `app.component.ts`, click on the gutter to the left of the line numbers. This will set a breakpoint which will be visible as a red circle.
+To set a breakpoint in `app.ts`, select the gutter to the left of the line numbers. This will set a breakpoint which will be visible as a red circle.
 
 ![set a breakpoint](images/angular/breakpoint.png)
 
 ### Configure the debugger
 
-We need to initially configure the [debugger](/docs/debugtest/debugging.md). To do so, go to the **Run and Debug** view (`kb(workbench.view.debug)`) and select the **create a launch.json file** link to create a `launch.json` debugger configuration file. Choose **Web App (Edge)** from the **Select debugger** dropdown list. This will create a `launch.json` file in a new `.vscode` folder in your project which includes a configuration to launch the website.
+Newer versions of the Angular CLI automatically create a `.vscode/launch.json` [debugger](/docs/debugtest/debugging.md) configuration file configured for Chrome at `http://localhost:4200/`.
 
-We need to make one change for our example: change the port of the `url` from `8080` to `4200`. Your `launch.json` should look like this:
+If your project does not have a `launch.json` file yet, open the **Run and Debug** view (`kb(workbench.view.debug)`), select the **create a launch.json file** link, choose **Web App (Edge)** from the **Select debugger** dropdown list, and change the `url` port from `8080` to `4200`. If `.vscode/launch.json` already exists and you want to debug with Edge instead of Chrome, update it to look like this:
 
 ```json
 {
@@ -138,7 +142,7 @@ Press `kb(workbench.action.debug.start)` or the green arrow to launch the debugg
 
 ![hit breakpoint](images/angular/hit-breakpoint.png)
 
-You can step through your source code (`kb(workbench.action.debug.stepOver)`), inspect variables such as `AppComponent`, and see the call stack of the client side Angular application.
+You can step through your source code (`kb(workbench.action.debug.stepOver)`), inspect variables such as `App`, and see the call stack of the client side Angular application.
 
 ![debug variable](images/angular/debug-variable.png)
 
