@@ -1,7 +1,7 @@
 ---
 Tags: [GitHub Copilot, Models, Engineering]
 Order: 144
-TOCTitle: Unified Inline Suggestions Model Technical Report
+TOCTitle: Unified inline model report
 PageTitle: "Technical report on the unified {% data variables.product.prodname_copilot %} inline suggestions model"
 MetaDescription: "Explore the full technical report on training, evaluation, and editor design behind {% data variables.product.prodname_copilot %}'s new unified inline code editing model."
 MetaSocialImage: "inline_suggestions_technical_report.png"
@@ -30,11 +30,11 @@ The unified Inline Suggestions experience is available now for paid GitHub Copil
 
 Give it a try the next time you are in the editor, whether you're working on a refactor or writing a new function. We hope you enjoy the tab-tab-tab experience and we'd love to hear your feedback!
 
-## Contributors and Acknowledgments
+## Contributors and acknowledgments
 
 The unified inline suggestions model for GitHub Copilot is the result of a collaboration among many people at Microsoft. Below, we list the core contributors and the broader groups of collaborators who made this work possible.
 
-### Core Contributors
+### Core contributors
 
 **Model Training, Data Curation, and Evaluation**
 
