@@ -4,6 +4,7 @@ DateApproved: 5/21/2020
 MetaDescription: How to debug C++ programs in {% data variables.product.prodname_vscode %}.
 Keywords:
 - C++
+- registers
 ---
 # Debug C++ in {% data variables.product.prodname_vscode %}
 
@@ -52,6 +53,15 @@ Function breakpoints enable you to break execution at the beginning of a functio
 * You can evaluate any expression that appears in your code while you're stopped at a breakpoint.
 
 Expressions in the **Watch** section take effect in the application being debugged; an expression that modifies the value of a variable will modify that variable for the duration of the program.
+
+## Inspect CPU registers
+
+When execution pauses during a debug session, you can inspect CPU registers in the **Variables** section of the **Run and Debug** view. Expand the **Registers** scope to load the available register groups for the selected stack frame.
+
+The **Registers** scope starts collapsed so the debugger reads register values only when you expand it. Register groups and names depend on your target CPU architecture and active debugger. Select a different frame in the **Call Stack** section to inspect the register values for that frame.
+
+> [!NOTE]
+> The C/C++ debugger provides the **Registers** scope, so it isn't available for all debuggers in {% data variables.product.prodname_vscode_shortname %}. When debugging with GDB or LLDB, register values in the **Registers** scope are read-only.
 
 ## Multi-threaded debugging
 
