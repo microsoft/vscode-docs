@@ -149,7 +149,7 @@ In the {% data variables.copilot.agents_window %}, publish review comments to a 
 1. Start a comment on lines that are part of the pull request diff, and enter your comment:
 
     * With the default inline feedback input, select a range of code in the diff and enter your comment in the inline feedback box.
-    * With the experimental editor comment widget (`setting(chat.experimental.agentsWindowEditorComments)`), select **+** in the editor gutter on a line or selection and enter your comment.
+    * With the experimental editor comment control (`setting(chat.experimental.agentsWindowEditorComments)`), select **+** in the editor gutter on a line or selection and enter your comment.
 
 1. Select **Add PR Comment** to publish the review comment. If the session is associated with multiple pull requests, select the target pull request (`owner/repository#number`).
 
