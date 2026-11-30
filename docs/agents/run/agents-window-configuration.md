@@ -113,13 +113,25 @@ To hide the sessions sidebar, select **Toggle Sidebar** in the top-left corner o
 
 To keep two sessions visible, right-click a session in the list and select **Open to the Side**. To start another session without replacing the current pane, hold `kbstyle(Alt)` (`kbstyle(Option)` on macOS) and select **New Session**.
 
-Drag a session to the top, bottom, left, or right edge of another session to create a horizontal or vertical split. A placement preview shows where the session appears.
+Drag a session to the top, bottom, left, or right edge of another session to create a horizontal or vertical split. Drag a session onto the middle of another pane to swap places if it is already open in the grid, or replace the pane otherwise. A placement preview shows where the session appears.
 
 <video src="../images/agents-window/sessions-grid.mp4" title="Video showing agent sessions arranged in a grid in the {% data variables.copilot.agents_window %}." autoplay loop controls muted></video>
 
 Only one pane is active at a time. Selecting another session in the list replaces an unpinned active view.
 
-When multiple panes are visible, use the session header's **Session Layout** menu to arrange or resize them. **Maximize** expands one pane, and **Restore Size** returns to the grid. These actions are separate from **Session Layout**.
+Use the session header's **Session Layout** menu (available with multiple panes or a single session with split chats) or the following keyboard shortcuts to arrange and resize panes:
+
+| Action | Shortcut | Behavior |
+|--------|----------|----------|
+| Move pane | `kb(sessions.moveSessionLeft)`, `kb(sessions.moveSessionRight)`, `kb(sessions.moveSessionUp)`, `kb(sessions.moveSessionDown)` | Swap the focused pane with its neighbor (including detached chats), keeping grid shape and pane sizes. |
+| Dock pane | `kb(sessions.dockSessionLeft)`, `kb(sessions.dockSessionRight)`, `kb(sessions.dockSessionUp)`, `kb(sessions.dockSessionDown)` | Dock the focused pane beside its neighbor, changing the grid shape or stacking side-by-side panes. |
+| Reset sizes | `kb(sessions.evenSessionSizes)` | Give all session panes and split chat groups equal sizes without changing their arrangement. |
+| Maximize or restore | `kb(sessions.chatCompositeBar.toggleMaximize)` | Expand the focused pane to fill the grid, or restore its size. Also available from **Maximize** and **Restore Size** in the session header. |
+
+To control how pane sizes adjust automatically as panes open, move, or close, configure `setting(sessions.splitSizing)`:
+
+* `split` (default): A new pane takes half of the pane it opens next to, and closing a pane gives its space to a neighbor.
+* `distribute`: Panes in the affected row or column get equal sizes automatically. Saved layouts keep their sizes.
 
 ### Open chats in separate windows
 
