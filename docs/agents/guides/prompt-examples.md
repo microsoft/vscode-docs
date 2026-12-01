@@ -81,7 +81,7 @@ compatibility check for requests without pagination parameters.
 
 ## Edit, generate, and refactor code
 
-Use **Agent** for scoped multi-file changes and **inline chat** (`kb(inlineChat.start)`) with `#selection` for targeted, in-place edits.
+Use **Agent** for targeted single-file changes that benefit from tool calls or test verification, as well as scoped multi-file changes. Use **inline chat** (`kb(inlineChat.start)`) with `#selection` for quick, in-place edits without leaving the editor.
 
 For end-to-end workflows in an existing repository, see [Add a feature](/docs/agents/guides/add-a-feature.md) and [Refactor without changing behavior](/docs/agents/guides/refactor-safely.md).
 
@@ -90,6 +90,15 @@ With a function selected in the editor, use inline chat (`kb(inlineChat.start)`)
 ```prompt
 Refactor #selection to use async and await instead of chained promises.
 Preserve the return type and error-handling behavior, and change only this function.
+```
+
+For a targeted single-file change with test verification in **Agent**:
+
+```prompt
+In #auth-middleware.ts, return HTTP 401 when the session token is expired
+instead of throwing an unhandled error.
+Change only this file and its tests, run the auth test suite, and report
+the test command and results.
 ```
 
 For a bounded feature change in **Agent**:
@@ -241,6 +250,28 @@ and check whether this repository is affected. Cite matching files without editi
 Read the requirements in <paste GitHub issue URL> and identify which files in this
 repository need to change. Summarize your proposed approach and list any missing
 acceptance criteria before editing files.
+```
+
+## Configure projects, CI workflows, and run commands
+
+Use **Agent** to update project configuration, refine UI styling or app settings, adjust CI workflows, or run build and test scripts and diagnose failures. Review terminal approval requests before running commands that modify your environment.
+
+```prompt
+Update #.github/workflows/ci.yml to cache dependencies and run the lint check
+before unit tests. Keep existing triggers and Node.js versions unchanged,
+and validate the workflow YAML syntax.
+```
+
+```prompt
+Run the project build and type-check scripts defined in #package.json.
+If a step fails, fix only the configuration or code error causing the failure,
+rerun both scripts, and summarize the commands and final exit status.
+```
+
+```prompt
+Update #styles.css so the navigation bar stays on one row at desktop widths
+and collapses cleanly below 768px without overlapping the search input.
+Keep existing theme colors unchanged and explain which rules changed.
 ```
 
 ## Run terminal tasks

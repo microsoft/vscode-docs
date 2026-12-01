@@ -88,6 +88,7 @@ These commands work in {% data variables.product.prodname_copilot_short %} harne
 |---|---|
 | `/plan <task>` | Research the task and propose a plan before implementation. |
 | `/compact` | [Summarize earlier conversation context](/docs/agents/run/sessions/manage-sessions.md#compact-conversation-context). |
+| `/clear` | [Archive the current chat and start a new one](/docs/agents/run/sessions/manage-sessions.md#start-a-new-or-related-conversation) in the {% data variables.copilot.chat_view %}. Archived history stays available. |
 | `/fork` | [Copy the conversation with its history](/docs/agents/run/sessions/manage-sessions.md#fork-a-chat-session) to explore another approach. Forking doesn't isolate file changes. |
 | `/automate` | [Create a recurring automation from a completed task or a new idea](/docs/agents/run/automations.md#create-an-automation-from-chat) in the {% data variables.copilot.agents_window %}. |
 | `/<skill-name>` | [Run an installed skill](/docs/agent-customization/agent-skills.md#use-skills-as-slash-commands) by name. |

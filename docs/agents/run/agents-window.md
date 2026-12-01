@@ -5,7 +5,7 @@ MetaDescription: Start and manage parallel agent sessions, review changes, and f
 ---
 # Use the {% data variables.copilot.agents_window %}
 
-The {% data variables.copilot.agents_window %} provides an agent-first interface in {% data variables.product.prodname_vscode %} for delegating and coordinating tasks across projects. Run independent tasks in parallel, monitor their progress, and review results in one place. Use [chat in the editor](/docs/agents/run/chat-view.md) when you want to collaborate with an agent alongside the code you're editing or debugging.
+The {% data variables.copilot.agents_window %} provides an agent-first interface in {% data variables.product.prodname_vscode %} for delegating tasks, switching between concurrent sessions, and tracking multi-day work within a single repository or across projects. Run independent tasks in parallel, monitor their progress, and review results in one place. Use [chat in the editor](/docs/agents/run/chat-view.md) when you want to collaborate with an agent alongside the code you're editing or debugging.
 
 This guide follows the workflow from choosing where an agent makes changes to monitoring, validating, and integrating its work. Start with one task, then add independent tasks as needed. If you're new to agent-assisted coding, first complete the [agents quickstart](/docs/agents/quickstart.md).
 
@@ -115,7 +115,7 @@ To schedule a one-time request for a later time instead of sending it immediatel
 
 ## Work with multiple sessions
 
-You can run multiple agent sessions in parallel, either in the same project or across different projects. Each session has its own conversation and task context, so you can delegate independent work and review one result while another session continues. For example, one session can implement a feature in one project while another investigates a bug in a different project.
+You can run multiple agent sessions in parallel, either in the same repository or across different projects. Each session keeps its own conversation and task context, so you can switch between active tasks, review one result while another session continues, and return to ongoing work across multiple days. For example, one session can implement a feature in a separate worktree while another investigates a bug or tracks a pull request review in the same repository.
 
 Use separate sessions for independent tasks you want to track and review separately. For related conversations you want to keep together, [work with multiple chats in a session](#work-with-multiple-chats-in-a-session).
 
@@ -132,7 +132,7 @@ Use the sessions list to check status and change statistics. Select a session to
 * While it works, check that its changes stay within the task's scope. Send corrections to that session, not another task's conversation.
 * When it finishes, [review and validate the result](#review-and-finish-an-agent-session). A completed response isn't proof that the task is correct.
 
-Confirm the [active session](#understand-the-active-session) before sending feedback or running commands. For steering and stopping requests, see [Use chat](/docs/chat/chat-overview.md). To group, pin, or prioritize sessions that need attention, see [Organize and triage sessions](/docs/agents/run/sessions/organize-sessions.md).
+Confirm the [active session](#understand-the-active-session) before sending feedback or running commands. For steering and stopping requests, see [Use chat](/docs/chat/chat-overview.md). For multi-day or high-volume work, use [Inbox mode, pinning, and custom groups](/docs/agents/run/sessions/organize-sessions.md) to keep ongoing sessions visible and triage what needs your attention next.
 
 ## Review and finish an agent session
 

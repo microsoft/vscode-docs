@@ -32,7 +32,7 @@ Keywords:
 
 # Build with AI in {% data variables.product.prodname_vscode_shortname %}
 
-Use as much or as little AI as your task needs in {% data variables.product.prodname_vscode %}. Get suggestions as you type, collaborate with an agent beside your code, tests, and debugger, or coordinate tasks across projects in the {% data variables.copilot.agents_window %}. Combine these approaches as your work changes.
+Use as much or as little AI as your task needs in {% data variables.product.prodname_vscode %}. Get suggestions as you type, collaborate with an agent beside your code, tests, and debugger, or coordinate concurrent and multi-day tasks in the {% data variables.copilot.agents_window %}. Combine these approaches as your work changes.
 
 Choose models from multiple providers and work with the {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude_short %}, or {% data variables.product.prodname_openai_codex_short %} agent harness, using a supported account or your own API key. A harness provides the tools and workflow around a model. Customizations and plugins help you tailor agents to your work.
 
@@ -91,7 +91,7 @@ Switch between different experiences depending on your task, and [continue agent
         <i class="codicon codicon-hubot" aria-hidden="true"></i>
         <div>
             <p><strong>Delegate and coordinate work</strong></p>
-            <p>Assign tasks and manage agent sessions across projects in the {% data variables.copilot.agents_window %}.</p>
+            <p>Juggle concurrent tasks and track multi-day agent sessions within one repository or across projects in the {% data variables.copilot.agents_window %}.</p>
         </div>
     </a>
 </div>
@@ -102,8 +102,8 @@ An [agent](/docs/agents/concepts/agents.md) uses a model and tools to find relev
 |-----------|----------|-----------------|----------------|
 | [Inline suggestions](/docs/editing/ai-powered-suggestions.md) | Staying in flow while typing completions and next edits. | Active editor file. | Single edit at cursor. |
 | [Inline chat](/docs/chat/inline-chat.md) | Focused edits or terminal commands without leaving your code. | Selected code or active terminal. | One focused prompt at a time. |
-| [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) | Collaborating with an agent beside your editor, debugger, tests, and terminal. | Current workspace. | Supports multiple chats and background sessions. |
-| [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md) | Delegating, monitoring, and reviewing agent sessions across repositories. | Multiple projects, worktrees, or remote hosts. | Designed for parallel sessions, worktrees, and PR review. |
+| [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) | Collaborating with an agent beside your editor, debugger, tests, and terminal on focused workspace tasks. | Current workspace. | Supports multiple chats and background sessions. |
+| [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md) | Switching between concurrent tasks, tracking ongoing multi-day sessions, and coordinating work across repositories. | One repository, multiple projects, worktrees, or remote hosts. | Designed for parallel sessions, Inbox triage, worktrees, and PR review. |
 
 For routine work, save a prompt as an [automation](/docs/agents/run/automations.md). Run it locally on a schedule, or use cloud automations `feature(cloud-automations)` for scheduled or event-triggered repository work that continues while your computer is off. Review a manual run before enabling recurring work.
 

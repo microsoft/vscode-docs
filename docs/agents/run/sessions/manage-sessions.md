@@ -32,6 +32,9 @@ If the list isn't visible in the {% data variables.copilot.chat_view %}, right-c
 
 With [editor worktree support](/docs/agents/run/chat-view.md#work-in-separate-worktrees) `feature(editor-worktrees)` enabled, opening a chat can also switch the editor's folder location to that chat's worktree. Check **Folder Location** in the Status Bar before editing or running commands.
 
+> [!TIP]
+> When returning to a session after a day or more, check the current Git branch and pending changes before sending a follow-up. [Pin ongoing multi-day sessions](/docs/agents/run/sessions/organize-sessions.md#pin-and-group-sessions) so they stay at the top of your list, and run `/compact` if earlier history is stale or noisy.
+
 ### Find a missing session
 
 Check these items before creating a replacement session:
@@ -136,10 +139,11 @@ Choose a conversation based on whether you need the discussion so far:
 | Your goal | Action |
 |---|---|
 | Continue the same task | [Resume the existing conversation](#find-and-resume-a-session). |
+| Stay on the same task with less history | [Compact conversation context](#compact-conversation-context) with `/compact`. |
 | Start related work with fresh context | [Create a nested session](#run-multiple-chats-in-a-session), where supported. |
 | Explore another approach using the discussion so far | [Fork the conversation](#fork-a-chat-session). |
 | Ask a question without adding it to the main conversation | [Start a side chat](#ask-side-questions), where supported. |
-| Begin unrelated work | [Start a new session](#start-an-agent-session). |
+| Begin unrelated work | [Start a new session](#start-an-agent-session), or run `/clear` in the {% data variables.copilot.chat_view %} to archive the current chat and start a new one. |
 
 > [!IMPORTANT]
 > Separate conversations don't isolate file changes. Conversations using the same folder or worktree can edit the same files. Choose **New Worktree** for a nested or top-level session, where supported, when changes must stay separate.
@@ -295,7 +299,7 @@ For manual compaction in Local, {% data variables.product.prodname_copilot_short
 * Type `/compact`, optionally adding what to retain, such as `/compact focus on the database schema decisions`.
 * Select the context window control, then **Compact Conversation**.
 
-For a fresh conversation instead of a summary, [start a nested session or a new session](#start-a-new-or-related-conversation). Neither clears saved files, custom instructions, or persistent memory. To undo code changes, [review and revert them](/docs/agents/run/review-code-edits.md).
+For a fresh conversation instead of a summary, [start a nested session or a new session](#start-a-new-or-related-conversation). In the {% data variables.copilot.chat_view %}, you can also enter `/clear` to archive the current chat and immediately open a new chat using the same session target. In the {% data variables.copilot.agents_window %}, select **New Session** to start fresh and **Mark as Done** when you finish the earlier session. None of these actions revert saved files, custom instructions, or persistent memory. To undo code changes, [review and revert them](/docs/agents/run/review-code-edits.md).
 
 Stable context and forks can preserve prompt caching to reduce cost and latency. Learn about [AI credit usage](/docs/agents/guides/optimize-usage.md) and use the [Cache Explorer](/docs/agents/agent-troubleshooting/cache-explorer.md) to investigate cache hits.
 

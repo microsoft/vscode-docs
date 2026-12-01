@@ -22,7 +22,7 @@ AI in {% data variables.product.prodname_vscode_shortname %} offers several inte
 |------|----------|---------|
 | [Inline suggestions](/docs/editing/ai-powered-suggestions.md) | Staying in the flow while writing code | Inline suggestions, variable names, boilerplate |
 | [Inline chat](/docs/chat/inline-chat.md) | Targeted, in-place edits without switching context | Refactoring a function, adding error handling |
-| [Agents](/docs/agents/overview.md) | Multi-file changes that require autonomous planning and tool use | Implementing a feature end-to-end |
+| [Agents](/docs/agents/overview.md) | Single-file or multi-file tasks that benefit from tool calls, workspace search, terminal checks, or iteration | Implementing a feature, fixing a failing test, updating project configuration |
 | [Plan](/docs/agents/run/planning.md) | Structured planning before implementation | Designing an architecture or migration strategy |
 | [Smart actions](/docs/editing/copilot-smart-actions.md) | Built-in, specialized one-step tasks | Generating commit messages, fixing errors, renaming symbols |
 
@@ -78,7 +78,14 @@ The quality of AI responses depends on the clarity and specificity of your promp
     Run the tests after implementing.
     ```
 
-* **Avoid vague prompts.** A prompt like "make this better" gives the AI no direction. Instead, specify what "better" means: "reduce the time complexity" or "add input validation for null values."
+* **Avoid vague prompts.** A prompt that omits the goal, target scope, or verification check forces the AI to guess. State what needs to change, where to look, and how to confirm the result.
+
+    | Task | Vague prompt | Actionable prompt |
+    |------|--------------|-------------------|
+    | Edit the current file | "Fix this file." | "In `#auth.ts`, return `401` when the token is expired instead of throwing an unhandled error. Keep existing error messages unchanged and run the auth unit tests." |
+    | Debug a failure | "Why is this broken?" | "Investigate this stack trace from `npm test` without editing files yet. Identify the root cause in `#checkout.ts`, then propose a fix." |
+    | Update configuration or UI | "Improve the layout." | "In `#header.css`, prevent the navigation links from wrapping below 768px while keeping the search input aligned right. Verify at mobile and desktop widths." |
+    | Explore the codebase | "How does this work?" | "Explain how background jobs are queued and retried in this repository. Cite the entry points and configuration files without editing code." |
 
 * **Iterate with follow-up prompts.** Refine responses by adding constraints or corrections in follow-up messages rather than rewriting the entire prompt.
 
@@ -106,9 +113,17 @@ The AI responds more accurately when it has relevant context. Use these techniqu
 
 * Give agents [browser tools](/docs/agents/run/browser-tools.md) to exercise user flows, inspect the result, fix problems, and verify their changes autonomously.
 
-* [Start a new chat for an unrelated task](/docs/agents/run/sessions/manage-sessions.md#start-a-new-or-related-conversation) instead of carrying irrelevant conversation history into the next request.
-
 For more information, see [adding context to chat prompts](/docs/chat/copilot-chat-context.md) and [configuring tools](/docs/agents/run/tools.md).
+
+### Keep sessions focused
+
+Reusing one long session across unrelated tasks fills the context window with stale files and earlier decisions, which degrades response quality and increases token usage.
+
+* **Stay in the current session** while iterating on the same task, refining an implementation, or fixing follow-up test failures.
+* **Run `/compact`** when you want to stay on the same task after long exploration, repeated command output, or superseded approaches. You can tell the agent what to retain, for example `/compact keep the API contract and test commands`.
+* **Start a fresh chat** when switching to an unrelated task or after completing a milestone. Select **New Chat**, or enter `/clear` in the {% data variables.copilot.chat_view %} to archive the current chat and open a new one in a single step. In the {% data variables.copilot.agents_window %}, select **New Session** and mark finished sessions as **Done**.
+
+None of these actions revert saved file edits. For detailed options including forks, side chats, and nested sessions, see [Manage agent sessions](/docs/agents/run/sessions/manage-sessions.md#start-a-new-or-related-conversation).
 
 ## Plan first, then implement
 
