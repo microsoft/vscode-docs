@@ -8,10 +8,10 @@
   "highlights": [
     {
       "type": "release",
-      "title": "Keep agents working while you step away",
-      "description": "Prevent idle sleep while agents work on supported hosts, even after you close the window. Create isolated Dev Containers, clean up remote worktrees, tailor remote sandbox profiles, and get faster-starting chat responses.",
-      "link": "/updates/v1_148",
-      "image": "/assets/updates/1_148/release-highlights.webp"
+      "title": "A faster, more capable editor",
+      "description": "Try experimental GPU rendering and WebAssembly syntax highlighting for smoother scrolling and lower memory use. Preview PDFs right in VS Code, create model routers without YAML, streamline Dev Container sessions, and catch hidden secrets in security reviews.",
+      "link": "/updates/v1_149",
+      "image": "/assets/updates/1_149/release-highlights.webp"
     },
     {
       "type": "documentation",
