@@ -1,6 +1,6 @@
 ---
 ContentId: 33e63aa1-1d8f-4d23-9733-1475f8c9f502
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Choose and configure language models for chat, inline editing, and utility tasks in {% data variables.product.prodname_vscode_shortname %}.
 Keywords:
 - language models
@@ -34,9 +34,9 @@ The model provides reasoning, the harness coordinates tools and workflow, and th
 
 | Option | How it works | When to use it |
 |--------|--------------|----------------|
-| **[Copilot Fusion](#use-copilot-fusion)** | Chooses one model or orchestrates multiple models (for example, drafting, reviewing, and revising) for a task. | Substantial, well-scoped coding tasks where multi-step review is worth extra time and AI credits. |
-| **[Auto](#use-auto-model-selection)** | Automatically selects a single model per request based on task complexity and availability. | Everyday work when you want good defaults without hand-picking models. |
-| **[Model routers](#use-model-routers)** `feature(model-routers)` | Routes requests automatically using rules and preferred models that you define. | Recurring workflows where you already know which models you prefer for different task types. |
+| **[Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion)** | Chooses one model or orchestrates multiple models (for example, drafting, reviewing, and revising) for a task. | Substantial, well-scoped coding tasks where multi-step review is worth extra time and AI credits. |
+| **[Auto](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection)** | Automatically selects a single model per request based on task complexity and availability. | Everyday work when you want good defaults without hand-picking models. |
+| **[Model routers](/docs/agent-customization/automatic-model-selection.md#use-model-routers)** `feature(model-routers)` | Routes requests automatically using rules and preferred models that you define. | Recurring workflows where you already know which models you prefer for different task types. |
 | **[Individual model](#change-the-model-for-chat)** | Uses a specific model you pick from the model picker, with optional [thinking effort and context size](#configure-thinking-effort-and-context-size). | Tasks that need a specific capability (fast edits, deep reasoning, vision, or a large context window) or direct control. |
 
 For help deciding between these options and evaluating results on your own code, see [Compare and choose models for your coding tasks](/docs/agents/guides/choose-a-model.md). To run the same prompt across multiple models in parallel, use [Compare model results](/docs/agents/run/compare-models.md) in the {% data variables.copilot.agents_window %}.
@@ -91,136 +91,21 @@ The model configuration is remembered per session, so revisiting an earlier sess
 > [!NOTE]
 > The `setting(github.copilot.chat.anthropic.thinking.effort)` and `setting(github.copilot.chat.responsesApiReasoningEffort)` settings are deprecated. Configure thinking effort directly from the language model picker.
 
-## Use auto model selection
+## Automatic model selection and routing
 
-With auto model selection, {% data variables.product.prodname_vscode_shortname %} evaluates task complexity and real-time model availability to route each request to the optimal model. For background on how auto model selection works, see [Auto model selection](/docs/agents/concepts/language-models.md#auto-model-selection).
+To let {% data variables.product.prodname_vscode_shortname %} choose models automatically instead of picking an individual model for each request, see [Automatic model selection and routing](/docs/agent-customization/automatic-model-selection.md):
 
-To use auto model selection, select **Auto** from the model picker in chat.
-
-In [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot), **Copilot Fusion** replaces **Auto** when dynamic Auto tiers are enabled and the service offers a Fusion tier your account can run. If the picker shows **Copilot Fusion**, follow the [Fusion instructions](#use-copilot-fusion) instead.
-
-Use **Optimize for**, when available, to choose a tier that matches your priorities. The offered tiers depend on the service and can include:
-
-* **Efficiency** favors lower AI credit consumption.
-* **Balance** balances capability and credit consumption.
-* **Intelligence** favors more capable models for complex tasks.
-
-Your organization can set a starting tier for new chats. The managed tier appears as **Default** in the **Optimize for** menu, but you can still choose a different tier. An explicit choice is preserved when the managed default changes or is removed.
-
-You can see which model is used for generating a response by hovering over the chat response.
-
-![Screenshot of a chat response, showing the selected model on hover.](images/language-models/chat-response-selected-model.png)
-
-## Use Copilot Fusion
-
-Copilot Fusion chooses models and a workflow to complete your task, so you don't need to select a model for each step. For background on how Fusion differs from Auto and when to use it, see [Copilot Fusion concepts](/docs/agents/concepts/language-models.md#copilot-fusion).
-
-For details about orchestration, effort levels, availability, and AI credit usage, see [GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) in the GitHub documentation.
-
-To use Copilot Fusion:
-
-1. Verify that `setting(chat.copilot.dynamicAutoTiers.enabled)` is enabled in the Settings editor. Changing it restarts the {% data variables.product.prodname_copilot_short %} runtime after active requests finish.
-
-1. Start a new chat with the [Copilot harness](/docs/agents/run/agent-harnesses.md#copilot).
-
-1. In the model picker, select **Copilot Fusion**, then choose an available tier: **Standard**, **High**, or **Max**.
-
-Enabling the setting doesn't grant access to Fusion tiers. If the service doesn't offer a Fusion tier that your account can run, the picker continues to show **Auto** instead.
-
-## Use model routers
-
-`feature(model-routers)`
-
-Unlike Auto or Fusion, which choose models for you, a model router uses your own model choices and routing criteria. Define routes for recurring work, such as a faster model for small edits and a reasoning model for multi-file changes.
-
-> [!NOTE]
-> Model routers are available in {% data variables.product.prodname_vscode_shortname %} Insiders for [Copilot harness sessions](/docs/agents/run/agent-harnesses.md#copilot) and are off by default.
-
-### Create and select a router
-
-1. Enable `setting(chat.copilot.modelRouter.enabled)` in the Settings editor.
-
-1. Open a local folder in the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md) and start a **Copilot** chat.
-
-1. In the model picker, select **Routers** > **Create a Router**, or **New Router** if you already have one.
-
-1. The action adds `/model-router` to your draft. Describe your routing preferences and send the request:
-
-    ```prompt
-    /model-router Use a reasoning model for debugging and multi-file changes, and a faster model for small edits. Choose models available to my account.
-    ```
-
-1. Review the router and any file or tool approvals. The skill validates it with `check_model_router`. Reopen **Routers** and select your router.
-
-Send a task. The routing line identifies the route, model, and effort. The response footer identifies the answering model.
-
-Open a router's **Details** to inspect its routes, model configurations, and switching mode. Select its file name to edit it. New and changed files are detected without reloading.
-
-### Write a router file
-
-Alternatively, create `<name>.model-router.yaml` in `~/.agents/model-routers/` on macOS or Linux, or `%USERPROFILE%\.agents\model-routers\` on Windows. Use lowercase letters, digits, and single hyphens for `<name>`, such as `daily-driver`.
-
-Routers in `~/.copilot/model-routers/` are also supported. For duplicate names, `~/.agents/` takes precedence.
-
-Adapt this example's models to your account, manually or with `/model-router`:
-
-```yaml
-version: 1
-display-name: Daily Driver
-description: Reasoning for multi-file work, faster responses for small edits.
-routes:
-  - name: build
-    model: opus
-    effort: high
-    when: Debugging, implementing features, or changing behavior across files.
-    guidance: Inspect the relevant code before editing. Run the relevant tests after changes.
-  - name: quick
-    model: haiku
-    effort: low
-    when: Small, well-defined edits, such as renaming a local variable or updating a comment.
-```
-
-* **Models:** Use a family for its newest available released model, an exact ID for a particular version, or a preference list such as `[opus, haiku]`.
-* **Criteria:** Describe the work in `when`, with optional `examples` to distinguish requests. Put your preferred fallback first: an unclear first request uses the first available route.
-* **Effort:** Set a supported `effort` level, or let the router choose when routing a request. Top-level `effort: off` keeps model defaults and ignores route effort.
-* **Context:** Set `context-size: long` for a larger supported window. Once a chat uses long context, subsequent models retain it where supported.
-
-After manual edits, ask `/model-router` to check for unavailable models, unsupported effort levels, and invalid YAML.
-
-### Control switching and route guidance
-
-By default, the first message after you select a router determines its route for the rest of the chat. To switch routes as the work changes, add at the top level:
-
-```yaml
-switching: auto
-```
-
-Short continuation replies generally keep the current route. Evaluate edited routing criteria in a new chat.
-
-A route's `guidance` instructs the main agent, including steps, [skills](/docs/agent-customization/agent-skills.md), or [custom agents](/docs/agent-customization/custom-agents.md) to use. Switching routes replaces that guidance. Running background subagents delay guidance changes until a routed turn after they finish.
-
-Top-level `guidance` influences routing decisions, not the agent's work. Put instructions such as running tests in route guidance. Guidance doesn't enforce workflows or permissions.
-
-Switching models resets the prompt cache and can increase [AI credit usage](/docs/agents/concepts/language-models.md#ai-credits-and-model-costs). Guidance changes, higher effort, and larger context windows can also add cost.
-
-### Check unexpected routing
-
-For unexpected choices, ask `/model-router` to review overlapping criteria and add representative examples. Models must be available to your account and permitted by organization policies.
-
-| Condition | Behavior |
-|---|---|
-| All models in a route are unavailable | The route is skipped. |
-| Router file is invalid, missing, or has no available models | The chat keeps its current model and shows a notice. |
-| Routing is unavailable for the first request | The first available route is used, with a notice. |
-| Routing fails for a later request | The current route is kept. |
-
-A fallback isn't necessarily the best match for your task.
+* [Use auto model selection](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection) for single-model selection based on task complexity and availability.
+* [Use Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) for multi-pass model orchestration on complex tasks.
+* [Use model routers](/docs/agent-customization/automatic-model-selection.md#use-model-routers) `feature(model-routers)` to define your own routing rules, models, and agent guidance in the **Model Routers** editor or YAML.
 
 ## Manage language models
 
 You can use the language models editor to view all available models, choose which models are shown in the model picker, and add more models by adding from built-in providers or from extension-provided model providers.
 
 To open the Language Models editor, open the model picker in the {% data variables.copilot.chat_view %} and select **Manage Language Models** (gear icon) or run the **Chat: Manage Language Models** command from the Command Palette. The Language Models editor opens by default in a [modal overlay](/docs/editing/getting-started/userinterface.md#modal-editors) on top of the editor area.
+
+When `setting(chat.copilot.modelRouter.enabled)` is enabled for Copilot sessions on desktop, the modal editor shows **Language Models** and **Model Routers** tabs in its header so you can manage both in one place. Moving the modal editor into the editor area opens them as regular editor tabs. Learn more about [managing model routers](/docs/agent-customization/automatic-model-selection.md#manage-routers-in-the-model-routers-editor) `feature(model-routers)`.
 
 ![Screenshot that shows the Language Models editor.](images/language-models/language-models-editor.png)
 
@@ -324,6 +209,6 @@ This setting has no effect when the main agent model is provided by GitHub Copil
 
 ## Related resources
 
+* [Automatic model selection and routing](/docs/agent-customization/automatic-model-selection.md)
 * [Understand language models](/docs/agents/concepts/language-models.md)
 * [Add model providers and local models](/docs/agent-customization/model-providers.md)
-* [Compare and choose models for your coding tasks](/docs/agents/guides/choose-a-model.md)

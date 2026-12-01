@@ -1,6 +1,6 @@
 ---
 ContentId: 526fd4d2-eec4-4ac9-8d3b-9ca8ee0ce032
-DateApproved: 11/23/2026
+DateApproved: 12/2/2026
 MetaDescription: Isolate agent tasks in {% data variables.product.prodname_vscode_shortname %} worktrees, integrate reviewed changes, and reclaim disk space safely.
 MetaSocialImage: ../images/agent-harnesses/agents-window-new-worktree-2.png
 Keywords:

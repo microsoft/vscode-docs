@@ -1,6 +1,6 @@
 ---
 ContentId: e0f478a1-d3e4-4d38-b312-f292b6a2c748
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Decide when to use Copilot Fusion, Auto, or an individual model, and compare models on coding tasks to balance quality, time, and cost.
 MetaSocialImage: ../images/compare-models/bake-off-results.png
 Keywords:
@@ -54,11 +54,11 @@ Use this path when you want to focus on the task rather than model selection. In
 
 ![Screenshot of the model picker, showing the Copilot Fusion option.](../images/choose-a-model-guide/model-picker-copilot-fusion.png)
 
-Start with the recommended configuration. See [Fusion setup and effort levels](/docs/agent-customization/language-models.md#use-copilot-fusion) or [Auto configuration](/docs/agent-customization/language-models.md#use-auto-model-selection) for the available options.
+Start with the recommended configuration. See [Fusion setup and effort levels](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) or [Auto configuration](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection) for the available options.
 
 Review the result as you would any AI-generated change. If it meets your needs within your time and credit budget, keep using that approach. Fusion's additional model calls can use more time and AI credits. Compare alternatives if the extra work isn't helping.
 
-If you already prefer different models for recurring tasks, [create a model router](/docs/agent-customization/language-models.md#use-model-routers) `feature(model-routers)` instead. Routers use your own model choices and routing criteria, with optional guidance for each kind of work. Model routers are available in {% data variables.product.prodname_vscode_shortname %} Insiders for Copilot harness sessions.
+If you already prefer different models for recurring tasks, [create a model router](/docs/agent-customization/automatic-model-selection.md#use-model-routers) `feature(model-routers)` instead. Routers use your own model choices and routing criteria, with optional guidance for each kind of work. Model routers are available in {% data variables.product.prodname_vscode_shortname %} Insiders for Copilot harness sessions.
 
 ## Choose an individual model
 

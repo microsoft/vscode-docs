@@ -8,7 +8,7 @@ if [ -z "$1" ]; then
 fi
 
 VERSION="$1"
-REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 TEMPLATES="${REPO_ROOT}/templates/images"
 VERSION_FOLDER="1_${VERSION#1.}"
 OUTPUT_DIR="${REPO_ROOT}/release-notes/images/${VERSION_FOLDER}"

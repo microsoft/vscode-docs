@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: d22675fc-6609-43f2-a66b-8f2a52597195
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Learn the details of what's possible with Visual Studio Code's rich extension (plug-in) API.
@@ -77,7 +77,7 @@ Although we provide a listing of [language features](/api/language-extensions/pr
 - Create a new, interactive TreeView in the Side Bar.
 - Define a new Activity Bar view.
 - Show new information in the Status Bar.
-- Render custom content using the `WebView` API.
+- Render custom content using the `Webview` API.
 - Contribute Source Control providers.
 
 ## Debugging

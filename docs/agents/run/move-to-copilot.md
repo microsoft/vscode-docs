@@ -1,6 +1,6 @@
 ---
 ContentId: e54adfc9-1394-4d06-94c5-70f7b9cc9aa8
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Move from the deprecated Local harness to Copilot in {% data variables.product.prodname_vscode_shortname %} before February 2027.
 MetaSocialImage: ../images/agent-harnesses/agents-window-session-target-2.png
 Keywords:
@@ -29,7 +29,7 @@ An agent's ability to complete a task depends on more than the model you choose.
 With the Copilot harness, you can:
 
 * Run builds, tests, and other agent commands within the file system and network boundaries you configure with [local sandboxing](/docs/agents/run/agent-sandboxing.md).
-* Let [Copilot Fusion](/docs/agent-customization/language-models.md#use-copilot-fusion) choose models and coordinate drafting and review for your task.
+* Let [Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) choose models and coordinate drafting and review for your task.
 * Delegate tasks across projects in the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md), then continue the same session in the editor when you want to edit, debug, or test. Both interfaces stay in sync.
 * Spend less time approving routine tool calls with [assisted permissions](/docs/agents/run/approvals.md#permission-levels). Calls that the risk assessment doesn't approve still come to you for confirmation.
 * Delegate work to a [cloud sandbox](/docs/agents/run/cloud-sandbox-sessions.md) `feature(cloud-sessions)` and close your laptop. Reconnect later to review progress and continue the task.
@@ -204,7 +204,7 @@ Start a Copilot harness session, then use the starting steps below. The linked g
 | Feature | Get started |
 |---------|-------------|
 | [Local sandboxing](/docs/agents/run/agent-sandboxing.md#turn-on-sandboxing-where-commands-run) | Set `setting(chat.agent.sandbox.enabled)` to `on` on the execution host. Start a new session and run `/sandbox policy` to check the restrictions. |
-| [Copilot Fusion](/docs/agent-customization/language-models.md#use-copilot-fusion) | Select **Copilot Fusion** in the model picker, then choose an available effort level. |
+| [Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) | Select **Copilot Fusion** in the model picker, then choose an available effort level. |
 | [Assisted permissions](/docs/agents/run/approvals.md#permission-levels) | Open the permissions picker in the chat input and select **Assisted permissions**. |
 | [Copilot connectors](/docs/agent-customization/copilot-connectors.md#connect-a-service) `feature(copilot-connectors)` | Run **Chat: Open Customizations**, select **Browse**, and choose **Copilot Connectors**. Select a service and choose **Connect**, then review and authorize its access. |
 | [Canvases](/docs/agents/run/canvases.md#prerequisites) `feature(canvases)` | Turn on `setting(chat.canvases.enabled)`, start a new session, and send a message. Install a canvas-providing plugin from **Browse** > **Canvases**, then ask the agent to open its canvas. |

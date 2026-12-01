@@ -1,6 +1,6 @@
 ---
 ContentId: 3d7a9c4e-2f1b-4e8a-8c6d-5a1f3e9b2d74
-DateApproved: 11/26/2026
+DateApproved: 12/2/2026
 MetaDescription: Debug a runtime crash or state bug in {% data variables.product.prodname_vscode_shortname %} by pairing an AI agent in the Chat view with the debugger and logs.
 MetaSocialImage: ../images/agents-overview/chat-view-expanded.png
 Keywords:

@@ -1,6 +1,6 @@
 ---
 ContentId: f8a9c3d2-4e7b-5f1a-b6c8-9d0e2f3a7b4c
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Manage enterprise AI controls that affect {% data variables.product.prodname_vscode_shortname %} and {% data variables.product.prodname_copilot_short %}.
 ---
 
@@ -176,7 +176,7 @@ For example, add the following values to your enterprise-managed settings:
 }
 ```
 
-This example starts new conversations on Fusion **High** when [Copilot Fusion](/docs/agent-customization/language-models.md#use-copilot-fusion) is available to the account. Otherwise, it uses Auto **Intelligence**. A managed `model` value of `"fusion"` is also accepted as `"auto"`; it doesn't enable Fusion or grant access to an unavailable tier.
+This example starts new conversations on Fusion **High** when [Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) is available to the account. Otherwise, it uses Auto **Intelligence**. A managed `model` value of `"fusion"` is also accepted as `"auto"`; it doesn't enable Fusion or grant access to an unavailable tier.
 
 `fusionTier` takes precedence over the legacy `autoTier` setting. It applies to the Copilot harness, not Local sessions.
 

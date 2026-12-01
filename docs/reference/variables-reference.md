@@ -1,6 +1,6 @@
 ---
 ContentId: ff9cd4ea-e3f0-4170-9451-2f2ea2b909ea
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Use variable substitution in {% data variables.product.prodname_vscode %} configuration files, including path values that contain spaces.
 ---
 # Variables reference
@@ -14,8 +14,8 @@ The following predefined variables are supported:
 | Variable                       | Description                                                                 |
 |--------------------------------|-----------------------------------------------------------------------------|
 | **${userHome}**                | Path of the user's home folder                                              |
-| **${workspaceFolder}**         | Path of the folder opened in {% data variables.product.prodname_vscode_shortname %}                                        |
-| **${workspaceFolderBasename}** | Name of the folder opened in {% data variables.product.prodname_vscode_shortname %} without any slashes (/)                |
+| **${workspaceFolder}**         | Absolute path of the workspace folder associated with the configuration     |
+| **${workspaceFolderBasename}** | Name of the workspace folder associated with the configuration, without any path separators |
 | **${file}**                    | Currently opened file                                                       |
 | **${fileWorkspaceFolder}**     | Currently opened file's workspace folder                                    |
 | **${relativeFile}**            | Currently opened file relative to `workspaceFolder`                         |
@@ -98,9 +98,11 @@ For shell tasks in `tasks.json`, shell-specific quoting rules also apply. Learn 
 
 ### Variables scoped per workspace folder
 
-By appending the root folder's name to a variable (separated by a colon), it is possible to reach into sibling root folders of a workspace. Without the root folder name, the variable is scoped to the same folder where it is used.
+In a [multi-root workspace](/docs/editing/workspaces/multi-root-workspaces.md), `${workspaceFolder}` refers to the workspace folder associated with the configuration. For `launch.json` or `tasks.json` in a folder's `.vscode` directory, this is that workspace folder, not the directory containing the `.code-workspace` file.
 
-For example, in a multi root workspace with folders `Server` and `Client`, a `${workspaceFolder:Client}` refers to the path of the `Client` root.
+Append a colon and a workspace folder name to select a folder explicitly. For example, with folders `Server` and `Client`, `${workspaceFolder:Client}` resolves to the absolute path of `Client`. Use this form in workspace-level configurations defined in the `.code-workspace` file.
+
+To refer to the workspace folder containing the currently opened file instead of the configuration's folder, use `${fileWorkspaceFolder}`.
 
 ## Environment variables
 

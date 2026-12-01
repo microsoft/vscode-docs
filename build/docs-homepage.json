@@ -21,26 +21,6 @@
   ],
   "topics": [
     {
-      "icon": "codicon-code",
-      "title": "Editor",
-      "description": "Edit, navigate, and refactor code, and configure the editor to fit your workflow.",
-      "link": "/docs/editing/getting-started/overview",
-      "links": [
-        {
-          "title": "Settings",
-          "link": "/docs/configure/settings"
-        },
-        {
-          "title": "Extensions",
-          "link": "/docs/configure/extensions/extension-marketplace"
-        },
-        {
-          "title": "Keyboard shortcuts",
-          "link": "/docs/configure/keybindings"
-        }
-      ]
-    },
-    {
       "icon": "codicon-hubot",
       "title": "AI in VS Code",
       "description": "Work with agents, choose models, and tailor AI to your project.",
@@ -57,6 +37,26 @@
         {
           "title": "Customize agents",
           "link": "/docs/agent-customization/overview"
+        }
+      ]
+    },
+    {
+      "icon": "codicon-code",
+      "title": "Editor",
+      "description": "Edit, navigate, and refactor code, and configure the editor to fit your workflow.",
+      "link": "/docs/editing/getting-started/overview",
+      "links": [
+        {
+          "title": "User Interface",
+          "link": "/docs/editing/getting-started/userinterface"
+        },
+        {
+          "title": "Basic Editing",
+          "link": "/docs/editing/codebasics"
+        },
+        {
+          "title": "Extensions",
+          "link": "/docs/configure/extensions/extensions"
         }
       ]
     },

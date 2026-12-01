@@ -1,6 +1,6 @@
 ---
 ContentId: 4e7a2c91-b8d3-4f6e-a1c5-9d0e3f7b2a84
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Monitor GitHub Copilot agents in {% data variables.product.prodname_vscode_shortname %} with OpenTelemetry traces, metrics, events, and identity controls.
 Keywords:
 - monitoring
@@ -234,7 +234,9 @@ Enable identity capture with `setting(github.copilot.chat.otel.captureIdentity)`
 
 By default, no prompt content, responses, or tool arguments are captured. Only metadata like model names, token counts, and durations are included.
 
-To capture full content, enable the `setting(github.copilot.chat.otel.captureContent)` setting or set `COPILOT_OTEL_CAPTURE_CONTENT=true`. This populates span attributes with full prompt messages, response messages, system prompts, tool schemas, tool arguments, and tool results.
+To capture full prompt, response, and tool content in [Agent Host](/docs/agents/concepts/agent-host.md) sessions, enable the experimental `setting(chat.agentHost.otel.captureContent)` user setting or set `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true`. For details on capture modes and variable precedence, see [Agent Host content capture](#agent-host-content-capture).
+
+For legacy Local harness `feature(local-harness)` and extension-hosted sessions, enable `setting(github.copilot.chat.otel.captureContent)` or set `COPILOT_OTEL_CAPTURE_CONTENT=true`.
 
 > [!CAUTION]
 > Content capture can include sensitive information such as code, file contents, and user prompts. Only enable this in trusted environments.
@@ -250,14 +252,16 @@ OTel activates when any of the following conditions is true:
 
 ### {% data variables.product.prodname_vscode_shortname %} settings
 
-Open **Settings** (`kb(workbench.action.openSettings)`) and search for `copilot otel`:
+For [Agent Host](/docs/agents/concepts/agent-host.md) sessions, open **Settings** (`kb(workbench.action.openSettings)`) and search for `agentHost otel` to configure the experimental `chat.agentHost.otel.*` user settings, including `setting(chat.agentHost.otel.captureContent)` for content capture.
+
+For legacy Local harness `feature(local-harness)` and extension-hosted sessions, search for `copilot otel`:
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
 | `setting(github.copilot.chat.otel.enabled)` | boolean | `false` | Enable OTel emission |
 | `setting(github.copilot.chat.otel.exporterType)` | string | `"otlp-http"` | `otlp-http`, `otlp-grpc`, `console`, or `file` |
 | `setting(github.copilot.chat.otel.otlpEndpoint)` | string | `"http://localhost:4318"` | OTLP collector endpoint |
-| `setting(github.copilot.chat.otel.captureContent)` | boolean | `false` | Capture full prompt and response content |
+| `setting(github.copilot.chat.otel.captureContent)` | boolean | `false` | Capture full prompt and response content for legacy Local harness `feature(local-harness)` and extension-hosted sessions |
 | `setting(github.copilot.chat.otel.captureIdentity)` | boolean | `false` | Capture the authenticated account name, operating system username, and machine hostname for Local harness `feature(local-harness)` sessions |
 | `setting(github.copilot.chat.otel.maxAttributeSizeChars)` | integer | `0` | Maximum characters per content attribute (prompts, tool args, tool results). `0` disables truncation. Set a positive value to match your backend's per-attribute size limit. |
 | `setting(github.copilot.chat.otel.outfile)` | string | `""` | File path for JSON-lines output |
@@ -265,7 +269,7 @@ Open **Settings** (`kb(workbench.action.openSettings)`) and search for `copilot 
 
 ### Environment variables
 
-Environment variables always take precedence over {% data variables.product.prodname_vscode_shortname %} settings. When your organization mandates OTel configuration through [Copilot managed settings](#manage-otel-configuration-for-your-organization), those managed values override user settings. In the Copilot Chat extension, OTel environment variables can still override managed values.
+Environment variables take precedence over user settings. When your organization mandates OTel configuration through [Copilot managed settings](#manage-otel-configuration-for-your-organization), those managed values override user settings and inherited Agent Host environment variables. In the legacy Copilot Chat extension, OTel environment variables can still override managed values.
 
 | Variable | Default | Description |
 |---|---|---|
@@ -276,13 +280,45 @@ Environment variables always take precedence over {% data variables.product.prod
 | `COPILOT_OTEL_PROTOCOL` | | Override OTLP protocol (`grpc` or `http`). Takes precedence over `OTEL_EXPORTER_OTLP_PROTOCOL`. |
 | `OTEL_SERVICE_NAME` | `copilot-chat` | Service name in resource attributes |
 | `OTEL_RESOURCE_ATTRIBUTES` | | Extra resource attributes (`key1=val1,key2=val2`) |
-| `COPILOT_OTEL_CAPTURE_CONTENT` | `false` | Capture full prompt and response content |
+| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false` | Capture prompt and response content for [Agent Host content capture](#agent-host-content-capture) |
+| `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` | `NO_CONTENT` | Capture mode for direct Copilot runtime sessions. See [Agent Host content capture](#agent-host-content-capture). |
+| `COPILOT_OTEL_CAPTURE_CONTENT` | `false` | Capture full prompt and response content for legacy Local harness `feature(local-harness)` and extension-hosted sessions |
 | `COPILOT_OTEL_CAPTURE_IDENTITY` | `false` | Capture developer and machine identity for Local harness `feature(local-harness)` sessions |
 | `COPILOT_OTEL_MAX_ATTRIBUTE_SIZE_CHARS` | `0` | Override the max character size for content attributes. `0` disables truncation. Takes precedence over the `maxAttributeSizeChars` setting. |
 | `COPILOT_OTEL_LOG_LEVEL` | `info` | Minimum log level: `trace`, `debug`, `info`, `warn`, or `error`. |
 | `COPILOT_OTEL_FILE_EXPORTER_PATH` | | Write all signals to this file as JSON lines. |
 | `COPILOT_OTEL_HTTP_INSTRUMENTATION` | `false` | Enable HTTP-level OTel instrumentation. |
 | `OTEL_EXPORTER_OTLP_HEADERS` | | Static HTTP headers for the collector. For managed Agent Host sessions, see [dynamic headers](#configure-dynamic-headers). |
+
+#### Agent Host content capture
+
+For sessions that run in a {% data variables.product.prodname_vscode_shortname %}-managed [Agent Host](/docs/agents/concepts/agent-host.md), content capture uses `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` or the experimental `setting(chat.agentHost.otel.captureContent)` user setting (default `false`):
+
+* **Enterprise managed settings:** Managed `telemetry.captureContent` or `telemetry.lockCaptureContent` overrides both inherited environment variables and user settings.
+* **Inherited environment:** If `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` is set in the environment that {% data variables.product.prodname_vscode_shortname %} inherits, it overrides `setting(chat.agentHost.otel.captureContent)`.
+* **User setting:** When `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` is absent from the inherited environment, {% data variables.product.prodname_vscode_shortname %} sets it to `true` or `false` based on `setting(chat.agentHost.otel.captureContent)`.
+
+When OTel export is enabled for Copilot sessions in a {% data variables.product.prodname_vscode_shortname %}-managed Agent Host, the Copilot SDK maps that resolved boolean to `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` (`SPAN_ONLY` when enabled, `NO_CONTENT` when disabled). This overrides any `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` value inherited from the shell.
+
+When the Copilot runtime reads `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` directly without a boolean override from {% data variables.product.prodname_vscode_shortname %} (such as in {% data variables.copilot.copilot_cli_short %} terminal sessions or a standalone Agent Host where `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` is unset), it accepts the four capture modes from the [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-spans.md#recording-content-on-attributes):
+
+| Value | Where content is captured |
+|---|---|
+| `NO_CONTENT` | Neither spans nor events (default) |
+| `SPAN_ONLY` | Spans only |
+| `EVENT_ONLY` | Events only |
+| `SPAN_AND_EVENT` | Spans and events |
+
+In those sessions, `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` takes precedence over the legacy boolean `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT`. When `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` is unset, setting `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true` enables content capture.
+
+Because `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` only accepts the four enum values above, setting it to `true` is invalid and disables content capture even when the legacy boolean is set to `true`:
+
+```text
+OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT=true
+OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true
+```
+
+Unset `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` to use the legacy boolean, or set it to a supported capture mode.
 
 ### Commands
 

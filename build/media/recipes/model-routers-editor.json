@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "model-routers-editor",
+  "storyboard": "build/media/storyboards/model-routers-editor.json",
+  "outputs": [
+    {
+      "id": "editor",
+      "base": "docs/agent-customization/images/language-models/model-routers-editor",
+      "source": "screenshot",
+      "prepare": {
+        "format": "png"
+      },
+      "assets": [
+        "docs/agent-customization/images/language-models/model-routers-editor-2026113001.png"
+      ]
+    }
+  ]
+}

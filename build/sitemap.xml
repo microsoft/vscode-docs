@@ -626,6 +626,11 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://code.visualstudio.com/docs/agent-customization/automatic-model-selection</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://code.visualstudio.com/docs/agent-customization/model-providers</loc>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>

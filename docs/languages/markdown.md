@@ -1,6 +1,6 @@
 ---
 ContentId: 47A8BA5A-A103-4B61-B5FB-185C15E54C52
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Get the best out of {% data variables.product.prodname_vscode %} for Markdown
 ---
 # Markdown and {% data variables.product.prodname_vscode %}
@@ -165,7 +165,7 @@ There are a few settings you can use to customize link validation:
 
 Use the **Find All References** (`kb(references-view.findReferences)`) command to find all locations in the current workspace where a Markdown header or link is referenced:
 
-![Jumping to a header in a Markdown file](images/Markdown/find-all-references.png)
+![Screenshot showing the References view with seven results across three Markdown files for the IntelliSense heading](images/Markdown/find-all-references.png)
 
 **Find All References** is supported for:
 

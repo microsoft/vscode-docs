@@ -1,7 +1,7 @@
 ---
 ContentId: bae55561-1032-40d4-b6a6-47054da96098
 MetaDescription: Create a development container using {% data variables.product.prodname_vscode %} Remote Development.
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 ---
 # Create a Dev Container
 
@@ -167,7 +167,7 @@ Rather than referencing an image directly in `devcontainer.json` or installing s
 
 Keep container-stored chat sessions, including {% data variables.copilot.copilot_cli_short %} sessions, across rebuilds with a persistent state volume. The volume stores user and agent state separately from the container.
 
-To try this feature, use {% data variables.product.prodname_vscode_shortname %} Insiders. For the editor workflow, also install the pre-release Dev Containers extension, version 0.474.0 or later.
+To try this feature, use {% data variables.product.prodname_vscode_shortname %} Insiders. For the editor workflow, also install the pre-release Dev Containers extension, version 0.484.0 or later.
 
 > [!CAUTION]
 > Enabling this feature doesn't add a volume to an existing container. The first rebuild adds the volume but still loses session data stored only in the old container. Subsequent rebuilds preserve state saved on the volume. This feature doesn't recover sessions already lost.
@@ -182,6 +182,8 @@ In **User** settings, enable the setting for the interface you use:
 Both settings are off by default. Enable both if you create containers through both interfaces. These are user settings, not properties of `devcontainer.json`.
 
 Create a new container with the setting enabled, then start your chat sessions. When that container is rebuilt or replaced for the same project, open the sessions list to continue the saved conversations.
+
+The state volume stores state separately for each container user. If you [change the container user](/remote/advancedcontainers/add-nonroot-user.md#specifying-a-user-for-vs-code) and rebuild, the previous user's sessions aren't shown. Switch back to the original user and rebuild to continue that user's saved sessions.
 
 The state volume remains when the container is removed. Don't delete it if you need the saved sessions. Turning the setting off doesn't move state back into the container, and a later rebuild with it off can leave the volume unused. The state volume isn't a backup of all container files.
 

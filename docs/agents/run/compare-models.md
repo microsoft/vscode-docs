@@ -1,6 +1,6 @@
 ---
 ContentId: 924a518d-d9de-4f32-aaf4-b16919f0e66b
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Compare model responses and code changes side by side in the {% data variables.copilot.agents_window %}, then continue with the strongest result.
 MetaSocialImage: ../images/agents-window/agents-window-ui-annotated.png
 Keywords:
@@ -45,7 +45,7 @@ Model comparison is on by default. If **Compare Models** isn't shown for an elig
 
 1. Add between two and 10 models.
 
-    Choose from the models available to your agent harnesses. When available, you can mix {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude %}, and {% data variables.product.prodname_openai_codex %} attempts. [Copilot Fusion](/docs/agent-customization/language-models.md#use-copilot-fusion) and its supported effort tiers are also available. **Auto** isn't available for comparisons.
+    Choose from the models available to your agent harnesses. When available, you can mix {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude %}, and {% data variables.product.prodname_openai_codex %} attempts. [Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) and its supported effort tiers are also available. **Auto** isn't available for comparisons.
 
     For models that support thinking effort, add the same model more than once and select a different effort for each attempt.
 
