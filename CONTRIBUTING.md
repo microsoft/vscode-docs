@@ -439,8 +439,8 @@ The following example shows a `Guides` subsection with two topics, within the `G
       "name": "GitHub Copilot",
       "area": "copilot",
       "topics": [
-        ["Overview", "/docs/agent-native/overview"],
-        ["Setup", "/docs/setup/copilot"],
+        ["Overview", "/docs/agents/overview"],
+        ["Setup", "/docs/agents/setup/copilot"],
         ["", "", {
           "name": "Guides",
           "area": "copilot/guides",
