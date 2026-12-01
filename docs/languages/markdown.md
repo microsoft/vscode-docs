@@ -165,7 +165,7 @@ There are a few settings you can use to customize link validation:
 
 Use the **Find All References** (`kb(references-view.findReferences)`) command to find all locations in the current workspace where a Markdown header or link is referenced:
 
-![Jumping to a header in a Markdown file](images/Markdown/find-all-references.png)
+![Screenshot showing the References view with seven results across three Markdown files for the IntelliSense heading](images/Markdown/find-all-references.png)
 
 **Find All References** is supported for:
 
