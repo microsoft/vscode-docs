@@ -29,6 +29,8 @@ If you have an existing Python project you wish to work on in {% data variables.
 
 You can create a new Python file by selecting **New File** on the {% data variables.product.prodname_vscode_shortname %} Welcome page and then selecting **Python file**, or by navigating to **File > New File** (`kb(workbench.action.files.newFile)`).
 
+To scaffold a new Python project, run **Python Envs: Create New Project from Template** from the Command Palette (`kb(workbench.action.showCommands)`) and choose a **Package** or **Script** template. For more details on templates and environment management, see [Create a project from a template](/docs/python/environments.md#create-a-project-from-a-template).
+
 > **Tip:** If you already have a workspace folder open in {% data variables.product.prodname_vscode_shortname %}, you can add new files or folders directly into your existing project. You can create new folders and files by using the corresponding **New Folder** or **New File** icons on the top level folder in the File Explorer view.
 
 ## UI tour
@@ -36,6 +38,10 @@ You can create a new Python file by selecting **New File** on the {% data variab
 When you launch {% data variables.product.prodname_vscode_shortname %} for the very first time, you will need to install the Python extension to get Python-specific features and UI. Let’s look at the UI after installing the Python extension:
 
 ![Image of the Python UI highlights in {% data variables.product.prodname_vscode_shortname %}.](images/quick-start/ui-tour.png)
+
+When you open a Python workspace, the **Python** icon also appears in the Activity Bar. Select it to open the **Python** sidebar, where you can manage [Python projects](/docs/python/environments.md#python-projects), create and switch environments, and install packages in the **Environment Managers** view.
+
+![Screenshot showing the Python icon highlighted in the Activity Bar and the Python sidebar displaying Python Projects and Environment Managers beside main.py.](images/quick-start/python-environments-view-2026120101.png)
 
 ## Code Actions
 
@@ -103,6 +109,7 @@ To learn how to build web apps with popular Python web frameworks, see the follo
 There is much more to explore with Python in {% data variables.product.prodname_vscode %}:
 
 - [Python profile template](/docs/configure/profiles.md#python-profile-template) - Create a new [profile](/docs/configure/profiles) with a curated set of extensions, settings, and snippets
+- [Python environments](/docs/python/environments.md) - Create and switch environments, manage packages, and configure Python projects.
 - [Editing code](/docs/python/editing.md) - Learn about autocomplete, IntelliSense, formatting, and refactoring for Python.
 - [Linting](/docs/python/linting.md) - Enable, configure, and apply a variety of Python linters.
 - [Debugging](/docs/python/debugging.md) - Learn to debug Python both locally and remotely.
