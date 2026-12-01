@@ -577,6 +577,60 @@ Note:
 * Not all messages sent by the renderer extension to the extension host are guaranteed to be delivered. A user could close the notebook before messages from the renderer are delivered.
 
 
+## Interactive Window
+
+You can also use the Notebook API to build REPL-style interactive notebooks, where users enter code in an input editor at the bottom and execution outputs stack above it. VS Code provides the built-in `interactive` notebook type and manages its layout and input editor, so you do not need to register a `NotebookSerializer`.
+
+To support an Interactive Window in your extension:
+
+1. Add `onNotebook:interactive` to `activationEvents` in your extension's `package.json` so VS Code activates your extension when an Interactive Window opens. See [Activation Events](/api/references/activation-events#onnotebook) for details.
+
+    ```json
+    {
+      "activationEvents": [
+        "onNotebook:interactive"
+      ]
+    }
+    ```
+
+2. Register a `NotebookController` with `notebookType` set to `'interactive'`. If your extension also provides a controller for a custom notebook file type, register a separate controller instance with a distinct ID:
+
+    ```ts
+    const controller = vscode.notebooks.createNotebookController(
+      'my-repl-controller-id',
+      'interactive',
+      'My REPL'
+    );
+    controller.supportedLanguages = ['python'];
+    controller.executeHandler = execute;
+    context.subscriptions.push(controller);
+    ```
+
+3. Open the Interactive Window from a command in your extension by invoking the built-in `interactive.open` [command](/api/references/commands):
+
+    ```ts
+    const result = await vscode.commands.executeCommand<{
+      notebookUri: vscode.Uri;
+      inputUri: vscode.Uri;
+      notebookEditor?: vscode.NotebookEditor;
+    }>(
+      'interactive.open',
+      { viewColumn: vscode.ViewColumn.Beside, preserveFocus: false },
+      undefined,
+      `${context.extension.id}/my-repl-controller-id`,
+      'My REPL'
+    );
+    ```
+
+The `interactive.open` command accepts four optional arguments:
+
+* `showOptions`: A `vscode.ViewColumn` number or an object with `viewColumn` and `preserveFocus` properties.
+* `resource`: The `vscode.Uri` of an existing `.interactive` notebook document to reveal and reuse. Pass `undefined` to open a new Interactive Window.
+* `controllerId`: The qualified controller identifier (`<extension-id>/<controller-id>`) to preselect your controller for the opened window.
+* `title`: An optional editor title for the Interactive Window.
+
+It resolves to an object containing `notebookUri` (the interactive notebook document URI), `inputUri` (the input box text document URI), and `notebookEditor` (the opened `vscode.NotebookEditor`, when available).
+
 ## Supporting debugging
 
 For some controllers, such as those that implement a programming language, it can be desirable to allow debugging a cell's execution. To add debugging support, a notebook kernel can implement a [debug adapter](/api/extension-guides/debugger-extension), either by directly implementing the [debug adapter protocol](https://microsoft.github.io/debug-adapter-protocol/) (DAP), or by delegating and transforming the protocol to an existing notebook debugger (as done in the 'vscode-simple-jupyter-notebook' sample). A much simpler approach is to use an existing unmodified debug extension and transform the DAP for notebook needs on the fly (as done in 'vscode-nodebook').
