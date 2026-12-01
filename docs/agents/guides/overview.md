@@ -93,7 +93,7 @@ If you already use AI coding tools but are new to {% data variables.product.prod
 
 1. Connect your existing account by following the [setup for your agent harness](/docs/agents/run/agent-harnesses.md#requirements-and-setup), or [connect a model with your own API key](/docs/agent-customization/model-providers.md#bring-your-own-language-model-key).
 
-1. Use the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) to work alongside your editor, tests, and debugger, or the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md) to coordinate tasks across multiple projects.
+1. Choose your starting surface: open the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md) if you are bringing an existing {% data variables.product.prodname_anthropic_claude_short %} or {% data variables.product.prodname_openai_codex_short %} workflow (such as Claude Code) or want to coordinate tasks across multiple projects. Use the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) when you want to work beside your editor, tests, and debugger in a single workspace.
 
 Start with a bounded task: [explore the codebase](/docs/agents/guides/explore-a-codebase.md) or [add a feature](/docs/agents/guides/add-a-feature.md). Check the guide's harness and interface requirements, and [review and validate edits](/docs/agents/run/review-code-edits.md) before you integrate them.
 

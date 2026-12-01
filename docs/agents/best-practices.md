@@ -89,7 +89,7 @@ The quality of AI responses depends on the clarity and specificity of your promp
 
 * **Iterate with follow-up prompts.** Refine responses by adding constraints or corrections in follow-up messages rather than rewriting the entire prompt.
 
-* **Course-correct early.** If the AI is heading in the wrong direction, [steer it](/docs/chat/chat-overview.md#send-messages-while-a-request-is-running) with a follow-up message to redirect the current request, queue a follow-up request, or stop and send a new prompt.
+* **Course-correct early.** If the AI is heading in the wrong direction, [steer it](/docs/chat/chat-overview.md#send-messages-while-a-request-is-running) while the request is running by opening the **Send** dropdown and selecting **Steer with Message** or **Stop and Send**. If an agent stops responding, select **Stop** and check whether a terminal command or approval prompt is waiting for your input.
 
     For help deciding whether to steer, restore changes, or start fresh, see [Get an agent back on track](/docs/agents/guides/get-agent-back-on-track.md).
 
@@ -130,8 +130,8 @@ None of these actions revert saved file edits. For detailed options including fo
 For complex changes that span multiple files, separate planning from implementation. This approach prevents the AI from solving the wrong problem and avoids spending [AI credits](/docs/agents/concepts/language-models.md#ai-credits-and-model-costs) on code that needs to be thrown away.
 
 1. **Explore.** Use **Ask** to read the relevant code and understand how it works before making changes.
-1. **Plan.** Use the [Plan agent](/docs/agents/run/planning.md) to create a structured implementation plan. Review and refine the plan before executing.
-1. **Implement.** Select **Agent** and implement the approved plan. Include tests or expected outputs so the agent can verify its work.
+1. **Plan.** Enter `/plan` to use the [Plan agent](/docs/agents/run/planning.md) and create a structured implementation plan. Review and refine the plan before executing.
+1. **Implement.** Use the plan's handoff action to start implementing in **Agent**, or switch to **Agent** manually. Include tests or expected outputs so the agent can verify its work.
 1. **Review.** [Inspect the diff and validation results](/docs/agents/run/review-code-edits.md) before committing. If the result doesn't match the plan, request a focused revision.
 
 ## Review and verify AI output
@@ -142,7 +142,9 @@ AI-generated code can contain bugs, security issues, or subtle logic errors. Alw
 
 * **Run tests after AI changes.** Include test cases in your prompt so the AI can verify its own work. If the AI doesn't run tests automatically, run them yourself before moving on.
 
-* **Use checkpoints to rewind file edits and chat.** If the agent goes off track, use [checkpoints](/docs/agents/run/review-code-edits.md#restore-a-checkpoint) to restore affected workspace files and chat history. Checkpoints don't reverse completed commands or changes to external services.
+* **Use checkpoints to rewind file edits and chat.** If the agent goes off track, hover over an earlier request in chat and select **Restore Checkpoint** to restore affected workspace files and chat history. Learn more about [checkpoints](/docs/agents/run/review-code-edits.md#restore-a-checkpoint). Checkpoints don't reverse completed commands or changes to external services.
+
+* **Recover from unresponsive turns.** If an agent stops responding, select **Stop** to cancel the turn, check whether a terminal command or approval prompt is waiting for input, and verify your sign-in if an authorization error appears.
 
 * **Check for security issues.** Review AI-generated code for common vulnerabilities such as injection flaws, hardcoded secrets, or missing input validation. Avoid pasting credentials or sensitive data into prompts.
 
@@ -154,11 +156,11 @@ You don't need these options to complete a first task. Use them when a specific 
 
 | When you need to | Where to go |
 |------------------|-------------|
-| Balance quality, speed, and cost across models | Start with **Copilot Fusion** or **Auto**, or follow [Compare and choose models](/docs/agents/guides/choose-a-model.md) and [Compare model results](/docs/agents/run/compare-models.md). Adjust [thinking effort](/docs/agent-customization/language-models.md#configure-thinking-effort-and-context-size) only when a task needs deeper analysis. |
+| Balance quality, speed, and cost across models | Start with **Auto**, or follow [Compare and choose models](/docs/agents/guides/choose-a-model.md) and [Compare model results](/docs/agents/run/compare-models.md). Adjust [thinking effort](/docs/agent-customization/language-models.md#configure-thinking-effort-and-context-size) only when a task needs deeper analysis. |
 | Switch agent harnesses or execution environments | Keep the {% data variables.product.prodname_copilot_short %} harness by default, or compare [agent harnesses](/docs/agents/run/agent-harnesses.md#requirements-and-setup). Use [remote sessions](/docs/agents/run/remote-agent-sessions.md) or [cloud sessions](/docs/agents/run/cloud-sandbox-sessions.md) `feature(cloud-sessions)` when tools shouldn't run locally. |
-| Stop repeating project rules or team workflows | Open the [Agent Customizations editor](/docs/agent-customization/overview.md#agent-customizations-editor) (**Chat: Open Customizations**) to add instructions, skills, custom agents, or MCP servers. Follow [Adapt agents to your project](/docs/agents/guides/customize-copilot-guide.md) to verify one change at a time. |
-| Keep long or parallel conversations organized | [Compact context](/docs/agents/run/sessions/manage-sessions.md#compact-conversation-context) or start a fresh chat when a conversation loses focus, [fork a session](/docs/agents/run/sessions/manage-sessions.md#fork-a-chat-session) to explore alternatives, delegate investigations to [subagents](/docs/agents/run/subagents.md#subagents-by-harness), or [run parallel tasks in separate worktrees](/docs/agents/guides/delegate-two-tasks.md). |
-| Reduce unexpected AI credit consumption | Follow [Optimize AI credit usage](/docs/agents/guides/optimize-usage.md) to scope tasks, trim context, and compare model costs. Use the [Cache Explorer](/docs/agents/agent-troubleshooting/cache-explorer.md) if session metrics show low prompt-cache reuse. |
+| Stop repeating project rules or team workflows | Open the [Agent Customizations editor](/docs/agent-customization/overview.md#agent-customizations-editor) (**Chat: Open Customizations**) and create one starter item, such as a workspace instruction for your test command or coding convention, or an agent skill for a repeatable task. Follow [Adapt agents to your project](/docs/agents/guides/customize-copilot-guide.md) to verify one change at a time. |
+| Keep long or parallel conversations organized | Start a fresh chat when you switch tasks or when repeated corrections create conflicting context. [Compact context](/docs/agents/run/sessions/manage-sessions.md#compact-conversation-context) with `/compact` when you want to stay on the same task with a shorter history, [fork a session](/docs/agents/run/sessions/manage-sessions.md#fork-a-chat-session) to explore alternatives, delegate investigations to [subagents](/docs/agents/run/subagents.md#subagents-by-harness), or [run parallel tasks in separate worktrees](/docs/agents/guides/delegate-two-tasks.md). |
+| Reduce unexpected AI credit consumption | Both {% data variables.copilot.copilot_free_short %} and paid individual plans ({% data variables.copilot.copilot_pro_short %}, {% data variables.copilot.copilot_pro_plus_short %}, and {% data variables.copilot.copilot_max_short %}) have monthly allowances. Keep **Auto** selected and follow [Optimize AI credit usage](/docs/agents/guides/optimize-usage.md) to scope tasks, trim context, and compare model costs. Use the [Cache Explorer](/docs/agents/agent-troubleshooting/cache-explorer.md) if session metrics show low prompt-cache reuse. |
 
 ### Work with large codebases
 

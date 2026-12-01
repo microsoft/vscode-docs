@@ -58,6 +58,7 @@ Continuity lets you pick up agent work across supported interfaces without start
 </div>
 
 * **Need to connect an account first:** [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md) or review [other AI access options](/docs/setup/copilot.md#other-ai-access-options).
+* **Want help as you type without starting a chat:** Try [inline suggestions](/docs/editing/ai-powered-suggestions.md) for code completions and next-edit suggestions directly in the editor.
 * **Prefer to start with your own code:** [Explore a codebase without changing files](/docs/agents/guides/explore-a-codebase.md), then verify the explanation against your code.
 * **Have a specific coding task:** [Find a step-by-step guide](/docs/agents/guides/overview.md) for bugs, features, testing, refactoring, or customization.
 * **Not sure which AI feature to use:** Check the [AI features cheat sheet](/docs/agents/reference/ai-features-cheat-sheet.md#choose-a-feature) to match a task to its feature and first action.
@@ -122,7 +123,7 @@ For a first agent task, [use the quickstart](/docs/agents/quickstart.md) without
 
 ## Continue across interfaces and machines
 
-Continuity means picking up agent work across supported interfaces and machines without starting over. Choose where you interact with an agent while its workspace and execution stay on the host. Session support and requirements differ by harness and destination.
+You don't need remote or cloud setup to start working with agents locally. When you're ready to pick up agent work across supported interfaces and machines without starting over, choose where you interact with an agent while its workspace and execution stay on the host. Session support and requirements differ by harness and destination.
 
 | Where you want to work | Start here |
 |------------------------|------------|
