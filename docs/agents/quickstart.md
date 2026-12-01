@@ -17,8 +17,10 @@ This is the fastest hands-on introduction to agents. The app uses a single HTML 
 
     This quickstart uses {% data variables.product.prodname_copilot_short %} with the recommended session settings shown below. You don't need to compare models or configure additional tools first.
 
+* Trust the project folder when prompted. [Restricted Mode](/docs/editing/workspaces/workspace-trust.md) blocks {% data variables.product.prodname_copilot_short %} setup and prevents agents from editing files or running tools.
+
 > [!NOTE]
-> Requests in this quickstart use AI credits from your Copilot plan. {% data variables.copilot.copilot_free_short %} includes a monthly allowance. Open the Copilot status dashboard from the Status Bar to monitor your monthly usage. Learn more about [AI credits and model costs](/docs/agents/concepts/language-models.md#ai-credits-and-model-costs) and [what happens when you reach a limit](/docs/agents/agent-troubleshooting/faq.md#i-reached-my-inline-suggestions-or-ai-credits-limit).
+> Requests in this quickstart use AI credits from your {% data variables.product.prodname_copilot_short %} plan. Both {% data variables.copilot.copilot_free_short %} and paid individual plans include a monthly allowance. Open the {% data variables.product.prodname_copilot_short %} status dashboard from the Status Bar to monitor your monthly usage. Learn more about [AI credits and model costs](/docs/agents/concepts/language-models.md#ai-credits-and-model-costs) and [what happens when you reach a limit](/docs/agents/agent-troubleshooting/faq.md#i-reached-my-inline-suggestions-or-ai-credits-limit).
 
 ## 1. Create a project folder
 
@@ -66,12 +68,12 @@ If you prefer a dedicated window for agent tasks across projects, follow the **{
     Create a task list web app in a single index.html file with embedded CSS and JavaScript. Let me add, complete, and delete tasks. Save the tasks in local storage so they persist after a page reload. Use no external libraries.
     ```
 
-1. Follow the agent's progress and review each approval request before you accept it.
+1. Follow the agent's progress and review each approval request before you accept it, especially for terminal commands.
 
-    The agent creates the `index.html` file and saves updates as it progresses. Approval prompts appear for actions that aren't covered by your approval settings.
+    The agent creates the `index.html` file and saves updates as it progresses. Approval prompts appear for actions that aren't covered by your approval settings. Choose a one-time approval to allow only the current action, or **Allow in this Session** to permit that action for the rest of the session.
 
     > [!TIP]
-    > At any time you can stop the agent by selecting the **Stop** button in the chat input or steer it in another direction by sending a new prompt.
+    > While a request is running, you can select **Stop**, or open the **Send** dropdown to choose **Steer with Message** or **Stop and Send**. To undo workspace file changes from an earlier turn, hover over that request in chat and select **Restore Checkpoint**.
 
 1. If the agent asks to open the `index.html` file in the integrated browser, select **Allow in this Session**. You can interact with the app directly in the integrated browser in {% data variables.product.prodname_vscode_shortname %}.
 
@@ -80,21 +82,23 @@ If you prefer a dedicated window for agent tasks across projects, follow the **{
 {% /tab %}
 {% tab label="{% data variables.copilot.agents_window %}" %}
 
-The {% data variables.copilot.agents_window %} is a dedicated window for interacting with agents across different projects.
+The {% data variables.copilot.agents_window %} is a dedicated window for interacting with agents across different projects. Make sure you are signed in to {% data variables.product.prodname_copilot %} and select a project folder before sending your first prompt.
 
 1. To open the {% data variables.copilot.agents_window %}, select **Open in Agents** in the title bar of {% data variables.product.prodname_vscode_shortname %} or run **Chat: Open {% data variables.copilot.agents_window %}** from the Command Palette (`kb(workbench.action.showCommands)`).
 
     ![Screenshot of opening the {% data variables.copilot.agents_window %} in {% data variables.product.prodname_vscode_shortname %}.](images/agents-quickstart/open-agents-window.png)
 
+1. If prompted, complete sign-in before starting a session.
+
 1. Select **New** at the top of the left sidebar to start a new agent session.
 
     ![Screenshot of starting a new agent session in the redesigned new-session input.](images/agents-quickstart/agent-session-new-2.png)
 
-1. Select **This Computer** from the environments dropdown. VS Code lets you connect to agents across different environments, but for this quickstart, you'll use the local environment.
+1. Select **This Computer** from the environments dropdown. {% data variables.product.prodname_vscode_shortname %} lets you connect to agents across different environments, but for this quickstart, you use the local environment.
 
     ![Screenshot of selecting the local environment for the agent session.](images/agents-quickstart/agent-session-select-environment.png)
 
-1. Because the {% data variables.copilot.agents_window %} can operate across different projects, select the `agent-quickstart` folder you created earlier from the dropdown.
+1. Because the {% data variables.copilot.agents_window %} can operate across different projects, select the `agent-quickstart` folder you created earlier from the folder dropdown before sending a prompt. Without a selected folder, the agent can answer questions but can't create or edit files in your project.
 
     If {% data variables.product.prodname_vscode_shortname %} asks whether you trust the folder, select **Trust**.
 
@@ -104,7 +108,7 @@ The {% data variables.copilot.agents_window %} is a dedicated window for interac
     |---------|-------|-------------------|
     | **Session Target** | **Copilot** | Selects the {% data variables.product.prodname_copilot_short %} harness and its tools and workflow for the session. |
     | **Agent** | **Agent** | Uses tools to plan, edit files, run commands, and validate the result. |
-    | **Language model** | **Copilot Fusion** / **Auto** | Automatically selects a model based on task complexity and availability. |
+    | **Language model** | **Auto** | Automatically selects a model based on task complexity and availability. |
     | **Permissions** | **Manual permissions** | Requests your approval for running tools or accessing resources. The agent can make file edits in your project folder. |
 
     ![Screenshot of selecting the Copilot agent harness, Agent role, and Manual permissions in the redesigned new-session input.](images/agents-quickstart/agent-session-select-harness-role-2.png)
@@ -115,12 +119,12 @@ The {% data variables.copilot.agents_window %} is a dedicated window for interac
     Create a task list web app in a single index.html file with embedded CSS and JavaScript. Let me add, complete, and delete tasks. Save the tasks in local storage so they persist after a page reload. Use no external libraries.
     ```
 
-1. Follow the agent's progress and review each approval request before you accept it.
+1. Follow the agent's progress and review each approval request before you accept it, especially for terminal commands.
 
-    The agent creates the `index.html` file and saves updates as it progresses. Approval prompts appear for actions that aren't covered by your approval settings.
+    The agent creates the `index.html` file and saves updates as it progresses. Approval prompts appear for actions that aren't covered by your approval settings. Choose a one-time approval to allow only the current action, or **Allow in this Session** to permit that action for the rest of the session.
 
     > [!TIP]
-    > At any time you can stop the agent by selecting the **Stop** button in the chat input or steer it in another direction by sending a new prompt.
+    > While a request is running, you can select **Stop**, or open the **Send** dropdown to choose **Steer with Message** or **Stop and Send**. To undo workspace file changes from an earlier turn, hover over that request in chat and select **Restore Checkpoint**.
 
 1. If the agent asks to open the `index.html` file in the integrated browser, select **Allow in this Session**. You can interact with the app directly in the integrated browser in {% data variables.product.prodname_vscode_shortname %}.
 
@@ -140,7 +144,7 @@ In the following steps you'll ask the agent to validate the basic functionality 
 {% tabs id="agent-surface" %}
 {% tab label="{% data variables.copilot.chat_view %}" %}
 
-1. The {% data variables.copilot.chat_view %} indicates it changed one file and shows diff stats. Select it to review the generated code and its diff.
+1. In the {% data variables.copilot.chat_view %}, select the changed `index.html` entry (which shows diff stats) to open the diff editor and inspect the generated HTML, CSS, and JavaScript before keeping the changes.
 
 1. Enter the following prompt to have the agent open the app in the integrated browser and validate its functionality.
 
@@ -155,12 +159,14 @@ In the following steps you'll ask the agent to validate the basic functionality 
 
     ![Screenshot of the integrated browser validating the app.](images/agents-quickstart/editor-integrated-browser-validation.png)
 
+    If a browser validation step times out, ask the agent to retry, or open `index.html` manually in the integrated browser and complete the checks in Step 4.
+
 {% /tab %}
 {% tab label="{% data variables.copilot.agents_window %}" %}
 
-1. Open the **Changes** panel in the right sidebar (`kb(workbench.view.agentSessions.changesContainer)`) and select `index.html` to review the generated code.
+1. Open the **Changes** panel in the right sidebar (`kb(workbench.view.agentSessions.changesContainer)`) and select `index.html` to open its diff editor and inspect the generated code before keeping the changes.
 
-    If you're not happy with a specific part of the result, select it in the diff view and enter feedback to send it to the agent.
+    If you're not happy with a specific part of the result, select those lines in the diff view and enter feedback to send it to the agent.
 
     ![Screenshot of reviewing the generated code in the Changes panel.](images/agents-quickstart/review-changes-panel.png)
 
@@ -176,6 +182,8 @@ In the following steps you'll ask the agent to validate the basic functionality 
 1. Notice how the agent interacts with the integrated browser and autonomously validates different user scenarios.
 
     ![Screenshot of the integrated browser validating the app.](images/agents-quickstart/integrated-browser-validation.png)
+
+    If a browser validation step times out, ask the agent to retry, or open `index.html` manually from the **Files** tab in the integrated browser and complete the checks in Step 4.
 
 {% /tab %}
 {% /tabs %}
@@ -208,9 +216,11 @@ If a follow-up doesn't resolve the problem, use [Get an agent back on track](/do
 
 ## If your screen looks different
 
-* If the **Copilot** harness or **Agent** isn't available, verify your sign-in and review the [agent harness setup requirements](/docs/agents/run/agent-harnesses.md#requirements-and-setup). Your organization's policies might restrict specific agents, models, or tools.
+* **Missing harness or agent**: if the **Copilot** harness or **Agent** isn't available, verify your sign-in and review the [agent harness setup requirements](/docs/agents/run/agent-harnesses.md#requirements-and-setup). Your organization's policies might restrict specific agents, models, or tools.
 
-* If you reach an AI credits limit, review [what remains available and when allowances reset](/docs/agents/agent-troubleshooting/faq.md#i-reached-my-inline-suggestions-or-ai-credits-limit).
+* **Agent stops responding**: select **Stop** to cancel the current turn, check whether a terminal command or approval prompt is waiting for your input, and verify your sign-in if an authorization error appears. For additional recovery steps, see [Get an agent back on track](/docs/agents/guides/get-agent-back-on-track.md).
+
+* **AI credits limit reached**: review [what remains available and when allowances reset](/docs/agents/agent-troubleshooting/faq.md#i-reached-my-inline-suggestions-or-ai-credits-limit).
 
 <a name="optional-continue-in-the-other-surface"></a>
 

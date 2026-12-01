@@ -162,6 +162,17 @@ To add a model with the Custom Endpoint provider:
 > [!NOTE]
 > The Custom Endpoint provider replaces the deprecated OpenAI Compatible provider and supports additional API types. The `setting(github.copilot.chat.customOAIModels)` setting is deprecated.
 
+### Verify your BYOK setup
+
+After adding a BYOK model, send a short test prompt in chat to verify connectivity. If requests fail or the model does not appear in the model picker, check the following items:
+
+* **API key and authentication headers**: confirm that your API key is active, has available quota with the provider, and matches the header format expected by the endpoint. For gateways or non-standard headers, configure [custom authentication headers](#custom-authentication-headers).
+* **Endpoint URL and API type**: confirm that `url` and `apiType` (`chat-completions`, `responses`, or `messages`) match what your provider supports. Provide the full URL including the API path when using a custom endpoint. If a Responses API server does not retain conversation state, set `statefulResponses` to `false`.
+* **Tool-calling support**: agents require models that support tool calling. Confirm that `toolCalling` is set to `true` in `chatLanguageModels.json` and that the model itself supports tool calling.
+* **Harness setting**: when using the [{% data variables.product.prodname_copilot_short %} harness](/docs/agents/run/agent-harnesses.md#copilot), confirm that `setting(chat.agentHost.byokModels.enabled)` is enabled.
+* **Organization policy**: if you use {% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %}, confirm that your administrator has enabled the **Bring Your Own Language Model Key in {% data variables.product.prodname_vscode_shortname %}** policy.
+* **Error logs**: inspect the exact HTTP status or provider error returned for a failed request by [viewing the {% data variables.product.prodname_copilot %} logs](/docs/agents/agent-troubleshooting/troubleshooting.md#view-logs-for-github-copilot) or [inspecting chat interactions](/docs/agents/agent-troubleshooting/troubleshooting.md#inspect-chat-interactions).
+
 ## Update model provider details
 
 To update the details of a model provider you configured previously:
