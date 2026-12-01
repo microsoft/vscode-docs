@@ -124,7 +124,7 @@ To change it from a diff editor, select **More Actions** (**...**) > **Word Wrap
 
 To review production code before tests in the {% data variables.copilot.agents_window %}, select **Separate Test Files** from the **Toggle Details** dropdown, the **Files View** submenu, or the **Changes** view title menu.
 
-* Matching test files group into a collapsible **Test Files** section with a file count badge in list view, tree view, Floating Details, and modal diff sidebars.
+* Matching test files group into a collapsible **Test Files** section with a file count badge in list view, tree view, floating details, and modal diff sidebars.
 * In multi-repository sessions, test files group within each repository.
 * The **Changes** multi-file diff editor reorders diffs to match, placing test diffs after source files.
 
