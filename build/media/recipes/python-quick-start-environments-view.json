@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "python-quick-start-environments-view",
+  "storyboard": "build/media/storyboards/python-quick-start-environments-view.json",
+  "outputs": [
+    {
+      "id": "python-environments-view",
+      "base": "docs/python/images/quick-start/python-environments-view",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {"x": 0, "y": 52, "width": 1100, "height": 780}
+      },
+      "assets": ["docs/python/images/quick-start/python-environments-view-2026120101.png"]
+    }
+  ]
+}
