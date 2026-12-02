@@ -251,9 +251,20 @@
           {"$ref": "#/$defs/checkStep"},
           {"$ref": "#/$defs/waitStep"},
           {"$ref": "#/$defs/assertStep"},
-          {"$ref": "#/$defs/pauseStep"}
+          {"$ref": "#/$defs/pauseStep"},
+          {"$ref": "#/$defs/switchWindowStep"}
         ]
       }
+    },
+    "switchWindowStep": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "surface", "target", "file"],
+      "properties": {
+        "kind": {"const": "switch-window"},
+        "surface": {"enum": ["editor", "agents"]},
+        "target": {"$ref": "#/$defs/targetName"},
+        "file": {"type": "string", "pattern": "^(?!con\\.|prn\\.|aux\\.|nul\\.|com[1-9]\\.|lpt[1-9]\\.)[a-z][a-z0-9-]{0,63}\\.webm$"}
+      },
+      "description": "Live-AI video only. Saves the current segment, follows a newly opened window of the surface or the current window after it reloads, waits for the target, re-verifies the baseline, and records the following steps to file."
     },
     "clickStep": {
       "type": "object", "additionalProperties": false, "required": ["kind", "target"],

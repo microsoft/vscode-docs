@@ -65,7 +65,7 @@ const STEP_RULES = new Map(schema.$defs.steps.items.oneOf.map(reference => {
   return [rule.properties.kind.const, rule];
 }));
 
-function validateSteps(steps, targets, label, requireAssertion, typingBudget = 15000) {
+function validateSteps(steps, targets, label, requireAssertion, typingBudget = 15000, allowWindowSwitch = false) {
   requireArray(steps, schema.$defs.steps, label);
   let delay = 0;
   let pauses = 0;
@@ -77,6 +77,8 @@ function validateSteps(steps, targets, label, requireAssertion, typingBudget = 1
     const rule = STEP_RULES.get(step?.kind);
     requireValue(Boolean(rule), `${label}[${index}] has an unsupported step kind.`);
     requireScalarFields(step, rule, `${label}[${index}]`, ['expectTextCycle']);
+    requireValue(step.kind !== 'switch-window' || (allowWindowSwitch && index > 0 && index < steps.length - 1),
+      `${label}[${index}] can switch windows only between recorded live-AI video steps.`);
     if (Object.hasOwn(step, 'target')) {
       requireTarget(step.target);
     }
@@ -269,7 +271,10 @@ function validateStoryboard(value) {
         'video duration and blocked-target controls require live-AI mode.');
       validateSteps(value.video.reset, value.targets, 'video.reset', false);
     }
-    validateSteps(value.video.steps, value.targets, 'video.steps', true, gitDemo ? 40000 : 15000);
+    validateSteps(value.video.steps, value.targets, 'video.steps', true, gitDemo ? 40000 : 15000, liveAI);
+    const segments = [value.video.file, ...value.video.steps.filter(step => step.kind === 'switch-window').map(step => step.file)];
+    requireValue(segments.length === 1 || (!value.video.browserUrl && segments.length <= 4 && new Set(segments).size === segments.length),
+      'window switches require a workbench video, at most three switches, and unique segment files.');
   }
   requireScalarFields(value.privacy, schema.properties.privacy, 'privacy', ['denyText']);
   const denied = schema.properties.privacy.properties.denyText;
@@ -337,7 +342,7 @@ async function runSteps(page, storyboard, steps, checkPrivacy, phase = 'steps', 
   for (const [index, step] of steps.entries()) {
     try {
       await privacy();
-      const target = step.target ? locate(page, storyboard.targets, step.target, surfaces) : undefined;
+      const target = step.target && step.kind !== 'switch-window' ? locate(page, storyboard.targets, step.target, surfaces) : undefined;
       switch (step.kind) {
         case 'click': {
           let expectation;
@@ -386,6 +391,12 @@ async function runSteps(page, storyboard, steps, checkPrivacy, phase = 'steps', 
           break;
         case 'pause':
           await page.waitForTimeout(step.ms);
+          break;
+        case 'switch-window':
+          if (typeof surfaces.switchWindow !== 'function') {
+            throw new Error('Window switching is available only while recording a live-AI video.');
+          }
+          page = await surfaces.switchWindow(step);
           break;
         default:
           throw new Error(`Unsupported storyboard step: ${step.kind}`);

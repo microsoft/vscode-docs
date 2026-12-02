@@ -6,7 +6,7 @@ const path = require('path');
 const os = require('os');
 const zlib = require('zlib');
 const test = require('node:test');
-const {composeMedia, prepareMedia, recordReview, verifyMedia, privateDirectory, main} = require('./media');
+const {captureEvidence, composeMedia, prepareMedia, recordReview, verifyMedia, privateDirectory, main} = require('./media');
 const {compositionRecipe} = require('./media-compose');
 const {decodeVideoFrames} = require('./video-validation');
 const {crc32, decodePng, encodePng, framing} = require('./media-png');
@@ -109,6 +109,27 @@ test('composition validates exact trims, readable callouts, camera bounds, and a
   }
   delete focused.clips[0].focus.label;
   assert.doesNotThrow(() => compositionRecipe(focused, sources));
+  const blurred = structuredClone(recipe);
+  blurred.clips[1].transition = {style: 'blur', frames: 24, holdFrames: 30, title: 'Switching to the Agents window'};
+  blurred.clips[1].caption = {text: 'Accept with Tab', startFrame: 70, endFrame: 140};
+  blurred.clips[1].callouts[0] = {...blurred.clips[1].callouts[0], startFrame: 74, endFrame: 140};
+  assert.equal(compositionRecipe(blurred, sources).frames, 476);
+  for (const change of [
+    value => {value.clips[0].transition = value.clips[1].transition;},
+    value => {value.clips[1].transition.frames = 7;},
+    value => {value.clips[1].transition.frames = 51;},
+    value => {value.clips[1].transition.holdFrames = 51;},
+    value => {value.clips[1].transition.style = 'wipe';},
+    value => {value.clips[1].transition.extra = true;},
+    value => {value.clips[1].transition.holdFrames = 0; value.clips[1].transition.frames = 8;},
+    value => {value.clips[1].transition.title = 'Two\nlines';},
+    value => {value.clips[1].caption.startFrame = 0; value.clips[1].caption.endFrame = 60;},
+    value => {value.clips[1].callouts[0].startFrame = 60;},
+    value => {value.clips[0].endFrame = 40;}
+  ]) {
+    const invalid = structuredClone(blurred); change(invalid);
+    assert.throws(() => compositionRecipe(invalid, sources));
+  }
 });
 
 test('streamed full decoding checks every frame without buffering image pixels', () => {
@@ -232,6 +253,24 @@ test('real FFmpeg composes trims, zooms, captions and dissolves with fresh exact
   assert.ok(focusPixel(3, 420, 290)[2] < 100, 'Framing can stand alone without a label or highlight.');
   assert.equal(focused.output.validation.decodedFrames, 200);
   assert.equal(verifyMedia({...tools, manifest: focused.manifest}, f.deps).approval, 'human-visual-review-required');
+  const still = {...clip, zoom: {from: 1, to: 1, centerX: 160, centerY: 90, frames: 1}, caption: undefined, callouts: []};
+  const switched = composeMedia({...options, recipe: {...recipe, clips: [still,
+    {...still, transition: {style: 'blur', frames: 24, holdFrames: 26, title: 'Synthetic switch'}}]}}, f.deps);
+  assert.equal(switched.output.validation.decodedFrames, 176);
+  const switchDecode = runTool(tools.ffmpeg, ['-nostdin', '-hide_banner', '-i', path.join(switched.directory, 'prepared.mp4'),
+    '-vf', "select='eq(n,30)+eq(n,100)+eq(n,170)'", '-fps_mode', 'passthrough',
+    '-c:v', 'png', '-threads', '1', '-f', 'image2', '-update', '1', 'pipe:1'], {binary: true});
+  const switchFrames = Array.from(pngFrames(switchDecode.stdout), frame => decodePng(frame));
+  const switchPixel = (frame, x, y) => switchFrames.at(frame).pixels.subarray((y * 1920 + x) * 4, (y * 1920 + x) * 4 + 3);
+  const titleVisible = frame => [530, 540, 550].some(y => Array.from({length: 400}, (_, x) => switchPixel(frame, 760 + x, y))
+    .some(rgb => [...rgb].every(channel => channel > 200)));
+  assert.ok([...switchPixel(0, 660, 300)].every(channel => channel > 230), 'The outgoing clip is sharp before the transition.');
+  assert.ok(Math.max(...switchPixel(1, 660, 300)) < 215 && Math.max(...switchPixel(1, 660, 300)) > 90,
+    'The transition shows the real content blurred and dimmed.');
+  assert.ok(titleVisible(1), 'The centered title is drawn during the transition.');
+  assert.ok([...switchPixel(2, 660, 300)].every(channel => channel > 230), 'The incoming clip refocuses after its hold.');
+  assert.ok(!titleVisible(2), 'The title disappears after the transition.');
+  assert.equal(verifyMedia({...tools, manifest: switched.manifest}, f.deps).approval, 'human-visual-review-required');
   fs.appendFileSync(input, 'changed');
   assert.throws(() => verifyMedia({...tools, manifest: result.manifest}, f.deps), /Stale media/);
 });
@@ -444,6 +483,69 @@ test('live-AI preparation verifies scoped edits, single execution, and approval 
     browserManifest.video.width = windowCamera ? 1280 : 1920;
     assert.throws(() => prepare(browserManifest), /native-viewport evidence/);
   }
+});
+
+test('live-AI window switches expose only their approved segments as capture evidence', t => {
+  const f = fixture(t);
+  const story = structuredClone(require('./storyboards/editor-find.json'));
+  delete story.fixture;
+  delete story.video.reset;
+  story.ai = 'live-approved';
+  story.liveAI = {provider: 'Fixture provider', model: 'Fixture model', requests: 'One synthetic request.', tools: 'Read only.'};
+  story.workspace = {entry: 'example.js', environment: 'sample', allowedChanges: []};
+  Object.assign(story.capture, {mode: 'live-ai', surface: 'editor'});
+  story.steps = [story.steps.at(-1)];
+  story.targets.approval = {selector: '.fixture-approval'};
+  story.targets.agentsReady = {selector: '.fixture-agents'};
+  Object.assign(story.video, {maxDurationSeconds: 24, blockedTargets: ['approval'],
+    steps: [...story.steps, {kind: 'switch-window', surface: 'agents', target: 'agentsReady', file: 'agents.webm'}, ...story.steps]});
+  const bytes = Buffer.from(JSON.stringify(story));
+  fs.writeFileSync(path.join(f.output, 'storyboard.json'), bytes);
+  const segmentBytes = Buffer.from('Synthetic agents segment.');
+  const segmentFile = path.join(f.output, 'agents.webm');
+  fs.writeFileSync(segmentFile, segmentBytes);
+  const workspace = path.join(f.root, 'sample'), profile = path.join(f.root, 'profile');
+  const manifest = {
+    schemaVersion: 1, status: 'candidate', execution: 'attended', ai: 'live-approved', mode: 'live-ai', surface: 'editor',
+    privacy: {textScan: 'passed'}, product: {revision: 'c'.repeat(40), quality: 'insider'},
+    storyboard: {id: story.id, article: story.article, file: 'storyboard.json', sha256: sha256(bytes)},
+    workspace: {path: workspace, entry: 'example.js', check: 'within-approved-scope', files: {}, after: {}, changes: []},
+    workspacePreparation: {status: 'confirmed'}, captureProfile: {path: profile, lockRetained: false},
+    liveAI: {...story.liveAI, approvedStoryboardSha256: sha256(bytes), allowedChanges: [],
+      workspace, captureProfile: profile, revision: 'c'.repeat(40)},
+    windowSwitches: [{surface: 'agents', file: 'agents.webm', sameWindow: false}],
+    video: {status: 'candidate', execution: 'single-live-run', maxDurationSeconds: 24, durationSeconds: 5, segments: [{
+      file: 'agents.webm', surface: 'agents', status: 'candidate', width: 1920, height: 1080, durationSeconds: 6,
+      sha256: sha256(segmentBytes), bytes: segmentBytes.length
+    }]},
+    asset: {file: 'source.png', sha256: f.options.sha256, bytes: f.bytes.length}
+  };
+  const capture = path.join(f.output, 'capture.json');
+  const evidence = value => {
+    overwriteJson(capture, value);
+    return captureEvidence(capture, sha256(fs.readFileSync(capture)), segmentFile);
+  };
+  const result = evidence(manifest);
+  assert.equal(result.asset, 'agents.webm');
+  assert.equal(result.maxDurationSeconds, 24);
+  for (const change of [
+    value => {delete value.video.segments;},
+    value => {delete value.windowSwitches;},
+    value => {value.video.segments[0].file = 'other.webm';},
+    value => {value.video.segments[0].surface = 'editor';},
+    value => {value.video.segments[0].status = 'failed';},
+    value => {value.video.segments[0].durationSeconds = 25;},
+    value => {value.windowSwitches[0].surface = 'editor';}
+  ]) {
+    const invalid = structuredClone(manifest);
+    change(invalid);
+    assert.throws(() => evidence(invalid), /window-switch segment evidence/);
+  }
+  const ordinaryStory = Buffer.from(JSON.stringify(require('./storyboards/editor-find.json')));
+  fs.writeFileSync(path.join(f.output, 'storyboard.json'), ordinaryStory);
+  assert.throws(() => evidence({schemaVersion: 1, status: 'candidate', execution: 'attended', ai: 'none',
+    privacy: {textScan: 'passed'}, storyboard: {...manifest.storyboard, id: 'editor-find', sha256: sha256(ordinaryStory)},
+    video: manifest.video, asset: manifest.asset}), /Unexpected window-switch evidence/);
 });
 
 test('Git demo preparation requires exact first-commit and single-run evidence', t => {

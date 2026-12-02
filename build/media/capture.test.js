@@ -8,7 +8,7 @@ const test = require('node:test');
 const { spawnSync } = require('node:child_process');
 const {createHash} = require('node:crypto');
 const {replyToCaptureCancellation} = require('./capture-preparation');
-const { captureEditor, checkVisibleText, selectBrowserCapture, validatePng, validateStoryboard } = require('./capture');
+const { captureEditor, checkVisibleText, followWindow, selectBrowserCapture, validatePng, validateStoryboard } = require('./capture');
 const {renderHighlights} = require('./capture-highlights');
 const {gitDemoEvidence, prepareGitDemo, verifyGitDemo} = require('./capture-git');
 const {assertReplayCurrent, inspectProcedure, main: replayMain, replayProcedure, reviewProcedure} = require('./replay');
@@ -111,6 +111,8 @@ test('browser cameras retain native image representations and reject ambiguous o
 
 function fakeApplication(overrides = {}) {
   let closed = false;
+  let killed;
+  let releaseClose;
   let photographed = false;
   let launchOptions;
   let boundsCalls = 0;
@@ -171,7 +173,7 @@ function fakeApplication(overrides = {}) {
         commit: overrides.revision || REVISION, quality: overrides.quality || 'insider'
       }));
       return {
-        process: () => ({pid: 12345}),
+        process: () => ({pid: 12345, kill: () => {}}),
         evaluate: async (callback, argument) => {
           if (callback === renderHighlights) {
             if (!overrides.renderHighlights) throw new Error('Missing highlight-renderer fixture.');
@@ -180,6 +182,7 @@ function fakeApplication(overrides = {}) {
           return callback({app: {getAppPath: () => appPath, getVersion: () => 'fixture'}}, argument);
         },
         firstWindow: async () => page,
+        windows: () => [page],
         browserWindow: async () => ({evaluate: async (callback, argument) => callback({
           setContentSize: () => {},
           getContentSize: () => [1920, 1080],
@@ -196,11 +199,16 @@ function fakeApplication(overrides = {}) {
           if (overrides.closeError) {
             throw new Error('Fixture close failure');
           }
+          if (overrides.closeBlocked) await new Promise(resolve => { releaseClose = resolve; });
           closed = true;
         }
       };
     },
-    state: () => ({closed, photographed, launchOptions})
+    state: () => ({closed, killed, photographed, launchOptions}),
+    killProcessTree: processId => {
+      killed = processId;
+      releaseClose?.();
+    }
   };
 }
 
@@ -235,6 +243,26 @@ test('capture runner isolates state, verifies dimensions, and leaves candidates 
     assert.deepEqual(fs.readFileSync(path.join(result.directory, 'storyboard.json')), fs.readFileSync(STORYBOARD));
     assert.equal(fs.existsSync(path.join(result.directory, 'editor-find.png')), true);
     assert.equal(JSON.parse(fs.readFileSync(path.join(result.directory, 'capture.json'), 'utf8')).status, 'candidate');
+    assert.equal(result.manifest.closeMethod, undefined);
+    assert.equal(state.killed, undefined);
+  });
+});
+
+test('a blocked quit terminates only the application process tree after the close timeout and still cleans up', async () => {
+  await withOutput(async options => {
+    const fake = fakeApplication({closeBlocked: true});
+    fake.closeTimeoutMs = 20;
+    const result = await captureEditor(options, fake);
+    assert.equal(result.manifest.status, 'candidate');
+    assert.equal(result.manifest.closeMethod, 'terminated-after-timeout');
+    assert.equal(fake.state().killed, result.manifest.applicationProcessId);
+    assert.equal(fake.state().closed, true);
+    assert.equal(fs.existsSync(path.join(result.directory, 'runtime')), false);
+
+    const stuck = fakeApplication({closeBlocked: true});
+    stuck.closeTimeoutMs = 20;
+    stuck.killProcessTree = () => {};
+    await assert.rejects(() => captureEditor(options, stuck), /did not exit after its process tree was terminated/);
   });
 });
 
@@ -1169,5 +1197,122 @@ test('replay CLI and missing Playwright produce incomplete reports without launc
     const missing = await replayProcedure(reviewed, {resolvePlaywright: () => {throw new Error('Missing fixture dependency');}});
     assert.equal(missing.report.replay.status, 'incomplete');
     assert.equal(missing.report.findings[0].replayEvidence.code, 'playwright-unavailable');
+  });
+});
+
+test('window switches follow only a new or reloaded window showing the target, then restore the baseline', async () => {
+  const story = JSON.parse(fs.readFileSync(STORYBOARD, 'utf8'));
+  story.targets.ready = {selector: '.ready'};
+  const step = {kind: 'switch-window', surface: 'agents', target: 'ready', file: 'agents.webm'};
+  const surfaceUrl = surface => 'vscode-file://vscode-app/out/vs/' +
+    (surface === 'agents' ? 'sessions/electron-browser/sessions.html' : 'code/electron-browser/workbench/workbench.html');
+  const fakePage = (surface, visible = () => true) => ({
+    isClosed: () => false, url: () => surfaceUrl(surface), setDefaultTimeout: () => {}, waitForFunction: async () => {},
+    locator: () => ({isVisible: async () => visible()}),
+    evaluate: async () => ({width: 1920 / 1.44, height: 1080 / 1.44, devicePixelRatio: 1.44, visibility: 'visible', darkModern: true})
+  });
+  const application = windows => {
+    const sizes = new Map();
+    return {
+      sizes,
+      windows: () => windows,
+      browserWindow: async page => ({evaluate: async (callback, argument) => callback({
+        setContentSize: (width, height) => sizes.set(page, [width, height]),
+        getContentSize: () => sizes.get(page) || [800, 600],
+        webContents: {getZoomLevel: () => 2, getZoomFactor: () => 1.44}
+      }, argument)})
+    };
+  };
+  const options = {pollMs: 1, timeout: 1000};
+
+  const editor = fakePage('editor');
+  const existingAgents = fakePage('agents');
+  const opened = fakePage('agents');
+  const windows = [editor, existingAgents];
+  const app = application(windows);
+  setTimeout(() => windows.push(opened), 5);
+  const result = await followWindow(app, editor, new Set(windows), step, story, options);
+  assert.equal(result.page, opened);
+  assert.deepEqual(app.sizes.get(opened), [1920, 1080]);
+  assert.equal(result.evidence.sameWindow, false);
+  assert.deepEqual(result.evidence.window.contentSize, [1920, 1080]);
+
+  let reloaded = false;
+  const reloading = fakePage('editor', () => reloaded);
+  setTimeout(() => { reloaded = true; }, 5);
+  const reload = await followWindow(application([reloading]), reloading, new Set([reloading]),
+    {...step, surface: 'editor'}, story, options);
+  assert.equal(reload.page, reloading);
+  assert.equal(reload.evidence.sameWindow, true);
+
+  await assert.rejects(() => followWindow(application([editor, fakePage('agents'), fakePage('agents')]), editor, new Set([editor]),
+    step, story, options), /More than one agents window/);
+  await assert.rejects(() => followWindow(application([editor, existingAgents]), editor, new Set([editor, existingAgents]),
+    step, story, {...options, timeout: 20}), /No agents window showed the switch target/);
+  await assert.rejects(() => followWindow(application([editor]), editor, new Set([editor]),
+    step, story, {...options, signal: AbortSignal.abort()}), /window switch was stopped/);
+});
+
+test('live-AI window switches scan the followed window, rescan a reloaded document, and record switch evidence', async () => {
+  await withOutput(async options => {
+    const workspace = path.join(options.output, 'sample');
+    const output = path.join(options.output, 'captures');
+    fs.mkdirSync(workspace);
+    fs.mkdirSync(output);
+    fs.writeFileSync(path.join(workspace, 'example.js'), 'Unchanged');
+    const storyboard = JSON.parse(fs.readFileSync(STORYBOARD));
+    delete storyboard.fixture;
+    delete storyboard.video.reset;
+    storyboard.ai = 'live-approved';
+    storyboard.liveAI = {provider: 'Test provider', model: 'Test model', requests: 'One fixture request.', tools: 'Read only.'};
+    storyboard.workspace = {entry: 'example.js', environment: 'sample', allowedChanges: []};
+    Object.assign(storyboard.capture, {mode: 'live-ai', surface: 'editor'});
+    storyboard.steps = [storyboard.steps.at(-1)];
+    storyboard.targets.approval = {selector: '.test-approval'};
+    storyboard.targets.agents = {selector: '.agents-ready'};
+    const switchStep = {kind: 'switch-window', surface: 'agents', target: 'agents', file: 'agents.webm'};
+    Object.assign(storyboard.video, {maxDurationSeconds: 24, blockedTargets: ['approval'],
+      steps: [...storyboard.steps, switchStep, ...storyboard.steps]});
+    const file = path.join(options.output, 'switch.json');
+    const bytes = JSON.stringify(storyboard);
+    fs.writeFileSync(file, bytes);
+    const fake = fakeApplication();
+    fake.waitForReadiness = async directory => {
+      const request = {schemaVersion: 1, token: 'c'.repeat(64), expiresAt: Date.now() + 60000};
+      fs.writeFileSync(path.join(directory, 'readiness-request.json'), JSON.stringify(request));
+      fs.writeFileSync(path.join(directory, 'readiness-response.json'), JSON.stringify({token: request.token, ready: true}));
+      return true;
+    };
+    let reloads = 0;
+    const scanned = [];
+    const agents = {
+      evaluate: async () => {
+        if (!reloads++) throw new Error('page.evaluate: Execution context was destroyed, most likely because of a navigation');
+        return 'visible';
+      },
+      waitForLoadState: async state => scanned.push(`load:${state}`),
+      locator: () => ({innerText: async () => 'Agents window'}),
+      title: async () => { scanned.push('agents'); return 'Agents - Visual Studio Code - Insiders'; }
+    };
+    fake.followWindow = async (_application, previous, known, step, story, followOptions) => {
+      assert.equal(known.size, 1);
+      assert.ok(known.has(previous));
+      assert.deepEqual(step, switchStep);
+      assert.equal(story.id, storyboard.id);
+      assert.equal(typeof followOptions.check, 'function');
+      return {page: agents, evidence: {surface: 'agents', file: 'agents.webm', sameWindow: false}};
+    };
+    fake.recordVideo = async (_page, _application, _story, _directory, _encoder, checkPrivacy, recording) => {
+      const signal = new AbortController().signal;
+      assert.equal(await recording.switchWindow(switchStep, signal), agents);
+      await checkPrivacy();
+      return {status: 'candidate', execution: 'single-live-run', maxDurationSeconds: 24, durationSeconds: 4,
+        segments: [{file: 'agents.webm', surface: 'agents', status: 'candidate', durationSeconds: 4}]};
+    };
+    const result = await captureEditor({...options, storyboard: file, workspace, output, captureProfile: path.join(options.output, 'profile'),
+      liveAI: createHash('sha256').update(bytes).digest('hex'), video: true, ffmpeg: options.executable, waitForReady: true}, fake);
+    assert.deepEqual(scanned, ['load:domcontentloaded', 'agents']);
+    assert.deepEqual(result.manifest.windowSwitches, [{surface: 'agents', file: 'agents.webm', sameWindow: false}]);
+    assert.equal(result.manifest.video.segments[0].file, 'agents.webm');
   });
 });

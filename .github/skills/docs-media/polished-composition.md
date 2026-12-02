@@ -12,6 +12,7 @@ Load this file when assembling reviewed real recordings into a silent 1920 by 10
 2. **Apply `annotationStyle: "blue"` and `emphasis` constraints.**
    * Supply absolute paths and exact SHA-256 hashes for `font`, `boldFont`, every clip `input`, and every `capture.json` manifest. Failed captures cannot be inputs.
    * Use `transitionFrames` of `0`, `4` (160 ms dissolve), or `8` (320 ms dissolve), and match camera scale/position across joins in the same UI.
+   * To mark a switch between windows, add a per-clip blur `transition` with a centered `title` to the first clip of the new window. Its `frames` plus `holdFrames` must cover the title's reading time.
    * Do not combine `emphasis` with `caption`, `callouts`, or `focus` in the same clip.
    * Respect the reading-time minimum after dissolve clamping (`Math.max(25, Math.ceil(words * 7.5 + 10))` frames; blue style suppresses annotations during the first/last `transitionFrames` of joined clips).
    * Disclose every shortened wait (initial model generation, plan-revision waits, and implementation gaps between takes).
