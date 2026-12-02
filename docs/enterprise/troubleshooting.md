@@ -54,7 +54,7 @@ Correct the configuration in the system that owns it. Changing a developer's use
 
 Use these checks when diagnostics show the expected value but the operation still behaves differently.
 
-1. Check whether the control applies to the affected client, feature, and harness, rather than only whether its value was delivered. Review [device-policy coverage differences](/docs/enterprise/manage-ai-settings.md#use-vs-code-device-policies). For example, `ChatAgentMode` is not a universal restriction on agent sessions.
+1. Check whether the control applies to the affected client, feature, and harness, rather than only whether its value was delivered. Review [device-policy coverage differences](/docs/enterprise/manage-ai-settings.md#vs-code-device-policies). For example, `ChatAgentMode` is not a universal restriction on agent sessions.
 
 1. Distinguish a starting default from a restriction. A managed model default does not prevent a developer from selecting another available model in a conversation. See [managed model defaults](/docs/enterprise/manage-ai-settings.md#set-managed-model-defaults).
 
@@ -72,7 +72,7 @@ Keep organizational controls in place while investigating. Don't use a less-rest
    * For `noAccount`, `wrongProvider`, or `orgNotApproved`, confirm the required account and organization with the GitHub administrator. See [approved GitHub organizations](/docs/enterprise/manage-ai-settings.md#restrict-ai-features-to-approved-github-organizations).
    * For `policyNotResolved`, run **Developer: Sync Account Policy**, then regenerate the report. If it remains unresolved, collect the associated errors and investigate account-policy retrieval.
 
-1. Check any minimum-version notice against the installed version. The managed-settings service can block AI features until the client meets its requirement, even when other editor features work. Have the software deployment team deliver an approved version that meets [the minimum requirement](/docs/enterprise/manage-ai-settings.md#meet-minimum-version-requirements).
+1. Check any minimum-version notice against the installed version. The managed-settings service can block AI features until the client meets its requirement, even when other editor features work. Have the software deployment team deliver an approved version that meets [the minimum requirement](/docs/enterprise/manage-ai-settings.md#meet-minimum-vs-code-version-requirements).
 
 1. For unexpected update behavior, identify who performs the update. The built-in updater's policy does not govern package-manager or extension updates. Route the issue to the owner of the relevant update mechanism using [enterprise update guidance](/docs/enterprise/updates.md#update-policy).
 
