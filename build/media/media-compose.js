@@ -67,11 +67,13 @@ function validateTransitions(recipe) {
       throw new Error('The transition title needs more reading time.');
     }
   }
-  // A clip between two blur transitions needs room for its refocus, the next overlap, and readable sharp frames.
+  // A clip touching a blur transition needs room for both of its joins and one second of readable sharp frames.
   for (const [index, clip] of recipe.clips.entries()) {
-    const incoming = clip?.transition ? leadFrames(recipe, index) : 0;
-    const outgoing = recipe.clips.at(index + 1)?.transition?.frames ?? 0;
-    if ((incoming || outgoing) && !(clip.endFrame - clip.startFrame >= incoming + outgoing + 25)) {
+    const next = recipe.clips.at(index + 1);
+    if (!clip?.transition && !next?.transition) continue;
+    const incoming = index ? leadFrames(recipe, index) : 0;
+    const outgoing = next ? joinFrames(recipe, index + 1) : 0;
+    if (!(clip.endFrame - clip.startFrame >= incoming + outgoing + 25)) {
       throw new Error('Clips around a blur transition must stay sharp for at least one second.');
     }
   }

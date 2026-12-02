@@ -138,6 +138,14 @@ test('composition validates exact trims, readable callouts, camera bounds, and a
   assert.equal(compositionRecipe(between, three).frames, 587);
   between.clips[1].endFrame = 712;
   assert.throws(() => compositionRecipe(between, three), /stay sharp for at least one second/);
+  const mixed = structuredClone(between);
+  mixed.transitionFrames = 8;
+  delete mixed.clips[1].transition;
+  mixed.clips[2].transition = {style: 'blur', frames: 50, holdFrames: 10, title: 'Switching to the Agents window'};
+  mixed.clips[1].endFrame = 675;
+  assert.throws(() => compositionRecipe(mixed, three), /stay sharp for at least one second/);
+  mixed.clips[1].endFrame = 683;
+  assert.equal(compositionRecipe(mixed, three).frames, 525);
 });
 
 test('streamed full decoding checks every frame without buffering image pixels', () => {
