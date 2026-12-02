@@ -192,7 +192,7 @@ export async function deactivate() {
 
 ### Use an existing language server
 
-If you have a language server executable that communicates over standard input and output (stdio), configure the language client to launch it. Replace `serverOptions` in `activate` with these options.
+If you have a language server executable that communicates over standard input and output (stdio), configure the language client to launch it. Replace `serverOptions` in `activate` with these options. Also update `clientOptions.documentSelector` to match the language your server supports; the sample selects `plaintext` documents.
 
 ```typescript
 const serverOptions: ServerOptions = {
