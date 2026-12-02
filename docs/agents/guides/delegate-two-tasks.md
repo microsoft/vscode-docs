@@ -1,6 +1,6 @@
 ---
 ContentId: d2159d8c-be90-421f-91a3-3af033e9ddbf
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Delegate two independent agent tasks in {% data variables.product.prodname_vscode_shortname %}, review isolated changes, and integrate and test the result.
 Keywords:
 - ai
@@ -152,7 +152,7 @@ Use the sessions list to track each task's status. Select a session to inspect i
 * In the {% data variables.copilot.agents_window %}, use the **Changes** view.
 * In the {% data variables.copilot.chat_view %}, opening the task's chat switches the editor to its worktree. Check **Folder Location** and use Source Control to inspect its changes.
 
-Confirm which session and worktree are active before sending feedback or running commands. In the editor, existing terminals keep their working directories when the folder changes. Open a new terminal or check its directory first. For running tasks and debug sessions, review the [location-switching caveats](/docs/agents/run/chat-view.md#switch-between-locations).
+Confirm which session and worktree are active before sending feedback or running commands. In the editor, existing terminals keep their working directories when the folder changes. Open a new terminal or check its directory first. For running tasks and debug sessions, review the [location-switching caveats](/docs/agents/run/chat-view.md#switch-between-your-folder-and-worktrees).
 
 To prioritize tasks waiting for input or review, [triage sessions with Inbox mode](/docs/agents/run/sessions/organize-sessions.md#triage-sessions-with-inbox-mode).
 

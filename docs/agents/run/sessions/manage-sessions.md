@@ -1,6 +1,6 @@
 ---
 ContentId: 7a2e5f8d-4c9b-41e6-b3a8-9d7f2e4c1b8a
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Find, continue, organize, and finish agent sessions in {% data variables.product.prodname_vscode_shortname %} without losing track of ongoing work.
 ---
 # Manage agent sessions in {% data variables.product.prodname_vscode_shortname %}
@@ -32,6 +32,9 @@ If the list isn't visible in the {% data variables.copilot.chat_view %}, right-c
 
 With [editor worktree support](/docs/agents/run/chat-view.md#work-in-separate-worktrees) `feature(editor-worktrees)` enabled, opening a chat can also switch the editor's folder location to that chat's worktree. Check **Folder Location** in the Status Bar before editing or running commands.
 
+> [!TIP]
+> When returning to a session after a day or more, check the current Git branch and pending changes before sending a follow-up. [Pin ongoing multi-day sessions](/docs/agents/run/sessions/organize-sessions.md#pin-and-group-sessions) so they stay at the top of your list, and run `/compact` if earlier history is stale or noisy.
+
 ### Find a missing session
 
 Check these items before creating a replacement session:
@@ -54,9 +57,11 @@ For a supported {% data variables.product.prodname_copilot_short %} session with
 * **From the {% data variables.copilot.agents_window %}**: Select **Open in Editor** in the title bar. The editor opens the project with the session available in the {% data variables.copilot.chat_view %}.
 * **From the {% data variables.copilot.chat_view %}**: Select **Open in Agents Window** from the view's **...** menu.
 
-From an SSH, WSL, or tunnel editor window, opening the {% data variables.copilot.agents_window %} selects the same remote and folder. For remote Dev Containers, it selects the source folder on that remote.
+From an SSH, WSL, or tunnel editor window, opening the {% data variables.copilot.agents_window %} selects the same remote and folder.
 
-Supported tunnel connections can also reopen the same session in either window. For SSH, WSL, and project Dev Containers, switching windows currently opens the folder without continuing the session. For [standalone Dev Containers](/docs/agents/run/dev-containers.md#create-a-container-without-a-project-experimental), **Open in Editor** can open the workspace and continue a supported session when the extension and Docker requirements are met.
+Supported tunnel connections can also reopen the same session in either window. From a Dev Container editor window, **Open in Agents Window** opens a supported chat from the running container when it uses the folder's default configuration. See [continue chats from Dev Container editor windows](/docs/agents/run/dev-containers.md#continue-chats-from-dev-container-editor-windows) for fallback cases and automatic discovery. For SSH and WSL windows, and when you select **Open in Editor** from a project Dev Container, switching windows opens the folder without continuing the session.
+
+For [standalone Dev Containers](/docs/agents/run/dev-containers.md#create-a-container-without-a-project-experimental), **Open in Editor** can open the workspace and continue a supported session. This requires the Dev Containers extension pre-release, version 0.478.0 or later. For a container on WSL, the action is available only when this computer's Docker engine can access the environment's volume, as with a shared Docker Desktop engine. A separate Docker engine running only inside WSL isn't supported by this action.
 
 To change the harness instead, see [Continue with a different harness](/docs/agents/run/agent-harnesses.md#continue-with-a-different-harness).
 
@@ -87,7 +92,17 @@ For an external {% data variables.product.prodname_openai_codex_short %} session
 
 If the session's context menu includes **Resume in Terminal**, select it to continue in {% data variables.copilot.copilot_cli %}. Not every harness or session type provides this action. Otherwise, continue in a supported {% data variables.product.prodname_vscode_shortname %} interface.
 
-To begin a separate terminal conversation, [start a new CLI session](/docs/agents/run/chat-view.md#start-a-copilot-cli-session). Starting a new CLI session doesn't resume an existing conversation.
+#### Start a {% data variables.copilot.copilot_cli_short %} session
+
+To begin a separate {% data variables.copilot.copilot_cli %} conversation from the editor without resuming an existing session, use one of these options:
+
+* Open the **{% data variables.copilot.copilot_cli %}** terminal profile.
+* Run **Chat: New {% data variables.copilot.copilot_cli_short %} Session** from the Command Palette (`kb(workbench.action.showCommands)`).
+* Enter `copilot` in an integrated terminal.
+
+If the CLI isn't installed, `copilot` offers to install it. You can also add the command to PATH during [macOS configuration](/docs/setup/mac.md#configure-path-with-vs-code) or [Windows setup](/docs/setup/windows.md#set-up-the-copilot-command).
+
+The new session appears in the sessions list. Starting a new CLI session doesn't resume an existing conversation.
 
 ### Continue a CLI session in {% data variables.product.prodname_vscode_shortname %} (Experimental)
 
@@ -124,10 +139,11 @@ Choose a conversation based on whether you need the discussion so far:
 | Your goal | Action |
 |---|---|
 | Continue the same task | [Resume the existing conversation](#find-and-resume-a-session). |
+| Stay on the same task with less history | [Compact conversation context](#compact-conversation-context) with `/compact`. |
 | Start related work with fresh context | [Create a nested session](#run-multiple-chats-in-a-session), where supported. |
 | Explore another approach using the discussion so far | [Fork the conversation](#fork-a-chat-session). |
 | Ask a question without adding it to the main conversation | [Start a side chat](#ask-side-questions), where supported. |
-| Begin unrelated work | [Start a new session](#start-an-agent-session). |
+| Begin unrelated work | [Start a new session](#start-an-agent-session), or run `/clear` in the {% data variables.copilot.chat_view %} to archive the current chat and start a new one. |
 
 > [!IMPORTANT]
 > Separate conversations don't isolate file changes. Conversations using the same folder or worktree can edit the same files. Choose **New Worktree** for a nested or top-level session, where supported, when changes must stay separate.
@@ -264,7 +280,7 @@ Side chats also appear beneath their parent in the sessions list. Use the {% dat
 {% /tab %}
 {% /tabs %}
 
-For optional ways to keep track of work, configure [application icon badges (Preview)](/docs/agents/run/agents-window-configuration.md#monitor-sessions-from-the-application-icon-preview), the [title-bar status indicator (Experimental)](/docs/agents/run/chat-view.md#session-status-indicator-experimental), or the [sessions welcome page](/docs/agents/run/chat-view.md#view-sessions-on-the-welcome-page).
+For optional ways to keep track of work, configure [application icon badges (Preview)](/docs/agents/run/agents-window-configuration.md#monitor-sessions-from-the-application-icon-preview) or the [title-bar status indicator (Experimental)](/docs/agents/run/chat-view.md#session-status-indicator-experimental).
 
 To have an agent create sessions, read another conversation's context, or send follow-up messages, see [Coordinate work across sessions with tools](/docs/agents/run/tools.md#coordinate-work-across-sessions).
 
@@ -283,7 +299,7 @@ For manual compaction in Local, {% data variables.product.prodname_copilot_short
 * Type `/compact`, optionally adding what to retain, such as `/compact focus on the database schema decisions`.
 * Select the context window control, then **Compact Conversation**.
 
-For a fresh conversation instead of a summary, [start a nested session or a new session](#start-a-new-or-related-conversation). Neither clears saved files, custom instructions, or persistent memory. To undo code changes, [review and revert them](/docs/agents/run/review-code-edits.md).
+For a fresh conversation instead of a summary, [start a nested session or a new session](#start-a-new-or-related-conversation). In the {% data variables.copilot.chat_view %}, you can also enter `/clear` to archive the current chat and immediately open a new chat using the same session target. In the {% data variables.copilot.agents_window %}, select **New Session** to start fresh and **Mark as Done** when you finish the earlier session. None of these actions revert saved files, custom instructions, or persistent memory. To undo code changes, [review and revert them](/docs/agents/run/review-code-edits.md).
 
 Stable context and forks can preserve prompt caching to reduce cost and latency. Learn about [AI credit usage](/docs/agents/guides/optimize-usage.md) and use the [Cache Explorer](/docs/agents/agent-troubleshooting/cache-explorer.md) to investigate cache hits.
 

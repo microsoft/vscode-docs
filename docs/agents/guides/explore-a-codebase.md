@@ -1,6 +1,6 @@
 ---
 ContentId: 87225324-0ae8-4dd8-bce1-bb38ec4f29b1
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Explore a codebase with an agent in {% data variables.product.prodname_vscode_shortname %}, trace a behavior, and verify explanations against source code.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:
@@ -30,7 +30,7 @@ Review the [security guidance for working with agents](/docs/agents/run/security
 Start with one behavior rather than asking the agent to explain the entire repository. A bounded question makes it easier to check whether the explanation is complete.
 
 1. Open the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) and start a new chat.
-1. Select **{% data variables.product.prodname_copilot_short %}** from the **Session Target** UI control and select the **Agent** role. Keep **Manual permissions** selected.
+1. Select **{% data variables.product.prodname_copilot_short %}** from the **Session Target** UI control and select the **Ask** role. In the {% data variables.product.prodname_copilot_short %} harness, **Ask** uses read-only tools and can't edit files or run state-changing commands.
 1. Describe the behavior you want to understand. Include an entry point if you know one, such as a route, command, or UI element.
 
 For example, adapt this prompt to an endpoint in your project:
@@ -40,13 +40,12 @@ Explain how a request to GET /issues becomes a paginated response in
 this repository. Start with the route registration and follow the
 implementation to the returned response.
 
-Do not edit files, install dependencies, start services, or run project
-code. Cite the files and symbols that support your explanation.
+Cite the files and symbols that support your explanation.
 Separate facts you verified from assumptions and open questions.
 ```
 
 > [!IMPORTANT]
-> A prompt that says not to edit or run code is an instruction, not a permission boundary. Review the session's [permissions](/docs/agents/run/approvals.md) and tool activity. Don't assume that selecting manual permissions requires approval for every file edit.
+> If you switch to the **Agent** role (for example, to run tests later) or use a harness without a read-only role, remember that telling an agent not to edit or run code in a prompt is an instruction, not a permission boundary. Review the session's [permissions](/docs/agents/run/approvals.md) and tool activity. Don't assume that selecting manual permissions requires approval for every file edit.
 
 ## 2. Find the relevant code
 
@@ -106,7 +105,7 @@ have been run in this environment.
 
 Compare the assertions with the explanation and project documentation. A test name alone isn't evidence that the test checks the behavior.
 
-If you need runtime confirmation, first review the project's setup instructions and proposed test command. Only run code from a repository you trust, using appropriate local test resources. Record the actual result and any environment limitations. Don't treat an unavailable service or an unexecuted test as a passing check.
+If you need runtime confirmation, first review the project's setup instructions and proposed test command. Only run code from a repository you trust, using appropriate local test resources. Run the test command yourself in the terminal, or switch from **Ask** to **Agent** with manual permissions if you want the agent to run it. Record the actual result and any environment limitations. Don't treat an unavailable service or an unexecuted test as a passing check.
 
 ## 5. Record what you verified
 

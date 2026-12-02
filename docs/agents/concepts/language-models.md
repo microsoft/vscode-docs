@@ -1,6 +1,6 @@
 ---
 ContentId: b2c3d4e5-6f7a-8b9c-0d1e-2f3a4b5c6d7e
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Understand language models, tokens, context limits, and model choices for AI tasks in {% data variables.product.prodname_vscode_shortname %}.
 Keywords:
 - copilot
@@ -101,21 +101,23 @@ You can switch approaches at any time. For setup steps, see [Choose and configur
 
 Auto model selection in {% data variables.product.prodname_copilot %} routes each request to a single model based on task complexity and availability. It respects your organization's [model access settings](https://docs.github.com/en/copilot/how-tos/use-ai-models/configure-access-to-ai-models) and avoids models excluded by administrator or data-residency policies.
 
-In [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot), **Copilot Fusion** can replace **Auto** when dynamic Auto tiers are enabled and offered to your account. Learn how to [use auto model selection](/docs/agent-customization/language-models.md#use-auto-model-selection) or read [About Copilot auto model selection](https://docs.github.com/en/copilot/concepts/auto-model-selection) in the GitHub documentation.
+In [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot), **Copilot Fusion** can replace **Auto** when dynamic Auto tiers are enabled and offered to your account. Learn how to [use auto model selection](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection) or read [About Copilot auto model selection](https://docs.github.com/en/copilot/concepts/auto-model-selection) in the GitHub documentation.
 
 ### Copilot Fusion
 
 Copilot Fusion is a model orchestration system rather than an individual model. Unlike Auto, which picks one model per request, Fusion can coordinate multiple models across passes, such as drafting, critiquing, and revising, and return one final response. Because each pass processes tokens, Fusion can take longer and consume more [AI credits](#ai-credits-and-model-costs) than a single-model request.
 
-Learn how to [use Copilot Fusion](/docs/agent-customization/language-models.md#use-copilot-fusion) or read [GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) in the GitHub documentation.
+Learn how to [use Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) or read [GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) in the GitHub documentation.
 
 ### Model routers
 
 `feature(model-routers)`
 
-A model router applies routing criteria that you define, matching recurring task descriptions to your chosen models, thinking effort, context size, and route guidance. Routing and guidance are model-driven, so they guide model selection without guaranteeing a specific outcome or cost.
+A model router selects from routes you define for recurring work. Each route describes the requests it should handle and the model to use, with optional thinking effort, context size, and guidance for the agent. Unlike Auto or Fusion, which choose models for you, a router uses your own model choices and routing criteria.
 
-Learn how to [create and use a model router](/docs/agent-customization/language-models.md#use-model-routers).
+Use a router when you already have model preferences for different tasks and want to reuse them. For example, choose a reasoning model for multi-file changes and a faster model for small edits. Routing and guidance are model-driven, not guarantees about the result or its cost.
+
+Model routers are available in {% data variables.product.prodname_vscode_shortname %} Insiders for Copilot harness sessions. Learn how to [create and use a model router](/docs/agent-customization/automatic-model-selection.md#use-model-routers).
 
 ### AI credits and model costs
 

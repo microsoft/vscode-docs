@@ -1,13 +1,13 @@
 ---
 ContentId: 9d8f3a2b-5c6e-4f7a-8b9c-1d2e3f4a5b6c
-DateApproved: 11/25/2026
-MetaDescription: Use chat prompts in {% data variables.product.prodname_vscode_shortname %} to explore code, build features, refactor, debug, and test.
+DateApproved: 12/2/2026
+MetaDescription: Adapt chat prompts in {% data variables.product.prodname_vscode_shortname %} to explore code, plan, edit, debug, test, review pull requests, and automate.
 ---
 # Prompt examples
 
-This article provides example prompts for chat in {% data variables.product.prodname_vscode %} across different scenarios and agents. Use these examples as inspiration to craft effective prompts for your own development tasks.
+This article provides example prompts for chat in {% data variables.product.prodname_vscode %} across common development workflows. Use these examples as templates to adapt to your own repository, goals, and verification commands.
 
-If you are new to using chat in {% data variables.product.prodname_vscode_shortname %}, learn more about [getting started with chat](/docs/chat/chat-overview.md) or review [best practices for prompt crafting](/docs/agents/best-practices.md).
+If you are new to chat in {% data variables.product.prodname_vscode_shortname %}, start with the [chat overview](/docs/chat/chat-overview.md) or review [best practices for using AI](/docs/agents/best-practices.md).
 
 <div class="docs-action" data-show-in-doc="false" data-show-in-sidebar="true" title="Get started with agents">
 Follow a hands-on tutorial to build an app with AI agents in {% data variables.product.prodname_vscode_shortname %}.
@@ -18,88 +18,124 @@ Follow a hands-on tutorial to build an app with AI agents in {% data variables.p
 
 ## Adapt an example to your project
 
-The {% data variables.copilot.chat_view %} examples use the {% data variables.product.prodname_copilot_short %} harness. Select **Ask** for an explanation without edits, or **Agent** when you want the agent to make and verify changes.
+The {% data variables.copilot.chat_view %} examples use the {% data variables.product.prodname_copilot_short %} harness. Select **Ask** for read-only explanations and general coding questions without edits, **Agent** to make and verify changes, or enter `/plan` to create an implementation plan before editing code.
 
 > [!TIP]
 > If you don't see the agent picker, look under **Add Context** (`+`) > **Agent**. To restore the separate picker, uncheck the experimental `setting(sessions.chat.experimental.agentsPickerInAttachContextMenu)` setting.
 
 Before sending a prompt:
 
-* **Select your context.** Type `#` in the chat input and choose a file, folder, or other item from the picker, or use **Add Context**. Replace sample filenames such as `calculator.test.js` and `styles.css` with files in your project. Available context items depend on your session. See [Add context to chat](/docs/chat/copilot-chat-context.md).
-* **State the expected result.** Adapt the task to your project. For a failure, include the input, expected behavior, and relevant error or test output. Remove secrets from copied output.
+* **Add focused context.** Type `#` in the chat input and select a file, folder, or `#selection`, or use **Add Context** to attach files, images, or {% data variables.product.prodname_github %} issues and pull requests. Replace sample filenames such as `user-service.ts` and `styles.css` with files in your project. Paste URLs, stack traces, or terminal output directly into the prompt. See [Add context to chat](/docs/chat/copilot-chat-context.md).
+* **State the goal, constraints, and verification.** Name the expected behavior, the files or scope to keep unchanged, and the test or build command that proves the result works. Remove secrets from copied logs or output.
+* **Break large tasks into steps.** Plan complex changes first and iterate with follow-up prompts instead of asking for everything in one message.
 * **Review before keeping changes.** Check tool approval requests, inspect the diff, and run the relevant checks. Treat tests that weren't run as unverified.
 
-## General coding and technology questions
+## Understand and explore your codebase
 
-Use the **Ask** agent to get quick answers about coding concepts, technology topics, and general programming questions.
+Use the **Ask** agent to understand how your project works, trace a behavior across files, or locate configuration without editing files. Agents search your workspace automatically when you describe what to look for.
+
+For a guided investigation with source references and verification checks, see [Explore a codebase with an agent](/docs/agents/guides/explore-a-codebase.md).
 
 ```prompt-ask
-What is a linked list?
+Explain how request authentication works in this repository.
+Start from the route or middleware entry point and cite the relevant files
+and functions. Separate verified facts from open questions.
 ```
 
 ```prompt-ask
-Provide 3 ways to implement a search feature in React.
+Where is the database connection configured, and how do local and production
+environments differ? Cite the configuration files without printing secret values.
 ```
 
 ```prompt-ask
-Explain the difference between async/await and promises.
-```
-
-## Understanding and exploring your codebase
-
-Use the **Ask** agent with `#codebase` to understand how your project works, locate specific functionality, or explore code relationships.
-
-For a guided investigation with source references and verification steps, see [Explore a codebase with an agent](/docs/agents/guides/explore-a-codebase.md).
-
-```prompt-ask
-Explain how authentication works in #codebase
+How do I build and run the unit tests for this repository?
+Cite the scripts or configuration files that define those commands.
 ```
 
 ```prompt-ask
-Where is the database connection string configured? #codebase
+Which testing framework and helpers are used in #user-service.test.ts,
+and how are external dependencies mocked?
 ```
 
-```prompt-ask
-How do I build this #codebase?
-```
+## Plan a feature before implementing
 
-```prompt-ask
-Which testing framework is used for #calculator.test.js?
-```
+Use `/plan` when a change spans multiple files or has open design decisions. Review and refine the plan before the agent edits code.
 
-## Code generation and editing
-
-Use **Agent** for multi-file creation and **inline chat** (`kb(inlineChat.start)`) for targeted, in-place edits.
-
-For complete workflows in an existing project, see [Add a feature](/docs/agents/guides/add-a-feature.md) and [Refactor without changing behavior](/docs/agents/guides/refactor-safely.md).
+For the full planning and review workflow, see [Plan work with agents](/docs/agents/run/planning.md).
 
 ```prompt
-Add a login button and style it based on #styles.css
+/plan Add cursor-based pagination to the product-list API.
+Follow the existing route and validation conventions and keep the current
+response shape for callers that omit pagination parameters.
+Include test cases for invalid cursors and empty results, and list any open
+decisions I should confirm before implementation.
 ```
 
+After reviewing the proposed plan, send focused feedback to adjust the scope before approving:
+
 ```prompt
-Create a meal-planning web app using React and Node.js
+Keep the existing response format unchanged and exclude UI changes.
+Split the implementation into independently testable steps and add a
+compatibility check for requests without pagination parameters.
 ```
 
+## Edit, generate, and refactor code
+
+Use **Agent** for targeted single-file changes that benefit from tool calls or test verification, as well as scoped multi-file changes. Use **inline chat** (`kb(inlineChat.start)`) with `#selection` for quick, in-place edits without leaving the editor.
+
+For end-to-end workflows in an existing repository, see [Add a feature](/docs/agents/guides/add-a-feature.md) and [Refactor without changing behavior](/docs/agents/guides/refactor-safely.md).
+
+With a function selected in the editor, use inline chat (`kb(inlineChat.start)`):
+
 ```prompt
-Refactor this code to use async/await
+Refactor #selection to use async and await instead of chained promises.
+Preserve the return type and error-handling behavior, and change only this function.
 ```
 
-## Testing and quality assurance
-
-Use **Agent** to generate tests or fix failing tests. Provide the expected behavior and use the project's existing test framework. For a complete workflow, see [Add tests to existing code](/docs/agents/guides/test-code-with-ai.md).
+For a targeted single-file change with test verification in **Agent**:
 
 ```prompt
-Add unit tests for the attached user service using the existing test framework.
+In #auth-middleware.ts, return HTTP 401 when the session token is expired
+instead of throwing an unhandled error.
+Change only this file and its tests, run the auth test suite, and report
+the test command and results.
+```
+
+For a bounded feature change in **Agent**:
+
+```prompt
+Add an empty-state message to the search results component in #search-results.tsx
+using the existing styles in #styles.css.
+Limit changes to this component and its tests, run the component test suite,
+and summarize what you verified.
+```
+
+For a behavior-preserving refactor in **Agent**:
+
+```prompt
+Extract the request validation logic from #orders-controller.ts into a dedicated
+helper module so it can be reused across routes.
+Preserve existing API responses and status codes. Run the existing order tests
+to confirm behavior is unchanged.
+```
+
+## Test and verify quality
+
+Use **Agent** to generate tests or diagnose failing tests. Provide the expected behavior and use the project's existing test framework. For a complete workflow, see [Add tests to existing code](/docs/agents/guides/test-code-with-ai.md).
+
+```prompt
+Add unit tests for #user-service.ts using the existing test framework.
 Cover normal inputs, empty inputs, and error cases without changing implementation
 code. Run the tests and report the command, results, and anything you couldn't run.
 ```
 
 ```prompt
-Investigate the attached test failure before changing code.
+Investigate this test failure before changing code:
+<paste test output>
+
 Explain whether the cause is test setup, an incorrect expectation, or an
 implementation bug. Propose a fix and wait for my approval before applying it.
-Do not delete assertions, skip tests, or change expected results just to make
+Do not delete assertions, skip tests, or change expected results only to make
 the tests pass.
 ```
 
@@ -110,33 +146,50 @@ Apply the agreed fix without changing unrelated code.
 Run the relevant tests and report the command, results, and any tests not run.
 ```
 
-## Debugging and fixing issues
+## Debug and fix issues
 
-Use **Agent** for fixing issues across files, or **Ask** to understand the root cause first.
+Use **Agent** to diagnose and fix issues across files, or **Ask** to trace the root cause before making edits. For pairing chat with breakpoints and logpoints, see [Debug a runtime failure](/docs/agents/guides/debug-runtime-failure.md).
 
 ```prompt
-Investigate the attached compiler or lint errors.
+Investigate this runtime failure without editing any files:
+<paste stack trace or log excerpt>
+
+List the top two or three root-cause hypotheses with exact files and line numbers.
+For each hypothesis, suggest specific breakpoints or logpoints to confirm or rule
+it out in the debugger.
+```
+
+```prompt
+Investigate the compiler and lint errors from running `npm run build` and `npm run lint`.
 Fix the root cause without suppressing diagnostics or changing unrelated code.
-Rerun the command that reported the errors and summarize the remaining failures.
+Rerun both commands and summarize any remaining failures.
 ```
 
 ```prompt-ask
-Explain why the selected function returns undefined for the input I provided.
+Explain why #selection returns undefined for an empty array input.
 Trace the return path without changing files.
 ```
 
-## Working with source control
+## Work with source control and pull requests
 
-Attach the diff you want to discuss. Use **Ask** to summarize changes, draft release documentation, or choose a recovery action before changing Git history.
+Reference uncommitted changes, a branch, a commit SHA, or paste a {% data variables.product.prodname_github %} pull request URL directly in your prompt. Use **Ask** or request a read-only pass before making edits or changing Git history.
+
+For a full pull request review and feedback workflow, see [Review a pull request](/docs/agents/guides/review-pull-request.md).
 
 ```prompt-ask
-Summarize the attached diff. Group the changes by behavior and flag anything
-that needs further review.
+Review the pull request at <paste GitHub PR URL> without editing files.
+Identify logic bugs, missing edge cases, regressions, and missing test coverage.
+Cite exact files and line numbers for each finding.
 ```
 
 ```prompt-ask
-Draft release notes from the attached diff. Focus on user-visible changes
-and flag claims that need verification. Do not edit files.
+Summarize my uncommitted changes in this repository.
+Group the changes by behavior and flag anything that needs further review.
+```
+
+```prompt-ask
+Draft release notes from the commits on this branch compared to main.
+Focus on user-visible changes and flag claims that need verification. Do not edit files.
 ```
 
 Before undoing a commit, establish whether it has been shared and which changes you want to keep:
@@ -150,56 +203,112 @@ Do not run commands or change the repository.
 
 Review the [Git undo and discard options](/docs/sourcecontrol/staging-commits.md#undo-or-discard-changes) before taking action.
 
-## Working with external resources
+## Validate a web app with browser tools
 
-Use `#fetch` to reference content from the web or use the GitHub MCP server to search for code examples in public GitHub repositories.
+Use built-in [browser tools](/docs/agents/run/browser-tools.md) in **Agent** so the agent can start your web app, exercise a real user flow in the integrated browser, inspect console errors or visual layout, and verify fixes.
 
 ```prompt
-How do I use the 'useState' hook in react 18? #fetch https://18.react.dev/reference/react/useState#usage
+Start the development server and open the app in the integrated browser.
+Submit the sign-up form with an invalid email, verify the validation message
+appears, then submit valid details and confirm the confirmation screen loads.
+Check for console errors. If any step fails, fix the issue and repeat the flow.
 ```
 
 ```prompt
-Build an API endpoint to fetch address info, use the template from GitHub repo contoso/api-templates
+Open the running app at http://localhost:3000 in the integrated browser and inspect
+the checkout page layout at mobile and desktop widths.
+Report any overlapping elements or broken controls without editing files yet.
+```
+
+## Delegate focused work to subagents
+
+Use [subagents](/docs/agents/run/subagents.md) to run bounded research or code reviews in separate contexts so intermediate steps don't crowd your main conversation.
+
+```prompt
+Use a subagent to investigate how caching works in this repository without
+changing files. Return the relevant file paths, cache invalidation rules, and
+any open questions. Use those findings to propose a plan in the main chat and
+wait for my review before making changes.
 ```
 
 ```prompt
-Recommend extensions for the languages used in this workspace.
-Explain what each adds and do not install anything.
+Use two subagents to review my uncommitted changes without editing files.
+Ask one to check correctness and edge cases, and the other to check test coverage.
+Combine their findings, remove duplicates, and prioritize actionable issues.
 ```
 
-## Terminal and command-line tasks
+## Use web pages and GitHub context
 
-Use [terminal inline chat](/docs/chat/inline-chat.md#use-terminal-inline-chat) to get help with shell commands and terminal operations.
+Paste a documentation URL, issue URL, or pull request URL directly into your prompt, or use **Add Context** (`+`) > **Issue** or **Pull Request**. Review URL approval prompts before allowing external access.
 
 ```prompt
-How do I install npm packages?
+Summarize the breaking changes in https://learn.microsoft.com/en-us/aspnet/core/migration/80-90
+and check whether this repository is affected. Cite matching files without editing code.
 ```
 
 ```prompt
-List the top 5 largest files in the src directory
+Read the requirements in <paste GitHub issue URL> and identify which files in this
+repository need to change. Summarize your proposed approach and list any missing
+acceptance criteria before editing files.
 ```
 
-## Multi-turn conversation examples
+## Configure projects, CI workflows, and run commands
 
-Chat supports follow-up prompts within the same session. Use multi-turn conversations to iterate on results and refine the AI's output.
+Use **Agent** to update project configuration, refine UI styling or app settings, adjust CI workflows, or run build and test scripts and diagnose failures. Review terminal approval requests before running commands that modify your environment.
+
+```prompt
+Update #.github/workflows/ci.yml to cache dependencies and run the lint check
+before unit tests. Keep existing triggers and Node.js versions unchanged,
+and validate the workflow YAML syntax.
+```
+
+```prompt
+Run the project build and type-check scripts defined in #package.json.
+If a step fails, fix only the configuration or code error causing the failure,
+rerun both scripts, and summarize the commands and final exit status.
+```
+
+```prompt
+Update #styles.css so the navigation bar stays on one row at desktop widths
+and collapses cleanly below 768px without overlapping the search input.
+Keep existing theme colors unchanged and explain which rules changed.
+```
+
+## Run terminal tasks
+
+Use [terminal inline chat](/docs/chat/inline-chat.md#use-terminal-inline-chat) (`kb(workbench.action.terminal.chat.start)`) to generate shell commands tailored to your terminal and operating system. Review generated commands before selecting **Run**.
+
+```prompt
+List the five largest files in the src directory
+```
+
+```prompt
+Find which process is listening on port 3000
+```
+
+## Iterate in multi-turn conversations
+
+Chat retains context within the same session. Use follow-up prompts to refine requirements, add safeguards, and verify behavior step by step.
 
 **First prompt:**
 
 ```prompt
-Create a REST API with Express.js that has endpoints for users and products
+Create a REST endpoint in Express.js for listing and creating tasks in memory.
+Use TypeScript, keep the implementation in a single module, and return JSON
+responses with explicit status codes.
 ```
 
 **Follow-up prompts:**
 
 ```prompt
-Add input validation and error handling to both endpoints
+Add request body validation and return 400 with field-level error messages
+for missing or invalid fields.
 ```
 
 ```prompt
-Now add unit tests for the validation logic
+Add unit tests covering valid creation, invalid input, and listing tasks.
+Run the test suite and report the results.
 ```
-
-By building on earlier responses, the AI maintains context from the previous steps and generates more coherent code.
 
 ## Schedule follow-up work
 
@@ -220,18 +329,8 @@ Save it disabled so I can review the configuration before enabling it.
 
 Review the proposed configuration before confirming creation, then test the automation before enabling its schedule. Normal tool approvals apply to both examples. Local scheduled work requires your computer to be awake and the Agent Host available.
 
-## Tips for crafting effective prompts
-
-* **Be specific**: Include details about what you want to accomplish, the technologies to use, and the expected output format.
-* **Add context**: Select relevant files and symbols with the `#` picker or **Add Context**. Include error output and expected behavior when investigating a failure.
-* **Iterate**: Start with a simple prompt and refine it based on the response. Ask follow-up questions to improve the results.
-* **Break down complex tasks**: Instead of asking for everything at once, break large tasks into smaller, manageable steps.
-
-Learn more about [best practices for crafting prompts](/docs/agents/best-practices.md) and [adding context to your prompts](/docs/chat/copilot-chat-context.md).
-
 ## Related resources
 
-* [Chat overview](/docs/chat/chat-overview.md)
-* [Add context to your chat prompt](/docs/chat/copilot-chat-context.md)
-* [Inline chat](/docs/chat/inline-chat.md)
+* [Best practices for using AI](/docs/agents/best-practices.md)
+* [Agent tutorials and guides](/docs/agents/guides/overview.md)
 * [Copilot Chat Cookbook](https://docs.github.com/en/copilot/example-prompts-for-github-copilot-chat) in the GitHub documentation

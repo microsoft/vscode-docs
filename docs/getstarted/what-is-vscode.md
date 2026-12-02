@@ -1,6 +1,6 @@
 ---
 ContentId: efbb70bd-40d6-4bfc-a651-7215a9a69bd2
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Explore {% data variables.product.prodname_vscode %} as a code editor for any language with built-in AI, and choose how to start working.
 MetaSocialImage: images/overview/vscode-overview.png
 ---

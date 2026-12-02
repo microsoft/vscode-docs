@@ -17,7 +17,7 @@ Thank you for your interest in VS Code documentation!
 * [Authoring Tools](#authoring-tools)
 * [How to use Markdown to format your topic](#how-to-use-markdown-to-format-your-topic)
 * [Topic Metadata](#topic-metadata)
-* [Experimental and preview features](#experimental-and-preview-features)
+* [Experimental and preview features](#feature-lifecycle-statuses)
 * [Learn courses](#learn-courses)
 * [Formatting](#formatting)
 
@@ -439,8 +439,8 @@ The following example shows a `Guides` subsection with two topics, within the `G
       "name": "GitHub Copilot",
       "area": "copilot",
       "topics": [
-        ["Overview", "/docs/agent-native/overview"],
-        ["Setup", "/docs/setup/copilot"],
+        ["Overview", "/docs/agents/overview"],
+        ["Setup", "/docs/agents/setup/copilot"],
         ["", "", {
           "name": "Guides",
           "area": "copilot/guides",

@@ -148,6 +148,7 @@
                 "area": "agents/model-and-agent-choice",
                 "topics": [
                     ["Choose and Configure Models", "/docs/agent-customization/language-models"],
+                    ["Auto Model Selection and Routing", "/docs/agent-customization/automatic-model-selection"],
                     ["Add Model Providers and Local Models", "/docs/agent-customization/model-providers"],
                     ["Compare Models Side by Side", "/docs/agents/run/compare-models"],
                     ["Guide: Choose the Right Model", "/docs/agents/guides/choose-a-model", { "secondary": true }],

@@ -1,6 +1,6 @@
 ---
 ContentId: a4fa1788-9004-48ee-b75d-51765beaee5f
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Build an app with AI agents in {% data variables.product.prodname_vscode_shortname %} and learn editor, browser, and source control workflows.
 ---
 # Tutorial: Agentic coding in {% data variables.product.prodname_vscode_shortname %}
@@ -27,6 +27,8 @@ Get familiar with the {% data variables.product.prodname_vscode_shortname %} use
     If you use {% data variables.product.prodname_copilot %}, learn more about [AI credits and model costs](/docs/agents/concepts/language-models.md#ai-credits-and-model-costs) and [what happens when you reach a limit](/docs/agents/agent-troubleshooting/faq.md#i-reached-my-inline-suggestions-or-ai-credits-limit).
 
 * [Install Git](https://git-scm.com/)
+
+* Trust the `myportfolio` folder when prompted so the agent can create files and run tools.
 
 ## 1. Create a project folder
 
@@ -70,16 +72,15 @@ In this part, you open your folder in the {% data variables.copilot.agents_windo
 
 ### Start an agent session
 
+Before you send your first prompt in the {% data variables.copilot.agents_window %}, confirm that you are signed in and select the `myportfolio` folder. Without a selected folder, the agent can answer questions but can't create or edit files in your project.
+
 1. Select **New** at the top of the left sidebar to start a new agent session.
 
     ![Screenshot of starting a new agent session in the redesigned new-session input.](images/agents-quickstart/agent-session-new.png)
 
     The sidebar shows your list of active agent sessions, grouped by workspace. You can use the sessions list to switch between sessions and their workspace context.
 
-    > [!TIP]
-    > If you want to ask a general question, you can also start a chat session that is not tied to a specific workspace.
-
-1. Because the {% data variables.copilot.agents_window %} can operate across different projects, select the `myportfolio` folder you created earlier from the dropdown. This folder becomes the primary execution workspace for the session.
+1. Because the {% data variables.copilot.agents_window %} can operate across different projects, select the `myportfolio` folder you created earlier from the folder dropdown. This folder becomes the primary execution workspace for the session.
 
     If {% data variables.product.prodname_vscode_shortname %} asks whether you trust the folder, select **Trust**.
 
@@ -128,13 +129,13 @@ To preview the generated portfolio in the integrated browser:
 
     ![Screenshot of the portfolio page open in the integrated browser in the {% data variables.copilot.agents_window %}.](images/getting-started/portfolio-integrated-browser.png)
 
-1. Let's make a design change to the page. In the integrated browser, select the **Add Element to Chat** button to enter selection mode.
+1. Let's make a design change to the page. In the integrated browser toolbar, select **Add Element to Chat** to turn on element selection mode.
 
     ![Screenshot of the integrated browser toolbar, highlighting the Add Element to Chat button.](images/getting-started/add-element-to-chat-button.png)
 
-1. Hover over the page and select an element you want to change, for example select the main title.
+1. Hover over the page and click the element you want to change, for example the main title.
 
-    The agent adds the selected element to your prompt as context, including its HTML, CSS, and a screenshot.
+1. Confirm that the selected element appears as a context attachment in the chat input. {% data variables.product.prodname_vscode_shortname %} includes its HTML, CSS, and a screenshot with your next prompt.
 
 1. In the chat input, enter a prompt that describes the change you want, and press `kbstyle(Enter)`. For example:
 
@@ -144,33 +145,35 @@ To preview the generated portfolio in the integrated browser:
 
 1. The agent applies the change to the element you selected. Refresh the page in the integrated browser to see the updates.
 
+    If the preview does not update or a browser tool step times out, refresh the integrated browser tab manually or ask the agent to verify the updated styles in your CSS file.
+
 ### Review and commit the changes
 
-Before you commit the agent's work, review the code changes that the agent applied. The **Changes** panel shows diffs for every file the agent created or modified during its session. To review and commit the file changes:
+Before you commit the agent's work, review the code changes that the agent applied. The **Changes** panel in the right sidebar shows diffs for every file the agent created or modified during its session. To review and commit the file changes directly in the {% data variables.copilot.agents_window %}:
 
-1. Select the **Changes** panel to see the diffs of the files the agent added or modified. Each item also shows change stats and an add/delete/update indicator.
+1. Open the **Changes** panel in the right sidebar (`kb(workbench.view.agentSessions.changesContainer)`) to see the list of files the agent added or modified. Each item shows change stats and an add, update, or delete indicator.
 
     ![Screenshot of the Changes panel in the {% data variables.copilot.agents_window %}, showing the list of files changed by the agent.](images/getting-started/changes-panel.png)
 
     For keyboard and screen reader access to the diffs, use the [Accessible Diff Viewer](/docs/configure/accessibility/accessibility.md#diff-editor-accessibility).
 
-1. Open the diff from the `index.html` file and select a block of text to open the inline feedback flow. Enter your feedback and then select **Submit**.
+1. Select `index.html` to open its diff editor, highlight a block of text you want to adjust, enter inline feedback, and then select **Submit**.
 
     ![Screenshot of the inline feedback flow in the diff view, showing a block of text selected for feedback.](images/getting-started/inline-feedback.png)
 
-    Notice that your feedback is added to the chat conversation, and the agent processes it and applies the change to the file. You can continue to provide feedback on other changes in the diff view.
+    Your feedback is sent to the chat conversation, and the agent updates the file. You can repeat this inline feedback flow on any other changed file.
 
-1. From the changes dropdown, select **Uncommitted Changes** to see the changes that have not yet been committed to your Git repository.
+1. From the changes dropdown at the top of the **Changes** panel, select **Uncommitted Changes** to inspect every change that is not yet committed to your Git repository.
 
     Use the changes dropdown to switch between branch changes, uncommitted changes, all changes from the session, and changes made during the last agent turn.
 
     ![Screenshot of the Uncommitted Changes view in the Changes panel, showing the list of files with uncommitted changes.](images/getting-started/uncommitted-changes.png)
 
-1. Now select **Commit Changes** in the **Changes** panel to save the agent's changes to your Git repository.
+1. Select **Commit Changes** in the **Changes** panel to commit the reviewed files to your Git repository.
 
-    {% data variables.product.prodname_vscode_shortname %} automatically creates a commit message based on the agent's prompt and the changes it made.
+    {% data variables.product.prodname_vscode_shortname %} generates a commit message based on your prompt and the changes. After committing, the uncommitted changes list and session change stats clear.
 
-    After committing the changes, the branch changes and uncommitted changes are now empty because there are no pending changes. The change stats are also cleared from the session entry in the session list.
+    If you prefer to stage and commit changes manually, you can also use the **Source Control** view or the terminal after selecting **Open in Editor** in the next section.
 
 ## 3. Continue working with agents in the editor
 

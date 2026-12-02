@@ -1,6 +1,6 @@
 ---
 ContentId: 71e2c9c1-fb19-469a-9620-877d4b08fb0d
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Customize the {% data variables.product.prodname_vscode %} layout with side bars, panels, editor groups, toolbars, and interface density.
 ---
 # Custom Layout
@@ -274,7 +274,7 @@ The **Workbench > Editor: Split in Group Layout** (`setting(workbench.editor.spl
 
 ### Grid layout
 
-If you'd like more control over the editor group layout, you can use the [grid layout](/docs/editing/getting-started/userinterface.md#grid-editor-layout), where you can have multiple rows and columns of editor groups visible. The **View** > **Editor Layout** menu lists various editor layout options (for example, **Two Columns**, **Three Columns**, **Grid (2x2)**) and you can adjust the group sizes by grabbing and moving the sash between them.
+If you'd like more control over the editor group layout, you can use the [grid layout](/docs/editing/getting-started/userinterface.md#grid-editor-layout), where you can have multiple rows and columns of editor groups visible. The **View** > **Editor Layout** menu lists various editor layout options (for example, **Two Columns**, **Three Columns**, **Grid (2x2)**) and you can adjust the group sizes by grabbing and moving the sash between them. To give all editor groups equal sizes, press `kb(workbench.action.evenEditorWidths)` (**View: Reset Editor Group Sizes**).
 
 ![Editor Grid 2x2 layout with the sash highlighted](images/custom-layout/grid-editor-layout.png)
 

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "chat-view-overview",
+  "storyboard": "build/media/storyboards/chat-view-overview.json",
+  "outputs": [
+    {
+      "id": "overview",
+      "base": "docs/agents/images/chat-view/chat-view-overview",
+      "source": "screenshot",
+      "prepare": {
+        "format": "png"
+      },
+      "assets": [
+        "docs/agents/images/chat-view/chat-view-overview-202611301.png"
+      ]
+    }
+  ]
+}

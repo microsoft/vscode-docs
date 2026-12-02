@@ -1,6 +1,6 @@
 ---
 ContentId: 8d3f4a2e-9b1c-4f5e-a8d7-2c4b6e9f1a3d
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Review and undo agent edits in {% data variables.product.prodname_vscode %} with working sets, diffs, and checkpoints.
 ---
 # Review and revert agent changes
@@ -120,6 +120,64 @@ This setting is independent of [word wrap in code editors](/docs/agents/run/agen
 
 To change it from a diff editor, select **More Actions** (**...**) > **Word Wrap**.
 
+#### Separate test files
+
+To review implementation code before tests in the {% data variables.copilot.agents_window %}, select **Separate Test Files** from the **Toggle Details** dropdown, the **Files View** submenu, or the **Changes** view title menu.
+
+* Matching test files group into a collapsible **Test Files** section with a file count badge in list view, tree view, floating details, and modal diff sidebars.
+* In multi-repository sessions, test files group within each repository.
+* The **Changes** multi-file diff editor reorders diffs to match, placing test diffs after source files.
+
+Test files are matched with `setting(sessions.changes.testFilePatterns)`, which uses the same `{ "<glob>": boolean }` format as `setting(files.exclude)`. Patterns match each changed file's path relative to its session folder, and {% data variables.product.prodname_vscode_shortname %} merges keys across Default, User, and Workspace settings.
+
+The built-in defaults cover common test folders and naming conventions:
+
+```json
+"sessions.changes.testFilePatterns": {
+    "**/{test,tests,__tests__,Tests}/**": true,
+    "**/*.{test,spec}.*": true,
+    "**/{test_*,*_test,conftest}.py": true,
+    "**/*_test.{go,rs,c,cc,cpp}": true,
+    "**/*_{spec,test}.rb": true,
+    "**/*.Tests/**": true,
+    "**/*{Test,Tests}.{cs,java,kt,php,swift}": true
+}
+```
+
+To extend patterns for a language while keeping all built-in defaults, add new glob entries set to `true` in User or Workspace `settings.json`:
+
+```json
+"sessions.changes.testFilePatterns": {
+    "**/*.e2e.ts": true,
+    "**/*.integration.ts": true,
+    "**/*_bench.go": true
+}
+```
+
+To override a language's default pattern, set the exact default key to `false` and add your replacement pattern set to `true`. For example, to match only `*_test.py` files in Python instead of `test_*.py` and `conftest.py`:
+
+```json
+"sessions.changes.testFilePatterns": {
+    "**/{test_*,*_test,conftest}.py": false,
+    "**/*_test.py": true
+}
+```
+
+When a language shares a brace-grouped default key, disabling that key turns it off for every extension in the group. Re-add the other extensions you want to keep alongside your replacement pattern:
+
+```json
+"sessions.changes.testFilePatterns": {
+    "**/*_test.{go,rs,c,cc,cpp}": false,
+    "**/*_test.{rs,c,cc,cpp}": true,
+    "**/*_{test,integration}.go": true
+}
+```
+
+> [!NOTE]
+> * Setting a pattern to `false` disables that exact default key rather than acting as a negative exclusion rule. For example, `"**/foo.test.ts": false` doesn't exclude `foo.test.ts` from `"**/*.{test,spec}.*": true`.
+> * Files inside `test`, `tests`, `__tests__`, or `Tests` folders still match `"**/{test,tests,__tests__,Tests}/**": true` even if you disable a language's filename pattern. Set that folder pattern to `false` to opt out of folder-based matching.
+> * Language-specific `[languageId]` setting blocks don't apply to `setting(sessions.changes.testFilePatterns)`. Target languages by file extension or folder path in User or Workspace settings instead.
+
 ## Provide feedback and request revisions
 
 You can ask the agent to revise its work from any review workflow. Send a follow-up prompt, edit the files directly, or provide inline feedback in the {% data variables.copilot.agents_window %}.
@@ -140,19 +198,25 @@ The agent reads your comments, makes the requested edits, and resolves each comm
 
 `feature(agents-window-pr-comments)`
 
-In the {% data variables.copilot.agents_window %}, publish review comments to a session's open GitHub pull request when it uses the {% data variables.product.prodname_copilot_short %} or Claude harness, or the [experimental Codex integration](/docs/agents/run/agent-harnesses.md#codex).
+In the {% data variables.copilot.agents_window %}, publish review comments to a session's open {% data variables.product.prodname_github %} pull request when it uses the {% data variables.product.prodname_copilot_short %} or Claude harness, or the [experimental Codex integration](/docs/agents/run/agent-harnesses.md#codex).
 
 1. Enable the `setting(chat.experimental.agentsWindowPRComments)` setting.
 
-1. Open a changed file from the **Changes** view and select a range of code.
+1. Open a changed file from the **Changes** view.
 
-1. Select **Add Feedback** and enter your comment.
+1. Start a comment on lines that are part of the pull request diff, and enter your comment:
 
-1. Select **Add PR Comment** to publish the review comment. If the session is associated with multiple pull requests, the action identifies the target as `owner/repository#number`.
+    * With the default inline feedback input, select a range of code in the diff and enter your comment in the inline feedback box.
+    * With the experimental editor comment control (`setting(chat.experimental.agentsWindowEditorComments)`), select **+** in the editor gutter on a line or selection and enter your comment.
 
-The selected range must contain only lines that are part of the pull request diff. If the range isn't eligible, {% data variables.product.prodname_vscode_shortname %} reports that a pull request comment can't be added to the line.
+1. Select **Add PR Comment** to publish the review comment. If the session is associated with multiple pull requests, select the target pull request (`owner/repository#number`).
 
-**Add PR Comment** publishes the comment to GitHub and doesn't send it to the agent. To request a code change, add the comment as feedback and select **Submit Feedback**.
+Only lines that are part of the pull request diff are eligible for pull request comments. With `setting(chat.experimental.agentsWindowEditorComments)` enabled, **Add PR Comment** appears only on eligible lines, and other lines offer only **Add Feedback**. With the default inline feedback input, selecting **Add PR Comment** on an ineligible range reports that a pull request comment can't be added to the line.
+
+> [!NOTE]
+> When `setting(chat.experimental.agentsWindowEditorComments)` is enabled and another comment provider such as the [{% data variables.product.prodname_github %} Pull Requests extension](/docs/sourcecontrol/github.md) handles commenting on that line, {% data variables.product.prodname_vscode_shortname %} hides **Add PR Comment** inside the Agent Feedback thread. Use the extension's commenting option from the editor gutter instead.
+
+**Add PR Comment** publishes the comment to {% data variables.product.prodname_github %} and doesn't send it to the agent. To request a code change, add the comment as feedback and select **Submit Feedback**.
 
 ### Get a second opinion with Rubber Duck
 

@@ -1,6 +1,6 @@
 ---
 ContentId: 8c5d9e2a-4f1b-4b7e-9a3c-6d2f8e1a4b90
-DateApproved: 11/26/2026
+DateApproved: 12/2/2026
 MetaDescription: Add BYOK model providers, custom API endpoints, and on-device or local models in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: images/language-models/language-models-editor.png
 Keywords:
@@ -17,7 +17,7 @@ Keywords:
 
 Connect your own language model providers or run models locally in {% data variables.product.prodname_vscode %}. Use this guide to add models with your own API key (BYOK), connect a custom API endpoint, install a model provider extension, or run {% data variables.product.prodname_copilot_short %}-managed on-device models.
 
-To switch between available models, configure thinking effort, or use Auto, Copilot Fusion, and model routers, see [Choose and configure language models](/docs/agent-customization/language-models.md). For background on model access and hosting, see [Understand language models](/docs/agents/concepts/language-models.md#model-access-hosting-and-byok).
+To switch between available models or configure thinking effort, see [Choose and configure language models](/docs/agent-customization/language-models.md). To use Auto, Copilot Fusion, or model routers, see [Automatic model selection and routing](/docs/agent-customization/automatic-model-selection.md). For background on model access and hosting, see [Understand language models](/docs/agents/concepts/language-models.md#model-access-hosting-and-byok).
 
 ## Bring your own language model key
 
@@ -162,6 +162,17 @@ To add a model with the Custom Endpoint provider:
 > [!NOTE]
 > The Custom Endpoint provider replaces the deprecated OpenAI Compatible provider and supports additional API types. The `setting(github.copilot.chat.customOAIModels)` setting is deprecated.
 
+### Verify your BYOK setup
+
+After adding a BYOK model, send a short test prompt in chat to verify connectivity. If requests fail or the model does not appear in the model picker, check the following items:
+
+* **API key and authentication headers**: confirm that your API key is active, has available quota with the provider, and matches the header format expected by the endpoint. For gateways or non-standard headers, configure [custom authentication headers](#custom-authentication-headers).
+* **Endpoint URL and API type**: confirm that `url` and `apiType` (`chat-completions`, `responses`, or `messages`) match what your provider supports. Provide the full URL including the API path when using a custom endpoint. If a Responses API server does not retain conversation state, set `statefulResponses` to `false`.
+* **Tool-calling support**: agents require models that support tool calling. Confirm that `toolCalling` is set to `true` in `chatLanguageModels.json` and that the model itself supports tool calling.
+* **Harness setting**: when using the [{% data variables.product.prodname_copilot_short %} harness](/docs/agents/run/agent-harnesses.md#copilot), confirm that `setting(chat.agentHost.byokModels.enabled)` is enabled.
+* **Organization policy**: if you use {% data variables.copilot.copilot_business_short %} or {% data variables.copilot.copilot_enterprise_short %}, confirm that your administrator has enabled the **Bring Your Own Language Model Key in {% data variables.product.prodname_vscode_shortname %}** policy.
+* **Error logs**: inspect the exact HTTP status or provider error returned for a failed request by [viewing the {% data variables.product.prodname_copilot %} logs](/docs/agents/agent-troubleshooting/troubleshooting.md#view-logs-for-github-copilot) or [inspecting chat interactions](/docs/agents/agent-troubleshooting/troubleshooting.md#inspect-chat-interactions).
+
 ## Update model provider details
 
 To update the details of a model provider you configured previously:
@@ -180,7 +191,7 @@ To update the details of a model provider you configured previously:
 
 On-device models let you run a coding model provided by {% data variables.product.prodname_copilot_short %}, currently MAI Code 1.1 Flash, directly on your device in Copilot harness sessions. {% data variables.product.prodname_vscode_shortname %} uses [llama.cpp](https://github.com/ggml-org/llama.cpp) to serve the model on your device. On-device models bring that capability to {% data variables.product.prodname_copilot_short %} in {% data variables.product.prodname_vscode_shortname %}, without you having to find, download, and serve a model yourself.
 
-You can use the local model alongside cloud models. [Auto-model selection](/docs/agent-customization/language-models.md#use-auto-model-selection) can route suitable requests to the local model, with fallback to a cloud model.
+You can use the local model alongside cloud models. [Auto-model selection](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection) can route suitable requests to the local model, with fallback to a cloud model.
 
 On-device models differ from [BYOK local models](#bring-your-own-language-model-key). {% data variables.product.prodname_copilot_short %} provides and manages on-device models, and they require GitHub sign-in. BYOK local models, such as Ollama, work without sign-in through a provider that you configure.
 
@@ -240,7 +251,7 @@ To change how the model runs, hover over the model in the **On This Device** tab
 
 ### Use an on-device model with auto-model selection
 
-[Auto-model selection](/docs/agent-customization/language-models.md#use-auto-model-selection) can route requests to the active on-device model, with cloud fallback. If the on-device model can't respond, model selection falls back to a cloud model before the first output. The change takes effect immediately.
+[Auto-model selection](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection) can route requests to the active on-device model, with cloud fallback. If the on-device model can't respond, model selection falls back to a cloud model before the first output. The change takes effect immediately.
 
 To enable the local model for auto-model selection, enable **Use in Auto** on the model's details page, or enable `setting(chat.copilot.localModel.useInAuto)`.
 
