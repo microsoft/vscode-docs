@@ -301,10 +301,7 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
       if (previous.frameError) throw previous.frameError;
       const next = await dependencies.switchWindow(step, switchAbort.signal);
       if (finished || interruptionError) throw interruptionError || new Error('Recording ended during the window switch.');
-      if (!observedPages.has(next)) {
-        next.on('dialog', unexpectedDialog);
-        observedPages.add(next);
-      }
+      guardPage(next);
       next.setDefaultTimeout(video.maxDurationSeconds * 1000);
       active = next;
       await startSegment(path.join(directory, step.file), step.surface, next);
@@ -321,9 +318,17 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
     }
   };
   const observedPages = new Set([page, surfaces.browser].filter(Boolean));
+  const guardPage = observed => {
+    if (observedPages.has(observed)) return;
+    observed.on('dialog', unexpectedDialog);
+    observedPages.add(observed);
+  };
+  // Windows opened while following a switch are guarded as soon as they exist, not only once they are verified.
+  const windowEvents = switches.length ? application : undefined;
   try {
     if (singleRun) {
       for (const observed of observedPages) observed.on('dialog', unexpectedDialog);
+      windowEvents?.on('window', guardPage);
       process.once('SIGINT', cancelled);
       await checkRecording();
     }
@@ -348,6 +353,8 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
       return runSteps(page, storyboard, video.steps, checkRecording, 'video.steps', started,
         switches.length ? {...surfaces, switchWindow} : surfaces);
     })();
+    // After an interruption wins the race, the abandoned execution can still reject, for example from an aborted switch.
+    execution.catch(() => {});
     actions = await (singleRun ? Promise.race([execution, interruption]) : execution);
   } catch (error) {
     actionError = error;
@@ -359,6 +366,7 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
     clearTimeout(deadline);
     clearInterval(monitor);
     if (singleRun) {
+      windowEvents?.off('window', guardPage);
       for (const observed of observedPages) observed.off('dialog', unexpectedDialog);
       process.removeListener('SIGINT', cancelled);
     }
