@@ -214,7 +214,7 @@ Each entry requires a `path` to a `SKILL.md` file relative to the extension root
 | `path` | `string` | Yes | Path to the `SKILL.md` file relative to the extension root. The path must resolve to a location inside the extension, and the parent directory name must match the `name` field in `SKILL.md`. |
 | `when` | `string` | No | A [when clause](/api/references/when-clause-contexts) condition that must be true for this entry to be enabled. |
 
-See [Contribute skills from extensions](/docs/agent-customization/agent-skills.md#contribute-skills-from-extensions) for the required skill structure and `SKILL.md` format.
+See [Contribute skills from extensions](/docs/agents/reference/agent-skills-reference.md#contribute-skills-from-extensions) for the required skill structure and `SKILL.md` format.
 
 ## contributes.colors
 

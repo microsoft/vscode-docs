@@ -64,10 +64,10 @@ Skills can come from the following sources:
 * **Built-in skills:** The {% data variables.copilot.agents_window %} includes skills such as `/automate` to [turn a task into a recurring automation](/docs/agents/run/automations.md#create-an-automation-from-chat). No installation is needed.
 * **Project or personal files:** [Create a skill](#create-a-skill), [copy and adapt one](#copy-and-adapt-an-existing-skill), or use skills included in a repository.
 * **Marketplaces and plugins:** [Install individual skills](#install-a-skill-from-the-customization-marketplace-preview) or use skills bundled in an [agent plugin](/docs/agent-customization/agent-plugins.md).
-* **Extensions:** Installed {% data variables.product.prodname_vscode_shortname %} extensions can [contribute skills](#contribute-skills-from-extensions).
+* **Extensions:** Installed {% data variables.product.prodname_vscode_shortname %} extensions can [contribute skills](/docs/agents/reference/agent-skills-reference.md#contribute-skills-from-extensions).
 * **MCP servers:** Connected servers can [supply skills](#use-skills-from-an-mcp-server) `feature(mcp-skills)` for {% data variables.product.prodname_copilot_short %} harness sessions.
 
-Supported sources depend on your [agent harness](/docs/agents/run/agent-harnesses.md). For project and personal skill directories, see [Skill locations](#skill-locations).
+Supported sources depend on your [agent harness](/docs/agents/run/agent-harnesses.md). For project and personal skill directories, see [Skill locations](/docs/agents/reference/agent-skills-reference.md#skill-locations).
 
 ## Use an existing skill
 
@@ -124,7 +124,7 @@ If skills don't appear, confirm that the server is fully running and authenticat
 ### Copy and adapt an existing skill
 
 1. Review the skill's instructions, scripts, and other resources before adding it to your workspace.
-1. Copy the entire skill directory to a [supported project or personal location](#skill-locations) for your harness.
+1. Copy the entire skill directory to a [supported project or personal location](/docs/agents/reference/agent-skills-reference.md#skill-locations) for your harness.
 1. Adapt the `SKILL.md` file to your needs. Check commands, file paths, dependencies, and assumptions about the project.
 1. Update any supporting scripts, templates, or examples that the adapted instructions use.
 1. [Verify the adapted skill](#verify-a-skill) before sharing it.
