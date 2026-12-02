@@ -28,11 +28,50 @@ function timedText(value, frames) {
 
 function annotationRange(value, index, frames, recipe) {
   const blend = recipe.annotationStyle === 'blue' ? recipe.transitionFrames : 0;
+  const next = recipe.clips.at(index + 1);
   return {
     ...value,
-    startFrame: Math.max(value.startFrame, index ? blend : 0),
-    endFrame: Math.min(value.endFrame, index < recipe.clips.length - 1 ? frames - blend : frames)
+    startFrame: Math.max(value.startFrame, index ? recipe.clips.at(index).transition ? leadFrames(recipe, index) : blend : 0),
+    endFrame: Math.min(value.endFrame, next ? frames - (next.transition ? next.transition.frames : blend) : frames)
   };
+}
+
+const BLUR_RAMP_FRAMES = 10;
+
+// Frames shared by clip index - 1 and clip index at their join.
+function joinFrames(recipe, index) {
+  return recipe.clips.at(index).transition?.frames ?? recipe.transitionFrames;
+}
+
+// Frames at the start of a clip before it is fully visible: a dissolve, or a blur transition with its hold and refocus.
+function leadFrames(recipe, index) {
+  const transition = recipe.clips.at(index).transition;
+  return transition ? transition.frames + transition.holdFrames + BLUR_RAMP_FRAMES : recipe.transitionFrames;
+}
+
+function cameraDelay(recipe, index) {
+  return index > 0 && (recipe.annotationStyle === 'blue' || recipe.clips.at(index).transition) ? leadFrames(recipe, index) : 0;
+}
+
+function validateTransitions(recipe) {
+  for (const [index, clip] of recipe.clips.entries()) {
+    if (clip?.transition === undefined) continue;
+    const transition = clip.transition;
+    keys(transition, ['style', 'frames', 'holdFrames', 'title'], 'composition transition');
+    if (index === 0 || transition.style !== 'blur' || !Number.isInteger(transition.frames) ||
+        transition.frames < 8 || transition.frames > 50 || !Number.isInteger(transition.holdFrames) ||
+        transition.holdFrames < 0 || transition.holdFrames > 50) {
+      throw new Error('A blur transition joins two clips with 8-50 overlapping frames and a 0-50 frame blurred hold.');
+    }
+    if (transition.frames + transition.holdFrames < textDuration(transition.title, 40)) {
+      throw new Error('The transition title needs more reading time.');
+    }
+    const previous = recipe.clips[index - 1];
+    if (clip.endFrame - clip.startFrame < leadFrames(recipe, index) + 25 ||
+        previous.endFrame - previous.startFrame < transition.frames + 25) {
+      throw new Error('Both clips must remain visible for at least one second around a blur transition.');
+    }
+  }
 }
 
 function focusLayout(crop) {
@@ -89,8 +128,9 @@ function compositionRecipe(recipe, sources) {
       (!path.isAbsolute(recipe.boldFont || '') || !/^[a-f0-9]{64}$/.test(recipe.boldFontSha256 || ''))) {
     throw new Error('The bold font requires an absolute path and exact hash.');
   }
+  validateTransitions(recipe);
   const clips = recipe.clips.map((clip, index) => {
-    keys(clip, ['input', 'sha256', 'capture', 'captureSha256', 'startFrame', 'endFrame', 'crop', 'zoom', 'caption', 'callouts', 'focus', 'emphasis'], 'composition clip');
+    keys(clip, ['input', 'sha256', 'capture', 'captureSha256', 'startFrame', 'endFrame', 'crop', 'zoom', 'caption', 'callouts', 'focus', 'emphasis', 'transition'], 'composition clip');
     if (![clip.input, clip.capture].every(value => typeof value === 'string' && path.isAbsolute(value)) ||
         ![clip.sha256, clip.captureSha256].every(value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value))) {
       throw new Error('Every composition clip requires exact source and capture hashes.');
@@ -117,7 +157,7 @@ function compositionRecipe(recipe, sources) {
     }
     const zoomRegion = focus?.crop || crop;
     const zoom = clip.zoom || {from: 1, to: 1, centerX: zoomRegion.width / 2, centerY: zoomRegion.height / 2, frames: 1};
-    const zoomDelay = recipe.annotationStyle === 'blue' && index > 0 ? recipe.transitionFrames : 0;
+    const zoomDelay = cameraDelay(recipe, index);
     keys(zoom, ['from', 'to', 'centerX', 'centerY', 'frames'], 'composition zoom');
     if (![zoom.from, zoom.to].every(value => Number.isFinite(value) && value >= 1 && value <= 1.2) ||
         !Number.isInteger(zoom.frames) || zoom.frames < 1 || zoom.frames > Math.min(25, frames - zoomDelay - 1) ||
@@ -171,8 +211,7 @@ function compositionRecipe(recipe, sources) {
     }
     return {...clip, crop, zoom, callouts, ...(focus ? {focus} : {})};
   });
-  const timelineFrames = clips.reduce((sum, clip) => sum + clip.endFrame - clip.startFrame, 0) -
-    recipe.transitionFrames * (clips.length - 1);
+  const timelineFrames = clips.reduce((sum, clip, index) => sum + clip.endFrame - clip.startFrame - (index ? joinFrames(recipe, index) : 0), 0);
   const frames = Math.floor(timelineFrames / (recipe.playbackRate ?? 1));
   if (frames < 100 || frames >= 1500) throw new Error('The composed video must be at least four seconds and strictly under one minute.');
   return {recipe: {...recipe, clips}, frames};
@@ -187,7 +226,8 @@ function renderComposition(recipe, frames, output, work, tools, run = runTool) {
   for (const [index, clip] of recipe.clips.entries()) {
     const {crop: c, zoom: z} = clip;
     const annotation = value => enable(annotationRange(value, index, clip.endFrame - clip.startFrame, recipe));
-    const elapsed = blue && index > 0 ? `max(0,on-${recipe.transitionFrames})` : 'on';
+    const delay = cameraDelay(recipe, index);
+    const elapsed = delay ? `max(0,on-${delay})` : 'on';
     const zoom = `${z.from}+(${z.to - z.from})*(1-pow(1-min(${elapsed}/${z.frames},1),3))`;
     const camera = (width, height) =>
       `zoompan=z='${zoom}':x='max(0,min(iw-iw/zoom,${z.centerX}-iw/(2*zoom)))':y='max(0,min(ih-ih/zoom,${z.centerY}-ih/(2*zoom)))':d=1:s=${width}x${height}:fps=25`;
@@ -237,21 +277,47 @@ function renderComposition(recipe, frames, output, work, tools, run = runTool) {
       ];
       if (e.heading) labels.push(text('emphasis-heading', e.heading.text,
         `fontsize=44:x=${e.heading.x}:y=${e.heading.y}:shadowcolor=black:shadowx=2:shadowy=2:box=1:boxcolor=black@0.8:boxborderw=12:${timing}`, true));
-      filters.push(`[base${index}][emphasis${index}]${labels.join(',')}[clip${index}]`);
+      filters.push(`[base${index}][emphasis${index}]${labels.join(',')}[pre${index}]`);
     } else {
-      filters.push(`${input}${parts.join(',')}[clip${index}]`);
+      filters.push(`${input}${parts.join(',')}[pre${index}]`);
     }
+    // Blur transitions overlay a dimmed, blurred copy of the same real frames, faded in or out through its alpha channel.
+    const length = clip.endFrame - clip.startFrame;
+    const incoming = clip.transition, outgoing = recipe.clips[index + 1]?.transition;
+    const blurs = [
+      ...(incoming ? [['in', `fade=t=out:start_frame=${incoming.frames + incoming.holdFrames}:nb_frames=${BLUR_RAMP_FRAMES}:alpha=1`]] : []),
+      ...(outgoing ? [['out', `fade=t=in:start_frame=${length - outgoing.frames}:nb_frames=${Math.ceil(outgoing.frames / 2)}:alpha=1`]] : [])
+    ];
+    let current = `pre${index}`;
+    for (const [side, fade] of blurs) {
+      const next = `${side}${index}`;
+      filters.push(`[${current}]split=2[sharp${next}][soft${next}]`);
+      filters.push(`[soft${next}]gblur=sigma=24,lutyuv=y=val*0.7,format=yuva420p,${fade}[blur${next}]`);
+      filters.push(`[sharp${next}][blur${next}]overlay=format=yuv420:shortest=1,format=yuv420p[${next}]`);
+      current = next;
+    }
+    filters.push(`[${current}]null[clip${index}]`);
   }
   let previous = 'clip0', elapsed = recipe.clips[0].endFrame - recipe.clips[0].startFrame;
   for (let index = 1; index < recipe.clips.length; index++) {
     const join = `join${index}`;
-    const transition = recipe.transitionFrames ?
-      `xfade=transition=fade:duration=${recipe.transitionFrames / 25}:offset=${(elapsed - recipe.transitionFrames) / 25}` :
-      'concat=n=2:v=1:a=0';
-    filters.push(`[${previous}][clip${index}]${transition}[${join}]`);
-    previous = join;
+    const overlap = joinFrames(recipe, index);
     const clip = recipe.clips.at(index);
-    elapsed += clip.endFrame - clip.startFrame - recipe.transitionFrames;
+    const transition = overlap ?
+      `xfade=transition=fade:duration=${overlap / 25}:offset=${(elapsed - overlap) / 25}` :
+      'concat=n=2:v=1:a=0';
+    if (clip.transition) {
+      const start = elapsed - overlap, end = start + clip.transition.frames + clip.transition.holdFrames;
+      const name = `transition-${index}.txt`;
+      fs.writeFileSync(path.join(work, name), clip.transition.title, {flag: 'wx'});
+      filters.push(`[${previous}][clip${index}]${transition},drawtext=fontfile=${recipe.boldFont ? 'bold.ttf' : 'font.ttf'}:textfile=${name}:` +
+        `expansion=none:fontcolor=white:fontsize=56:x=(w-text_w)/2:y=(h-text_h)/2:box=1:boxcolor=black@0.55:boxborderw=28:` +
+        `alpha='clip(min((n-${start}+1)/6,(${end}-n)/6),0,1)':enable='gte(n,${start})*lt(n,${end})'[${join}]`);
+    } else {
+      filters.push(`[${previous}][clip${index}]${transition}[${join}]`);
+    }
+    previous = join;
+    elapsed += clip.endFrame - clip.startFrame - overlap;
   }
   const pacing = recipe.playbackRate && recipe.playbackRate !== 1
     ? `settb=AVTB,setpts=(PTS-STARTPTS)/${recipe.playbackRate},fps=25,` : '';

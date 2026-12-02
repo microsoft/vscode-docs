@@ -164,14 +164,15 @@ async function validateVideo(file, encoder, profile, application, dependencies =
     const motion = await application.evaluate(measureMotion, samples);
     // A whole-window browser check can have two meaningful state changes separated by readable holds.
     assertMotion(motion, dependencies.windowBrowser);
-    const reviewDirectory = path.join(path.dirname(file), 'video-review');
+    const reviewName = dependencies.reviewDirectory || 'video-review';
+    const reviewDirectory = path.join(path.dirname(file), reviewName);
     fs.mkdirSync(reviewDirectory);
     const reviewFrames = [];
     for (const [index, fraction] of [0.15, 0.35, 0.6, 0.85].entries()) {
       const frameIndex = Math.min(files.length - 1, Math.floor(files.length * fraction));
       const name = `frame-${index + 1}.png`;
       fs.copyFileSync(path.join(framesDirectory, files.at(frameIndex)), path.join(reviewDirectory, name));
-      reviewFrames.push({file: `video-review/${name}`, timeSeconds: fullDecode ?
+      reviewFrames.push({file: `${reviewName}/${name}`, timeSeconds: fullDecode ?
         (frameIndex + 0.5) * metadata.durationSeconds / 12 : frameIndex / 25});
     }
     return {
@@ -212,18 +213,22 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
     await runSteps(page, storyboard, video.reset, checkPrivacy, 'video.reset');
   }
 
-  const file = path.join(directory, video.file);
-  let frameCount = 0;
-  let frameError;
+  const switches = video.steps.filter(step => step.kind === 'switch-window');
+  if (switches.length && (!liveAI || typeof dependencies.switchWindow !== 'function')) {
+    throw new Error('Window switches require a live-AI recording and the runner\'s window follower.');
+  }
+  const segments = [];
   let actionError;
-  let recordingAttempted = false;
   let actions;
   let interruptionError;
   let rejectInterruption;
   let finished = false;
   let monitoring = false;
+  let switching = false;
   let deadline;
   let monitor;
+  let active = page;
+  const switchAbort = new AbortController();
   const interruption = new Promise((_, reject) => { rejectInterruption = reject; });
   // The rejection is also observed if recording fails before it reaches the race.
   interruption.catch(() => {});
@@ -238,18 +243,82 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
     : 'Git demo capture was cancelled. No action will be retried.'));
   const checkRecording = async () => {
     if (interruptionError) throw interruptionError;
-    if (frameError) {
-      throw frameError;
+    const failedSegment = segments.find(segment => segment.frameError);
+    if (failedSegment) {
+      throw failedSegment.frameError;
     }
     await checkPrivacy();
     if (singleRun) {
       for (const target of video.blockedTargets) {
-        if (await locate(page, storyboard.targets, target, surfaces).isVisible()) {
+        if (await locate(active, storyboard.targets, target, surfaces).isVisible()) {
           throw new Error(`Unexpected prompt "${target}". The recording does not approve or dismiss it.`);
         }
       }
     }
     if (interruptionError) throw interruptionError;
+  };
+  const armDeadline = () => {
+    clearTimeout(deadline);
+    if (finished) return;
+    deadline = setTimeout(() => interrupt(new Error('Single-run recording exceeded its approved duration. No action will be retried.')),
+      video.maxDurationSeconds * 1000);
+  };
+  const startSegment = async (file, surface, recorder) => {
+    const segment = {file, surface, recorder, frameCount: 0, recording: !rehearsal};
+    segments.push(segment);
+    if (rehearsal) return;
+    await recorder.screencast.start({
+      path: file, size: {width: profile.width, height: profile.height}, fps: 25,
+      onFrame: frame => {
+        segment.frameCount++;
+        try {
+          const dimensions = jpegDimensions(frame.data);
+          if (dimensions.width !== profile.width || dimensions.height !== profile.height) {
+            throw new Error(`Screencast frames do not fill the approved viewport: received ${dimensions.width}x${dimensions.height}, expected ${profile.width}x${profile.height}; refusing padded or scaled video.`);
+          }
+        } catch (error) {
+          // Playwright swallows callback rejections; surface frame failures in the scenario.
+          segment.frameError = error;
+        }
+      }
+    });
+  };
+  const stopSegment = async segment => {
+    if (!segment.recording) return;
+    segment.recording = false;
+    await segment.recorder.screencast.stop();
+  };
+  const showActions = recorder => recorder.screencast.showActions({
+    duration: 300, style: {title: 'display: none', highlight: 'outline: 2px solid #007acc'}
+  });
+  // Finalizes the current segment, waits unrecorded for the runner to verify the next window, then records it.
+  const switchWindow = async step => {
+    switching = true;
+    clearTimeout(deadline);
+    try {
+      const previous = segments.at(-1);
+      await stopSegment(previous);
+      if (previous.frameError) throw previous.frameError;
+      const next = await dependencies.switchWindow(step, switchAbort.signal);
+      if (finished || interruptionError) throw interruptionError || new Error('Recording ended during the window switch.');
+      if (!observedPages.has(next)) {
+        next.on('dialog', unexpectedDialog);
+        observedPages.add(next);
+      }
+      next.setDefaultTimeout(video.maxDurationSeconds * 1000);
+      active = next;
+      await startSegment(path.join(directory, step.file), step.surface, next);
+      if (finished || interruptionError) {
+        // The run ended while this segment started; finalize it rather than leaving it recording.
+        await next.screencast.stop().catch(() => {});
+        throw interruptionError || new Error('Recording ended during the window switch.');
+      }
+      armDeadline();
+      await showActions(next);
+      return next;
+    } finally {
+      switching = false;
+    }
   };
   const observedPages = new Set([page, surfaces.browser].filter(Boolean));
   try {
@@ -258,45 +327,26 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
       process.once('SIGINT', cancelled);
       await checkRecording();
     }
-    if (!rehearsal) {
-      recordingAttempted = true;
-      await camera.screencast.start({
-        path: file, size: {width: profile.width, height: profile.height}, fps: 25,
-        onFrame: frame => {
-          frameCount++;
-          try {
-            const dimensions = jpegDimensions(frame.data);
-            if (dimensions.width !== profile.width || dimensions.height !== profile.height) {
-              throw new Error(`Screencast frames do not fill the approved viewport: received ${dimensions.width}x${dimensions.height}, expected ${profile.width}x${profile.height}; refusing padded or scaled video.`);
-            }
-          } catch (error) {
-            // Playwright swallows callback rejections; surface frame failures in the scenario.
-            frameError = error;
-          }
-        }
-      });
-    }
+    await startSegment(path.join(directory, video.file), storyboard.capture.surface, camera);
     const started = Date.now();
     if (singleRun) {
       page.setDefaultTimeout(liveAI ? video.maxDurationSeconds * 1000 : Math.min(15000, video.maxDurationSeconds * 1000));
       if (surfaces.browser) surfaces.browser.setDefaultTimeout(video.maxDurationSeconds * 1000);
-      deadline = setTimeout(() => interrupt(new Error('Single-run recording exceeded its approved duration. No action will be retried.')),
-        video.maxDurationSeconds * 1000);
+      armDeadline();
       monitor = setInterval(() => {
-        if (monitoring || finished) return;
+        if (monitoring || finished || switching) return;
         monitoring = true;
         checkRecording().catch(interrupt).finally(() => { monitoring = false; });
       }, 100);
     }
     const execution = (async () => {
       if (!rehearsal) {
-        await camera.screencast.showActions({
-          duration: 300, style: {title: 'display: none', highlight: 'outline: 2px solid #007acc'}
-        });
+        await showActions(camera);
         await camera.screencast.showChapter(video.title, {duration: 800});
       }
       await camera.waitForTimeout(800);
-      return runSteps(page, storyboard, video.steps, checkRecording, 'video.steps', started, surfaces);
+      return runSteps(page, storyboard, video.steps, checkRecording, 'video.steps', started,
+        switches.length ? {...surfaces, switchWindow} : surfaces);
     })();
     actions = await (singleRun ? Promise.race([execution, interruption]) : execution);
   } catch (error) {
@@ -305,40 +355,55 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
     interruptionError ||= error;
   } finally {
     finished = true;
+    switchAbort.abort();
     clearTimeout(deadline);
     clearInterval(monitor);
     if (singleRun) {
       for (const observed of observedPages) observed.off('dialog', unexpectedDialog);
       process.removeListener('SIGINT', cancelled);
     }
-    try {
-      if (recordingAttempted) await camera.screencast.stop();
-    } catch (error) {
-      actionError = actionError ? new AggregateError([actionError, error],
-        `Video actions and finalization failed: ${actionError.message}; ${error.message}`) : error;
+    for (const segment of segments) {
+      try {
+        await stopSegment(segment);
+      } catch (error) {
+        actionError = actionError ? new AggregateError([actionError, error],
+          `Video actions and finalization failed: ${actionError.message}; ${error.message}`) : error;
+      }
     }
   }
   if (actionError) {
     throw actionError;
   }
-  if (frameError) {
-    throw frameError;
+  const failedSegment = segments.find(segment => segment.frameError);
+  if (failedSegment) {
+    throw failedSegment.frameError;
   }
   if (rehearsal) return {status: 'passed', execution: 'single-git-rehearsal', actions};
-  if (frameCount < 2) {
-    throw new Error('Recording received too few real frames.');
+  const results = [];
+  for (const [index, segment] of segments.entries()) {
+    if (segment.frameCount < 2) {
+      throw new Error('Recording received too few real frames.');
+    }
+    const validation = await (dependencies.validateVideo || validateVideo)(segment.file, encoder, profile, application, {
+      maxDurationSeconds: singleRun ? video.maxDurationSeconds : 30, windowBrowser: video.browserCamera === 'window',
+      ...(index ? {reviewDirectory: `video-review-${path.basename(segment.file, '.webm')}`} : {})
+    });
+    if (singleRun && validation.durationSeconds > video.maxDurationSeconds) {
+      throw new Error('The saved recording exceeds its approved duration.');
+    }
+    results.push({file: path.basename(segment.file), capturedFrames: segment.frameCount, ...validation});
   }
-  const validation = await (dependencies.validateVideo || validateVideo)(file, encoder, profile, application,
-    {maxDurationSeconds: singleRun ? video.maxDurationSeconds : 30, windowBrowser: video.browserCamera === 'window'});
-  if (singleRun && validation.durationSeconds > video.maxDurationSeconds) {
-    throw new Error('The saved recording exceeds its approved duration.');
-  }
+  const [first, ...rest] = results;
   return {
-    file: path.basename(file), title: video.title, status: 'candidate', method: 'playwright-page-screencast',
-    capturedFrames: frameCount, actions, ...validation, humanVisualReviewRequired: true,
+    file: first.file, title: video.title, status: 'candidate', method: 'playwright-page-screencast',
+    capturedFrames: first.capturedFrames, actions, ...first, humanVisualReviewRequired: true,
     ...(liveAI ? {execution: 'single-live-run', maxDurationSeconds: video.maxDurationSeconds} : {}),
     ...(storyboard.capture.mode === 'git-demo' ? {execution: 'single-git-run', maxDurationSeconds: video.maxDurationSeconds} : {}),
-    ...(video.browserUrl ? {source: browserOnly ? 'integrated-browser' : 'integrated-browser-window'} : {})
+    ...(video.browserUrl ? {source: browserOnly ? 'integrated-browser' : 'integrated-browser-window'} : {}),
+    ...(rest.length ? {segments: rest.map((segment, index) => ({
+      ...segment, surface: switches.at(index).surface, status: 'candidate', method: 'playwright-page-screencast',
+      humanVisualReviewRequired: true
+    }))} : {})
   };
 }
 

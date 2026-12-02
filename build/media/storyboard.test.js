@@ -130,6 +130,60 @@ test('live-AI scripts require explicit scope, one recorded execution, guarded pr
   }
 });
 
+test('window switches are bounded live-AI recording boundaries, and later steps act in the followed window', async () => {
+  const storyboard = structuredClone(find);
+  delete storyboard.fixture;
+  delete storyboard.video.reset;
+  storyboard.ai = 'live-approved';
+  storyboard.liveAI = {provider: 'Test provider', model: 'Test model', requests: 'One synthetic prompt.', tools: 'No tools.'};
+  storyboard.workspace = {entry: 'example.js', environment: 'sample', allowedChanges: []};
+  Object.assign(storyboard.capture, {mode: 'live-ai', surface: 'editor'});
+  storyboard.steps = [find.steps.at(-1)];
+  storyboard.targets.approval = {selector: '.test-approval'};
+  storyboard.targets.agents = {selector: '.agents-ready'};
+  storyboard.targets.send = {selector: '.send'};
+  const switchStep = {kind: 'switch-window', surface: 'agents', target: 'agents', file: 'agents.webm'};
+  Object.assign(storyboard.video, {maxDurationSeconds: 25, blockedTargets: ['approval'],
+    steps: [{kind: 'click', target: 'send'}, switchStep, {kind: 'click', target: 'agents'}, find.steps.at(-1)]});
+  validateStoryboard(storyboard);
+  for (const change of [
+    value => {value.video.steps.shift();},
+    value => {value.video.steps.splice(2);},
+    value => {value.video.steps[1].file = value.video.file;},
+    value => {value.video.steps[1].surface = 'browser';},
+    value => {value.video.steps[1].target = 'approval';},
+    value => {delete value.video.steps[1].target;},
+    value => {value.video.steps.splice(2, 0, ...['b', 'c', 'd'].map(name => ({...switchStep, file: `${name}.webm`})));},
+    value => {value.video.browserUrl = 'http://127.0.0.1:5187/blog';},
+    value => {value.steps.unshift(switchStep);}
+  ]) {
+    const invalid = structuredClone(storyboard);
+    change(invalid);
+    assert.throws(() => validateStoryboard(invalid), /Invalid storyboard/);
+  }
+  const gitDemo = structuredClone(storyboard);
+  delete gitDemo.liveAI;
+  delete gitDemo.workspace;
+  gitDemo.ai = 'none';
+  gitDemo.gitDemo = {content: '# Git practice\n', commitMessage: 'Add practice README'};
+  gitDemo.capture.mode = 'git-demo';
+  assert.throws(() => validateStoryboard(gitDemo), /switch windows only/);
+
+  const clicks = [];
+  const editor = {locator: () => ({click: async () => clicks.push('editor')})};
+  const agents = {locator: () => ({click: async () => clicks.push('agents')})};
+  const steps = storyboard.video.steps.slice(0, 3);
+  await assert.rejects(() => runSteps(editor, storyboard, steps, async () => {}), /available only while recording/);
+  const completed = await runSteps(editor, storyboard, steps, async () => {}, 'video.steps', Date.now(), {
+    switchWindow: async step => {
+      assert.deepEqual(step, switchStep);
+      return agents;
+    }
+  });
+  assert.deepEqual(clicks, ['editor', 'editor', 'agents']);
+  assert.deepEqual(completed.map(step => step.kind), ['click', 'switch-window', 'click']);
+});
+
 test('browser-surface steps never fall back to the workbench', async () => {
   let clicked = false;
   const storyboard = {targets: {theme: {role: 'button', name: 'Toggle theme', surface: 'browser'}}};
