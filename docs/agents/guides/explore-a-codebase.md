@@ -1,7 +1,7 @@
 ---
 ContentId: 87225324-0ae8-4dd8-bce1-bb38ec4f29b1
 DateApproved: 12/2/2026
-MetaDescription: Explore a codebase with an agent in {% data variables.product.prodname_vscode_shortname %}, trace a behavior, and verify explanations against source code.
+MetaDescription: Explore a codebase with an agent in {% data variables.product.prodname_vscode_shortname %}, inspect how a feature works, and evaluate trade-offs before editing code.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:
 - agents
@@ -11,9 +11,11 @@ Keywords:
 ---
 # Explore a codebase with an agent
 
-Before you change an unfamiliar project, you need to know where its behavior is implemented and how to verify it. An agent can help you find entry points, follow calls across files, and locate relevant tests. Treat its explanation as a starting point to check against the code, not as an authoritative description of the project.
+Before you change an unfamiliar project, you need to understand how it is structured, where a behavior is implemented, and what trade-offs the current design makes. An agent can help you map the architecture, trace a feature across files, locate relevant tests, and weigh alternatives before you write code. Treat its explanation as a starting point to check against the source, not as an authoritative description of the project.
 
-In this guide, you investigate one behavior in an existing repository without editing it. You finish with a map of the relevant code, supporting source references, and a list of questions to resolve before making a change.
+In this guide, you investigate an existing repository without editing files. You move from a high-level architecture overview to a targeted code trace, verify claims directly in the editor, and evaluate pros, cons, and alternatives for a future change.
+
+<video src="images/explore-a-codebase/explore-a-codebase-demo-2026120201.mp4" title="Video showing exploring a codebase in the {% data variables.copilot.chat_view %}, mapping the architecture with a diagram, following inline links to verify code and tests, and weighing trade-offs." autoplay loop controls muted></video>
 
 ## Prerequisites
 
@@ -21,108 +23,81 @@ In this guide, you investigate one behavior in an existing repository without ed
 
 * [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).
 * Open the repository you want to explore in {% data variables.product.prodname_vscode_shortname %}.
-* Choose a question about the project, such as how a request is authorized, how a form saves data, or where an API response is assembled.
+* Have a feature or behavior in mind that you want to understand or extend, such as search filtering, request authorization, or data persistence.
 
-Review the [security guidance for working with agents](/docs/agents/run/security.md) before you trust or run unfamiliar code. You don't need to install dependencies or run the application to begin reading its source.
+Review the [security guidance for working with agents](/docs/agents/run/security.md) before you trust or run unfamiliar code. You don't need to install dependencies or run the application to start reading its source.
 
-## 1. Define the question
+## 1. Map the overall architecture
 
-Start with one behavior rather than asking the agent to explain the entire repository. A bounded question makes it easier to check whether the explanation is complete.
+Start with a broad view of the project so you know where application code, shared modules, configuration, and tests live.
 
 1. Open the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) and start a new chat.
-1. Select **{% data variables.product.prodname_copilot_short %}** from the **Session Target** UI control and select the **Ask** role. In the {% data variables.product.prodname_copilot_short %} harness, **Ask** uses read-only tools and can't edit files or run state-changing commands.
-1. Describe the behavior you want to understand. Include an entry point if you know one, such as a route, command, or UI element.
+1. Keep **{% data variables.product.prodname_copilot_short %}** selected as the **Session Target**, **Agent** as the role, and **Manual permissions** enabled.
 
-For example, adapt this prompt to an endpoint in your project:
+    > [!TIP]
+    > If you want read-only tools enforced so the session cannot edit files or run state-changing commands, switch the role to **Ask**. In the **Agent** role, telling the agent not to edit or run code in a prompt is an instruction, not a permission boundary. Review [permissions](/docs/agents/run/approvals.md) and tool activity as you work.
 
-```prompt
-Explain how a request to GET /issues becomes a paginated response in
-this repository. Start with the route registration and follow the
-implementation to the returned response.
+1. Optionally, select **Maximize Secondary Side Bar** in the {% data variables.copilot.chat_view %} title bar to give long explanations and diagrams more room.
+1. Ask for an architecture overview and a diagram:
 
-Cite the files and symbols that support your explanation.
-Separate facts you verified from assumptions and open questions.
-```
+    ```prompt
+    Give me a high-level overview of this project's architecture.
+    Explain the main directories, entry points, and how data flows
+    through the application, and include an architecture diagram.
+    Do not edit files or run commands.
+    ```
 
-> [!IMPORTANT]
-> If you switch to the **Agent** role (for example, to run tests later) or use a harness without a read-only role, remember that telling an agent not to edit or run code in a prompt is an instruction, not a permission boundary. Review the session's [permissions](/docs/agents/run/approvals.md) and tool activity. Don't assume that selecting manual permissions requires approval for every file edit.
+Review the overview to identify the area of the codebase you want to inspect next. If the repository contains multiple applications or packages, name the one you care about in your follow-up prompts.
 
-## 2. Find the relevant code
+## 2. Trace how a specific feature is implemented
 
-Ask the agent for a small map of the parts that answer your question:
+Next, narrow your focus to one concrete behavior. Include an entry point if you know one, such as a UI control, route, command, or folder.
 
-```prompt
-Identify the entry point, implementation modules, configuration, and
-tests relevant to this request. Explain each file's role and why it
-belongs in the investigation. Do not summarize unrelated directories
-or read secret values.
-```
-
-Open the referenced files as you read the answer. Check that:
-
-* The route or other entry point is registered in the application you are investigating.
-* The cited functions exist in the current checkout.
-* The implementation is active code, not an unused example, generated copy, or test fixture.
-* Any configuration claim names the configuration source without exposing credentials.
-
-If the repository contains multiple applications or implementations, identify which one you mean. Add the relevant files as [chat context](/docs/chat/copilot-chat-context.md) rather than asking the agent to search the entire repository again.
-
-## 3. Trace one path through the application
-
-Follow a concrete input from entry point to result. Replace the example values with a request that your application supports:
+For example, adapt this prompt to a feature in your repository:
 
 ```prompt
-Trace GET /issues?page=2 through the files you identified. Show where
-the page parameter is parsed and validated, how records are selected,
-and how the response is constructed.
-
-For each step, cite the relevant symbol and explain the input and
-output. Include error paths and any database or external-service
-boundary. If a dependency's implementation is unavailable, identify
-what you cannot verify. Do not edit files or execute project code.
+Explain how the destination search on the blog page filters posts.
+Trace the flow from the UI input through any helper functions to the
+rendered results, cite the relevant files and symbols, and list any
+tests that cover this behavior. Do not edit files or run commands.
 ```
 
-Check the connections, not only the individual functions. Verify that callers pass the values described, that the return value reaches the response, and that error handling follows the path the agent claims.
+As you read the response, verify its claims against the actual code:
 
-Ask focused follow-ups when the explanation skips a step:
+1. If you maximized the {% data variables.copilot.chat_view %}, select **Restore Secondary Side Bar** so you can view the conversation and editor side by side.
+1. Select the file and symbol links in the chat response to jump directly to the referenced code and tests in the editor.
+1. Check that:
+
+    * The entry point is active code, not an unused example, generated copy, or test fixture.
+    * Callers pass the expected values, return values reach the UI or response, and error paths match what the agent described.
+    * Cited tests actually assert the behavior you care about, rather than only matching by name.
+
+If the explanation skips a connection, ask a focused follow-up to locate the missing call site. Add key files as [chat context](/docs/chat/copilot-chat-context.md) if you want subsequent turns focused on a specific area.
+
+If you need runtime confirmation for tests, review the project's setup instructions and test command first. Only run commands in a repository you trust, either in the terminal yourself or through the **Agent** role with **Manual permissions**. Don't treat an unexecuted test as a passing check.
+
+## 3. Evaluate pros, cons, and alternatives
+
+Once you verify how the current implementation works, use the agent to surface design trade-offs, edge cases, and options before you commit to a change:
 
 ```prompt
-You identified the pagination helper, but have not shown how the route
-calls it. Find that call site and verify which default page value it
-receives. If you cannot find a connection, revise the explanation.
+Based on the implementation and tests we inspected, what are the pros,
+cons, and limitations of the current approach? Suggest practical
+alternatives if we need to extend this feature, and note any missing
+test coverage or risks to watch out for. Do not edit files.
 ```
 
-## 4. Check the explanation against tests
+Compare the suggested alternatives against your constraints, such as performance, maintainability, backward compatibility, and existing project patterns. Ask follow-up questions to probe assumptions or clarify which files an alternative would affect.
 
-Tests can provide examples of intended behavior and reveal cases that the implementation summary missed:
+## 4. Move from exploration to your next step
 
-```prompt
-Find tests for the request path we traced. List the inputs and expected
-results they check, with source references. Identify boundary cases
-that are not covered. Do not claim that the tests pass unless they
-have been run in this environment.
-```
+When you can locate the implementation, explain its key paths and edge cases, and weigh the trade-offs, you are ready to act on what you learned:
 
-Compare the assertions with the explanation and project documentation. A test name alone isn't evidence that the test checks the behavior.
-
-If you need runtime confirmation, first review the project's setup instructions and proposed test command. Only run code from a repository you trust, using appropriate local test resources. Run the test command yourself in the terminal, or switch from **Ask** to **Agent** with manual permissions if you want the agent to run it. Record the actual result and any environment limitations. Don't treat an unavailable service or an unexecuted test as a passing check.
-
-## 5. Record what you verified
-
-Ask for a concise summary you can use when planning your first change:
-
-```prompt
-Summarize what we verified about this behavior. Include the entry point,
-the implementation path, relevant tests and commands, and unresolved
-questions. Link each important claim to its source. Distinguish tests
-we inspected from tests we ran. Do not create or edit files.
-```
-
-Review the summary yourself. You should be able to locate the implementation, explain one successful and one error or boundary path, and identify how you would validate a change. If an important connection remains uncertain, resolve it with a maintainer or further investigation before editing.
-
-Keep the verified summary with your task. Promote stable project knowledge to shared documentation only after review, rather than saving an unchecked agent-generated architecture description.
+* To design and implement a change, stay in the session (or start a fresh chat with the key files attached) and ask for a plan before editing.
+* If you want to save architecture notes for your team, verify every file reference and claim against the source first rather than committing an unchecked AI summary.
 
 ## Next steps
 
 * [Add a feature to an existing project](/docs/agents/guides/add-a-feature.md).
 * [Refactor code without changing behavior](/docs/agents/guides/refactor-safely.md).
+
