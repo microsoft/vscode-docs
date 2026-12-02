@@ -151,6 +151,7 @@ test('window switches are bounded live-AI recording boundaries, and later steps 
     value => {value.video.steps.splice(2);},
     value => {value.video.steps[1].file = value.video.file;},
     value => {value.video.steps[1].surface = 'browser';},
+    value => {value.video.steps.splice(2, 0, {...switchStep, surface: 'editor', file: 'editor-again.webm'});},
     value => {value.video.steps[1].target = 'approval';},
     value => {delete value.video.steps[1].target;},
     value => {value.video.steps.splice(2, 0, ...['b', 'c', 'd'].map(name => ({...switchStep, file: `${name}.webm`})));},

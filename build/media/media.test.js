@@ -130,6 +130,14 @@ test('composition validates exact trims, readable callouts, camera bounds, and a
     const invalid = structuredClone(blurred); change(invalid);
     assert.throws(() => compositionRecipe(invalid, sources));
   }
+  const between = structuredClone(blurred);
+  between.clips[1] = {...between.clips[1], endFrame: 735, caption: undefined, callouts: []};
+  between.clips.push({...between.clips[0], startFrame: 1000, endFrame: 1300, caption: undefined, callouts: [],
+    transition: {...blurred.clips[1].transition}});
+  const three = Array(3).fill(sources[0]);
+  assert.equal(compositionRecipe(between, three).frames, 587);
+  between.clips[1].endFrame = 712;
+  assert.throws(() => compositionRecipe(between, three), /stay sharp for at least one second/);
 });
 
 test('streamed full decoding checks every frame without buffering image pixels', () => {
