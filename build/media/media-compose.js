@@ -66,10 +66,13 @@ function validateTransitions(recipe) {
     if (transition.frames + transition.holdFrames < textDuration(transition.title, 40)) {
       throw new Error('The transition title needs more reading time.');
     }
-    const previous = recipe.clips[index - 1];
-    if (clip.endFrame - clip.startFrame < leadFrames(recipe, index) + 25 ||
-        previous.endFrame - previous.startFrame < transition.frames + 25) {
-      throw new Error('Both clips must remain visible for at least one second around a blur transition.');
+  }
+  // A clip between two blur transitions needs room for its refocus, the next overlap, and readable sharp frames.
+  for (const [index, clip] of recipe.clips.entries()) {
+    const incoming = clip?.transition ? leadFrames(recipe, index) : 0;
+    const outgoing = recipe.clips.at(index + 1)?.transition?.frames ?? 0;
+    if ((incoming || outgoing) && !(clip.endFrame - clip.startFrame >= incoming + outgoing + 25)) {
+      throw new Error('Clips around a blur transition must stay sharp for at least one second.');
     }
   }
 }

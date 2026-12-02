@@ -77,8 +77,9 @@ function validateSteps(steps, targets, label, requireAssertion, typingBudget = 1
     const rule = STEP_RULES.get(step?.kind);
     requireValue(Boolean(rule), `${label}[${index}] has an unsupported step kind.`);
     requireScalarFields(step, rule, `${label}[${index}]`, ['expectTextCycle']);
-    requireValue(step.kind !== 'switch-window' || (allowWindowSwitch && index > 0 && index < steps.length - 1),
-      `${label}[${index}] can switch windows only between recorded live-AI video steps.`);
+    requireValue(step.kind !== 'switch-window' ||
+      (allowWindowSwitch && index > 0 && index < steps.length - 1 && steps.at(index - 1).kind !== 'switch-window'),
+    `${label}[${index}] can switch windows only between recorded live-AI video steps.`);
     if (Object.hasOwn(step, 'target')) {
       requireTarget(step.target);
     }
