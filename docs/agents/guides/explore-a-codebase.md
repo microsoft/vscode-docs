@@ -15,7 +15,7 @@ Before you change an unfamiliar project, you need to understand how it is struct
 
 In this guide, you investigate an existing repository without editing files. You move from a high-level architecture overview to a targeted code trace, verify claims directly in the editor, and evaluate pros, cons, and alternatives for a future change.
 
-<video src="images/explore-a-codebase/explore-a-codebase-demo-2026120201.mp4" title="Video showing exploring a codebase in the {% data variables.copilot.chat_view %}, mapping the architecture with a diagram, following inline links to verify code and tests, and weighing trade-offs." autoplay loop controls muted></video>
+<video src="images/explore-a-codebase/explore-a-codebase-demo-2026120201.mp4" title="Video showing exploring a codebase in the {% data variables.copilot.chat_view %}, mapping the architecture with a diagram, following inline links to verify code and tests, and weighing trade-offs." controls muted></video>
 
 ## Prerequisites
 
