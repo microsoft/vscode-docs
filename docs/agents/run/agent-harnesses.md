@@ -141,6 +141,11 @@ To use Claude, configure one of these authentication and billing options:
 
 When both options are available, the model picker groups models by **Anthropic** and **Copilot**. The model you select determines the provider and billing method for the next turn. You can switch between BYOK-backed and Copilot-routed models in an existing Claude harness session.
 
+> [!NOTE]
+> The [GitHub Copilot data residency guide](https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/github-copilot-with-data-residency#supported-copilot-features) describes enforcement for generally available Copilot features. The [GitHub DPA-Covered Previews list](https://docs.github.com/en/site-policy/github-terms/github-dpa-previews) identifies previews covered by the GitHub Data Protection Agreement (DPA).
+>
+> If your enterprise requires EU data residency, ask your [GitHub account manager](https://docs.github.com/en/enterprise-cloud@latest/support/learning-about-github-support/about-github-support#scope-of-support) how the **Restrict Copilot to data residency compliant models** policy affects the availability of Claude harness sessions that use Copilot-routed models. Confirm where session data is processed and stored and which data protection terms apply to the experimental integration.
+
 <a id="use-claude-without-github-sign-in" name="use-claude-without-github-sign-in"></a>
 
 To use Claude without signing in to GitHub _(Experimental)_, configure a Claude API key or another supported Claude BYOK option. For an Anthropic API key, set `ANTHROPIC_API_KEY` in your environment or in the `env` object in `~/.claude/settings.json`. Learn more about [Claude Code authentication](https://code.claude.com/docs/en/authentication).
