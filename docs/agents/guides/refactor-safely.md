@@ -115,9 +115,19 @@ Watch for existing tests that were weakened or rewritten to match new code inste
 
 ## 4. Verify callers, checks, and the complete diff
 
+{% action-card title="Run format and lint checks automatically" display="sidebar" %}
+Configure a hook to run your formatter or type check deterministically after edits instead of reminding the agent in every prompt.
+
+* [Open Hooks in {% data variables.product.prodname_vscode_shortname %}](vscode://chat-customizations/open?page=hooks)
+* [Create your first {% data variables.product.prodname_copilot_short %} hook](/docs/agent-customization/hooks.md#create-your-first-copilot-hook)
+{% /action-card %}
+
 A cleaner file structure doesn't prove that existing callers still work. Verify diagnostics, tests, and live behavior directly before committing.
 
 1. Check the **Problems** view and run your project's build, type check, and lint commands to confirm there are no broken imports, missing exports, or type mismatches across callers.
+
+    > [!TIP]
+    > Prompt reminders to format or lint code aren't guaranteed to run on every edit. To run a formatter, linter, or type check deterministically after edits, configure a [hook](/docs/agent-customization/hooks.md#create-your-first-copilot-hook), and store standing module-boundary or export rules in [file-scoped instructions](/docs/agent-customization/custom-instructions.md#apply-instructions-to-specific-files-or-tasks).
 
 1. Run the targeted tests and the related test suite, then inspect the actual command output. Confirm that entry-point tests still pass without skipped cases or weakened assertions.
 

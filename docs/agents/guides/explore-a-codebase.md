@@ -35,7 +35,7 @@ Start with a broad view of the project so you know where application code, share
 1. Keep **{% data variables.product.prodname_copilot_short %}** selected as the **Session Target**, **Agent** as the role, and **Manual permissions** enabled.
 
     > [!TIP]
-    > If you want read-only tools enforced so the session cannot edit files or run state-changing commands, switch the role to **Ask**. In the **Agent** role, telling the agent not to edit or run code in a prompt is an instruction, not a permission boundary. Review [permissions](/docs/agents/run/approvals.md) and tool activity as you work.
+    > If you want read-only tools enforced so the session cannot edit files or run state-changing commands, switch the role to **Ask**. In the **Agent** role, telling the agent not to edit or run code in a prompt is an instruction, not a permission boundary. If your team runs frequent read-only codebase investigations, create a read-only [custom agent](/docs/agent-customization/custom-agents.md#create-a-custom-agent) with restricted tools so you don't repeat those constraints in every prompt. Review [permissions](/docs/agents/run/approvals.md) and tool activity as you work.
 
 1. Optionally, select **Maximize Secondary Side Bar** in the {% data variables.copilot.chat_view %} title bar to give long explanations and diagrams more room.
 1. Ask for an architecture overview and a diagram:
@@ -91,10 +91,17 @@ Compare the suggested alternatives against your constraints, such as performance
 
 ## 4. Move from exploration to your next step
 
+{% action-card title="Keep a verified repo map" display="sidebar" %}
+Save verified directory boundaries, entry points, and test commands in project instructions so future sessions start oriented.
+
+* [Open Instructions in {% data variables.product.prodname_vscode_shortname %}](vscode://chat-customizations/open?page=instructions)
+* [Get started with project instructions](/docs/agent-customization/custom-instructions.md#get-started-with-project-instructions)
+{% /action-card %}
+
 When you can locate the implementation, explain its key paths and edge cases, and weigh the trade-offs, you are ready to act on what you learned:
 
 * To design and implement a change, stay in the session (or start a fresh chat with the key files attached) and ask for a plan before editing.
-* If you want to save architecture notes for your team, verify every file reference and claim against the source first rather than committing an unchecked AI summary.
+* If you want to save architecture notes for your team, verify every file reference and claim against the source first rather than committing an unchecked AI summary. Saving verified module boundaries, entry points, and test commands in [project instructions](/docs/agent-customization/custom-instructions.md#get-started-with-project-instructions) helps future agent sessions skip rediscovering the layout from scratch.
 
 ## Next steps
 
