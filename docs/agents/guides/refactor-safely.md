@@ -1,141 +1,142 @@
 ---
 ContentId: b8e2024a-7618-4a7c-a2ee-8618b4530f89
-DateApproved: 12/2/2026
-MetaDescription: Refactor code with an agent in {% data variables.product.prodname_vscode_shortname %} while preserving behavior through focused changes and regression checks.
+DateApproved: 12/3/2026
+MetaDescription: Refactor code with an agent in {% data variables.product.prodname_vscode_shortname %}, from planning with /plan to checking callers, tests, and diffs.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:
 - agents
 - refactoring
+- planning
 - regression testing
 - existing projects
 ---
 # Refactor code without changing behavior
 
-A refactor changes how code is organized without changing what it does. An agent can help find repeated logic, propose a smaller structure, and update callers, but a cleaner-looking diff doesn't prove that the behavior is preserved.
+A refactor changes how code is organized without changing what it does. For a symbol rename or a single-function extraction, the editor's [language-aware refactoring actions](/docs/editing/refactoring.md) are faster and deterministic.
 
-In this guide, you define a bounded refactor in your own repository, establish regression coverage, make the change in reviewable steps, and verify that existing callers still work. The example extracts repeated query validation into a shared helper.
+Use an agent when a refactor spans multiple files or requires design decisions and coordinated updates, such as:
 
-For a symbol rename or a supported method extraction, prefer the editor's [language-aware refactoring actions](/docs/editing/refactoring.md). Use an agent when the task also needs investigation, design decisions, or coordinated edits that those actions don't cover.
+* Splitting an overgrown file or component into smaller, focused modules while preserving public exports.
+* Consolidating duplicated logic across files where callers have subtle edge-case differences.
+* Migrating callers across multiple files from a legacy internal helper or pattern to a cleaner interface.
+* Separating data-fetching or business logic from UI components or route handlers so you can test it independently.
+
+In this guide, you use an agent in {% data variables.product.prodname_vscode_shortname %} to plan a multi-file refactor with `/plan`, close regression test gaps, apply changes with controlled tool approvals, and verify callers, checks, and diffs in your own repository.
+
+<!-- TODO: Add a demo video showing a behavior-preserving refactor in the Chat view: planning with /plan, reviewing plan feedback, applying edits with Manual permissions, checking diffs in the working set, and verifying passing tests and the running app. -->
 
 ## Prerequisites
 
 **Project:** Your repository. **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
 
 * [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).
-* Open a trusted repository with a working development environment.
-* Identify a small area to improve and a concrete goal, such as removing duplicate validation while preserving API responses.
-* Preserve unrelated work and create a [development branch](/docs/sourcecontrol/branches-worktrees.md) for the refactor.
+* Open a trusted repository with a working development environment and existing tests.
+* Choose a bounded area to restructure, such as splitting a growing page module or consolidating duplicated logic. If the existing behavior is unclear, [explore the codebase](/docs/agents/guides/explore-a-codebase.md) first.
+* Preserve unrelated work and create a [development branch](/docs/sourcecontrol/branches-worktrees.md) using your team's normal workflow.
 
-Work in the current folder on that branch. If the existing behavior is unclear, [trace it through the codebase](/docs/agents/guides/explore-a-codebase.md) before changing its structure.
+Review the [recommended security baseline](/docs/agents/run/security.md#recommended-security-baseline) before letting an agent run commands or edit files in an existing project.
 
-## 1. Define what must stay the same
+## 1. Establish a baseline and plan the refactor with /plan
 
-Record the behavior that callers depend on:
+Before changing code structure, confirm your current tests and checks pass so you can distinguish pre-existing failures from regressions. Then use `/plan` to map callers, surface contract differences, and agree on a bounded plan.
 
-* Accepted inputs, defaults, and validation boundaries.
-* Return values, response shapes, and ordering.
-* Error types, status codes, and messages where they are part of the contract.
-* Side effects, such as state changes or external calls.
-* Public names and interfaces that other code consumes.
+1. Run your project's relevant tests and type checks in the terminal (or ask the agent to run them under **Manual permissions**) and record the baseline result.
+1. Open the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) (`kb(workbench.panel.chat)`) and start a new chat.
+1. Keep **{% data variables.product.prodname_copilot_short %}** selected as the **Session Target**, **Agent** as the role, and **Manual permissions** enabled.
 
-For the example, the goal is to extract repeated pagination validation into a helper without changing page defaults, accepted values, error responses, or the order of validation. Exclude new API behavior and unrelated cleanup.
+    > [!TIP]
+    > For a multi-file refactor with repeated test and lint runs, consider switching to [**Assisted permissions**](/docs/agents/run/approvals.md#permission-levels) instead of **Manual permissions**. Assisted permissions uses a model to decide which actions can run automatically and which need your review.
 
-1. Open the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) and start a new chat.
-1. Select **{% data variables.product.prodname_copilot_short %}** from the **Session Target** UI control and select the **Agent** role. Keep **Manual permissions** selected.
-1. Ask the agent to investigate the proposed refactor. Replace the placeholder with the relevant files or symbols:
+1. Optionally, select **Maximize Secondary Side Bar** in the {% data variables.copilot.chat_view %} title bar so you have more room to read the plan.
+1. Run `/plan` with your structural goal, the behavior that must stay the same, and what to exclude. Adapt this prompt to a refactor in your repository:
 
     ```prompt
-    Investigate the repeated pagination validation in <files-or-symbols>.
-    Compare the implementations and identify all known callers.
-    Report differences in defaults, accepted inputs, error behavior,
-    and side effects before proposing a shared helper.
+    /plan Refactor the blog page module to separate filter state and
+    post-list rendering into focused modules without changing behavior.
 
-    Cite the relevant code and tests. Identify callers or behavior you
-    cannot verify. Do not edit files or run project code.
+    Constraints:
+    - Preserve destination search, author filtering, empty-state reset,
+      public exports, and existing styling and DOM behavior.
+    - Check all callers and tests that import from the blog page or
+      filter helpers, and flag any subtle contract differences or missing
+      regression test coverage.
+    - Split the refactor into reviewable phases if multiple callers need
+      updates.
+    - Do not fix unrelated bugs, add dependencies, or reformat
+      untouched files.
     ```
 
-Review differences before deciding to consolidate the code. Similar-looking functions might intentionally have different contracts. Don't make them behave identically merely to remove duplication.
+1. Answer any clarifying questions the agent asks as it inspects your code and callers.
+1. When the **Review Plan** card appears, select **Open Full Plan** to inspect the proposed file layout, affected callers, test gaps, and verification steps in the editor.
+1. Check that similar-looking code isn't merged if callers rely on different defaults or error behavior, and that unrelated cleanup stays out of scope. If anything needs adjustment, enter revisions in the card's feedback box and select **Submit Feedback** before approving.
 
-## 2. Establish regression coverage
+Learn more about refining and saving plans in [Plan work with agents](/docs/agents/run/planning.md).
 
-Ask the agent to identify the existing test commands and run the relevant tests after you review the commands. Record their results before any implementation changes.
+## 2. Close regression test gaps before refactoring
 
-If the behavior isn't sufficiently covered, [add tests for the existing code](/docs/agents/guides/test-code-with-ai.md) first:
+If existing tests already cover the behavior you're restructuring, select **Implement Plan** on the **Review Plan** card and continue to [refactor with controlled approvals](#3-refactor-with-controlled-approvals-and-review-edits).
 
-```prompt
-Add regression tests for the behavior we agreed to preserve.
-Cover defaults, valid values, boundary and invalid inputs, and the
-observable results for each affected caller.
+If `/plan` identifies uncovered paths (for example, combined destination and author filters, empty-state resets, or caller error handling), add targeted regression tests before moving production code. Keeping test additions separate from structural edits makes both diffs easier to review.
 
-Use the existing test framework. Keep implementation code unchanged
-and expected results explicit. Run the new tests and the related
-existing tests, then report their actual results.
-```
+1. Select **Approve Plan Only** on the **Review Plan** card so you can establish test coverage first.
+1. Ask the agent to [add targeted tests for the existing behavior](/docs/agents/guides/test-code-with-ai.md) without changing production code:
 
-Review the assertions against requirements and documented behavior, not only against the current implementation. If you discover a likely bug, decide whether to fix it as a separate change. Don't silently turn a refactor into a behavior change or encode a known defect as the intended contract.
+    ```prompt
+    Before starting the refactor, add targeted regression tests for the
+    uncovered behavior identified in the plan: combined destination and
+    author filtering, clearing filters from the empty state, and
+    preserved default ordering.
 
-Review the test-only diff separately from the implementation refactor. Preserve this verified baseline in Git so you can compare or recover the changes later.
+    Use the existing test framework, keep production code unchanged,
+    and run the tests to confirm they pass against the current
+    implementation.
+    ```
 
-## 3. Choose a bounded plan
+1. Inspect the new assertions and confirm they verify observable behavior through public entry points rather than private implementation details.
+1. Commit the passing test-only diff to your branch so the upcoming refactor diff contains only structural changes.
 
-Ask for the smallest structure that achieves your goal:
+If adding tests exposes an existing bug, fix it in a separate change. Avoid silently turning a refactor into a behavior change.
 
-```prompt
-Propose a plan to extract the agreed validation into a shared helper.
-Name the files and callers to update, and identify the tests that
-verify each step. Preserve the contracts we recorded.
+## 3. Refactor with controlled approvals and review edits
 
-Reuse existing helpers if they already solve the problem. Do not add
-dependencies, redesign public interfaces, or reformat unrelated code.
-Wait for my approval before editing.
-```
+Once your baseline and plan are ready, apply the structural changes while keeping diffs reviewable:
 
-Check that the plan accounts for every known caller and explains any behavior differences that must remain. Ask the agent to separate independent cleanup from the required refactor.
+1. Start the refactor by selecting **Implement Plan** on the **Review Plan** card (or, if you approved the plan only to add tests first, ask the agent to implement the approved refactor plan). For a large refactor touching many files, ask the agent to work one phase at a time and run targeted tests after each phase.
 
-Prompts guide the agent but don't enforce access restrictions. Review the session's [permissions and tool approvals](/docs/agents/run/approvals.md) before implementation.
+1. If you maximized the {% data variables.copilot.chat_view %}, select **Restore Secondary Side Bar** so you can watch edits and inspect files side by side.
 
-## 4. Refactor in reviewable steps
+1. Review any tool approval prompts before letting the agent run commands. With **Assisted permissions**, routine test and lint checks can run automatically while higher-risk commands still ask for confirmation.
 
-After approving the plan, start with one small step:
+1. Select the inline file and symbol links in the chat response to verify how exports, imports, and callers changed.
 
-```prompt
-Implement the first approved step and run its targeted tests.
-Preserve the baseline assertions and public behavior. Stop after this
-step so I can review the diff before you update the remaining callers.
-Report any unexpected behavior or required plan change.
-```
+1. Use the [working set](/docs/agents/run/review-code-edits.md#review-pending-edits-with-the-working-set) above the chat input to step through pending diffs and select **Keep** or **Undo** as you verify each change.
 
-Inspect the diff and test output. Continue with the next step only after the current one is understood and validated.
+Watch for existing tests that were weakened or rewritten to match new code instead of preserving observable assertions. If scope expands or an edit goes in the wrong direction, send a focused correction or [restore a checkpoint](/docs/agents/run/review-code-edits.md#restore-a-checkpoint). See [Get an agent back on track](/docs/agents/guides/get-agent-back-on-track.md) for more recovery options.
 
-Keep the tests that exercise behavior through existing public entry points. New unit tests for a helper are useful, but they don't replace evidence that the original callers still work.
+## 4. Verify callers, checks, and the complete diff
 
-If tests depend on private implementation details that the refactor removes, review any necessary test updates separately. Preserve the observable expectations instead of rewriting the tests to match the new code automatically.
+A cleaner file structure doesn't prove that existing callers still work. Verify diagnostics, tests, and live behavior directly before committing.
 
-## 5. Check callers and compatibility
+1. Check the **Problems** view and run your project's build, type check, and lint commands to confirm there are no broken imports, missing exports, or type mismatches across callers.
 
-After the planned edits are complete:
+1. Run the targeted tests and the related test suite, then inspect the actual command output. Confirm that entry-point tests still pass without skipped cases or weakened assertions.
 
-1. Inspect all references to the changed symbols. Check imports, exports, configuration references, and callers outside the edited files.
-1. Run the targeted tests and the related suite, including tests for every affected caller.
-1. Run the project's applicable build, type check, and lint checks.
-1. Exercise representative valid and invalid inputs through the original entry points.
-1. Compare the results with the recorded baseline, including errors and side effects.
+1. Exercise key flows in the running app or API to confirm that user-visible behavior, edge cases, and error responses match your baseline.
 
-Source references and passing tests don't prove that external consumers are compatible. If a published API, package export, or persisted format is affected, verify it against the relevant consumer contracts. Defer the change if you can't establish the required compatibility.
+1. For complex or high-risk refactors, optionally ask for a read-only second opinion with [Rubber Duck](/docs/agents/run/review-code-edits.md#get-a-second-opinion-with-rubber-duck) `feature(rubber-duck)`:
 
-Treat unexecuted checks as unverified. Ask the agent to report environment failures or missing test resources rather than claiming completion.
+    ```prompt
+    /rubber-duck Review this refactor for subtle behavior changes,
+    missed callers, changed error handling, or weakened test assertions.
+    ```
 
-## 6. Review and keep the refactor
+1. Open the **Source Control** view to review the complete diff across all modified and untracked files. Check for unrelated formatting churn, stray dependency changes, or unintended edits to public interfaces.
 
-[Review the complete diff](/docs/agents/run/review-code-edits.md) against the goal and preserved behavior. Check for unrelated formatting, dependency changes, weakened tests, or accidental changes to defaults and error handling.
+1. Optionally, ask the agent for a concise pull request summary grounded in the actual diff and check output, then commit the verified changes.
 
-Ask for a concise summary of the structural change, callers checked, tests run, and remaining uncertainty. Verify that summary against the diff and command output before committing the intended changes.
-
-If behavior changed unexpectedly, stop and investigate. Use your version-control baseline or the [agent recovery workflow](/docs/agents/guides/get-agent-back-on-track.md) to recover unwanted edits without discarding unrelated work.
-
-You finish with a smaller or clearer implementation and evidence that the behavior you set out to preserve still holds.
+You finish with cleaner, better-scoped modules and concrete evidence from checks, tests, and diffs that existing behavior still holds.
 
 ## Next steps
 
-* [Add new behavior as a separate feature](/docs/agents/guides/add-a-feature.md).
-* [Set up a test-driven development workflow](/docs/agents/guides/test-driven-development-guide.md).
+* [Add a feature to an existing project](/docs/agents/guides/add-a-feature.md).
+* [Practice test-driven development with AI](/docs/agents/guides/test-driven-development-guide.md).
