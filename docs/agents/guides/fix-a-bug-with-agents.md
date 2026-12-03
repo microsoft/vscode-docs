@@ -378,6 +378,6 @@ If you can't reproduce the issue or the expected behavior is unclear, resolve th
 
 ## Next steps
 
-* Continue with the fixed API and [add an optional title filter](/docs/agents/guides/add-a-feature.md). Use the same repository to practice planning and testing a feature while preserving the pagination behavior you verified.
+* [Add a feature to an existing project](/docs/agents/guides/add-a-feature.md) by planning with `/plan`, implementing, and reviewing tests and diffs.
 * Explore more ways to [add and validate tests with AI](/docs/agents/guides/test-code-with-ai.md).
 * Review how to [inspect, revise, and revert agent changes](/docs/agents/run/review-code-edits.md).

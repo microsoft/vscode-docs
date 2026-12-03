@@ -1,7 +1,7 @@
 ---
 ContentId: 8fbfb21b-d9ec-439a-8f3e-e96d5ab7ffad
 DateApproved: 12/2/2026
-MetaDescription: Add a feature to an existing project with an agent in {% data variables.product.prodname_vscode_shortname %}, from a reviewed plan to a tested change.
+MetaDescription: Add a feature to an existing project with an agent in {% data variables.product.prodname_vscode_shortname %}, from planning with /plan to reviewing and testing changes.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:
 - agents
@@ -11,137 +11,96 @@ Keywords:
 ---
 # Add a feature to an existing project
 
-Adding a feature means more than generating new code. The change needs to fit the project's structure, preserve existing behavior, and have evidence that it works.
+Adding a feature means more than generating new code. The change needs to fit the project's structure, preserve existing behavior, and have test evidence that it works.
 
-In this guide, you use an agent to research a small feature in your own repository, review its plan, implement the change, and prepare the verified result for a pull request. You don't need to create custom agents or instructions first.
+In this guide, you use an agent in {% data variables.product.prodname_vscode_shortname %} to plan a small multi-file feature in your own repository, implement the reviewed plan with controlled tool approvals, review the diffs and test results, and prepare the change for a pull request. You don't need custom agents or instructions to follow this workflow.
 
-The example adds an optional title filter to a paginated issues API. Adapt the prompts and acceptance criteria to a feature in your project. No particular framework or sample project is required.
-
-For a practice project, complete [Fix an API bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md) first, then continue with its `pagination-bug` repository and `issues-api.js` file. Finish and commit the pagination fix before adding the filter, rather than using the buggy starting version.
+<video src="images/add-a-feature/add-a-feature-demo-2026120301.mp4" title="Video showing adding a feature in the {% data variables.copilot.chat_view %}: planning with /plan, refining the plan with feedback, reviewing multi-file diffs and inline links, and verifying the live app." controls muted></video>
 
 ## Prerequisites
 
-**Project:** Your repository (or the completed sample from [Fix an API bug](/docs/agents/guides/fix-a-bug-with-agents.md)). **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
+**Project:** Your repository. **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
 
 * [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).
 * Open a trusted repository with a working development environment and existing tests.
 * Choose a small feature with an observable result. If you're unfamiliar with the implementation, [explore the codebase](/docs/agents/guides/explore-a-codebase.md) first.
 * Preserve unrelated work and create a [development branch](/docs/sourcecontrol/branches-worktrees.md) using your team's normal workflow.
 
-For this guide, work in the current folder on that branch. Review the [recommended security baseline](/docs/agents/run/security.md#recommended-security-baseline) before letting an agent work in an existing project.
+Review the [recommended security baseline](/docs/agents/run/security.md#recommended-security-baseline) before letting an agent run commands or edit files in an existing project.
 
-## 1. Define the feature
+## 1. Plan the feature with /plan
 
-Describe what should change, what must stay the same, and how you will check the result. Avoid requests such as "add search" that leave important behavior for the agent to invent.
-
-For the example API, the feature brief is:
-
-| Requirement | Expected behavior |
-|---|---|
-| Optional filter | `GET /issues?q=<text>` returns issues whose titles contain the text, ignoring case. |
-| Empty filter | A missing, empty, or whitespace-only `q` preserves the unfiltered result. Leading and trailing whitespace is trimmed. |
-| Pagination | Filtering happens before pagination. The existing `total` field counts all matching issues, not only the current page. |
-| No matches | Return the existing response shape with an empty issues list and `total` equal to zero. |
-| Compatibility | Keep the existing ordering, page numbering, page size, validation, and response fields. |
-| Scope | Reuse the current API and test framework. Don't add a UI, dependencies, or a new search service. |
-
-Check that these assumptions match your API before using the prompts. For example, if your API doesn't expose a `total` field, decide how clients should determine the result count rather than adding a field unintentionally.
-
-## 2. Establish the baseline
+Start by describing what should change, what must stay the same, and how you will test the result. Avoid vague requests such as "add filters" that leave important behavior for the agent to invent.
 
 1. Open the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) and start a new chat.
-1. Select **{% data variables.product.prodname_copilot_short %}** from the **Session Target** UI control and select the **Agent** role. Keep **Manual permissions** selected.
-1. Ask the agent to inspect the implementation and testing conventions without editing:
+1. Keep **{% data variables.product.prodname_copilot_short %}** selected as the **Session Target**, **Agent** as the role, and **Manual permissions** enabled.
+1. Optionally, select **Maximize Secondary Side Bar** in the {% data variables.copilot.chat_view %} title bar so you have more room to read the plan.
+1. Run `/plan` with concrete requirements, constraints, and test expectations. Adapt this prompt to a feature in your repository:
 
     ```prompt
-    Find the issues-list endpoint, its pagination logic, and related
-    tests. Identify an existing optional query parameter to use as a
-    pattern, if one exists. Report the relevant files and commands for
-    running the targeted tests and related suite.
-    Do not edit files, install dependencies, or run commands yet.
+    /plan Add an author filter dropdown next to the destination search on the
+    blog page, plus an empty state with a Clear filters button when no posts
+    match.
+
+    Requirements:
+    - Filter posts by both destination text and selected author, ignoring case
+      and leading or trailing spaces in the destination query.
+    - Populate the author dropdown dynamically from the existing posts, with an
+      "All authors" default option that preserves current behavior.
+    - Reuse the existing filter helper module and add unit tests covering author
+      filtering, combined destination and author filters, empty queries, and no
+      matches.
+    - Keep the existing styling patterns and do not add dependencies.
     ```
 
-1. Review the identified files and commands. Ask the agent to run the existing tests for the affected area, and inspect the actual output.
+1. Answer any clarifying questions the agent asks as it inspects your project.
+1. When the **Review Plan** card appears, select **Open Full Plan** to inspect the affected files, approach, and verification steps in the editor.
+1. Check that the plan names real files, reuses existing helpers, and covers both new behavior and regressions. If anything is missing or out of scope, enter revisions in the card's feedback box and select **Submit Feedback** before approving.
 
-    If you're continuing from the bug tutorial, run `node issues-api.js test` in the `pagination-bug` folder. Keep the pagination regression tests as part of the baseline.
+Learn more about refining and saving plans in [Plan work with agents](/docs/agents/run/planning.md).
 
-Resolve failures that prevent you from validating the feature before you continue. Record unrelated baseline failures separately so that they aren't confused with regressions from the change.
+## 2. Implement the plan and approve tool calls
 
-## 3. Review a plan before editing
+Once the plan matches your expectations, start implementation and stay in control of side effects such as terminal commands:
 
-Provide the agreed feature brief and ask for a plan:
+1. Select **Implement Plan** on the **Review Plan** card.
+1. If you maximized the {% data variables.copilot.chat_view %}, select **Restore Secondary Side Bar** so you can watch edits and inspect files side by side.
+1. Review each tool approval prompt that appears under **Manual permissions**, such as running your project's unit tests or type checks. Inspect the exact command before selecting **Allow Once** or saving a scoped approval for the session.
 
-```prompt
-Plan the optional title filter described in the feature brief.
-Identify the implementation and test files to change, existing helpers
-to reuse, and any API documentation that needs updating.
+If the agent proposes a broader refactor or changes unrelated behavior, send a focused correction rather than letting scope expand. For repeated failures or unwanted changes, see [Get an agent back on track](/docs/agents/guides/get-agent-back-on-track.md).
 
-Include tests for missing, empty, and whitespace-only filters, trimmed
-input, mixed-case matches, no matches, and filtering before pagination.
-Preserve the existing response shape, ordering, and pagination behavior.
+## 3. Review edits and verify behavior
 
-Identify unresolved decisions and compatibility risks. Do not edit files.
-Wait for my approval before implementing.
-```
+A completion message isn't evidence that the feature works. Inspect the changed code, test output, and live behavior directly.
 
-You can also use the dedicated [planning workflow](/docs/agents/run/planning.md) to create and refine the plan. An instruction to wait for approval doesn't change the session's tool permissions.
+1. Select the inline file and symbol links in the chat response to jump directly to the updated helper logic, UI components, and tests in the editor.
+1. Use the [working set](/docs/agents/run/review-code-edits.md#review-pending-edits-with-the-working-set) above the chat input to step through pending diffs across files and select **Keep** or **Undo** as you verify each change.
+1. Check the actual test output and confirm that tests assert the agreed requirements rather than skipping cases or weakening existing assertions:
 
-Review whether the plan follows the code you inspected. It should name actual files, account for existing clients, and explain how tests demonstrate the acceptance criteria. Resolve ambiguities before approving it.
+    * Existing default behavior is unchanged when the new option isn't selected.
+    * New behavior and combined interactions work as specified.
+    * Edge cases such as empty inputs and zero matches are covered and render cleanly.
 
-For example, check that pagination tests use enough matching records to span multiple pages. A test with only one matching record might not detect filtering that happens after pagination.
+1. Run your project's required build, lint, or type checks, and exercise the feature yourself in the running app or API.
 
-## 4. Implement the approved change
+When a check fails, compare the output against your requirements before changing either the test or the implementation.
 
-Ask the agent to implement only the agreed scope:
+## 4. Prepare the change for review
 
-```prompt
-Implement the approved plan using this project's existing patterns.
-Add tests for the agreed acceptance criteria and update the API
-documentation. Do not add dependencies or refactor unrelated code.
+1. Open the **Source Control** view to review the complete diff, including tests, documentation, and any untracked files. Confirm that every change supports the approved feature.
+1. Optionally, ask the agent for a concise review summary grounded in the actual diff and checks:
 
-Run the targeted tests, then the related suite. Report the commands,
-pass and fail counts, and any checks that were skipped or could not run.
-If the plan needs to change, explain why and wait for my decision.
-```
+    ```prompt
+    Summarize this change for a pull request. Explain the user-visible
+    behavior, how existing behavior is preserved, and the validation we ran.
+    List any checks that were not run or remaining limitations. Base the
+    summary on the actual diff and command output, not only the plan.
+    Do not commit or publish anything.
+    ```
 
-Review tool requests and the changing files as the agent works. If it discovers a shared dependency or proposes a broader API change, revisit the plan rather than letting the scope expand implicitly.
+1. Commit the intended changes and open a pull request through your team's normal workflow.
 
-If the agent changes unrelated behavior, send a focused correction. For repeated failures or unwanted changes, use the [agent recovery guide](/docs/agents/guides/get-agent-back-on-track.md).
-
-## 5. Verify the feature and existing behavior
-
-A completion message isn't evidence that the feature works. Inspect the tests and their output, then exercise the behavior yourself.
-
-For the example API:
-
-1. Use known test data with mixed-case titles, nonmatching titles, and enough matches for more than one page.
-1. Compare a request without `q` with the baseline. Existing clients should receive the same behavior.
-1. Check empty, whitespace-only, and padded filter values against the agreed rules.
-1. Request each page of the filtered results. Verify the expected issue IDs, ordering, total count, and absence of gaps or duplicates.
-1. Check a filter with no matches and confirm the response shape is unchanged.
-1. Repeat the existing invalid-page checks to confirm that the feature didn't weaken validation.
-
-Run the project's required build, type check, or lint checks as appropriate. If a check can't run, record the reason and arrange verification in the required environment before treating the feature as complete.
-
-When a test fails, compare the result with the feature brief before changing either the test or implementation. Don't accept weakened assertions or skipped tests merely to obtain a passing result.
-
-## 6. Prepare the change for review
-
-[Review the complete diff](/docs/agents/run/review-code-edits.md), including tests, documentation, and untracked files. Confirm that every change supports the approved feature and that no unrelated work is included.
-
-Ask the agent for a review summary:
-
-```prompt
-Summarize this change for a pull request. Explain the user-visible
-behavior, how compatibility is preserved, and the validation performed.
-List checks that were not run and any remaining limitations. Base the
-summary on the actual diff and command output, not only the plan.
-Do not commit or publish anything.
-```
-
-Review the summary, commit the intended changes, and open a pull request through your team's normal process. Address review feedback with the same scope and acceptance criteria, then rerun the affected checks.
-
-You now have a feature whose implementation, tests, and review summary can be compared with an explicit set of requirements.
+You now have a reviewed, tested feature whose plan, code edits, and verification evidence all trace back to an explicit set of requirements.
 
 ## Next steps
 
