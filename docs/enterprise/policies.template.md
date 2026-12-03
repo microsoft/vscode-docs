@@ -319,7 +319,7 @@ If a policy is missing or has an unexpected value, [check delivery and precedenc
 
 The following table lists all available enterprise policies in {% data variables.product.prodname_vscode_shortname %}.
 
-For deployment values and examples, use the [extension](/docs/enterprise/extensions.md), [AI](/docs/enterprise/manage-ai-settings.md), [telemetry](/docs/enterprise/telemetry.md), and [update](/docs/enterprise/updates.md) guides. AI policy behavior can differ by harness; review the [device-policy limitations](/docs/enterprise/manage-ai-settings.md#use-vs-code-device-policies) before relying on a control.
+For deployment values and examples, use the [extension](/docs/enterprise/extensions.md), [AI](/docs/enterprise/manage-ai-settings.md), [telemetry](/docs/enterprise/telemetry.md), and [update](/docs/enterprise/updates.md) guides. AI policy behavior can differ by harness; review the [device-policy limitations](/docs/enterprise/manage-ai-settings.md#vs-code-device-policies) before relying on a control.
 
 {$ Content $}
 

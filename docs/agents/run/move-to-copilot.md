@@ -56,7 +56,7 @@ Use the Copilot harness for new workflows, but review compatibility before repla
 
 ## Before you start
 
-* Update to your organization's current approved {% data variables.product.prodname_vscode_shortname %} release. Check feature-specific prerequisites and any [managed minimum-version requirement](/docs/enterprise/manage-ai-settings.md#meet-minimum-version-requirements).
+* Update to your organization's current approved {% data variables.product.prodname_vscode_shortname %} release. Check feature-specific prerequisites and any [managed minimum-version requirement](/docs/enterprise/manage-ai-settings.md#meet-minimum-vs-code-version-requirements).
 * Sign in with the GitHub account that has your approved {% data variables.product.prodname_copilot_short %} access. Follow [Copilot setup](/docs/setup/copilot.md) or the [GHE.com account guidance](/docs/agents/run/agent-harnesses.md#copilot) as applicable.
 * Choose a small task that already works in the Local harness`feature(local-harness)`. Record the expected result, required tools, customizations, and approvals so you can compare the workflow after the switch.
 * Back up customization files and settings before changing them.
@@ -143,7 +143,7 @@ If you want to encourage adoption without requiring the harness yet, set the `Ch
 
 Configure the team's model and permission defaults separately from the harness requirement. For example, to make Copilot Fusion the starting model, set `model` to `"auto"` and choose a `fusionTier` of `"standard"`, `"high"`, or `"max"`. See [managed model defaults](/docs/enterprise/manage-ai-settings.md#set-managed-model-defaults) and [permission-level defaults](/docs/enterprise/manage-ai-settings.md#manage-permission-levels). A default sets the starting choice for a new conversation, not a restriction on later choices.
 
-Requiring the harness doesn't turn on sandboxing or add permission rules. Deploy those controls separately. Starting with {% data variables.product.prodname_vscode_shortname %} 1.143, managed nonempty `permissions.deny` rules or `sandbox.enabled: true` also require the Copilot harness unless the temporary Local default applies. Other `permissions.*` settings and an empty deny list don't trigger that routing.
+Requiring the harness doesn't turn on sandboxing or add permission rules. Deploy those controls separately. Starting with {% data variables.product.prodname_vscode_shortname %} 1.143, managed nonempty `permissions.deny` rules or `sandbox.enabled: true` also require the Copilot harness unless the temporary Local default applies. Other `permissions.*` settings and an empty deny list don't trigger that routing, although empty permission rule lists still affect [tool approvals in {% data variables.product.prodname_copilot_short %} harness sessions](/docs/enterprise/manage-ai-settings.md#manage-permission-rule-lists).
 
 The separate [Claude and Codex availability rule](/docs/enterprise/manage-ai-settings.md#claude-and-codex-availability) depends on the presence of enterprise-managed settings, not only on the deny-list and sandbox routing triggers. Setting `temporaryAllowLocalHarness` to `true` doesn't override other restrictions.
 
@@ -153,7 +153,7 @@ After deployment, start a new editor chat and a new {% data variables.copilot.ag
 
 Keep the existing controls that your organization still needs. Switching harnesses doesn't replace editor-specific device policies.
 
-* Use [Copilot enterprise-managed settings](/docs/enterprise/manage-ai-settings.md#use-copilot-enterprise-managed-settings) for supported runtime controls across clients. Follow GitHub's [setup guide](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/get-started) and [settings reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) for schemas, delivery methods, supported clients, and minimum versions.
+* Use [Copilot enterprise-managed settings](/docs/enterprise/manage-ai-settings.md#copilot-enterprise-managed-settings) for supported runtime controls across clients. Follow GitHub's [setup guide](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/get-started) and [settings reference](https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings) for schemas, delivery methods, supported clients, and minimum versions.
 * Use [device policies](/docs/enterprise/policies.md) for editor-specific controls.
 * Use GitHub organization and enterprise settings for account access, approved models, and feature availability. Check **Editor preview features** before piloting connectors or other features that require it.
 
@@ -165,7 +165,7 @@ Check policy delivery, supported client versions, and enforcement on every appro
 
 For remote and container sessions, check the machine or container where commands run, not only the connecting device. Confirm sandbox prerequisites and effective paths there. See [sandbox prerequisites](/docs/agents/run/agent-sandboxing.md#check-platform-availability) and [sandboxing in Dev Containers](/docs/agents/run/agent-sandboxing.md#use-sandboxing-in-dev-containers).
 
-Don't treat a sandbox device policy for the Local harness `feature(local-harness)` as a Copilot runtime control. Review [sandbox administration](/docs/enterprise/manage-ai-settings.md#configure-agent-sandboxing) and the [device-policy coverage differences](/docs/enterprise/manage-ai-settings.md#use-vs-code-device-policies).
+Don't treat a sandbox device policy for the Local harness `feature(local-harness)` as a Copilot runtime control. Review [sandbox administration](/docs/enterprise/manage-ai-settings.md#configure-agent-sandboxing) and the [device-policy coverage differences](/docs/enterprise/manage-ai-settings.md#vs-code-device-policies).
 
 ## Verify the workflow and controls
 
