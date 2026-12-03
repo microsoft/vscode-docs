@@ -23,7 +23,7 @@ Use an agent when a refactor spans multiple files or requires design decisions a
 
 In this guide, you use an agent in {% data variables.product.prodname_vscode_shortname %} to plan a multi-file refactor with `/plan`, close regression test gaps, apply changes with controlled tool approvals, and verify callers, checks, and diffs in your own repository.
 
-<!-- TODO: Add a demo video showing a behavior-preserving refactor in the Chat view: planning with /plan, reviewing plan feedback, applying edits with Manual permissions, checking diffs in the working set, and verifying passing tests and the running app. -->
+<video src="images/refactor-safely/refactor-safely-demo-2026120301.mp4" title="Video showing refactoring a blog page module in the {% data variables.copilot.chat_view %}: planning with /plan using Assisted permissions, inspecting multi-file diffs and inline links, and verifying unchanged behavior in the live app." controls muted></video>
 
 ## Prerequisites
 
