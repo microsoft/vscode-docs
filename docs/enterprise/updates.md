@@ -82,7 +82,7 @@ Before deploying a configuration broadly:
 
 1. Confirm the [installed version](/docs/supporting/faq.md#how-do-i-find-my-current-vs-code-version), test representative development workflows, and expand the deployment only after those checks pass.
 
-Keep a process for distributing security and maintenance updates when the application's updater is disabled. If {% data variables.product.prodname_copilot_short %} enterprise-managed settings require a newer client, AI features can remain unavailable until you deploy a version that meets the [minimum version requirement](/docs/enterprise/manage-ai-settings.md#meet-minimum-version-requirements).
+Keep a process for distributing security and maintenance updates when the application's updater is disabled. If {% data variables.product.prodname_copilot_short %} enterprise-managed settings require a newer client, AI features can remain unavailable until you deploy a version that meets the [minimum version requirement](/docs/enterprise/manage-ai-settings.md#meet-minimum-vs-code-version-requirements).
 
 ## Network requirements
 
