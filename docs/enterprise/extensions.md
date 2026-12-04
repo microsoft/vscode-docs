@@ -80,6 +80,30 @@ Organizations can centrally manage allowed extensions by using the `AllowedExten
 
 ![Screenshot showing the AllowedExtensions policy in the Local Group Policy Editor.](images/policies/allowed-extensions-local-gp-editor.png)
 
+When configuring `AllowedExtensions` in the Local Group Policy Editor (`gpedit.msc`), paste a JSON object using the same schema as `setting(extensions.allowed)` into the policy text box:
+
+```json
+{"microsoft": true, "github": true, "ms-azuretools.vscode-containers": false}
+```
+
+On Windows, policies can also be configured directly in the Windows Registry under `Software\Policies\Microsoft\VSCode` in `HKEY_LOCAL_MACHINE` (machine-wide, higher precedence) or `HKEY_CURRENT_USER` (current user). Object-valued policies such as `AllowedExtensions` expect JSON stored as either `REG_SZ` (single-line string) or `REG_MULTI_SZ` (written by the ADMX template):
+
+* Command Prompt (`reg.exe`):
+
+  ```cmd
+  reg add "HKLM\SOFTWARE\Policies\Microsoft\VSCode" /v AllowedExtensions /t REG_SZ /d "{\"microsoft\":true,\"github\":true,\"ms-azuretools.vscode-containers\":false}" /f
+  ```
+
+* PowerShell:
+
+  ```powershell
+  $policyPath = "HKLM:\SOFTWARE\Policies\Microsoft\VSCode"
+  New-Item -Path $policyPath -Force | Out-Null
+  New-ItemProperty -Path $policyPath -Name "AllowedExtensions" -Value '{"microsoft":true,"github":true,"ms-azuretools.vscode-containers":false}' -PropertyType String -Force | Out-Null
+  ```
+
+For additional Windows Group Policy, macOS configuration profile, and Linux policy format details (including other policies such as `UpdateMode` under the same registry key), see [Enterprise policies](/docs/enterprise/policies.md).
+
 > [!IMPORTANT]
 > If there's a syntax error in the policy value, the `extensions.allowed` setting is not applied. Run **Developer: Show Logs** from the Command Palette (`kb(workbench.action.showCommands)`), select **Window**, and check for errors.
 
