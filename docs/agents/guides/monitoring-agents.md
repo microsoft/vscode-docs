@@ -217,18 +217,20 @@ export OTEL_RESOURCE_ATTRIBUTES="team.id=platform,department=engineering"
 
 ### Identity capture
 
-For Local harness sessions `feature(local-harness)`, identity capture can attribute agent activity to an individual developer and machine. When enabled, telemetry includes:
+Identity capture can attribute agent activity to an individual developer and machine for both [Agent Host](/docs/agents/concepts/agent-host.md) and Local harness `feature(local-harness)` sessions. When enabled, telemetry includes:
 
-* `user.name` on agent invocation spans, including subagent and inline chat spans.
 * `process.user.name` and `host.name` as resource attributes.
+* `user.name` on agent invocation spans (`invoke_agent`, including subagent and inline chat spans in Local harness sessions, and runtime spans in Agent Host sessions when supported by the bundled Copilot runtime).
 
-Enable identity capture with `setting(github.copilot.chat.otel.captureIdentity)` or `COPILOT_OTEL_CAPTURE_IDENTITY=true`. This control is independent of [content capture](#content-capture).
+Enable identity capture through any of the following controls (off by default, and independent of [content capture](#content-capture)):
+
+* **Organization / Agent Host sessions**: Configure the managed `telemetry.capture.identity` setting (`CopilotOtelCaptureIdentity` device policy), or set `COPILOT_OTEL_CAPTURE_IDENTITY=true` when no managed value is configured. Managed `true` or `false` overrides `COPILOT_OTEL_CAPTURE_IDENTITY` and personal preferences.
+* **Local harness sessions (`feature(local-harness)`)**: Enable `setting(github.copilot.chat.otel.captureIdentity)`, set `COPILOT_OTEL_CAPTURE_IDENTITY=true`, or configure the shared `CopilotOtelCaptureIdentity` policy.
+
+When identity capture is off, `user.name`, `process.user.name`, and `host.name` are stripped from telemetry payloads even if set in resource attributes. The Agent Host control applies to the host-owned OTel pipeline and does not override direct exports from a native runtime's own pipeline.
 
 > [!CAUTION]
 > Identity attributes can identify a developer and their machine. Enable identity capture only when your organization has an appropriate purpose, access controls, and retention policy for this data.
-
-> [!NOTE]
-> Identity capture currently applies only to Local harness `feature(local-harness)` sessions. Telemetry from the [Agent Host](/docs/agents/concepts/agent-host.md) process doesn't include these identity attributes.
 
 ### Content capture
 
@@ -283,7 +285,7 @@ Environment variables take precedence over user settings. When your organization
 | `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` | `false` | Capture prompt and response content for [Agent Host content capture](#agent-host-content-capture) |
 | `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT` | `NO_CONTENT` | Capture mode for direct Copilot runtime sessions. See [Agent Host content capture](#agent-host-content-capture). |
 | `COPILOT_OTEL_CAPTURE_CONTENT` | `false` | Capture full prompt and response content for legacy Local harness `feature(local-harness)` and extension-hosted sessions |
-| `COPILOT_OTEL_CAPTURE_IDENTITY` | `false` | Capture developer and machine identity for Local harness `feature(local-harness)` sessions |
+| `COPILOT_OTEL_CAPTURE_IDENTITY` | `false` | Capture developer and machine identity for [Agent Host](/docs/agents/concepts/agent-host.md) and Local harness `feature(local-harness)` sessions (overridden by managed `telemetry.capture.identity` or `CopilotOtelCaptureIdentity`) |
 | `COPILOT_OTEL_MAX_ATTRIBUTE_SIZE_CHARS` | `0` | Override the max character size for content attributes. `0` disables truncation. Takes precedence over the `maxAttributeSizeChars` setting. |
 | `COPILOT_OTEL_LOG_LEVEL` | `info` | Minimum log level: `trace`, `debug`, `info`, `warn`, or `error`. |
 | `COPILOT_OTEL_FILE_EXPORTER_PATH` | | Write all signals to this file as JSON lines. |
