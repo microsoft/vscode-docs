@@ -7,7 +7,7 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 const { createInterface } = require('node:readline/promises');
 const { isWithinRoot } = require('../lib/repository-paths');
-const { runSteps, validateStoryboard } = require('./storyboard');
+const { locate, runSteps, validateStoryboard } = require('./storyboard');
 const {WORKSPACE_SETTINGS, SAMPLE_WORKSPACE_SETTINGS, acquireCaptureProfile, prepareSampleSettings,
   replyToReadiness, snapshotWorkspace, waitForReadiness, snapshotSampleFiles, approvedWorkspaceChanges,
   replyToCaptureCancellation, captureCancellationCheck} = require('./capture-preparation');
@@ -16,6 +16,12 @@ const {ProcedureFailure, failureDetails} = require('./replay-errors');
 const {prepareGitDemo, verifyGitDemo} = require('./capture-git');
 
 const PREPARED_SESSION_READINESS_TIMEOUT = 15 * 60 * 1000;
+const WINDOW_SWITCH_TIMEOUT = 3 * 60 * 1000;
+const APPLICATION_CLOSE_TIMEOUT = 30 * 1000;
+const SURFACE_PATHS = {
+  editor: '/vs/code/electron-browser/workbench/workbench.html',
+  agents: '/vs/sessions/electron-browser/sessions.html'
+};
 
 /* eslint-disable security/detect-non-literal-fs-filename -- The runner owns a newly created private run directory. */
 
@@ -165,6 +171,109 @@ async function selectBrowserCapture(application, driver, storyboard) {
       return {bytes: Buffer.from(result.png, 'base64'), scaleFactor: result.scaleFactor};
     }
   };
+}
+
+async function verifyBaseline(window, page, profile) {
+  await page.waitForFunction(profile => {
+    const expectedRatio = profile.deviceScaleFactor * Math.pow(1.2, profile.zoomLevel);
+    return Math.abs(innerWidth * devicePixelRatio - profile.width * profile.deviceScaleFactor) <= 1 &&
+      Math.abs(innerHeight * devicePixelRatio - profile.height * profile.deviceScaleFactor) <= 1 &&
+      Math.abs(devicePixelRatio - expectedRatio) < 0.001 && document.visibilityState === 'visible' &&
+      document.querySelector('.monaco-workbench')?.classList.contains('vscode-theme-defaults-themes-dark_modern-json');
+  }, profile);
+  const windowState = await window.evaluate(browserWindow => ({
+    contentSize: browserWindow.getContentSize(),
+    zoomLevel: browserWindow.webContents.getZoomLevel(),
+    zoomFactor: browserWindow.webContents.getZoomFactor()
+  }));
+  const viewport = await page.evaluate(() => ({
+    width: innerWidth, height: innerHeight, devicePixelRatio,
+    visibility: document.visibilityState,
+    darkModern: document.querySelector('.monaco-workbench')?.classList.contains('vscode-theme-defaults-themes-dark_modern-json')
+  }));
+  const expectedZoomFactor = Math.pow(1.2, profile.zoomLevel);
+  const expectedRatio = profile.deviceScaleFactor * expectedZoomFactor;
+  if (windowState.contentSize[0] !== profile.width || windowState.contentSize[1] !== profile.height ||
+      Math.abs(windowState.zoomLevel - profile.zoomLevel) >= 0.001 ||
+      Math.abs(windowState.zoomFactor - expectedZoomFactor) >= 0.001 ||
+      Math.abs(viewport.width * viewport.devicePixelRatio - profile.width) > 1 ||
+      Math.abs(viewport.height * viewport.devicePixelRatio - profile.height) > 1 ||
+      Math.abs(viewport.devicePixelRatio - expectedRatio) >= 0.001 ||
+      viewport.visibility !== 'visible' || !viewport.darkModern) {
+    throw new Error('The rendered viewport, scale, zoom, visibility, or theme does not match the approved baseline.');
+  }
+  return {window: windowState, viewport};
+}
+
+// Follows a window newly opened for the surface, or the current window after it reloads into that surface,
+// once exactly one candidate shows the step's target. Other existing windows are never substituted.
+async function followWindow(application, previous, known, step, storyboard, options = {}) {
+  const expected = Reflect.get(SURFACE_PATHS, step.surface);
+  const timeout = options.timeout ?? WINDOW_SWITCH_TIMEOUT;
+  const deadline = Date.now() + timeout;
+  const matches = candidate => {
+    if (candidate.isClosed() || !URL.canParse(candidate.url())) return false;
+    return new URL(candidate.url()).pathname.endsWith(expected);
+  };
+  let next;
+  while (!next) {
+    if (options.signal?.aborted) throw new Error('The window switch was stopped.');
+    options.check?.();
+    const ready = [];
+    for (const candidate of application.windows()) {
+      if ((candidate === previous || !known.has(candidate)) && matches(candidate) &&
+          await locate(candidate, storyboard.targets, step.target).isVisible().catch(() => false)) {
+        ready.push(candidate);
+      }
+    }
+    if (ready.length > 1) throw new Error(`More than one ${step.surface} window shows the switch target; no window was chosen.`);
+    next = ready[0];
+    if (!next) {
+      if (Date.now() >= deadline) throw new Error(`No ${step.surface} window showed the switch target within ${timeout / 1000} seconds.`);
+      await new Promise(resolve => setTimeout(resolve, options.pollMs ?? 250));
+    }
+  }
+  next.setDefaultTimeout(15000);
+  const window = await application.browserWindow(next);
+  await window.evaluate((browserWindow, size) => browserWindow.setContentSize(size.width, size.height), storyboard.profile);
+  const baseline = await verifyBaseline(window, next, storyboard.profile);
+  return {page: next, evidence: {surface: step.surface, file: step.file, sameWindow: next === previous, ...baseline}};
+}
+
+// A quit confirmation, such as for an agent session still in progress, would otherwise block cleanup indefinitely.
+// After the timeout, terminate only the runner's own application process tree and wait for it to exit. On Windows,
+// Playwright launches Electron through a shell, so the application's main process ID comes from Electron itself.
+async function closeApplication(application, applicationProcessId, dependencies = {}) {
+  const timeoutMs = dependencies.closeTimeoutMs ?? APPLICATION_CLOSE_TIMEOUT;
+  const closing = application.close();
+  const settle = async milliseconds => {
+    let timer;
+    try {
+      return await Promise.race([closing.then(() => true), new Promise(resolve => { timer = setTimeout(() => resolve(false), milliseconds); })]);
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+  if (await settle(timeoutMs)) return false;
+  (dependencies.killProcessTree || killProcessTree)(applicationProcessId);
+  application.process().kill();
+  if (!await settle(timeoutMs)) throw new Error('The application did not exit after its process tree was terminated.');
+  return true;
+}
+
+function killProcessTree(processId) {
+  if (!Number.isInteger(processId) || processId <= 0 || processId === process.pid) {
+    throw new Error('Refusing to terminate an unverified application process.');
+  }
+  try {
+    if (process.platform === 'win32') {
+      execFileSync('taskkill', ['/PID', String(processId), '/T', '/F'], {windowsHide: true, stdio: 'ignore'});
+    } else {
+      process.kill(processId, 'SIGKILL');
+    }
+  } catch {
+    // The process may already have exited; the bounded close wait reports any remaining failure.
+  }
 }
 
 async function captureEditor(options, dependencies = {}) {
@@ -374,8 +483,9 @@ async function captureEditor(options, dependencies = {}) {
     closed = false;
     manifest.processId = application.process().pid;
     const identity = await application.evaluate(({app}) => ({
-      appPath: app.getAppPath(), version: app.getVersion()
+      appPath: app.getAppPath(), version: app.getVersion(), processId: process.pid
     }));
+    manifest.applicationProcessId = identity.processId;
     const configuration = JSON.parse(fs.readFileSync(path.join(identity.appPath, 'product.json'), 'utf8'));
     const product = {revision: configuration.commit, quality: configuration.quality, version: identity.version};
     const quality = storyboard.channel === 'insiders' ? 'insider' : 'stable';
@@ -388,8 +498,7 @@ async function captureEditor(options, dependencies = {}) {
     page.setDefaultTimeout(15000);
     await page.locator('.monaco-workbench').waitFor({state: 'visible'});
     if (preparedSession || singleRun) {
-      const expected = storyboard.capture.surface === 'agents'
-        ? '/vs/sessions/electron-browser/sessions.html' : '/vs/code/electron-browser/workbench/workbench.html';
+      const expected = Reflect.get(SURFACE_PATHS, storyboard.capture.surface);
       if (!new URL(page.url()).pathname.endsWith(expected)) {
         throw new ProcedureFailure('prerequisite', 'window-mismatch', 'The launched window does not match the reviewed capture surface.');
       }
@@ -410,58 +519,45 @@ async function captureEditor(options, dependencies = {}) {
       manifest.workspacePreparation = {status: 'confirmed', confirmedAt: new Date().toISOString()};
       if (singleRun) checkCancellation = captureCancellationCheck(runDirectory);
     }
-    await page.waitForFunction(profile => {
-      const expectedRatio = profile.deviceScaleFactor * Math.pow(1.2, profile.zoomLevel);
-      return Math.abs(innerWidth * devicePixelRatio - profile.width * profile.deviceScaleFactor) <= 1 &&
-        Math.abs(innerHeight * devicePixelRatio - profile.height * profile.deviceScaleFactor) <= 1 &&
-        Math.abs(devicePixelRatio - expectedRatio) < 0.001 && document.visibilityState === 'visible' &&
-        document.querySelector('.monaco-workbench')?.classList.contains('vscode-theme-defaults-themes-dark_modern-json');
-    }, storyboard.profile);
-    const windowState = await window.evaluate(browserWindow => ({
-      contentSize: browserWindow.getContentSize(),
-      zoomLevel: browserWindow.webContents.getZoomLevel(),
-      zoomFactor: browserWindow.webContents.getZoomFactor()
-    }));
-    const viewport = await page.evaluate(() => ({
-      width: innerWidth, height: innerHeight, devicePixelRatio,
-      visibility: document.visibilityState,
-      darkModern: document.querySelector('.monaco-workbench')?.classList.contains('vscode-theme-defaults-themes-dark_modern-json')
-    }));
-    const expectedZoomFactor = Math.pow(1.2, storyboard.profile.zoomLevel);
-    const expectedRatio = storyboard.profile.deviceScaleFactor * expectedZoomFactor;
-    if (windowState.contentSize[0] !== storyboard.profile.width || windowState.contentSize[1] !== storyboard.profile.height ||
-        Math.abs(windowState.zoomLevel - storyboard.profile.zoomLevel) >= 0.001 ||
-        Math.abs(windowState.zoomFactor - expectedZoomFactor) >= 0.001 ||
-        Math.abs(viewport.width * viewport.devicePixelRatio - storyboard.profile.width) > 1 ||
-        Math.abs(viewport.height * viewport.devicePixelRatio - storyboard.profile.height) > 1 ||
-        Math.abs(viewport.devicePixelRatio - expectedRatio) >= 0.001 ||
-        viewport.visibility !== 'visible' || !viewport.darkModern) {
-      throw new Error('The rendered viewport, scale, zoom, visibility, or theme does not match the approved baseline.');
-    }
-    manifest.window = windowState;
-    manifest.viewport = viewport;
+    const baseline = await verifyBaseline(window, page, storyboard.profile);
+    manifest.window = baseline.window;
+    manifest.viewport = baseline.viewport;
     const browserCapture = storyboard.video?.browserUrl ?
       await (dependencies.selectBrowserCapture || selectBrowserCapture)(application, page, storyboard) : undefined;
     const surfaces = browserCapture ? {browser: browserCapture.page} : {};
     if (browserCapture) manifest.browserCapture = browserCapture.evidence;
+    let activePage = page;
+    const followsWindows = Boolean(storyboard.video?.steps.some(step => step.kind === 'switch-window'));
+    const scanPage = async observed => {
+      const visibility = await observed.evaluate(() => document.visibilityState);
+      if (visibility !== 'visible') {
+        throw new ProcedureFailure('environment', 'window-not-visible', 'Attended capture requires a visible page throughout the run.');
+      }
+      const visibleText = await observed.locator('body').innerText();
+      const title = await observed.title();
+      try {
+        checkVisibleText(`${title}\n${visibleText}`, [
+          ...storyboard.privacy.denyText, os.homedir(), path.basename(os.homedir()),
+          process.env.USERPROFILE || os.homedir(), os.userInfo().username
+        ]);
+      } catch (error) {
+        manifest.privacy.textScan = 'failed';
+        throw error;
+      }
+    };
     const checkPrivacy = async () => {
       checkCancellation();
       if (browserCapture) await browserCapture.check();
-      for (const observed of browserCapture ? [page, browserCapture.page] : [page]) {
-        const visibility = await observed.evaluate(() => document.visibilityState);
-        if (visibility !== 'visible') {
-          throw new ProcedureFailure('environment', 'window-not-visible', 'Attended capture requires a visible page throughout the run.');
-        }
-        const visibleText = await observed.locator('body').innerText();
-        const title = await observed.title();
-        try {
-          checkVisibleText(`${title}\n${visibleText}`, [
-            ...storyboard.privacy.denyText, os.homedir(), path.basename(os.homedir()),
-            process.env.USERPROFILE || os.homedir(), os.userInfo().username
-          ]);
-        } catch (error) {
-          manifest.privacy.textScan = 'failed';
-          throw error;
+      for (const observed of browserCapture ? [activePage, browserCapture.page] : [activePage]) {
+        for (let attempt = 0; ; attempt++) {
+          try {
+            await scanPage(observed);
+            break;
+          } catch (error) {
+            // A window reloading for a switch replaces its document mid-scan; scan the new document rather than skipping it.
+            if (!followsWindows || attempt >= 2 || !/Execution context was destroyed/.test(error.message)) throw error;
+            await observed.waitForLoadState('domcontentloaded');
+          }
         }
       }
     };
@@ -528,8 +624,17 @@ async function captureEditor(options, dependencies = {}) {
           ...(options.validationFfmpeg ? {validationEncoderSha256: crypto.createHash('sha256').update(fs.readFileSync(validationEncoder)).digest('hex')} : {})
         };
         const record = dependencies.recordVideo || require('./capture-video').recordStoryboardVideo;
+        const knownWindows = followsWindows ? new Set(application.windows()) : undefined;
+        const switchWindow = async (step, signal) => {
+          const result = await (dependencies.followWindow || followWindow)(application, activePage, knownWindows, step, storyboard,
+            {signal, check: checkCancellation});
+          knownWindows.add(result.page);
+          activePage = result.page;
+          (manifest.windowSwitches ||= []).push(result.evidence);
+          return result.page;
+        };
         Object.assign(manifest.video, await record(page, application, storyboard, runDirectory, validationEncoder, checkPrivacy,
-          {surfaces, videoProfile: imageProfile}));
+          {surfaces, videoProfile: imageProfile, ...(followsWindows ? {switchWindow} : {})}));
       }
     }
     checkCancellation();
@@ -549,7 +654,8 @@ async function captureEditor(options, dependencies = {}) {
   } finally {
     try {
       if (application) {
-        await application.close();
+        const terminated = await closeApplication(application, manifest.applicationProcessId, dependencies);
+        if (terminated) manifest.closeMethod = 'terminated-after-timeout';
         closed = true;
       }
     } catch (error) {
@@ -710,4 +816,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { captureEditor, checkVisibleText, main, selectBrowserCapture, validatePng, validateStoryboard };
+module.exports = { captureEditor, checkVisibleText, followWindow, main, selectBrowserCapture, validatePng, validateStoryboard };
