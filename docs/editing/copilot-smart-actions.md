@@ -51,7 +51,7 @@ Use **Fix** for a reported problem, such as a compiler error or lint warning.
 
 ![Screenshot showing the Fix and Explain Code Actions for a diagnostic in the editor.](images/copilot-smart-actions/copilot-code-action-fix.png)
 
-If the code produces incorrect results without a diagnostic, provide a reproduction and expected behavior in chat. Follow the workflow to [investigate and fix a bug in your project](/docs/agents/guides/fix-a-bug-with-agents.md#apply-the-workflow-to-your-own-project).
+If the code produces incorrect results without a diagnostic, provide a reproduction and expected behavior in chat. Follow the workflow to [debug and fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
 
 ## Rename symbols
 

@@ -49,8 +49,7 @@ Each guide below lists the project, agent harness, and interface it uses. Follow
 | Guide | What you'll do | Setup |
 |---|---|---|
 | [Explore a codebase](/docs/agents/guides/explore-a-codebase.md) | Trace a behavior without editing files and verify explanations against source references. | Your repository, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
-| [Fix an API bug](/docs/agents/guides/fix-a-bug-with-agents.md) | Reproduce a pagination bug, add a regression test, and review the fix. | Sample project (or your repository), Node.js 22 or later, Git, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
-| [Debug a runtime failure](/docs/agents/guides/debug-runtime-failure.md) | Pair an agent with the debugger, stack traces, and logpoints to confirm a root cause and verify a fix. | Your repository with a reproducible failure and debugger extension, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
+| [Debug and fix a bug](/docs/agents/guides/fix-a-bug-with-agents.md) | Capture runtime evidence, inspect live state with the debugger or runtime tools, add a failing regression test, and verify a minimal fix. | Your repository with a reproducible bug or failure, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
 | [Add a feature](/docs/agents/guides/add-a-feature.md) | Plan a feature with `/plan`, implement and approve tool calls, and review diffs and tests in your own project. | Your repository with working tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
 | [Refactor safely](/docs/agents/guides/refactor-safely.md) | Plan a multi-file refactor with `/plan`, close regression test gaps, and verify callers, checks, and diffs while preserving behavior. | Your repository with working tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
 | [Review a pull request](/docs/agents/guides/review-pull-request.md) | Inspect a pull request diff, address review comments or failing CI checks in an isolated worktree, verify fixes, and sync the branch. | Your {% data variables.product.prodname_github %}-backed repository, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.agents_window %}. |
@@ -66,7 +65,7 @@ If the change is already written, [review uncommitted changes with AI](/docs/sou
 | [Practice test-driven development](/docs/agents/guides/test-driven-development-guide.md) | Build new behavior test-first with a red-green-refactor loop. | Your repository with working tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
 | [Validate a web app with browser tools](/docs/agents/guides/browser-agent-testing-guide.md) | Test interactive web UI flows using browser tools. | Sample web app (no build step), {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
 
-To reproduce a defect with a regression test, see [Fix an API bug](/docs/agents/guides/fix-a-bug-with-agents.md).
+To reproduce a defect with a regression test, see [Debug and fix a bug](/docs/agents/guides/fix-a-bug-with-agents.md).
 
 ## Customize and coordinate agents
 
