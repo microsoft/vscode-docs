@@ -337,7 +337,7 @@ During your work with Django or any other library, you may want to examine the c
 
 - **Peek Definition** (`kb(editor.action.peekDefinition)`, also on the right-click context menu), is similar, but displays the class definition directly in the editor (making space in the editor window to avoid obscuring any code). Press `kbstyle(Escape)` to close the Peek window or use the **x** in the upper right corner.
 
-    ![Django tutorial: Peek Definition showing the Flask class inline](images/django-tutorial/peek-definition.png)
+    ![Django tutorial: Peek Definition showing the HttpResponse class from Django's http/response.py module](images/django-tutorial/peek-definition.png)
 
 ## Use a template to render a page
 
