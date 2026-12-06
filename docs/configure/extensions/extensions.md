@@ -37,6 +37,8 @@ You can install an extension directly from the Extensions view in {% data variab
 > [!TIP]
 > If you have to switch between different technology stacks, use [{% data variables.product.prodname_vscode_shortname %} profiles](/docs/configure/profiles.md) to only install the extensions you need for a given workload. For example, you can install extensions for web development in one profile and extensions for data science in another profile.
 
+If you have trouble installing an extension, see the [Extension Marketplace documentation](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#common-questions) for common issues and solutions.
+
 ## Open extension settings
 
 Extensions can also contribute settings to {% data variables.product.prodname_vscode_shortname %}. Use the [Settings editor](/docs/getstarted/personalize-vscode.md#configure-settings) to view and modify these settings like you would for other settings in {% data variables.product.prodname_vscode_shortname %}.
