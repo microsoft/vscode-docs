@@ -411,7 +411,7 @@
       ["Overview", "/docs/enterprise/overview"],
       ["Deploy to Managed Devices", "/docs/enterprise/deployment"],
       ["Manage AI Settings", "/docs/enterprise/manage-ai-settings"],
-      ["Enterprise Policies", "/docs/enterprise/policies"],
+      ["VS Code Device Policies", "/docs/enterprise/policies"],
       ["Extensions", "/docs/enterprise/extensions"],
       ["Telemetry", "/docs/enterprise/telemetry"],
       ["Updates", "/docs/enterprise/updates"],

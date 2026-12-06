@@ -48,6 +48,13 @@ If you only want a read-only review without checking out the branch in a worktre
 
 ## 2. Review the diff and check for risks
 
+{% action-card title="Encode your team's review checklist" display="sidebar" %}
+Browse existing review skills or package your repo's security, compatibility, and test checks into a team skill.
+
+* [Browse customizations in {% data variables.product.prodname_vscode_shortname %}](vscode://chat-customizations/open?page=discover)
+* [Use or create an agent skill](/docs/agent-customization/agent-skills.md#use-an-existing-skill)
+{% /action-card %}
+
 Inspect the pull request changes yourself while using the agent to surface potential bugs, missing tests, and unintended edits. Keep **Manual permissions** selected while reviewing so the agent asks before running commands.
 
 1. Open the **Changes** panel in the Secondary Side Bar (`kb(workbench.action.toggleAuxiliaryBar)`) and select **Branch** from the changeset dropdown so you see the full pull request diff rather than only the latest turn.
@@ -71,6 +78,9 @@ Inspect the pull request changes yourself while using the agent to surface poten
     ```
 
 An agent review helps you identify blind spots faster, but it isn't proof that the pull request is correct. Verify claims directly against the code and test suite.
+
+> [!TIP]
+> If your team checks the same criteria on every pull request, such as API compatibility, migration safety, or auth rules, package that checklist as an [agent skill](/docs/agent-customization/agent-skills.md#create-a-skill) or install an existing review skill from the [Customization Marketplace](/docs/agent-customization/overview.md#discover-and-install-existing-customizations-preview). You can also pair it with a read-only [custom agent](/docs/agent-customization/custom-agents.md#create-a-custom-agent) dedicated to reviews.
 
 ## 3. Turn findings into code fixes or PR comments
 

@@ -50,9 +50,11 @@ For personal, academic, and open-source projects, C# Dev Kit can be used at no c
 
 ### Where do I submit feedback and suggestions?
 
-Users can report an issue or a suggestion through {% data variables.product.prodname_vscode_shortname %}'s **Help > Report Issue**. Select whether it is a bug, feature request, or performance issue, file on **An extension**, and select **C# Dev Kit** from the list of extensions.
+Use the Issue Reporter in {% data variables.product.prodname_vscode_shortname %} to report a bug or suggest a feature for C# Dev Kit.
 
-![Help > Report Issue image](images/faq/help-report-issue.png)
+1. Open the Command Palette (`kb(workbench.action.showCommands)`) and run **Help: Report Issue**.
+1. Select **A VS Code extension** as the source and choose **C# Dev Kit** from the extension list.
+1. Select the issue type and enter a title and description. Follow the prompts to submit your report on GitHub.
 
 ### Is C# Dev Kit open source? Why not?
 

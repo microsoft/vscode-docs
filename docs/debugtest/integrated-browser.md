@@ -272,10 +272,9 @@ Select elements from a web page to add them as context to your chat prompt. This
 
 Configure what information is included:
 
-| Setting                                          | Description                               |
-|--------------------------------------------------|-------------------------------------------|
-| `setting(chat.sendElementsToChat.attachCSS)`     | Include CSS styles for selected elements  |
-| `setting(chat.sendElementsToChat.attachImages)`  | Include screenshots of selected elements  |
+| Setting                                                         | Description                               |
+|-----------------------------------------------------------------|-------------------------------------------|
+| `setting(workbench.browser.sendElementsToChat.attachImages)`    | Include screenshots of selected elements  |
 
 ### Comment on elements
 

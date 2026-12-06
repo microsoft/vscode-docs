@@ -348,6 +348,13 @@ You fixed a reproducible API defect by establishing the expected behavior before
 
 ## Apply the workflow to your own project
 
+{% action-card title="Stop repeating test setup on every bug" display="sidebar" %}
+Store your test framework and command in project instructions, or package this regression-first loop as an agent skill.
+
+* [Open Instructions in {% data variables.product.prodname_vscode_shortname %}](vscode://chat-customizations/open?page=instructions)
+* [Create an agent skill](/docs/agent-customization/agent-skills.md#create-a-skill)
+{% /action-card %}
+
 Use the same checkpoints with your existing codebase:
 
 1. Save your existing work and run the relevant tests as a baseline. Identify the project's test command and conventions before asking the agent to add tests.
@@ -374,10 +381,13 @@ test that fails on the reported behavior. Identify anything you couldn't
 verify, and stop for review before changing code.
 ```
 
+> [!TIP]
+> Move `Test setup` and `Test command` into [project instructions](/docs/agent-customization/custom-instructions.md#get-started-with-project-instructions) so future bug prompts focus only on the defect. If your team repeats this investigate, failing regression test, and minimal fix loop often, save it as an [agent skill](/docs/agent-customization/agent-skills.md#create-a-skill) to run on demand.
+
 If you can't reproduce the issue or the expected behavior is unclear, resolve that uncertainty before asking the agent to implement a fix.
 
 ## Next steps
 
-* Continue with the fixed API and [add an optional title filter](/docs/agents/guides/add-a-feature.md). Use the same repository to practice planning and testing a feature while preserving the pagination behavior you verified.
+* [Add a feature to an existing project](/docs/agents/guides/add-a-feature.md) by planning with `/plan`, implementing, and reviewing tests and diffs.
 * Explore more ways to [add and validate tests with AI](/docs/agents/guides/test-code-with-ai.md).
 * Review how to [inspect, revise, and revert agent changes](/docs/agents/run/review-code-edits.md).
