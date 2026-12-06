@@ -25,7 +25,6 @@ export const articleAssets = new Map([
   ['/article-app.mjs', ['article-app.mjs', 'text/javascript; charset=utf-8']],
   ['/workflow-shell.mjs', ['workflow-shell.mjs', 'text/javascript; charset=utf-8']],
   ['/dom.mjs', ['dom.mjs', 'text/javascript; charset=utf-8']],
-  ['/presentation.mjs', ['presentation.mjs', 'text/javascript; charset=utf-8']],
   ['/article.css', ['article.css', 'text/css; charset=utf-8']]
 ]);
 

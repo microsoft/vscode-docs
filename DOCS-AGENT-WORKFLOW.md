@@ -39,7 +39,6 @@ The [implementation plan](DOCS-AGENT-PLAN.md) defines the eight core workflows, 
   * [Prepare saved media without changing the source](#prepare-saved-media-without-changing-the-source)
   * [Add timed video callouts](#add-timed-video-callouts)
   * [Record an exact-asset review](#record-an-exact-asset-review)
-* [Use the docs workbench](#use-the-docs-workbench)
 
 ## Choose a daily workflow
 
@@ -822,7 +821,7 @@ The `/writing` saved-work route and `/findings` support direct loading, reload, 
 
 Findings has a single **Run batch checks** section. Choose **Local claims and links**, **Editorial review (AI)**, or **Technical accuracy (AI)** in **Checks**, then enter the scope. The **Article review** filter includes both review batch types and earlier saved article reviews. **Replay** remains a filter for saved results, not a launch action.
 
-The shared `extension.json` declares both canvases so compatible hosts can list them without starting the provider. The provider starts on the first canvas open or action. Runtime registrations use those same declarations. Article initialization is independent of the existing GitHub queue initialization.
+`extension.json` declares the `vscode-docs-article-checks` canvas so compatible hosts can list it without starting the provider. The provider starts on the first canvas open or action. Runtime registrations use that same declaration.
 
 1. On **Findings**, enter one or more Markdown articles or folders in **Check scope**, separated by commas, for example `docs/debugtest, docs/editing/codebasics.md`. Scope paths must be under `docs`, `api`, `remote`, or `release-notes`. The picker shows the resolved article count and rejects traversal, symbolic links, junctions, arbitrary files, and shell text. Local checks support up to 5,000 articles. Editorial and technical reviews support up to five.
 2. Select **Run checks** for local claims and links, **Run editorial review** for text review, or **Run technical review** for product-source accuracy. This explicit action authorizes report-only work, private results, and automatic ingestion, and can use host credits. No separate confirmation checkbox or import step is required. Local checks use one host task and the trusted `article-runner.mjs`. Review batches use one independent agent per article, with an optional focus. Editorial channels are context only. Technical reviews pin a public release as described below. All modes resolve and deduplicate scope before launch. Later folder additions are not included. None authorizes edits, public writes, installs, worktrees, media capture, or review decisions.
@@ -1006,7 +1005,6 @@ Run deterministic tests without a live host or GitHub:
 
 ```powershell
 npm run test:article-workflow
-npm run test:workbench
 ```
 
 The fixture uses the real checker, reporter, audit helper, verification workers, HTTP server, and UI with a fake host task API. Deterministic assertions can wait for completed verification; progressive tests exercise the immediate historical response and held or cancelled worker completions. Each test exclusively owns a uniquely created directory under the OS temporary directory containing its synthetic checkout and isolated private state. Tests stop their workers before removing fixture directories, including browser profiles. A temporary-directory override inside the checkout is rejected. Tests never use existing private state or generate files in the documentation checkout.
@@ -1050,34 +1048,3 @@ An attended two-article batch also verified this redesign on the local Windows h
 These local checks do not establish compatibility with every host or full-corpus performance. For attended acceptance on another host, approve a workspace-extension reload and reopen **Docs workflow**. On **Findings**, with separate authorization for a live check, select two articles, start one batch, verify ingestion and per-article coverage, and reopen to check persistence. Save a live decision only if authorized. Stop on uncertain acknowledgement; do not repeat the launch.
 
 Feature authoring includes plan decisions, optional attended screenshot review, and separately confirmed drafting with saved diffs and checks. Independent media, video integration, article-derived UI checks, and PR selection are core planned work, not yet delivered. Docs-as-eval and broader audits remain later work. Planned PR review reads GitHub snapshots as data without checking out or executing the PR.
-
-## Use the docs workbench
-
-The workspace-scoped Docs workbench canvas brings together open documentation PRs, documentation issues, release test plan items (TPIs), and private media tasks. It requires a Copilot host that supports SDK canvas extensions, background-agent tasks, and approval dialogs, plus an authenticated `gh` CLI.
-
-This legacy queue canvas is separate from **Docs workflow** and is not the target daily-work experience. Its controls do not establish acceptance of the eight core workflows. Its attachment approval flag is not an [exact-asset review](#record-an-exact-asset-review) and does not authorize documentation use or publication. Do not use a legacy action to bypass the current no-PR-checkout or separate-approval rules.
-
-Ask Copilot to open the **Docs workbench** canvas. Reload workspace extensions after updating its implementation. The extension does not require a separate SDK installation.
-
-* Use queue navigation, search, and filters to find work. Issue and PR rows show the creator's GitHub handle; select an item for a profile link and more details. Change the milestone explicitly for release TPIs. This queue searches all repositories accessible to your GitHub account with `is:issue milestone:<selected milestone> label:testplan-item`. It excludes only titles containing 'Verification TPI' (case-insensitive), not items with verification or invalid labels. Closed TPIs remain visible because testing completion does not mean documentation is complete.
-* Select **Task board** for a combined view of PRs, TPIs from the selected milestone, docs issues, and media tasks. Drag a card into its target status column, or use its **Move to** menu with a keyboard or touch device. Moves save private workflow status only; they do not close GitHub items, start agents, or cancel running work. **Not needed** requires a recorded reason.
-* Use board search and **Filters** to narrow cards by source queue, workflow status, label, or GitHub state. Filters do not remove visible status columns, and completed work is included on the board. A moved card can disappear from the results if its new status does not match the current filter.
-* Use **Columns** to hide status columns you do not use and **Show all columns** to restore them. These choices are saved privately for your account and workspace. Hiding a column hides its cards on the board without changing task statuses or the queue lists. Hidden statuses remain available in **Move to**, with a hidden-column label.
-* Use **Archive completed** on the board or in **History** during your weekly cleanup. Review and confirm the preview of all **Done** and **Not needed** items across queues, regardless of board filters, hidden columns, or milestone. Items with active or uncertain agent work remain active. Archiving does not close or delete anything on GitHub.
-* If work changes after the archive preview, or the preview expires, no items are archived. Preview the completed work again before retrying. Older tracked items without saved source titles are listed by their canonical identity.
-* Use **History** to search archived work by title, identity, creator, or notes, and filter by source queue or status. Saved metadata, notes, media, and task results remain available even after a source item leaves the pending queues. GitHub state shown from saved metadata is not a live check.
-* Select **Restore to active board** to restore an archived item with its previous status. Tracked work remains accessible on the board even if its source item leaves the pending queues. Column visibility choices still apply. Documentation issues and PRs do not need a release assignment to be archived or restored.
-* Select **Review PR** for separate technical-accuracy and writing-guidelines findings, or **Plan documentation** for a plan that stops before editing files.
-* Review the plan before selecting **Implement approved plan**. Confirm its product channel and local base branch (`main` or `vnext`); implementation uses a separate worktree.
-* Use **Actions** for related work, screenshots, recordings, closing-comment drafts, and confirmed issue or PR closures. Close actions apply only to `microsoft/vscode-docs`, require triage permission, and never merge PRs or delete branches.
-* Media tasks use real captures. Until the separate desktop recorder is available in this checkout, desktop tasks provide guided capture instructions. Capture tools, private sign-in, and live AI requests require their own approval. Copy completed captures into the task's private media directory, attach them, and inspect the preview before approving them.
-
-GitHub remains authoritative for issue and PR state. Workflow status, links, task results, and raw media are private to the authenticated user and workspace. They are stored under `extension-data\vscode-docs-workbench\` in `COPILOT_HOME`, or `~\.copilot` when that variable is unset. Do not commit this data, capture profiles, or credentials.
-
-Background tasks belong to the host session that started them. Resume that session to continue a task; **Update task results** reads its actual host state. Refresh failures retain cached work and display an error. If a launch has an uncertain outcome, check host task history before resolving the launch blocker or starting again.
-
-Closing comments, optional labels, and closure are separate GitHub operations. If a step fails, inspect the recorded outcome before explicitly retrying the remaining steps. Do not assume that a failed request means nothing changed remotely.
-
-Run the extension's targeted tests with `npm run test:workbench`. No GitHub writes are needed for these tests.
-
-HTTP diagnostics include the request method, path, and status code. Request failures are reported without failing the agent session. Unexpected server failures retain their error severity in the diagnostic text and return an HTTP error to the page. The server handles favicon requests and page readiness checks without reporting an error.
