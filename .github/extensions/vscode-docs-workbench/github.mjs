@@ -60,8 +60,8 @@ export function createGitHub(run = runGh) {
     }
   }
   async function milestones() {
-    return (await pages('repos/microsoft/vscode/milestones?state=all'))
-      .filter(item => /^\d+\.\d+\.\d+$/.test(item.title))
+    return (await pages('repos/microsoft/vscode/milestones?state=open'))
+      .filter(item => /^\d+\.\d+\.\d+$/.test(item.title) && item.state === 'open')
       .map(item => ({ title: item.title, number: item.number, state: item.state }));
   }
   async function releaseTpis(milestone) {

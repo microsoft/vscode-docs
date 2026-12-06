@@ -66,14 +66,21 @@ export function createReleaseTpis(store, editor, { github = createGitHub() } = {
       try {
         releases = await github.milestones();
         if (!Array.isArray(releases) || releases.some(release => !validRelease(release))) throw new Error('GitHub returned an invalid release list.');
+        releases = releases.filter(release => release.state === 'open');
         releases.sort((a, b) => b.title.localeCompare(a.title, undefined, { numeric: true }));
       } catch (error) {
-        return view(state, state.cache ? [state.cache.release] : [], `Could not load releases: ${error.message}`);
+        return view(state, state.cache && state.cache.release.state === 'open' ? [state.cache.release] : [], `Could not load releases: ${error.message}`);
       }
       const selected = input.release === undefined ? state.selected : input.release;
       if (selected === null) return view(state, releases);
       const release = releases.find(release => release.number === selected);
-      if (!release) throw new Error('Choose a release from the GitHub milestone list.');
+      if (!release) {
+        if (input.release === undefined) {
+          state = await update(account, current => { current.selected = null; });
+          return view(state, releases);
+        }
+        throw new Error('Choose an open release from the GitHub milestone list.');
+      }
       let cache;
       let failure = '';
       try {

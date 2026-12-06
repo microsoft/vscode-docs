@@ -119,7 +119,7 @@ async function load(release) {
   const placeholder = node('option', 'Select a release'); placeholder.value = '';
   $('tpi-release').append(placeholder);
   for (const release of state.releases) {
-    const option = node('option', `${release.title}${release.state === 'closed' ? ' (closed)' : ''}`);
+    const option = node('option', release.title);
     option.value = String(release.number); $('tpi-release').append(option);
   }
   $('tpi-release').value = state.selected === null ? '' : String(state.selected);

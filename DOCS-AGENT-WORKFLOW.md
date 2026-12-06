@@ -81,7 +81,7 @@ The secondary **Saved plans and drafts** link opens `/writing` for previously pr
 
 Open **Release TPIs** (`/tpis`):
 
-1. Select a release from the GitHub milestone list. The page remembers the last selection for this workspace and GitHub account. On a first visit, choose the release explicitly rather than assuming a current milestone.
+1. Select an open release from the GitHub milestone list. The page remembers the last selection for this workspace and GitHub account. On a first visit, choose the release explicitly rather than assuming a current milestone.
    The intended product channel defaults to **Insiders**. Select **Stable** when documenting an already released feature.
 2. Browse issues in `microsoft/vscode` labeled `testplan-item`. Both open and closed issues are included; titles containing **Verification TPI** are excluded. Search by title, number, or assignee, and filter by **All**, **Not documented**, or **Documented**.
 3. Select **Document** on a row to open doc-writer in chat with that TPI URL and release context. Optional instructions can be entered on the row before launching. The issue title opens GitHub; no intermediate preview or copied URL is required.
