@@ -243,7 +243,7 @@ Now we need a place to store the grocery list items. For simplicity, let's start
 
     On the left side, all local and global variables defined at this point are displayed in the Variables window, under the **Run and Debug** view. In our example, `item_name` is set to 'apple' and `quantity` is set to 2 under the locals variable view, as well as an empty `grocery_list` dictionary under the globals variable view.
 
-    ![Variables window displayed in the Run and Debug view, with the item and grocery_list variables highlighted](images/fastapi-tutorial/fastapi_debugger_variables.png)
+    ![Variables window displayed in the Run and Debug view, with a red underline beneath the grocery_list variable under Globals and the item_name and quantity variables shown under Locals](images/fastapi-tutorial/fastapi_debugger_variables.png)
 
     Now let's use {% data variables.product.prodname_vscode_shortname %}'s Debug Console to do some exploration.
 
