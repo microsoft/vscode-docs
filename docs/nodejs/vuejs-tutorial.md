@@ -93,9 +93,9 @@ The Vue - Official extension in {% data variables.product.prodname_vscode_shortn
 - **Peek Definition** (`kb(editor.action.peekDefinition)`): View the type definition inline without leaving your current context.
 
 To use Peek Definition, follow these steps:
-1. Place the cursor over `App`.
+1. Place the cursor on `computed` in the example shown.
 2. Right-click, hover over **Peek** in the context menu, and select **Peek Definition**.
-3. A [Peek window](/docs/editing/editingevolved.md#peek) will open, displaying the `App` definition from `App.js`.
+3. In this example, the [Peek window](/docs/editing/editingevolved.md#peek) shows the declaration of `computed` in `runtime-core.d.ts`.
 
 ![Vue.js peek definition](images/vuejs/peek-definition.png)
 
