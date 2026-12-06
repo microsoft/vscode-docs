@@ -229,7 +229,7 @@ For a local {% data variables.product.prodname_github %}-backed workspace, start
 > {% data variables.copilot.agent_merge_caps %} is unavailable while `setting(chat.artifactIntegrations.enabled)` is enabled (on by default in Insiders), regardless of `setting(chat.agentMerge.enabled)`. Saved choices are preserved if you switch back.
 
 > [!CAUTION]
-> {% data variables.copilot.agent_merge_caps %} starts agent turns, changes and syncs the pull request branch, and consumes model requests. Enabling it changes the session to [Autopilot](/docs/agents/run/approvals.md#autopilot-mode) with [Assisted permissions](/docs/agents/run/approvals.md#permission-levels). Review its options before enabling automatic merging.
+> {% data variables.copilot.agent_merge_caps %} starts agent turns, changes and syncs the pull request branch, and consumes model requests. Enabling it changes the session to [Autopilot](/docs/agents/run/approvals.md#autopilot-mode) with [{% data variables.copilot.assisted_permissions %}](/docs/agents/run/approvals.md#permission-levels). Review its options before enabling automatic merging.
 
 1. Enable `setting(chat.agentMerge.enabled)` and open a session associated with a pull request.
 

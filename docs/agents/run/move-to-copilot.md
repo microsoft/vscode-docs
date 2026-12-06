@@ -31,7 +31,7 @@ With the Copilot harness, you can:
 * Run builds, tests, and other agent commands within the file system and network boundaries you configure with [local sandboxing](/docs/agents/run/agent-sandboxing.md).
 * Let [Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) choose models and coordinate drafting and review for your task.
 * Delegate tasks across projects in the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md), then continue the same session in the editor when you want to edit, debug, or test. Both interfaces stay in sync.
-* Spend less time approving routine tool calls with [assisted permissions](/docs/agents/run/approvals.md#permission-levels). Calls that the risk assessment doesn't approve still come to you for confirmation.
+* Spend less time approving routine tool calls with [{% data variables.copilot.assisted_permissions %}](/docs/agents/run/approvals.md#permission-levels). Calls that the risk assessment doesn't approve still come to you for confirmation.
 * Delegate work to a [cloud sandbox](/docs/agents/run/cloud-sandbox-sessions.md) `feature(cloud-sessions)` and close your laptop. Reconnect later to review progress and continue the task.
 * Bring context from your team's services into agent tasks through [Copilot connectors](/docs/agent-customization/copilot-connectors.md) `feature(copilot-connectors)`, without configuring MCP servers yourself.
 * Plan work on a task board or explore an interactive diagram with your agent through [canvases](/docs/agents/run/canvases.md) `feature(canvases)`.
@@ -70,7 +70,7 @@ Use the Copilot harness for new workflows, but review compatibility before repla
 1. Open **Session Target** and select **Copilot**.
 1. Select an available model and agent for your task.
 
-To use assisted permissions, open the permissions picker in the chat input and select **Assisted permissions**. See [permission levels](/docs/agents/run/approvals.md#permission-levels) for the available options.
+To use {% data variables.copilot.assisted_permissions %}, open the permissions picker in the chat input and select **{% data variables.copilot.assisted_permissions_caps %}**. See [permission levels](/docs/agents/run/approvals.md#permission-levels) for the available options.
 
 To check an existing session, [identify its current harness](/docs/agents/run/agent-harnesses.md#identify-your-current-harness). Choosing a different model or opening the session in another interface doesn't change its harness.
 
@@ -205,7 +205,7 @@ Start a Copilot harness session, then use the starting steps below. The linked g
 |---------|-------------|
 | [Local sandboxing](/docs/agents/run/agent-sandboxing.md#turn-on-sandboxing-where-commands-run) | Set `setting(chat.agent.sandbox.enabled)` to `on` on the execution host. Start a new session and run `/sandbox policy` to check the restrictions. |
 | [Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) | Select **Copilot Fusion** in the model picker, then choose an available effort level. |
-| [Assisted permissions](/docs/agents/run/approvals.md#permission-levels) | Open the permissions picker in the chat input and select **Assisted permissions**. |
+| [{% data variables.copilot.assisted_permissions_caps %}](/docs/agents/run/approvals.md#permission-levels) | Open the permissions picker in the chat input and select **{% data variables.copilot.assisted_permissions_caps %}**. |
 | [Copilot connectors](/docs/agent-customization/copilot-connectors.md#connect-a-service) `feature(copilot-connectors)` | Run **Chat: Open Customizations**, select **Browse**, and choose **Copilot Connectors**. Select a service and choose **Connect**, then review and authorize its access. |
 | [Canvases](/docs/agents/run/canvases.md#prerequisites) `feature(canvases)` | Turn on `setting(chat.canvases.enabled)`, start a new session, and send a message. Install a canvas-providing plugin from **Browse** > **Canvases**, then ask the agent to open its canvas. |
 

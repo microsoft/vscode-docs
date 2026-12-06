@@ -74,7 +74,7 @@ Review the actual tool inputs, not only the agent's explanation. Check commands,
 
 Keep saved approvals narrow. **In this Session** can remain effective when you resume that session; closing the window doesn't withdraw it. Use [approval management](/docs/agents/run/approvals.md#manage-tool-approvals) to inspect supported saved decisions, and check the documented limits for remote approvals.
 
-In {% data variables.product.prodname_copilot_short %} sessions, **Autopilot** controls continued work, not the permission level. **Assisted permissions** uses model-based review that can make mistakes. **Allow all** and global auto-approval skip ordinary confirmation prompts. Choose these controls deliberately rather than treating fewer prompts as evidence that actions are safe. See [approval behavior by harness](/docs/agents/run/approvals.md#how-approvals-work).
+In {% data variables.product.prodname_copilot_short %} sessions, **Autopilot** controls continued work, not the permission level. **{% data variables.copilot.assisted_permissions_caps %}** uses model-based review that can make mistakes. **Allow all** and global auto-approval skip ordinary confirmation prompts. Choose these controls deliberately rather than treating fewer prompts as evidence that actions are safe. See [approval behavior by harness](/docs/agents/run/approvals.md#how-approvals-work).
 
 Approving an edit and accepting its result are separate decisions. Edits can already be saved when you review them. Before integrating:
 
