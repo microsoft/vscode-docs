@@ -84,7 +84,7 @@ For repository comparisons, each attempt works in its own Git worktree based on 
 
 `feature(agent-driven-model-comparisons)`
 
-Ask an agent in an existing conversation to compare available models on a task and summarize the results. Enable `setting(sessions.chat.compareAgents.tools.enabled)` (off by default) and `setting(sessions.chat.compareAgents.enabled)` first. Comparisons inherit the conversation's workspace and permissions. Synthesis remains a separate, user-initiated action.
+Ask an agent in an existing conversation to compare available models on a task and summarize the results. Agent comparison tools (`setting(sessions.chat.compareAgents.tools.enabled)`) and model comparison (`setting(sessions.chat.compareAgents.enabled)`) are on by default. Turn off `setting(sessions.chat.compareAgents.tools.enabled)` to disable agent-driven comparisons without affecting manual **Compare Models** runs. Comparisons inherit the conversation's workspace and permissions, and synthesis remains a separate, user-initiated action.
 
 For example:
 
@@ -93,7 +93,7 @@ Compare two available models on the task 'Suggest tests for a command-line calcu
 Use a judge to evaluate their answers.
 ```
 
-The comparison appears beneath the conversation that started it in the sessions list. Select **Open Comparison** in the agent's tool response to open the results.
+The comparison appears as a comparison group of peer sessions in the sessions list. Select **Open Comparison** in the agent's tool response to open the results.
 
 ## Compare the results
 
@@ -125,6 +125,8 @@ Synthesis doesn't automatically merge code changes. Review and validate the comb
 Open the attempt or synthesized session that you want to continue. For a folderless comparison, continue the conversation in the chat you choose. For code changes, review all changed and untracked files, run the relevant tests, and make any needed revisions.
 
 When a repository result is ready, follow the [agent change review and worktree integration workflow](/docs/agents/run/review-code-edits.md). Comparison doesn't automatically merge, push, or create a pull request for the selected result.
+
+To clean up a completed comparison, select **Mark All as Done** on its comparison group and confirm to archive its sessions and remove the comparison group. Select **Undo** to restore the group and its sessions together.
 
 Each attempt, judge evaluation, and synthesis is separate model work. Consider the additional model usage when you choose the number of attempts and whether to enable evaluation or synthesis.
 
