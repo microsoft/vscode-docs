@@ -227,6 +227,7 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
   let switching = false;
   let deadline;
   let monitor;
+  let started;
   let active = page;
   const switchAbort = new AbortController();
   const interruption = new Promise((_, reject) => { rejectInterruption = reject; });
@@ -305,6 +306,8 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
       next.setDefaultTimeout(video.maxDurationSeconds * 1000);
       active = next;
       await startSegment(path.join(directory, step.file), step.surface, next);
+      // Action times continue on the first segment's clock, including the unrecorded wait.
+      segments.at(-1).startElapsedMs = Date.now() - started;
       if (finished || interruptionError) {
         // The run ended while this segment started; finalize it rather than leaving it recording.
         await next.screencast.stop().catch(() => {});
@@ -333,7 +336,7 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
       await checkRecording();
     }
     await startSegment(path.join(directory, video.file), storyboard.capture.surface, camera);
-    const started = Date.now();
+    started = Date.now();
     if (singleRun) {
       page.setDefaultTimeout(liveAI ? video.maxDurationSeconds * 1000 : Math.min(15000, video.maxDurationSeconds * 1000));
       if (surfaces.browser) surfaces.browser.setDefaultTimeout(video.maxDurationSeconds * 1000);
@@ -399,7 +402,8 @@ async function recordStoryboardVideo(page, application, storyboard, directory, e
     if (singleRun && validation.durationSeconds > video.maxDurationSeconds) {
       throw new Error('The saved recording exceeds its approved duration.');
     }
-    results.push({file: path.basename(segment.file), capturedFrames: segment.frameCount, ...validation});
+    results.push({file: path.basename(segment.file), capturedFrames: segment.frameCount,
+      ...(index ? {startElapsedMs: segment.startElapsedMs} : {}), ...validation});
   }
   const [first, ...rest] = results;
   return {

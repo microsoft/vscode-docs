@@ -308,9 +308,10 @@ function renderComposition(recipe, frames, output, work, tools, run = runTool) {
     const join = `join${index}`;
     const overlap = joinFrames(recipe, index);
     const clip = recipe.clips.at(index);
+    // Concat outputs a microsecond time base, while xfade needs both inputs at the clips' 1/25.
     const transition = overlap ?
       `xfade=transition=fade:duration=${overlap / 25}:offset=${(elapsed - overlap) / 25}` :
-      'concat=n=2:v=1:a=0';
+      'concat=n=2:v=1:a=0,settb=1/25';
     if (clip.transition) {
       const start = elapsed - overlap, end = start + clip.transition.frames + clip.transition.holdFrames;
       const name = `transition-${index}.txt`;

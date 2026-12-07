@@ -287,6 +287,9 @@ test('real FFmpeg composes trims, zooms, captions and dissolves with fresh exact
   assert.ok([...switchPixel(2, 660, 300)].every(channel => channel > 230), 'The incoming clip refocuses after its hold.');
   assert.ok(!titleVisible(2), 'The title disappears after the transition.');
   assert.equal(verifyMedia({...tools, manifest: switched.manifest}, f.deps).approval, 'human-visual-review-required');
+  const cutThenSwitch = composeMedia({...options, recipe: {...recipe, transitionFrames: 0, clips: [still, still,
+    {...still, transition: {style: 'blur', frames: 24, holdFrames: 26, title: 'Synthetic switch'}}]}}, f.deps);
+  assert.equal(cutThenSwitch.output.validation.decodedFrames, 276);
   fs.appendFileSync(input, 'changed');
   assert.throws(() => verifyMedia({...tools, manifest: result.manifest}, f.deps), /Stale media/);
 });

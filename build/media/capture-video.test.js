@@ -536,6 +536,10 @@ test('window switches finalize each segment before following the next window, th
   assert.equal(result.file, 'editor-find.webm');
   assert.deepEqual(result.segments.map(({file, surface, status, capturedFrames}) => ({file, surface, status, capturedFrames})),
     [{file: 'agents.webm', surface: 'agents', status: 'candidate', capturedFrames: 2}]);
+  const switched = result.actions.find(action => action.kind === 'switch-window');
+  assert.ok(Number.isInteger(result.segments[0].startElapsedMs) && result.segments[0].startElapsedMs >= 0 &&
+    result.segments[0].startElapsedMs <= switched.elapsedMs, 'A later segment records its start on the action clock.');
+  assert.equal(result.startElapsedMs, undefined);
   assert.equal(events.listenerCount('dialog'), 0);
   assert.equal(fixture.events.listenerCount('dialog'), 0);
   assert.equal(application.listenerCount('window'), 0);

@@ -255,10 +255,26 @@ async function closeApplication(application, applicationProcessId, dependencies 
     }
   };
   if (await settle(timeoutMs)) return false;
+  const alive = dependencies.isProcessAlive || isProcessAlive;
   (dependencies.killProcessTree || killProcessTree)(applicationProcessId);
   application.process().kill();
   if (!await settle(timeoutMs)) throw new Error('The application did not exit after its process tree was terminated.');
+  // The shell wrapper can exit before Electron, so cleanup proceeds only once the application's main process is gone.
+  const deadline = Date.now() + timeoutMs;
+  while (alive(applicationProcessId)) {
+    if (Date.now() >= deadline) throw new Error('The application main process was still running after its process tree was terminated.');
+    await new Promise(resolve => setTimeout(resolve, 100));
+  }
   return true;
+}
+
+function isProcessAlive(processId) {
+  try {
+    process.kill(processId, 0);
+    return true;
+  } catch (error) {
+    return error.code === 'EPERM';
+  }
 }
 
 function killProcessTree(processId) {
@@ -271,8 +287,9 @@ function killProcessTree(processId) {
     } else {
       process.kill(processId, 'SIGKILL');
     }
-  } catch {
-    // The process may already have exited; the bounded close wait reports any remaining failure.
+  } catch (error) {
+    // Only an already exited process is a successful termination; otherwise keep the profile lock and runtime.
+    if (isProcessAlive(processId)) throw error;
   }
 }
 
@@ -629,6 +646,8 @@ async function captureEditor(options, dependencies = {}) {
           const result = await (dependencies.followWindow || followWindow)(application, activePage, knownWindows, step, storyboard,
             {signal, check: checkCancellation});
           knownWindows.add(result.page);
+          // Windows that opened during this switch are not new for a later switch.
+          for (const opened of application.windows()) knownWindows.add(opened);
           activePage = result.page;
           (manifest.windowSwitches ||= []).push(result.evidence);
           return result.page;

@@ -182,7 +182,7 @@ function fakeApplication(overrides = {}) {
           return callback({app: {getAppPath: () => appPath, getVersion: () => 'fixture'}}, argument);
         },
         firstWindow: async () => page,
-        windows: () => [page],
+        windows: () => [page, ...(overrides.openedWindows || [])],
         browserWindow: async () => ({evaluate: async (callback, argument) => callback({
           setContentSize: () => {},
           getContentSize: () => [1920, 1080],
@@ -208,7 +208,8 @@ function fakeApplication(overrides = {}) {
     killProcessTree: processId => {
       killed = processId;
       releaseClose?.();
-    }
+    },
+    isProcessAlive: processId => processId !== killed
   };
 }
 
@@ -263,6 +264,23 @@ test('a blocked quit terminates only the application process tree after the clos
     stuck.closeTimeoutMs = 20;
     stuck.killProcessTree = () => {};
     await assert.rejects(() => captureEditor(options, stuck), /did not exit after its process tree was terminated/);
+
+    const failedClose = async (application, pattern) => {
+      const before = new Set(fs.readdirSync(options.output));
+      await assert.rejects(() => captureEditor(options, application), pattern);
+      const run = fs.readdirSync(options.output).find(name => name.startsWith('editor-find-') && !before.has(name));
+      const manifest = JSON.parse(fs.readFileSync(path.join(options.output, run, 'capture.json'), 'utf8'));
+      assert.equal(manifest.runtimeRetained, true, 'A possibly running application keeps its runtime and profile lock.');
+    };
+    const denied = fakeApplication({closeBlocked: true});
+    denied.closeTimeoutMs = 20;
+    denied.killProcessTree = () => { throw new Error('Access is denied.'); };
+    await failedClose(denied, /Access is denied/);
+
+    const orphaned = fakeApplication({closeBlocked: true});
+    orphaned.closeTimeoutMs = 20;
+    orphaned.isProcessAlive = () => true;
+    await failedClose(orphaned, /main process was still running/);
   });
 });
 
@@ -1276,7 +1294,8 @@ test('live-AI window switches scan the followed window, rescan a reloaded docume
     const file = path.join(options.output, 'switch.json');
     const bytes = JSON.stringify(storyboard);
     fs.writeFileSync(file, bytes);
-    const fake = fakeApplication();
+    const opened = [];
+    const fake = fakeApplication({openedWindows: opened});
     fake.waitForReadiness = async directory => {
       const request = {schemaVersion: 1, token: 'c'.repeat(64), expiresAt: Date.now() + 60000};
       fs.writeFileSync(path.join(directory, 'readiness-request.json'), JSON.stringify(request));
@@ -1294,17 +1313,23 @@ test('live-AI window switches scan the followed window, rescan a reloaded docume
       locator: () => ({innerText: async () => 'Agents window'}),
       title: async () => { scanned.push('agents'); return 'Agents - Visual Studio Code - Insiders'; }
     };
+    const stray = {};
+    let knownAfterSwitch;
     fake.followWindow = async (_application, previous, known, step, story, followOptions) => {
       assert.equal(known.size, 1);
       assert.ok(known.has(previous));
       assert.deepEqual(step, switchStep);
       assert.equal(story.id, storyboard.id);
       assert.equal(typeof followOptions.check, 'function');
+      opened.push(agents, stray);
+      knownAfterSwitch = known;
       return {page: agents, evidence: {surface: 'agents', file: 'agents.webm', sameWindow: false}};
     };
     fake.recordVideo = async (_page, _application, _story, _directory, _encoder, checkPrivacy, recording) => {
       const signal = new AbortController().signal;
       assert.equal(await recording.switchWindow(switchStep, signal), agents);
+      assert.ok(knownAfterSwitch.has(agents) && knownAfterSwitch.has(stray),
+        'Windows opened during a switch are not new for a later switch.');
       await checkPrivacy();
       return {status: 'candidate', execution: 'single-live-run', maxDurationSeconds: 24, durationSeconds: 4,
         segments: [{file: 'agents.webm', surface: 'agents', status: 'candidate', durationSeconds: 4}]};
