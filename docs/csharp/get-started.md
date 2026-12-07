@@ -19,7 +19,7 @@ Keep in mind, that this guide won't teach you C#. Instead, it teaches you how to
 
 - [{% data variables.product.prodname_vscode %}](https://code.visualstudio.com)
 - [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension
-- For .NET Development, the [.NET SDK](https://dotnet.microsoft.com/download). C# Dev Kit requires .NET SDK 10.0.400 or later, or .NET SDK 11.0.100 or later. We recommend the .NET 11 SDK.
+- For .NET Development, the latest [.NET SDK](https://dotnet.microsoft.com/download). C# Dev Kit requires a recent .NET SDK and tells you when the installed SDK is too old to use.
 
 ## Install
 

@@ -68,11 +68,11 @@ This project has adopted the code of conduct defined by the [Contributor Covenan
 
 ## .NET SDK
 
-### Which .NET SDK version does C# Dev Kit require?
+### Which .NET SDK should I use with C# Dev Kit?
 
-C# Dev Kit requires .NET SDK 10.0.400 or later, or .NET SDK 11.0.100 or later. We recommend the .NET 11 SDK. Download the SDK from the [Download .NET](https://aka.ms/dotnet/download) page.
+Use the latest .NET SDK from the [Download .NET](https://aka.ms/dotnet/download) page. C# Dev Kit requires a recent .NET SDK and tells you when the installed SDK is too old to use.
 
-If your workspace has a `global.json` file that requests an earlier SDK, C# Dev Kit reports that the SDK isn't supported. Update `global.json` to request a supported SDK version.
+If your workspace has a `global.json` file that requests an earlier SDK, C# Dev Kit reports that the SDK isn't supported. Update `global.json` to request a newer SDK version.
 
 ### Install script timed out
 
