@@ -40,8 +40,6 @@ Enable remote access to start or continue agent sessions from another device whi
 
 Run these steps on the host machine to make it available for remote access.
 
-In the {% data variables.copilot.agents_window %}, you can alternatively [use the Experimental sharing setup form](#share-this-computer-with-the-setup-form-experimental) to compare connection methods before starting sharing.
-
 If you're already connected to an SSH host, WSL distribution, or dev tunnel, you can instead [share that remote as a {% data variables.copilot.github_environment %}](#share-a-remote-as-a-github-environment) from the client machine.
 
 1. On the host machine, open the {% data variables.copilot.agents_window %}, or use an Agent Host-backed session in the {% data variables.copilot.chat_view %} in an editor window.
@@ -226,7 +224,7 @@ Use the Remote Environments editor in the installed {% data variables.copilot.ag
 
 You can also [create and manage standalone Dev Containers](/docs/agents/run/dev-containers.md#create-a-container-without-a-project-experimental) here, on this computer or a connected host. Unlike a connection to an existing machine, each standalone container provides a new workspace with its files in a container volume. See the [container engine requirements](/docs/agents/run/dev-containers.md#choose-a-container-engine-experimental) for Docker and WSL containers.
 
-The **This Computer** section manages how this computer is shared. It requires `setting(sessions.chat.experimental.remoteEnvironmentsThisComputer)`, which is on by default. With the default sharing controls, choose **{% data variables.copilot.github_environments_caps %}** (when available), **Dev Tunnels**, or **Off**, or select **Rename Sharing Name** to change the name other clients see. Alternatively, [use the Experimental sharing setup form](#share-this-computer-with-the-setup-form-experimental) to choose a method before applying it. Local sessions continue to run on this computer whether sharing is on or off.
+The **This computer** section above **Other environments** manages how this computer is shared. Choose **{% data variables.copilot.github_environments_caps %}** (when available), **Dev Tunnels**, or **Off** to apply a sharing choice immediately, or select **Rename Sharing Name** to change the name other clients see. Local sessions continue to run on this computer whether sharing is on or off.
 
 The **Other environments** table lists known SSH hosts, dev tunnels, and WSL distributions on Windows. When support for [{% data variables.copilot.github_environments %}](#github-environments) is available and enabled, it also lists your registered machines, including offline ones. These are user-shared machines, not the managed environments used by cloud sessions.
 
@@ -245,25 +243,6 @@ You can also open the editor from the **Environment** picker:
 1. Open the **Environment** picker and select **Manage**.
 
     ![Screenshot showing the Environment picker and its Manage entry.](../images/remote-agent-sessions/environment-picker-manage.png)
-
-#### Share this computer with the setup form (Experimental)
-
-To compare connection methods before starting sharing, enable `setting(sessions.chat.remoteEnvironments.sharingSetup)`. This Experimental setting is off by default and requires the **This Computer** section to be enabled.
-
-On the host machine:
-
-1. [Open remote environment management](#open-remote-environment-management).
-1. In **This Computer**, select **Share This Computer**.
-1. Choose a connection method and review the sharing name. Selecting a method alone doesn't start sharing.
-1. Select **Start Sharing** and complete any sign-in or confirmation prompts.
-
-From the client machine, [continue an existing session](#continue-an-existing-remote-session) or [start a remote session](#start-a-remote-session). Sharing enables access to the host's supported sessions, tools, and workspace resources. Review [remote connection security](/docs/agents/run/security.md#remote-connections-and-github-environments) before starting sharing.
-
-To switch methods, select **Change Connection Type** next to **Stop Sharing**, choose another method, then select **Switch Method**. Switching stops sharing with the current method before starting the new one.
-
-To end remote access, select **Stop Sharing**. This doesn't stop running agent tasks. If a sharing change fails, select **Open Sharing Log** in the error message for details.
-
-Turning off `setting(sessions.chat.remoteEnvironments.sharingSetup)` restores the previous **Off**, **{% data variables.copilot.github_environments_caps %}**, and **Dev Tunnels** controls.
 
 #### Share a remote as a {% data variables.copilot.github_environment %}
 
