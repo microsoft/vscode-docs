@@ -163,6 +163,10 @@
       "label": "Rubber Duck",
       "state": "experimental"
     },
+    "session-sync": {
+      "label": "Session sync",
+      "state": "experimental"
+    },
     "sessions-list-inbox": {
       "label": "Sessions list Inbox mode",
       "state": "experimental"
