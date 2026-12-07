@@ -102,6 +102,18 @@ Advancing to another Inbox conversation respects your workspace and environment 
 
 Starting a new session, replying outside **Inbox**, and background actions don't trigger auto-advance. Neither do denied or automatic approvals.
 
+### Mark sessions as high priority (Experimental)
+
+Flag important sessions in Inbox mode to keep them at the top of their current section without pinning them or changing their triage status. High-priority flagging is on by default in Inbox mode.
+
+* **Mark or unmark sessions:** Right-click one or more selected sessions in any Inbox section and select **Mark as High Priority** or **Remove High Priority**. Marked rows show a flag icon on the right edge, and screen readers announce the high-priority state.
+
+* **Clear a single flag:** Select the flag icon on a row, or focus it and press `kbstyle(Enter)` or `kbstyle(Space)`. This clears high priority for that session without opening it or affecting other selected sessions, and returns it to its normal position.
+
+High-priority sessions sort ahead of automatic Inbox priorities, notifications, and input requests within their current section, while keeping the usual Inbox sort order within each tier. The flag stays with a session as it moves between categories, such as from **Inbox** to **Working** or **Acknowledged**. Model comparison groups stay together and rise to the top of their section when a participant session is marked.
+
+Turn off `setting(sessions.list.inboxHighPriority.enabled)` or leave Inbox mode to restore ordinary ordering and hide flags without clearing saved flags. Re-enabling the setting or returning to Inbox mode restores them.
+
 ### Automatically prioritize sessions (Experimental)
 
 Let {% data variables.product.prodname_vscode_shortname %} automatically surface the sessions that need your attention first. You can flag finished sessions that are waiting for your reply, or define your own priority topics so matching sessions stay at the top of each Inbox section.
@@ -114,7 +126,7 @@ In Inbox mode, flagged sessions sort above other finished sessions and below ses
 
 #### Define your own Inbox priorities
 
-Define your current focus areas in `~/.copilot/inbox.md` (or `inbox.md` in `COPILOT_HOME`) to keep matching sessions at the top of their current Inbox section, ahead of notifications and input requests, and below sessions marked high priority.
+Define your current focus areas in `~/.copilot/inbox.md` (or `inbox.md` in `COPILOT_HOME`) to keep matching sessions at the top of their current Inbox section, ahead of notifications and input requests, and below [sessions marked high priority](#mark-sessions-as-high-priority-experimental).
 
 1. Turn on Inbox mode and enable `setting(sessions.list.inboxPriorities.enabled)` (off by default).
 1. Open the Inbox **...** menu and select **Edit Inbox Priorities**, or run **Sessions: Edit Inbox Priorities** from the Command Palette (`kb(workbench.action.showCommands)`).
