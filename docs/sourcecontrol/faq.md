@@ -26,6 +26,10 @@ The former Azure Repos extension that provided TFVC support is deprecated and is
 
 Yes. Git support is built into {% data variables.product.prodname_vscode_shortname %}, and extensions can contribute support for other source control systems. Search the Extensions view (`kb(workbench.view.extensions)`) for `@category:"scm providers"`.
 
+### Can I use a SHA-256 Git repository?
+
+Yes. The built-in Git extension supports repositories that use SHA-256 object IDs. To show the full 64-character commit ID, set `setting(git.commitShortHashLength)` to `64`.
+
 ## Authentication
 
 ### Can I use SSH authentication with {% data variables.product.prodname_vscode_shortname %}?
