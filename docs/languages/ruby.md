@@ -16,7 +16,7 @@ This topic goes into detail about setting up and using Ruby within {% data varia
 
 ### Install Ruby through a version manager
 
-While Ruby is installed by default on some operating systems (such as macOS and some distributions of Linux), we recommend using a version manager to access newer versions of Ruby such as [rbenv](https://github.com/rbenv/rbenv) on macOS and Linux and [rbenv on Windows](https://github.com/RubyMetric/rbenv-for-windows). Follow the [installation guidance](https://github.com/rbenv/rbenv#installation) for your platform.
+While Ruby is installed by default on some operating systems (such as macOS and some distributions of Linux), we recommend using a version manager to access newer versions of Ruby such as [rbenv](https://github.com/rbenv/rbenv) on macOS and Linux and [rbenv for Windows](https://github.com/TrueObject/rbenv-for-windows). Follow the [installation guidance](https://github.com/rbenv/rbenv#installation) for your platform.
 
 >**Note**: As with installing any new toolset on your machine, you'll want to make sure to restart your terminal/Command Prompt and {% data variables.product.prodname_vscode_shortname %} instances to use the updated toolset location in your platform's PATH variable.
 
