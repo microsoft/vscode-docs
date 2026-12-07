@@ -84,6 +84,9 @@ To filter variables by name or value, focus the **VARIABLES** section, use `kb(l
 
 You can also hover over an expression in the editor to inspect its current value. A variable assigned on the highlighted line doesn't have its new value until that line runs.
 
+> [!TIP]
+> To investigate a failure with an AI agent in the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md), right-click an active session in **CALL STACK** or a variable, scope, or watch expression in **VARIABLES** or **WATCH** and select **Add to Chat**. Learn more about [adding debug session context](/docs/chat/copilot-chat-context.md#add-debug-session-context) or follow the [bug-fixing guide](/docs/agents/guides/fix-a-bug-with-agents.md).
+
 ### Debug console REPL
 
 The Debug Console shows debugger output and lets you evaluate expressions in the context of the selected stack frame. This interactive input is a REPL, or read-eval-print loop.

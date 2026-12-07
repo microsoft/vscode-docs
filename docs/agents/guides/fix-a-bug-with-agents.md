@@ -37,6 +37,7 @@ Start by gathering concrete output from the failing behavior instead of describi
 | Evidence source | How to share it in the {% data variables.copilot.chat_view %} |
 |-----------------|---------------------------------------------------------------|
 | Failing test in Test Explorer | Ask the agent to run the relevant test file or test name directly with the built-in **Run tests** tool so it receives the results automatically. If you already ran tests in {% data variables.product.prodname_vscode_shortname %}, the agent can inspect failure details from the most recent run with the **Test failures** tool, or you can hover over a failed test in Test Explorer and select **Fix Test Failure**. |
+| Running or paused debug session | Start debugging and select **Add Context** (`+`) > **Debug Session** to attach an active session snapshot, or right-click a session in **CALL STACK** or a variable, scope, or watch expression in **VARIABLES** or **WATCH** and select **Add to Chat**. Learn more about [adding debug session context](/docs/chat/copilot-chat-context.md#add-debug-session-context). |
 | Failing command or test script | Run the command directly in chat with a leading `!` (for example, `!npm test`), which adds stdout, stderr, and the exit status to the transcript without calling the agent. Alternatively, ask the agent to run the reproduction command under **Manual permissions**. Learn more about [running terminal commands from chat](/docs/chat/chat-overview.md#run-terminal-commands-from-chat). |
 | Stack trace, terminal output, or Debug Console output | Copy and paste the relevant error output directly into the chat prompt. Large pasted blocks attach cleanly as text context. |
 | Saved log file | Select **Add Context** (`+`) > **Files** to [attach the log file from disk](/docs/chat/copilot-chat-context.md#attach-files-from-disk), even if it sits outside your workspace. |
@@ -44,7 +45,7 @@ Start by gathering concrete output from the failing behavior instead of describi
 | {% data variables.product.prodname_github %} issue | Paste the issue URL directly into the prompt or select **Add Context** (`+`) > **Issue** to attach the bug report and reproduction details. |
 
 > [!CAUTION]
-> Review stack traces, terminal output, and log files before sharing them in chat. Redact API keys, access tokens, connection strings, and sensitive customer data.
+> Review stack traces, terminal output, log files, and attached debug sessions or variables before sharing them in chat. Redact API keys, access tokens, connection strings, and sensitive customer data.
 
 ## 2. Investigate and form hypotheses before editing
 
@@ -99,23 +100,18 @@ Use the {% data variables.product.prodname_vscode_shortname %} debugger alongsid
 
 1. When execution pauses, inspect the **VARIABLES** and **CALL STACK** panels in the **Run and Debug** view and evaluate expressions in the **Debug Console** (`kb(workbench.debug.action.toggleRepl)`). Use **Step Over** (`kb(workbench.action.debug.stepOver)`) to watch state change across lines.
 
-1. Share the debugger output in the {% data variables.copilot.chat_view %} instead of retyping values by hand:
+1. Attach the paused debugger state directly to the {% data variables.copilot.chat_view %} instead of copying values by hand:
 
-    * In **VARIABLES**, right-click a variable and select **Copy Value**.
-    * In **CALL STACK**, right-click a frame and select **Copy Call Stack**.
-    * In the **Debug Console**, evaluate a compact snapshot (for example, `JSON.stringify(post, null, 2)`) or collect logpoint output, then right-click and select **Copy** or **Copy All**.
+    * **Full debug session**: Select **Add Context** (`+`) > **Debug Session** and pick the paused session, or right-click the session row in **CALL STACK** and select **Add to Chat**. This attaches a point-in-time snapshot of the session state, call stack, breakpoints, watch expressions, loaded variables, and recent **Debug Console** output.
+    * **Specific variable, scope, or expression**: Right-click an item in **VARIABLES** or **WATCH** and select **Add to Chat**, or use **Add Context** (`+`) > **Debug Session** > **Expression Value** to evaluate and attach an expression.
 
-    Paste the copied output into your follow-up prompt. Adapt this example to what you observed:
+    Learn more about [adding debug session context](/docs/chat/copilot-chat-context.md#add-debug-session-context). Send a follow-up prompt that references the attached debug session. Adapt this example to your bug:
 
     ```prompt
-    I paused at src/utils/filterPosts.ts:18 on the conditional breakpoint.
-    For an imported guest post returned by loadPosts, post.author is null
-    instead of an object with a name property, while post.destination is
-    "Tokyo". The call stack enters from BlogPage -> applyFilters ->
-    filterPosts.
-
-    Confirm the root cause and explain the smallest safe fix without editing
-    files yet.
+    I paused at the conditional breakpoint in the attached debug session.
+    Use the attached call stack, local variables, and Debug Console output
+    to confirm why filtering throws on this guest post, and explain the
+    smallest safe fix without editing files yet.
     ```
 
 Repeat this check until live evidence confirms the exact root cause.

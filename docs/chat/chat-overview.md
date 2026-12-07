@@ -92,6 +92,8 @@ Providing the right context helps the AI generate more relevant and accurate res
 
 * **Browser elements**: select elements from the [integrated browser](/docs/debugtest/integrated-browser.md) to add HTML, CSS, and screenshot context to your prompt.
 
+* **Debug sessions**: attach an active running or paused [debug session](/docs/chat/copilot-chat-context.md#add-debug-session-context), or specific paused variables, scopes, and watch expressions, from the debugger in the {% data variables.copilot.chat_view %}.
+
 Learn more about [managing context for AI](/docs/chat/copilot-chat-context.md).
 
 ## Request visual responses
