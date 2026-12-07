@@ -126,11 +126,9 @@ If your system uses a proxy and has registry access disabled, you need to explic
 
 ## Project System
 
-### The Solution Explorer reports that my project is not supported in C# Dev Kit
+### C# Dev Kit reports that my project is not supported
 
 This is usually because the project targets .NET Framework rather than .NET Core/.NET. At this time, C# Dev Kit does not support .NET Framework projects.
-
-![Project Not Supported in Solution Explorer](images/faq/solution-explorer-not-supported-framework.png)
 
 To resolve this issue, you have two options.
 
@@ -154,11 +152,9 @@ Select the **Open log** button to open a view showing a stack trace of where the
 
 Select **Show error**. This opens the Output panel for NuGet. Read through the error to determine why the package restore was unable to complete. If you are unable to resolve the problem, report the issue through {% data variables.product.prodname_vscode_shortname %}.
 
-### The Solution Explorer displays "A compatible .NET SDK was not found"
+### C# Dev Kit reports "A compatible .NET SDK was not found"
 
 The most likely cause of this error is a `global.json` file that specifies a different SDK than what is installed on the system.
-
-![A compatible .NET SDK was not found](images/faq/compatible-dotnet-sdk-not-found.png)
 
 Open the Output window and switch to the **Projects** pane to look for more information. You should see something like this:
 
@@ -174,17 +170,17 @@ It is also possible that the SDK is not installed in a location known to C# Dev 
 
 ### Why don't my tests appear in the Test Explorer panel?
 
-Make sure your solution includes a test project. Only test projects that are part of the opened solution will be included. To see if the test project is part of the solution, open the Solution Explorer view in the File Explorer and see if the project appears in the tree. Right-click on the solution node to add existing test projects, or to create a new test project in the solution.
+Make sure C# Dev Kit loaded your test project. When a solution is open, only test projects that are part of that solution are included. To check, look for the test project in the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view). To add a test project to the open solution, right-click the solution file in the Explorer view, select **Solution File Management**, and then select **Add Existing Project** or **New Project**. In workspace development mode, C# Dev Kit loads all C# projects in your workspace, including test projects.
 
 C# Dev Kit also requires that it has built your project successfully before tests appear in the Test Explorer panel. Also, if a **Clean** is done on your project/solution, the test dlls are removed from the Test Explorer panel.
 
-Once you have validated that your test project is part of the solution, build your solution by right-clicking on the solution in the Solution Explorer and select **Build** or use `kb(workbench.action.tasks.build)`. Once the build has been completed, your tests will appear in the Test Explorer panel.
+Once you have validated that C# Dev Kit loaded your test project, build it by right-clicking the solution or project file in the Explorer view and selecting **Build**, or use `kb(workbench.action.tasks.build)`. Once the build has been completed, your tests will appear in the Test Explorer panel.
 
 If your tests are still not appearing, consider the following additional checks:
 - **Supported .NET Core SDK**: Ensure you are using a supported .NET Core SDK for your platform and machine. Some SDKs do not work on specific operating systems or architectures. For more information, check the official .NET download page: [https://dotnet.microsoft.com/en-us/download](https://dotnet.microsoft.com/en-us/download).
 - **Valid SDK installation**: Verify that a valid SDK installation is detected. You can [enable diagnostic logging](#how-do-i-collect-logs-for-troubleshooting-issues-with-test-explorer) to check which SDK is detected for your .NET project. Note that .NET SDKs installed via unsupported tools like ASDF or [Mise](https://mise.jdx.dev/) may not be detected, as they deviate from Microsoft’s official installation methods. We recommend following the [official instructions](https://dotnet.microsoft.com/en-us/download).
 - **Build output**: Confirm that the build is complete and has generated the corresponding output binaries, such as `.dll` or `.exe` files.
-- **Project loading**: Ensure all projects have finished loading. In the Solution Explorer, look for a test icon next to test projects to confirm they are detected.
+- **Project loading**: Ensure all projects have finished loading, and that your test projects appear in the C# Project Details view.
 
 ### My tests appear in the Test Explorer panel, but I cannot debug them
 
@@ -194,7 +190,7 @@ Make sure that your tests are targeting NET Core. C# Dev Kit does not support .N
 
 C# Dev Kit requires that it has built your project successfully before tests will appear in the Test Explorer panel.
 
-Build your solution by right-clicking on the solution in the Solution Explorer and select **Build** or `kb(workbench.action.tasks.build)`. Once the build has been completed, your tests will appear in the Test Explorer panel.
+Build your project by right-clicking the solution or project file in the Explorer view and selecting **Build**, or use `kb(workbench.action.tasks.build)`. Once the build has been completed, your tests will appear in the Test Explorer panel.
 
 ### How do I collect logs for troubleshooting issues with Test Explorer?
 
@@ -279,7 +275,7 @@ If you're not seeing enough diagnostics or none at all, it's possible that your 
 
 Before Blazor components can be discovered, C# Dev Kit needs to load your project successfully. Additionally, the Razor language server requires a `project.razor.vscode.bin` file to be generated in order to understand the state of your projects. If this file isn't generated, or is generated without any components, the Razor experience may be affected.
 
-To improve performance, the extension sometimes defers generating or loading this file until you open your first `.razor` or `.cshtml` file. To ensure that there are no errors in the Solution Explorer for the project you're trying to use, check it carefully.
+To improve performance, the extension sometimes defers generating or loading this file until you open your first `.razor` or `.cshtml` file. Make sure that the project you're trying to use loaded without errors.
 
 If your project has loaded correctly, verify that a `project.razor.vscode.bin` file exists in the `obj\Debug\<tfm>` folder on your file system. Since it is a binary file, it isn't straight forward to verify the contents of the file directly, but in general most Razor projects should result in a file that is at least 150KB in size. If the file is only a few kilobytes it means that tag helpers and/or components are probably not being discovered correctly.
 

@@ -9,7 +9,7 @@ This document is an overview of how to build your C# projects and solutions in t
 
 ## Building a solution
 
-When a solution is loaded, the C# Dev Kit extension provides several tasks that operate on the solution and the projects contained in it. In addition to the ability to right-click and build on any solution or project in the Solution Explorer, you can build your entire solution using the `.NET: Build` command:
+When C# Dev Kit has loaded your projects, it provides several tasks that operate on the solution and the projects contained in it. To build a specific solution, project, or folder of projects, right-click the solution file, project file, or folder in the Explorer view and select **Build**, **Rebuild**, **Clean**, or **Restore**. You can also right-click a project in the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view). To build your entire solution, use the `.NET: Build` command:
 
 ![Choosing the .NET:Build command](images/build-tools/net-build-command.gif)
 

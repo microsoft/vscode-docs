@@ -22,9 +22,9 @@ You can also start a debugging session from the **Run and Debug** view from the 
 
 ![Debugging using Run and Debug](images/debugging/run-and-debug.gif)
 
-### Debug with Solution Explorer
+### Debug from the Explorer or C# Project Details
 
-With the C# Dev Kit extension installed, there is a **Debug** context menu when you right-click on your project in the Solution Explorer.
+With the C# Dev Kit extension installed, there is a **Debug** context menu when you right-click a project file (`.csproj`) or a folder that contains a project in the Explorer view. The same menu is available when you right-click a project in the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view).
 
 There are three options:
 
@@ -32,7 +32,7 @@ There are three options:
 * **Start without Debugging** - This runs your project without a debugger attached.
 * **Step into New Instance** - This starts your project with a debugger attached but stops at the entrypoint of your code.
 
-![Debugging using Solution Explorer](images/debugging/solution-explorer-debug.gif)
+<!-- TODO: Add a screenshot showing the Debug context menu for a project in the Explorer view. -->
 
 ### Debug with Command Palette
 

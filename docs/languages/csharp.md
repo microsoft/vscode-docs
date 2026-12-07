@@ -1,6 +1,6 @@
 ---
 ContentId: 40C8AAC1-C00D-4E91-8877-737A598346B6
-DateApproved: 12/15/2026
+DateApproved: 12/18/2026
 MetaDescription: Find out how to get the best out of {% data variables.product.prodname_vscode %} and C#.
 MetaSocialImage: images/csharp/languages-csharp-social.png
 ---
@@ -42,7 +42,7 @@ To find a full list of supported project types within {% data variables.product.
 
 ![Supported Projects](images/csharp/newproject.png)
 
-When you open a Workspace that contains .NET solution files or project files, the Solution Explorer will automatically appear. If you have a single solution file (.sln file) in the workspace, the Solution Explorer will detect that file and automatically load it after the workspace is loaded. For more information on managing your C# projects in {% data variables.product.prodname_vscode_shortname %}, look at the documentation on [Project Management](/docs/csharp/project-management.md).
+When you open a folder that contains C# projects, C# Dev Kit loads them automatically. If the folder contains a solution file, C# Dev Kit opens that solution. If there's no solution file, C# Dev Kit uses workspace development mode and discovers the projects in your workspace. You work with your source files in the Explorer view, and the **C# Project Details** view shows project dependencies and project actions. For more information, see [Project management](/docs/csharp/project-management.md).
 
 ## Editing Evolved
 

@@ -1,13 +1,13 @@
 ---
 ContentId: 6e7d5ecf-d7aa-44b5-abc0-2257a2075906
-DateApproved: 12/13/2024
+DateApproved: 12/7/2026
 MetaDescription: C# package management with NuGet in {% data variables.product.prodname_vscode %}
 ---
 # NuGet in {% data variables.product.prodname_vscode %}
 
 NuGet is the package manager for .NET. It defines how packages for .NET are created, hosted, and consumed, while providing the tools for each of those functions. NuGet also manages the dependency tree on behalf of a project, so you only need to focus on the packages that you're directly using in a project.
 
-In {% data variables.product.prodname_vscode %}, you can manage your NuGet packages either directly from the C# Dev Kit Solution explorer, or by using the Command Palette.
+In {% data variables.product.prodname_vscode %}, you can manage your NuGet packages from the Explorer view, from the C# Project Details view, or by using the Command Palette.
 
 * [NuGet Commands in C# Dev Kit](#nuget-commands-in-chash-dev-kit)
 * [Dependency Management](#dependency-management)
@@ -16,13 +16,13 @@ To learn more about NuGet, go to the [NuGet documentation](https://learn.microso
 
 ## NuGet commands in C# Dev Kit
 
-In C# Dev Kit, you can perform NuGet package operations in one of two ways:
+In C# Dev Kit, you can perform NuGet package operations in the following ways:
 
-* Using the Command Palette (`kb(workbench.action.showCommands)`)
+* Use the Command Palette (`kb(workbench.action.showCommands)`).
+* In the Explorer view, right-click a project file (`.csproj`) or a folder that contains a project, and then select **C# Package Management**.
+* In the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view), right-click a project and select **C# Package Management**, or use the inline actions on a project's packages.
 
-* Right-clicking in the C# Dev Kit Solution explorer
-
-The following sections describe how to use each NuGet command, using both of these two methods.
+The following sections describe how to use each NuGet command from the Command Palette.
 
 ### Add a package
 
@@ -86,12 +86,8 @@ For a .NET project, a package restore happens automatically when you create a pr
 
 ![Automatic NuGet package restore](images/package-management/automatic-nuget-package-restore.png)
 
-For projects that use `<PackageReference>`, you can see the package references in the **Solution Explorer** section of {% data variables.product.prodname_vscode %}.
+For projects that use `<PackageReference>`, you can see the package references under the project's dependencies in the **C# Project Details** view.
 
-![Package references in the Solution Explorer](images/package-management/package-references-solution-explorer.png)
-
-Packages that don't install properly when a restore happens or when you run a build, will show error icons in **Solution Explorer**.
-
-**Note**: At this time, you cannot right-click on projects to manage your NuGet packages and there is not a NuGet Package Manager user interface in {% data variables.product.prodname_vscode %}.
+<!-- TODO: Add a screenshot showing package references in the C# Project Details view. -->
 
 For more information on managing packages, see [Install and manage NuGet packages with the dotnet CLI](https://learn.microsoft.com/nuget/consume-packages/install-use-packages-dotnet-cli).

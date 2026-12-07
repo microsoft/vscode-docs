@@ -1,84 +1,76 @@
 ---
 ContentId: 90d72255-dbe2-402a-aecc-a6edd12aadba
-DateApproved: 6/6/2023
-MetaDescription: Manage C# projects in {% data variables.product.prodname_vscode %}
+DateApproved: 12/7/2026
+MetaDescription: Learn how C# Dev Kit loads your C# projects in solution mode or workspace development mode, and how to manage projects and solutions in {% data variables.product.prodname_vscode %}.
 ---
 # Project management
 
-When you create a C# application in {% data variables.product.prodname_vscode %}, you start with a **project**. A project contains all files (such as source code, images, etc.) that are compiled into an executable, library, or website.  All of your related projects can then be stored in a container called a **solution**.  This article shows you how you can maintain all your projects and their respective files via the **Solution Explorer** view.
+When you open a folder that contains C# projects, the [C# Dev Kit extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) loads those projects so that you get IntelliSense, build, debug, and test support. C# Dev Kit can load your projects from a **solution** file, or it can discover the projects in your workspace without a solution. This article explains how C# Dev Kit chooses what to load, how to switch between solutions, and how to work with projects by using the Explorer and the **C# Project Details** view.
 
->**Note**: The [C# Dev Kit extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) is required to use the Solution Explorer view in {% data variables.product.prodname_vscode_shortname %}.
+## Solution mode and workspace development mode
 
-## Solution Explorer
+C# Dev Kit loads your projects in one of two ways:
 
-The new C# Dev Kit extension contains a new view in the Primary Sidebar, the **Solution Explorer**. This view provides a structured view of your application, its solutions, and its projects for effortless, central project management. When you open a Workspace that contains .NET solution files or project files, the Solution Explorer will automatically appear.
+* **Solution mode**: C# Dev Kit loads the projects in a solution file (`.sln`, `.slnx`, or `.slnf`). The status bar shows the name of the open solution.
+* **Workspace development mode**: C# Dev Kit discovers and loads the C# projects in your workspace without a solution file. The status bar shows **C# Workspace Dev Mode**.
 
-> **Tip**: If the Solution Explorer section is not visible in the Explorer pane, you can enable it manually. Open the **Explorer** view, select the **Views and More Actions** (`...`) button in the Explorer title bar, and check **Solution Explorer** to toggle it on. Note that right-clicking the Activity Bar does not control this specific view.
+When you open a folder, C# Dev Kit chooses the mode as follows:
 
-If you have a single solution file (.sln file) in the workspace, the Solution Explorer will detect that file and automatically load it after the workspace is loaded. For example, take a look at the animation below showing the experience of opening a workspace with a single solution file.
+* If the `setting(dotnet.defaultSolution)` setting points to a solution file that exists, C# Dev Kit opens that solution.
+* If the folder contains no solution file, C# Dev Kit uses workspace development mode.
+* If the folder contains one solution file, C# Dev Kit opens that solution.
+* If the folder contains more than one solution file, C# Dev Kit prompts you to choose the solution to open. C# Dev Kit remembers your choice and opens the same solution the next time you open the folder.
+* If you open a [multi-root workspace](/docs/editing/workspaces/multi-root-workspaces.md), C# Dev Kit uses workspace development mode unless `setting(dotnet.defaultSolution)` specifies a solution.
 
-![Open workspace with 1 solution file](images/project-management/open-workspace-1-sln-file.gif)
+<!-- TODO: Add a screenshot showing the C# Workspace Dev Mode status bar item and the notification that C# Dev Kit loaded all C# projects without a solution file. -->
 
-In the animation above, the workspace was loaded into {% data variables.product.prodname_vscode_shortname %} for the first time. After the workspace is loaded, the Solution Explorer detects the lone `.sln` file and automatically loads that.
+Workspace development mode is useful for folders that don't have a solution file, such as repositories that contain several independent projects. If your workspace contains more than 500 C# projects, C# Dev Kit asks you to open or create a solution that contains the projects you need, or to load all projects with reduced performance.
 
-When you have more than one solution file in the workspace, you will be prompted to select the specific solution file to load. After a solution file is loaded for a workspace, the extension will remember which solution file was loaded last and automatically reload that file when the workspace is loaded in {% data variables.product.prodname_vscode_shortname %}. In the animation below, you can see the experience of opening a workspace with multiple solution files for the first time.
+### Switch to a different solution
 
-![Open workspace with multiple solution files](images/project-management/open-workspace-multiple-sln-files.gif)
+To open a different solution, use one of these options:
 
-In the video above, after the workspace is loaded, the Solution Explorer detects that the workspace contains multiple solution files and you are prompted to select the solution to load with the standard {% data variables.product.prodname_vscode_shortname %} notification. Going forward when you open the same workspace, the Solution Explorer remembers which solution file was loaded last and automatically reload that.
+* Run **.NET: Switch Solution** from the Command Palette (`kb(workbench.action.showCommands)`) and select a solution file.
+* In the Explorer view, right-click a `.sln`, `.slnx`, or `.slnf` file and select **Switch Solution**.
 
-When you have a solution loaded in the Solution Explorer and you would like to close that solution, you can use the **Close Solution** command. You can find this command in the context menu when you right-click on a solution in the Solution Explorer.
+### Create a solution file from workspace development mode
 
-![Close solution context menu](images/project-management/close-solution-context-menu.png)
+When you're in workspace development mode, you can save the loaded projects to a solution file. Run **.NET: Create a Solution File** from the Command Palette, and then choose a name, location, and solution file format.
 
-You can also invoke this command in the Command Palette. You can open the Command Palette with `kb(workbench.action.showCommands)`. This is shown in the following image.
+## Work with projects in the Explorer
 
-![Close solution from the Command Palette](images/project-management/close-solution-command-palette.png)
+C# Dev Kit uses the built-in Explorer view for your source files and folders. You open, create, rename, and delete files as you do for any other folder in {% data variables.product.prodname_vscode_shortname %}. By default, SDK-style projects include all source files in the project folder, so new files that you save in the project folder are part of the project.
 
-After closing the solution, the Solution Explorer will show a button so that you can open a solution file from the workspace later. You can also invoke that command with the Command Palette with the **.NET: Open Solution** command.
+C# Dev Kit adds .NET actions to the Explorer context menu. Right-click an item to access the actions:
 
-When you invoke the **Open Solution** command, if there is a single solution file in the workspace, it will automatically load that. When there are multiple solution files, you'll be prompted to select the solution file to load. This is the same experience when you first open a workspace with one, or more, solution files. Let's move on to discuss the support for Solution Folders in the Solution Explorer.
+* **Project files (`.csproj`) and folders that contain projects**: **Build**, **Rebuild**, **Clean**, **Restore**, **Publish**, **Debug**, **Add Project Reference**, **Remove Project Reference**, **C# Package Management**, and **Manage User Secrets**.
+* **Solution files (`.sln`, `.slnx`, and `.slnf`)**: **Build**, **Rebuild**, **Clean**, **Restore**, and **Switch Solution**.
+* **Folders**: **New .NET File** and **New .NET Project**, to create a file or project from a template.
+* **C# files and project files**: **Reveal in C# Project Details**, to show the owning project in the C# Project Details view.
 
-## Solution Folders
+<!-- TODO: Add a screenshot showing the C# Dev Kit actions in the Explorer context menu for a project file. -->
 
-In the Solution Explorer, if a solution contains Solution Folders (virtual folders used to group projects in a solution), they will be displayed. Here, you can interact with Solution Folder contents. To add a new Solution Folder, you can right-click the solution and select the **New Solution Folder** menu item. Take a look at the short video below.
+### Manage the projects in a solution
 
-![C# Dev Kit new solution folder](images/project-management/csdevkit-new-sln-folder.gif)
+When a solution is open, you can add and remove projects from it. In the Explorer view, right-click the open `.sln` or `.slnx` file, select **Solution File Management**, and then select one of these actions:
 
-In the video above, a new Solution Folder named "tests" was created. After creating a Solution Folder, you can add a project into it with the **Add Existing Project** context menu. The animation below shows this experience.
+* **New Project**: create a project from a template and add it to the solution.
+* **Add Existing Project**: add a project file from disk to the solution.
+* **Remove Project from Active Solution**: remove a project from the solution. The project files aren't deleted from disk.
 
-![Add existing project](images/project-management/add-existing-project.gif)
+If you right-click a project file that isn't part of the open solution, you can also select **Add to Open Solution**.
 
-You can also add a new file to the Solution Folder with the **Add New File** context menu shown in the following image.
+## C# Project Details view
 
-![Add file to solution folder](images/project-management/add-file-to-solution-folder.png)
+The **C# Project Details** view in the Explorer shows the projects that C# Dev Kit loaded and their dependencies, such as package references, frameworks, analyzers, and project references.
 
-After you invoke this command, you will be prompted to select the file template to be used in the Command Palette. The image below shows this.
+<!-- TODO: Add a screenshot showing the C# Project Details view with a project's dependencies expanded. -->
 
-![Add new file from Command Palette ](images/project-management/add-new-file-command-palette.png)
+Right-click a project in the C# Project Details view to build, debug, or publish it, create a new file, add or remove project references, manage NuGet packages, or manage user secrets. Select **Reveal in Explorer** to locate the project in the Explorer view.
 
-This list shows the file templates that the extension currently supports for Solution Folders. To create a file without using a template (to create a blank file), select **Custom file (without template)**.
+To manage NuGet packages, hover over the package dependencies of a project, or over an individual package, and select the inline **Add NuGet Package**, **Update NuGet Package**, or **Remove NuGet Package** action. For more information, see [NuGet in {% data variables.product.prodname_vscode_shortname %}](/docs/csharp/package-management.md).
 
-To remove a Solution Folder, you can use the **Remove** context menu option.
+## Next steps
 
-![Remove Solution Folder](images/project-management/sln-folder-delete.png)
-
-When you remove a Solution Folder from a solution, the Solution Folder and its contents are removed from the solution. The files, and/or projects, that it contains are not deleted from disk. Now that we've discussed Solution Folders, let's move on to see how to interact more with projects in the Solution Explorer.
-
-## Working with projects
-
-In the Solution Explorer, there are a number of features to enable you to work with projects. When you first open a solution, you will see the projects and Solution Folders. You can expand Solution Folders or projects to see its contents. The image below shows the Solution Explorer with a few nodes expanded.
-
-![Solution Explorer with expanded nodes](images/project-management/sln-explorer.png)
-
-In the image above, we can see the Solution Explorer with a couple Solution Folders expanded, as well as the `TemplatesWeb` project. There is minimal file nesting supported in this release, we will expand on that support to be more consistent with the file nesting that is seen in Visual Studio IDE.
-
-From here, you can open files by double-clicking them in the Solution Explorer. You can also right-click items in the Solution Explorer to get a context-specific menu for available actions. For example, to add a new file to a project, right-click on the project and select **Add New File**. When you select that option, you'll be prompted to choose the file template to be used for the default content. You'll get the best experience here if you are working on a project targeting .NET 7.0.200 or above.
-
-You can also add files into projects by creating files as you normally would in {% data variables.product.prodname_vscode_shortname %} and save them under the folder containing the project file. By default, new files added to the project folder will automatically be added to the project.
-
-In the project view, you can also see the dependencies that the project has, both for **Project References** and **Package References**. In this version of the C# Dev Kit, you don't have the ability to modify the dependencies. To add a dependency to a project or package reference, you can use the `dotnet add` command line tool. To add a package reference, see [dotnet add package command - .NET CLI](https://learn.microsoft.com/dotnet/core/tools/dotnet-add-package) and to add a project reference, see [dotnet add reference command - .NET CLI](https://learn.microsoft.com/dotnet/core/tools/dotnet-add-reference). To remove a reference, use `dotnet remove`. You can read more information at [how to remove a package reference](https://learn.microsoft.com/dotnet/core/tools/dotnet-remove-reference) and [how to remove a package](https://learn.microsoft.com/dotnet/core/tools/dotnet-remove-package).
-
-If you would like to see or edit a project file, select the Project node in the Solution Explorer, and the project file will be opened in the editor. This is the same behavior you'll find when selecting a file in the Solution Explorer.
-
-Using the Solution Explorer, you can also perform common actions such as **Build**, **Rebuild**, and **Clean** using the context menus. You will see these context menus when you have selected the Solution node or project node in the Solution Explorer. This will Build/Rebuild/Clean the selected item as well as its dependencies.
+* [Build tools](/docs/csharp/build-tools.md): build your projects and solutions.
+* [Debugging](/docs/csharp/debugging.md): run and debug your C# projects.

@@ -33,7 +33,7 @@ The C# Dev Kit extension provides the following features:
 
 ### Enable testing and adding test framework packages to your project
 
-You can enable a test framework for your project with just a few steps in the Solution Explorer:
+You can enable a test framework for your project with a few steps:
 
 **xUnit**
 

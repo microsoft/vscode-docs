@@ -1,6 +1,6 @@
 ---
 ContentId: 14819e24-7ddf-4202-8e2a-d6fed961bff7
-DateApproved: 12/12/2023
+DateApproved: 12/7/2026
 MetaDescription: Get started with C# in {% data variables.product.prodname_vscode %} by watching these introductory videos
 ---
 # Introductory Videos for C# in {% data variables.product.prodname_vscode_shortname %}
@@ -18,12 +18,6 @@ This video explains how {% data variables.product.prodname_vscode_shortname %} t
 Learn how to install {% data variables.product.prodname_vscode %} and C# Dev Kit and create your first C# project.
 
 [![Watch Installing {% data variables.product.prodname_vscode_shortname %} and C# Dev Kit on YouTube (opens in new tab).](images/introvideos-csharp/youtube-S4Rks1L03LI.jpg)](https://www.youtube.com/watch?v=S4Rks1L03LI)
-
-## C# project management
-
-This video shows you how to navigate your C# project using the Solution Explorer in C# Dev Kit.
-
-[![Watch C# Project Management in {% data variables.product.prodname_vscode_shortname %} on YouTube (opens in new tab).](images/introvideos-csharp/youtube-HnP6pkE8Tjs.jpg)](https://www.youtube.com/watch?v=HnP6pkE8Tjs)
 
 ## {% data variables.product.prodname_vscode_shortname %} C# productivity
 
