@@ -23,7 +23,7 @@ The MSBuild language service works with the following files:
 
 When you open an MSBuild file, C# Dev Kit provides the following features:
 
-* **Completions**: Get suggestions for MSBuild elements, properties, items, item metadata, and package versions as you type. Completions are triggered when you type characters such as `<`, `$(`, `@(`, and `%(`.
+* **Completions**: Get suggestions for MSBuild elements, properties, items, item metadata, NuGet package names, and package versions as you type. Completions are triggered when you type characters such as `<`, `$(`, `@(`, and `%(`.
 * **Hover information**: Hover over an element or property to see a description of what it does.
 * **Diagnostics**: Problems in the file appear as squiggles in the editor and in the **Problems** panel.
 * **Quick fixes**: For diagnostics that have a fix, select the lightbulb or press `kb(editor.action.quickFix)` to apply it.
