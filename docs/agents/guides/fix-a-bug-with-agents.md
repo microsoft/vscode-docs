@@ -21,6 +21,8 @@ Fixing a bug in an existing codebase requires real evidence, not guesses from re
 
 In this guide, you pair an AI agent in the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) with {% data variables.product.prodname_vscode %}'s built-in test tools, debugger, and runtime inspection tools to reproduce a bug in your own repository, confirm the root cause, lock in a failing regression test, and verify a minimal fix.
 
+<video src="images/fix-a-bug-with-agents/fix-a-bug-demo-2026120701.mp4" title="Video showing debugging and fixing a runtime failure in the {% data variables.copilot.chat_view %}: reproducing the TypeError, attaching the paused debug session as context, adding a regression test and minimal fix, reviewing the diff, and verifying the fix with tests and the integrated browser." controls muted></video>
+
 ## Prerequisites
 
 **Project:** Your repository with a reproducible bug or runtime failure. **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
