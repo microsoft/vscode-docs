@@ -20,7 +20,7 @@ In C# Dev Kit, you can perform NuGet package operations in the following ways:
 
 * Use the Command Palette (`kb(workbench.action.showCommands)`).
 * In the Explorer view, right-click a project file (`.csproj`) or a folder that contains a project, and then select **C# Package Management**.
-* In the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view), right-click a project and select **C# Package Management**, or use the inline actions on a project's packages.
+* In the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view), right-click a project and select **C# Package Management**, or use the inline actions on a project's package dependencies folder and on individual packages. If a project's packages have known vulnerabilities, hover over the package dependencies folder and select **Fix vulnerabilities with Copilot** to ask {% data variables.product.prodname_copilot_short %} to resolve them.
 
 The following sections describe how to use each NuGet command from the Command Palette.
 

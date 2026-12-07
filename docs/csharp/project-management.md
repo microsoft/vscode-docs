@@ -66,9 +66,9 @@ The **C# Project Details** view in the Explorer shows the projects that C# Dev K
 
 <!-- TODO: Add a screenshot showing the C# Project Details view with a project's dependencies expanded. -->
 
-Right-click a project in the C# Project Details view to build, debug, or publish it, create a new file, add or remove project references, manage NuGet packages, or manage user secrets. Select **Reveal in Explorer** to locate the project in the Explorer view.
+Right-click a project in the C# Project Details view to build, debug, or publish it, create a new file, add or remove project references, manage NuGet packages from the **C# Package Management** submenu, or manage user secrets. Select **Reveal in Explorer** to locate the project in the Explorer view.
 
-To manage NuGet packages, hover over the package dependencies of a project, or over an individual package, and select the inline **Add NuGet Package**, **Update NuGet Package**, or **Remove NuGet Package** action. For more information, see [NuGet in {% data variables.product.prodname_vscode_shortname %}](/docs/csharp/package-management.md).
+To manage NuGet packages inline, hover over a project's package dependencies folder and select **Add NuGet Package**, or hover over an individual package and select **Update NuGet Package** or **Remove NuGet Package**. If any of the project's packages have known vulnerabilities, the package dependencies folder also shows a **Fix vulnerabilities with Copilot** action that asks {% data variables.product.prodname_copilot_short %} to resolve them. For more information, see [NuGet in {% data variables.product.prodname_vscode_shortname %}](/docs/csharp/package-management.md).
 
 ## Next steps
 
