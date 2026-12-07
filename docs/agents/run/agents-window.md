@@ -133,7 +133,7 @@ Workspaces are named sets of local folders saved as `.code-workspace` files and 
 
 Select **New** > **New Workspace** in the sidebar (or run **Chat: New Workspace**) to create a workspace, open an existing `.code-workspace` file from the workspace picker, or hand off a local `.code-workspace` window with **Open in Agents**.
 
-<!-- TODO: Capture the New Workspace or Edit Workspace dialog in the Agents window with name, icon, color, and default folder badge, and obtain human visual approval before adding the screenshot. -->
+![Screenshot showing the New Workspace dialog in the {% data variables.copilot.agents_window %} with a workspace name, icon, color indicator, and two folders with the default folder marked.](../images/agents-window/agents-workspace-editor-2026120701.png)
 
 * **Default folder**: The first folder is marked **Default** and determines the agent's working directory, base branch target, and custom instructions source. Change it anytime with **Set as Default** in **Edit Workspace**.
 * **Removing a workspace**: **Remove Workspace** keeps existing sessions (listed under their folder) and leaves the `.code-workspace` file on disk. Choose **Delete Workspace and File** to also move the file to the trash.
