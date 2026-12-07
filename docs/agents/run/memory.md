@@ -29,11 +29,11 @@ Sessions that use the {% data variables.product.prodname_copilot_short %} harnes
 
 ### Set up cloud-backed memory
 
-{% data variables.copilot.copilot_memory %} is on by default in {% data variables.product.prodname_vscode_shortname %}. To use it:
+{% data variables.copilot.copilot_memory %} is enabled automatically for local {% data variables.product.prodname_copilot_short %} harness sessions in {% data variables.product.prodname_vscode_shortname %}, subject to your {% data variables.product.prodname_github %} account settings and organization policies. To use it:
 
 1. [Sign in to {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md) with your {% data variables.product.prodname_github %} account.
 
-1. In your [personal {% data variables.product.prodname_copilot_short %} settings on {% data variables.product.prodname_github %}](https://github.com/settings/copilot/features), check that **{% data variables.copilot.copilot_memory %}** is **Enabled**. If your plan is managed by an organization or enterprise, its policies must permit memory.
+1. In your [personal {% data variables.product.prodname_copilot_short %} settings on {% data variables.product.prodname_github %}](https://github.com/settings/copilot/features), check that **{% data variables.copilot.copilot_memory %}** is set to allow the memory types you want to use (user memories, repository memories, or both). If your plan is managed by an organization or enterprise, its policies must permit memory.
 
 1. Create or resume a local {% data variables.product.prodname_copilot_short %} session in the {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}.
 
@@ -84,7 +84,7 @@ Asking the agent to forget a cloud memory downvotes it rather than permanently d
 
 Facts and preferences that go unused are automatically deleted after 28 days. Successful validation and use can reset that timer. Learn more about [memory retention and validation](https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory#retention-and-validation).
 
-To stop using cloud memory, turn off **{% data variables.copilot.copilot_memory %}** in your [personal {% data variables.product.prodname_copilot_short %} settings on {% data variables.product.prodname_github %}](https://github.com/settings/copilot/features). This setting controls its use across supported {% data variables.product.prodname_copilot_short %} features, including {% data variables.product.prodname_vscode_shortname %}. To remove stored information, delete it on {% data variables.product.prodname_github %}.
+To stop using cloud memory, set **{% data variables.copilot.copilot_memory %}** to **Don't use memories** in your [personal {% data variables.product.prodname_copilot_short %} settings on {% data variables.product.prodname_github %}](https://github.com/settings/copilot/features). This setting controls its use across supported {% data variables.product.prodname_copilot_short %} features, including {% data variables.product.prodname_vscode_shortname %}. To remove stored information, delete it on {% data variables.product.prodname_github %}.
 
 ### Store Copilot Memory in the repository (Experimental)
 
