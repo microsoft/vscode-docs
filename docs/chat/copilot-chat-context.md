@@ -1,6 +1,6 @@
 ---
 ContentId: 5d8a707d-a239-4cc7-92ee-ccc763e8eb9c
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Add files, folders, images, GitHub items, web URLs, and browser content as context to AI prompts in {% data variables.product.prodname_vscode %}.
 ---
 # Add context to chat

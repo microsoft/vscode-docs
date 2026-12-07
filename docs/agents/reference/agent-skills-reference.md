@@ -1,6 +1,6 @@
 ---
 ContentId: 4a7e9c21-5b3f-4e8d-9a12-7c6b4d2f8e35
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Reference for Agent Skills file locations, SKILL.md YAML frontmatter fields, forked context execution, and extension contributions in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: ../../agent-customization/images/customization/create-skill.png
 Keywords:

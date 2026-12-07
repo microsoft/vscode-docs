@@ -3,8 +3,8 @@
 ContentId: 8CEBCDF8-4F0A-4C81-A904-3DEA43480EA6
 DateApproved: 02/04/2026
 
-VSCodeCommitHash: ece165ef0878f6e663a4dd0f1ef99fd318f64443
-VSCodeVersion: 1.149.0
+VSCodeCommitHash: 8d578c35358882e1372cc5bd96e1c3e4fdc28525
+VSCodeVersion: 1.150.0
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Visual Studio Code extensions (plug-in) API Reference.

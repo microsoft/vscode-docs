@@ -1,6 +1,6 @@
 ---
 ContentId: 9e4d2f7a-6b8c-4a1e-9d3f-2c5b8a4e7f12
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Review a pull request, address reviewer comments, and fix failing CI checks with an agent in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: ../images/agents-window/agents-window-changes.png
 Keywords:

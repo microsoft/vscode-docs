@@ -1,6 +1,6 @@
 ---
 ContentId: 9d8f3a2b-5c6e-4f7a-8b9c-1d2e3f4a5b6c
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Adapt chat prompts in {% data variables.product.prodname_vscode_shortname %} to explore code, plan, edit, debug, test, review pull requests, and automate.
 ---
 # Prompt examples

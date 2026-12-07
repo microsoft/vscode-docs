@@ -1,6 +1,6 @@
 ---
 ContentId: dd7207b0-cf8b-4ed6-8c75-941834179dca
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Using the Python extension template and API to integrate linters, formatters, and language features into Visual Studio Code
