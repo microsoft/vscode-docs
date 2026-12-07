@@ -160,6 +160,9 @@ Then, on the device you want to connect from:
     * **Continue a task:** Select its existing session from the sessions list, review the conversation, and send a follow-up.
     * **Start a new task:** Start a new session, choose a folder on the host and an available agent, then enter your task. Check the selected host and folder before sending the prompt.
 
+> [!TIP]
+> To jump directly from an active session in {% data variables.product.prodname_vscode_shortname %} to the browser or your phone, enable `setting(chat.agentHost.openOnWebAndMobile.enabled)` and [continue the session on the web or mobile](/docs/agents/run/sessions/manage-sessions.md#continue-a-session-on-the-web-or-mobile) `feature(continue-on-web-and-mobile)`. **Continue on** > **Web** opens a direct `vscode.dev/agents/env/<environment-id>/<session-id>` or `vscode.dev/agents/tunnel/<tunnel>/<session-id>` link (on `insiders.vscode.dev` in Insiders) that selects the host, connects, and opens the session automatically.
+
 ### Set up a dev tunnel
 
 Skip this step if you use {% data variables.copilot.github_environments %} or already have a tunnel running.

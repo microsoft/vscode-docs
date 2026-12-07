@@ -107,6 +107,8 @@ In the {% data variables.copilot.agents_window %}, opening or restoring a cloud 
 
 In the {% data variables.copilot.chat_view %}, opening an existing cloud session connects to its environment if it is already online, but doesn't automatically wake an offline environment.
 
+To open an active cloud session directly in the browser-based {% data variables.copilot.agents_window %} or GitHub Mobile, enable `setting(chat.agentHost.openOnWebAndMobile.enabled)` and use [Continue on Web or Mobile](/docs/agents/run/sessions/manage-sessions.md#continue-a-session-on-the-web-or-mobile) `feature(continue-on-web-and-mobile)`.
+
 A recorded transcript can be available even when the environment isn't connected. Reading history is different from resuming live work. If the session is read-only, check whether the environment is still available and connect before trying to send a message.
 
 Cloud execution doesn't depend on your local application remaining open, but the service controls environment availability and lifetime. Don't treat a cloud environment as permanent storage or assume that a transcript guarantees a running environment.

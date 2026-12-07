@@ -139,6 +139,39 @@ To move from local work to cloud execution, [start a separate cloud session](/do
 
 For a hands-on walkthrough, [start a task in a cloud session and continue it from a regular terminal with {% data variables.copilot.copilot_cli_short %}](/docs/agents/cloud-continuity-tutorial.md) `feature(cloud-sessions)`.
 
+### Continue a session on the web or mobile
+
+`feature(continue-on-web-and-mobile)`
+
+Hand off an eligible agent session directly to the browser-based {% data variables.copilot.agents_window %} or GitHub Mobile so you can keep working away from your desktop without manually searching for the host or conversation.
+
+To turn on the handoff controls, open Settings (`kb(workbench.action.openSettings)`) and enable `setting(chat.agentHost.openOnWebAndMobile.enabled)` (off by default).
+
+* **Local sessions on this computer:** Require the installed {% data variables.product.prodname_vscode_shortname %} (not connected to a remote window), `setting(chat.agentHost.githubEnvironments.enabled)`, `setting(chat.remoteAgentHostsEnabled)`, and [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#github-environments) availability.
+
+* **Cloud sessions:** Require [cloud sessions](/docs/agents/run/cloud-sandbox-sessions.md#prerequisites) (`setting(chat.agentHost.cloudSandbox.enabled)` and `setting(chat.remoteAgentHostsEnabled)`).
+
+* **Mobile handoff:** Requires GitHub Mobile on iOS or Android, signed in with the same {% data variables.product.prodname_github %} account you use in {% data variables.product.prodname_vscode_shortname %}. The **Continue on Mobile** dialog includes download links if the app isn't installed yet.
+
+You can trigger the handoff from any of these locations:
+
+* **Last completed response toolbar:** Select **Continue on Web** (globe icon) or **Continue on Mobile** (phone icon) after the response's other actions. While a follow-up request runs, these buttons stay visible on the previous completed response and move once the new response finishes.
+
+* **Sessions list and headers:** Select **Continue on** > **Web** or **Continue on** > **Mobile** from the session's context menu in the {% data variables.copilot.agents_window %} or the editor's {% data variables.copilot.chat_view %}, or from the **More Actions** (`...`) menu of the session header or chat editor. For dev tunnel sessions, menus show **Continue on Web** directly.
+
+**Web** is hidden when you're already in the browser-based {% data variables.copilot.agents_window %}, and **Mobile** is hidden in mobile layouts.
+
+Behavior depends on where the session runs:
+
+| Session type | Continue on Web | Continue on Mobile |
+|---|---|---|
+| **Cloud session** `feature(cloud-sessions)` | Opens the cloud task in the browser-based {% data variables.copilot.agents_window %} (`vscode.dev/agents/cloud/<task-id>`, or `insiders.vscode.dev/agents/cloud/<task-id>` in Insiders). | Shows a QR code that opens the task in GitHub Mobile. |
+| **Local session (This Computer)** | Uses this computer's {% data variables.copilot.github_environment %}, or its active dev tunnel if dev tunnel sharing is on instead. If this computer isn't shared yet, {% data variables.product.prodname_vscode_shortname %} prompts to share it as a {% data variables.copilot.github_environment %}. | Prompts to share this computer as a {% data variables.copilot.github_environment %} if it isn't already shared as one, then shows a QR code for GitHub Mobile. |
+| **Remote session via {% data variables.copilot.github_environment %}** `feature(github-environments)` | Opens the host and session in the browser-based {% data variables.copilot.agents_window %}. | Shows a QR code that opens the session in GitHub Mobile. |
+| **Remote session via dev tunnel** | Opens the tunnel host and session in the browser-based {% data variables.copilot.agents_window %}. | Not supported. GitHub Mobile connects through {% data variables.copilot.github_environments %}, not dev tunnels. |
+
+For local or remote-machine sessions, keep the host computer awake, online, and running {% data variables.product.prodname_vscode_shortname %} or its Agent Host while you continue on the web or mobile. If you recently shared your computer and **Continue on Mobile** reports that the session isn't on {% data variables.product.prodname_github %} yet, send another message in the session and try again.
+
 ## Start a new or related conversation
 
 Choose a conversation based on whether you need the discussion so far:

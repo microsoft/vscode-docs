@@ -85,6 +85,10 @@
       "label": "Computer use",
       "state": "experimental"
     },
+    "continue-on-web-and-mobile": {
+      "label": "Continue sessions on web and mobile",
+      "state": "experimental"
+    },
     "copilot-connectors": {
       "label": "Copilot connectors",
       "state": "preview"
