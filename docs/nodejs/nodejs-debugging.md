@@ -16,7 +16,7 @@ There are a few ways you can debug your Node.js programs in {% data variables.pr
 * Use the [JavaScript debug terminal](#javascript-debug-terminal), similar to using the integrated terminal.
 * Use a [launch config](#launch-configuration) to start your program, or [attach to a process](#attaching-to-nodejs) launched outside of {% data variables.product.prodname_vscode_shortname %}.
 
-For a hands-on AI-assisted bug-fixing workflow, [fix a pagination bug in a sample Node.js API](/docs/agents/guides/fix-a-bug-with-agents.md) by reproducing the problem, adding regression tests, and reviewing the fix.
+For an AI-assisted bug-fixing workflow, [debug and fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md) by capturing runtime evidence, inspecting live state with the debugger or `dbgjs`, adding regression tests, and verifying the fix.
 
 ## Auto Attach
 
