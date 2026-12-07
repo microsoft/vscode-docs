@@ -114,15 +114,7 @@ echo ""
 
 # Step 5: Generate social media image
 echo "--- Step 5: Generate social media image ---"
-if command -v magick &> /dev/null; then
-    bash "$ROOT_DIR/build/assets/generate-social-image.sh" "1.$RELEASE_NUMBER"
-elif command -v convert &> /dev/null; then
-    bash "$ROOT_DIR/build/assets/generate-social-image-im6.sh" "1.$RELEASE_NUMBER"
-else
-    echo "Skipping: ImageMagick not found ('magick' or 'convert')."
-    echo "  macOS:  brew install imagemagick"
-    echo "  Ubuntu: sudo apt install imagemagick"
-fi
+node "$ROOT_DIR/build/assets/generate-social-image.js" "1.$RELEASE_NUMBER"
 echo ""
 
 # Step 6: Update date metadata

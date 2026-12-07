@@ -13,7 +13,7 @@ const remainingSteps = [
   'code-insiders',
   'append-keybindings.js',
   'cleanup-keybindings.js',
-  'generate-social-image.sh',
+  'generate-social-image.js',
   'update-dates.js'
 ];
 
@@ -38,8 +38,6 @@ record_step() {
 }
 node() { record_step "\${1##*/}"; }
 code-insiders() { record_step code-insiders; }
-magick() { :; }
-bash() { record_step "\${1##*/}"; }
 `);
   const result = spawnSync(process.env.BASH || 'bash', [
     '-c', 'source ./mocks.sh; source "$0" "$@"',
