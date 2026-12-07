@@ -135,6 +135,7 @@
       ["Project Management", "/docs/csharp/project-management"],
       ["Build Tools", "/docs/csharp/build-tools"],
       ["Package Management", "/docs/csharp/package-management"],
+      ["Edit MSBuild Files", "/docs/csharp/msbuild-files"],
       ["Run and Debug", "/docs/csharp/debugging"],
       ["Testing", "/docs/csharp/testing"],
       ["FAQ", "/docs/csharp/cs-dev-kit-faq"]

@@ -68,6 +68,12 @@ This project has adopted the code of conduct defined by the [Contributor Covenan
 
 ## .NET SDK
 
+### Which .NET SDK version does C# Dev Kit require?
+
+C# Dev Kit requires .NET SDK 10.0.400 or later, or .NET SDK 11.0.100 or later. We recommend the .NET 11 SDK. Download the SDK from the [Download .NET](https://aka.ms/dotnet/download) page.
+
+If your workspace has a `global.json` file that requests an earlier SDK, C# Dev Kit reports that the SDK isn't supported. Update `global.json` to request a supported SDK version.
+
 ### Install script timed out
 
 Note that, depending on your network speed, installing the .NET Core runtime might take some time. By default, the installation terminates unsuccessfully if it takes longer than 4.5 minutes to finish. If you believe this is too little (or too much) time to allow for the download, you can change the timeout value by setting `dotnetAcquisitionExtension.installTimeoutValue` to a custom value.

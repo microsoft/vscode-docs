@@ -72,5 +72,6 @@ To manage NuGet packages inline, hover over a project's package dependencies fol
 
 ## Next steps
 
+* [Edit MSBuild files](/docs/csharp/msbuild-files.md): edit project files, `.props`, and `.targets` files with completions, diagnostics, and NuGet package CodeLens.
 * [Build tools](/docs/csharp/build-tools.md): build your projects and solutions.
 * [Debugging](/docs/csharp/debugging.md): run and debug your C# projects.

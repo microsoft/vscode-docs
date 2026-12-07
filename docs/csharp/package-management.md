@@ -19,6 +19,7 @@ To learn more about NuGet, go to the [NuGet documentation](https://learn.microso
 In C# Dev Kit, you can perform NuGet package operations in the following ways:
 
 * Use the Command Palette (`kb(workbench.action.showCommands)`).
+* In a project file or `Directory.Packages.props`, use the NuGet package CodeLens to see available updates and known vulnerabilities, and to change a package version. For more information, see [Edit MSBuild files](/docs/csharp/msbuild-files.md#nuget-package-codelens).
 * In the Explorer view, right-click a project file (`.csproj`) or a folder that contains a project, and then select **C# Package Management**.
 * In the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view), right-click a project and select **C# Package Management**, or use the inline actions on a project's package dependencies folder and on individual packages. If a project's packages have known vulnerabilities, hover over the package dependencies folder and select **Fix vulnerabilities with Copilot** to ask {% data variables.product.prodname_copilot_short %} to resolve them.
 
