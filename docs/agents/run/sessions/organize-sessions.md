@@ -102,6 +102,29 @@ Advancing to another Inbox conversation respects your workspace and environment 
 
 Starting a new session, replying outside **Inbox**, and background actions don't trigger auto-advance. Neither do denied or automatic approvals.
 
+### Automatically prioritize sessions (Experimental)
+
+Let {% data variables.product.prodname_vscode_shortname %} automatically surface the sessions that need your attention first. You can flag finished sessions that are waiting for your reply, or define your own priority topics so matching sessions stay at the top of each Inbox section.
+
+#### Flag sessions waiting for your reply
+
+Agents sometimes finish a turn with a question or review request in their message instead of an interactive prompt. Enable `setting(sessions.list.needsYou.enabled)` (off by default) to flag those sessions with the waiting-for-input icon in any sessions-list grouping, even outside Inbox mode.
+
+In Inbox mode, flagged sessions sort above other finished sessions and below sessions with notifications. Hover over a flagged session to see why it needs your response.
+
+#### Define your own Inbox priorities
+
+Define your current focus areas in `~/.copilot/inbox.md` (or `inbox.md` in `COPILOT_HOME`) to keep matching sessions at the top of their current Inbox section, ahead of notifications and input requests, and below sessions marked high priority.
+
+1. Turn on Inbox mode and enable `setting(sessions.list.inboxPriorities.enabled)` (off by default).
+1. Open the Inbox **...** menu and select **Edit Inbox Priorities**, or run **Sessions: Edit Inbox Priorities** from the Command Palette (`kb(workbench.action.showCommands)`).
+1. Add each priority as a Markdown heading, optionally followed by a description, and save the file.
+
+Inbox evaluates up to 10 priorities and ignores HTML comments and a single top-level `#` title above deeper headings. Hover over a matched session to see the priority name.
+
+> [!NOTE]
+> Automatic prioritization requires a signed-in {% data variables.product.prodname_copilot_short %} account and applies across the application. It sends each eligible session's title and last agent message, plus your `inbox.md` priorities when enabled, to a {% data variables.product.prodname_copilot_short %} decision model. Each check evaluates the 30 most recently updated visible, unarchived sessions without changing their Inbox categories. Administrators can disable both capabilities with the `ChatSessionsDecisionModels` device policy.
+
 ## Fix checks and address comments from the sessions list
 
 `feature(sessions-list-inline-actions)`
