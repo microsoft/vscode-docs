@@ -15,10 +15,10 @@ This documentation describes:
 
 * How to build, run, debug, test, and publish an extension
 * How to take advantage of VS Code's rich Extension API
-* Where to find [guides](https://code.visualstudio.com/api/extension-guides/overview) and [code samples](https://github.com/microsoft/vscode-extension-samples) to help get you started
+* Where to find [guides](https://code.visualstudio.com/api/extension-guides/overview) and [code samples][def] to help get you started
 * Following our [UX guidelines](/api/ux-guidelines/overview) for best practices
 
-Code samples are available at [Microsoft/vscode-extension-samples](https://github.com/microsoft/vscode-extension-samples).
+Code samples are available at [Microsoft/vscode-extension-samples][def].
 
 If you are looking for published extensions, head to the [VS Code Extension Marketplace](https://marketplace.visualstudio.com/vscode).
 
@@ -63,3 +63,6 @@ If you have questions for extension development, try asking on:
 
 To provide feedback on the documentation, create new issues at [Microsoft/vscode-docs](https://github.com/microsoft/vscode-docs/issues).
 If you have extension questions that you cannot find an answer for, or issues with the VS Code Extension API, please open new issues at [Microsoft/vscode](https://github.com/microsoft/vscode/issues).
+
+
+[def]: https://github.com/microsoft/vscode-extension-samples
