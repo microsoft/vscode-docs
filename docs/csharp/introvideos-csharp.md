@@ -7,12 +7,6 @@ MetaDescription: Get started with C# in {% data variables.product.prodname_vscod
 
 Get started with C# in {% data variables.product.prodname_vscode %} by watching these introductory videos! These videos are designed to help you set up [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) and build and debug C# projects in {% data variables.product.prodname_vscode_shortname %}. After watching these quick tutorials, you'll be able to enjoy {% data variables.product.prodname_vscode_shortname %}'s rich C# feature set.
 
-## What is C# Dev Kit?
-
-This video explains how {% data variables.product.prodname_vscode_shortname %} together with the C# Dev Kit extension provide a productive and powerful C# development environment.
-
-[![Watch What is {% data variables.product.prodname_vscode_shortname %} and C# Dev Kit? on YouTube (opens in new tab).](images/introvideos-csharp/youtube-tFCZw-wZVtg.jpg)](https://www.youtube.com/watch?v=tFCZw-wZVtg)
-
 ## Installing C# Dev Kit
 
 Learn how to install {% data variables.product.prodname_vscode %} and C# Dev Kit and create your first C# project.
@@ -30,12 +24,6 @@ This video shows you how to write C# code in {% data variables.product.prodname_
 This video shows you how to debug your C# application using C# Dev Kits debugger tools.
 
 [![Watch Debugging C# Apps in {% data variables.product.prodname_vscode_shortname %} on YouTube (opens in new tab).](images/introvideos-csharp/youtube-VuIOk3DqKgc.jpg)](https://www.youtube.com/watch?v=VuIOk3DqKgc)
-
-## Testing C# apps
-
-This video shows you how to test your C# application using C# Dev Kit.
-
-[![Watch Testing C# Apps in {% data variables.product.prodname_vscode_shortname %} on YouTube (opens in new tab).](images/introvideos-csharp/youtube-TGM386ZzeOc.jpg)](https://www.youtube.com/watch?v=TGM386ZzeOc)
 
 ## How to contribute to C# in {% data variables.product.prodname_vscode_shortname %}
 
