@@ -175,7 +175,7 @@ Use the following links to jump to the settings for a specific area:
 
 ### Sandboxing and network access
 
-The sandbox settings below apply to Copilot harness sessions that use the default tools. Defaults, paths, and platform behavior refer to the machine where commands run, including for remote sessions. Local harness sessions `feature(local-harness)` and custom terminal tools have [separate compatibility settings](#local-harness-and-custom-terminal-sandbox-settings).
+The sandbox settings below apply to Copilot harness sessions that use the default tools. Defaults, paths, and platform behavior refer to the machine where commands run, including for remote sessions. For remote agent hosts, an assigned [sandbox profile](/docs/agents/run/agent-sandboxing.md#use-sandbox-profiles-for-remote-hosts) `feature(sandbox-profiles)` overrides these defaults for new sessions on that host, except for settings that profiles don't include. Local harness sessions `feature(local-harness)` and custom terminal tools have [separate compatibility settings](#local-harness-and-custom-terminal-sandbox-settings).
 
 | Setting and Description | Default |
 |------------------------|---------------|

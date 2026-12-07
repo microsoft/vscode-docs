@@ -232,7 +232,7 @@ The **Other environments** table lists known SSH hosts, dev tunnels, and WSL dis
 
 Remote environment management requires `setting(sessions.chat.experimental.environmentPicker)`, `setting(sessions.chat.experimental.environmentPickerManageRemotes)`, and `setting(chat.remoteAgentHostsEnabled)`. All three settings are on by default.
 
-![Screenshot showing the Remote Environments editor in the Agents window.](../images/remote-agent-sessions/remote-environments-editor-2.png)
+![Screenshot showing the Remote Environments editor in the Agents window with the Sandbox Profile column.](../images/remote-agent-sessions/remote-environments-editor-2026120701.png)
 
 #### Open remote environment management
 
@@ -320,6 +320,19 @@ On an SSH host or dev tunnel's row, select **More Actions** (`...`) > **Configur
 * **Use Remote {% data variables.product.prodname_vscode_shortname %}**: Uses an open editor window on the remote computer when available. Agents stop when that window closes.
 
 Keep the remote computer awake and online with either choice. Selecting a choice doesn't apply it immediately. For a disconnected environment, **Save** applies the choice the next time you connect without connecting now. For a connected environment, **Save and Reconnect** applies the choice and reconnects. If reconnection fails, the preference remains saved, but you need to reconnect before continuing.
+
+#### Assign a sandbox profile to a remote
+
+`feature(sandbox-profiles)`
+
+Use the **Sandbox Profile** column in **Other environments** to assign a reusable sandbox configuration to a connected remote host for new {% data variables.product.prodname_copilot_short %} sessions.
+
+* **Assign or reset:** Connect to the host, then choose a profile in its **Sandbox Profile** column, or choose **Default** to use your Settings editor sandbox values. Widen the editor if the column is hidden on narrow layouts. If the picker is disabled while connected, [update the remote server](#update-a-remote-server).
+* **Disconnected hosts:** The picker is disabled while disconnected and displays the last-known profile remembered on this computer. Reconnect to refresh or change it.
+* **Profiles from another device:** When a host uses a profile that isn't saved on this computer, the dropdown displays `<Profile> (on host)`. Open the dropdown and select **Save "<Profile>" to My Profiles** to save a local copy.
+* **Out-of-sync profiles:** When your local copy differs from the host's copy, hovering the picker shows `(out of sync)` and an inline **Sync** button appears when one copy is known to be newer. Hover **Sync** to see which copy is newer, or select it to push this computer's version to the host.
+
+To create, edit, or delete profiles with **Sandbox: Manage Sandbox Profiles** and review how profiles interact with Settings editor values, session toggles, and enterprise policies, see [Use sandbox profiles for remote hosts](/docs/agents/run/agent-sandboxing.md#use-sandbox-profiles-for-remote-hosts).
 
 #### Update a remote server
 

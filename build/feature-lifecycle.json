@@ -163,6 +163,10 @@
       "label": "Rubber Duck",
       "state": "experimental"
     },
+    "sandbox-profiles": {
+      "label": "Sandbox profiles",
+      "state": "experimental"
+    },
     "session-sync": {
       "label": "Session sync",
       "state": "experimental"
