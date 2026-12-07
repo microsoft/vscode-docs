@@ -18,9 +18,9 @@ Follow a hands-on tutorial to build an app with AI agents in {% data variables.p
 
 ## Open the {% data variables.copilot.agents_window %}
 
-Select **Open in Agents** in the {% data variables.product.prodname_vscode_shortname %} title bar, or run **Chat: Open {% data variables.copilot.agents_window %}** from the Command Palette (`kb(workbench.action.showCommands)`). The window opens alongside your main editor window.
+Select **Open in Agents** in the {% data variables.product.prodname_vscode_shortname %} title bar, or run **Chat: Open {% data variables.copilot.agents_window %}** from the Command Palette (`kb(workbench.action.showCommands)`). The window opens alongside your main editor window. When you open it from a local multi-root editor window, {% data variables.product.prodname_vscode_shortname %} hands off the workspace or its folders to the new-session composer. See [continue between the Chat view and Agents window](/docs/agents/run/sessions/manage-sessions.md#continue-between-the-chat-view-and-agents-window) for handoff details.
 
-If you're already signed in to {% data variables.product.prodname_github %} in {% data variables.product.prodname_vscode_shortname %}, you'll also be signed in when the {% data variables.copilot.agents_window %} opens. From the command line, use `code --agents`.
+If you're already signed in to {% data variables.product.prodname_github %} in {% data variables.product.prodname_vscode_shortname %}, you'll also be signed in when the {% data variables.copilot.agents_window %} opens. From the command line, use `code --agents`. Passing a `.code-workspace` file on the command line doesn't select that workspace. It restores the previous selection instead.
 
 ## {% data variables.copilot.agents_window %} interface overview
 
@@ -75,8 +75,9 @@ Choose a task with a clear outcome and checks you can run to verify it. The foll
 
 For a Git workspace, use the isolation dropdown above the input to choose where the agent edits files:
 
-* **Branch**: Work directly in the selected folder. If you choose another local branch, switching branches requires a clean working tree.
-* **New Worktree**: Work in a separate directory and branch. Use the branch picker to choose the base branch before sending the prompt. Choosing a base branch doesn't switch the branch in your active workspace.
+* **Branch**: Work directly in the selected folder or folders. If you choose another local branch, switching branches requires a clean working tree.
+* **New Worktree**: Work in a separate directory and branch. Use the branch picker to choose the base branch before sending the prompt. Choosing a base branch doesn't switch the branch in your active workspace. In a multi-folder session, this creates a worktree for the default folder and prompts **Move to a New Worktree?** before the agent edits another Git repository in the session.
+* **New Worktree for All Folders** `feature(agents-window-workspaces)`: For a multi-folder workspace with `setting(sessions.workspaces.enabled)` enabled, create a separate worktree for every Git repository in the session up front. Non-Git folders are edited in place, and only the default folder's base branch can be chosen.
 
 ![Screenshot showing the isolation dropdown with Branch and New Worktree options above the input.](../images/agent-harnesses/agents-window-new-worktree-2.png)
 
@@ -113,6 +114,32 @@ Turning off `setting(sessions.drafts.enabled)` hides saved drafts and stops savi
 
 To schedule a one-time request for a later time instead of sending it immediately, see [Send a request later](/docs/agents/run/automations.md#send-a-request-later) `feature(agents-window-send-later)`.
 
+## Work across multiple folders and workspaces
+
+A local session in the {% data variables.copilot.agents_window %} can span multiple folders, including separate Git repositories. Add folders to an individual session for one-off context, or save a reusable workspace when you regularly coordinate work across the same projects.
+
+### Work in multiple folders in one session
+
+Working across multiple local folders in a single session doesn't require enabling workspaces. Select **Add Context** > **Folder** before sending the first prompt, or in a running local chat, to add folders to that session. You can't remove the session's default folder.
+
+> [!NOTE]
+> Adding folders to a running chat is supported only for local sessions on this computer (not remote hosts, Dev Containers, Cloud sessions, or editor windows). Custom instructions such as `AGENTS.md` and `.github/copilot-instructions.md` load only from the default folder.
+
+### Create and manage workspaces
+
+`feature(agents-window-workspaces)`
+
+Workspaces are named sets of local folders saved as `.code-workspace` files and shared across all windows and profiles on your machine. They require `setting(sessions.workspaces.enabled)` (on by default in {% data variables.product.prodname_vscode_shortname %} Insiders, off by default in Stable).
+
+Select **New** > **New Workspace** in the sidebar (or run **Chat: New Workspace**) to create a workspace, open an existing `.code-workspace` file from the workspace picker, or hand off a local `.code-workspace` window with **Open in Agents**.
+
+<!-- TODO: Capture the New Workspace or Edit Workspace dialog in the Agents window with name, icon, color, and default folder badge, and obtain human visual approval before adding the screenshot. -->
+
+* **Default folder**: The first folder is marked **Default** and determines the agent's working directory, base branch target, and custom instructions source. Change it anytime with **Set as Default** in **Edit Workspace**.
+* **Removing a workspace**: **Remove Workspace** keeps existing sessions (listed under their folder) and leaves the `.code-workspace` file on disk. Choose **Delete Workspace and File** to also move the file to the trash.
+
+To group sessions by workspace or separate custom groups from workspaces, see [Group by workspace](/docs/agents/run/sessions/organize-sessions.md#group-by-workspace).
+
 ## Work with multiple sessions
 
 You can run multiple agent sessions in parallel, either in the same repository or across different projects. Each session keeps its own conversation and task context, so you can switch between active tasks, review one result while another session continues, and return to ongoing work across multiple days. For example, one session can implement a feature in a separate worktree while another investigates a bug or tracks a pull request review in the same repository.
@@ -144,7 +171,7 @@ For more in-depth coding or debugging, select **Open in Editor** to [continue a 
 
 ### Inspect workspace files and changes
 
-In the **Secondary Side Bar**, use **Files** to browse the workspace or worktree and **Changes** to review edits. In **Changes**, choose **Branch** for the branch diff, **Uncommitted** for pending changes, **Session** for the session's edits, or **Last Turn** for its latest turn. Review the full relevant change, not only the latest response.
+In the **Secondary Side Bar**, use **Files** to browse the workspace or worktree and **Changes** to review edits. In **Changes**, choose **Branch** for the branch diff, **Uncommitted** for pending changes, **Session** for the session's edits, or **Last Turn** for its latest turn. In multi-repository sessions (including folders containing depth-one Git subfolders), use the **Repository** picker to view **All Repositories** or filter to a single repository. Review the full relevant change, not only the latest response.
 
 ![Screenshot showing the Changes panel in the {% data variables.copilot.agents_window %}, with the Files and Changes views visible.](../images/agents-window/agents-window-changes.png)
 
@@ -166,7 +193,7 @@ If a check fails, send the evidence to the same session, request a correction, a
 
 ### Commit changes
 
-For uncommitted changes, open **Changes**, select **Uncommitted** from the changeset dropdown, and then select **Commit**. {% data variables.product.prodname_vscode_shortname %} generates a commit message and commits all current changes in the session's Git repository, so review them first. The available Git actions depend on the session type.
+For uncommitted changes, open **Changes**, select **Uncommitted** from the changeset dropdown, and then select **Commit**. In multi-repository sessions, select the target repository in the **Repository** picker first to commit changes for that repository alone. {% data variables.product.prodname_vscode_shortname %} generates a commit message and commits all current changes in the selected Git repository, so review them first. The available Git actions depend on the session type.
 
 Generating the commit message requires [signing in to {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md), even when the session uses another provider's credentials.
 
@@ -329,7 +356,7 @@ Run the same prompt with multiple models or harnesses to compare responses or is
 
 * Running multiple chats in a single session is currently supported for sessions that use the Copilot or Claude harness.
 
-* Multi-root sessions are not yet supported in the {% data variables.copilot.agents_window %}. You can ask the agent to work across projects in a single session.
+* Multi-folder sessions and named workspaces (`setting(sessions.workspaces.enabled)`) apply to local sessions on this computer. In multi-folder sessions, `AGENTS.md` and `.github/copilot-instructions.md` load only from the default folder, only the default folder's base branch can be selected, and Cloud sessions use only the default folder.
 
 ## Next steps
 

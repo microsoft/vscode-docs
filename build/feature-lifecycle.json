@@ -49,6 +49,10 @@
       "label": "Agents window word wrap",
       "state": "experimental"
     },
+    "agents-window-workspaces": {
+      "label": "Workspaces in the Agents window",
+      "state": "experimental"
+    },
     "automatic-session-cleanup": {
       "label": "Automatic session cleanup",
       "state": "preview"

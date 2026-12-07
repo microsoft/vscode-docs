@@ -88,7 +88,7 @@ Use any of these review options:
     **Other Files** groups edits outside the workspace, such as session plans, which aren't committed with workspace changes. Also check Source Control for untracked files and changes made outside tracked edit tools.
 
     > [!TIP]
-    > Use the **Branch Changes** dropdown to choose which changeset to review.
+    > Use the **Branch Changes** dropdown to choose which changeset to review. In multi-repository sessions (including a folder containing depth-one Git subfolders), use the **Repository** picker to view **All Repositories** or filter to a single repository for diffs, discards, and commits.
 
 1. Select **Mark as Reviewed** in a file's toolbar to track files you've reviewed in the **Branch Changes** changeset.
 

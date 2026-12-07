@@ -16,6 +16,12 @@ Hover over a session to pin it at the top of the list. Right-click it for additi
 
 In the {% data variables.copilot.agents_window %}, use **Filter Sessions** > **Grouping** to group sessions by workspace or timeframe. Collapse group headers to focus on the projects you're working on. Use [Inbox mode](#triage-sessions-with-inbox-mode) instead when you want to prioritize attention across projects.
 
+### Group by workspace
+
+`feature(agents-window-workspaces)`
+
+When you group by **Workspace** (**Filter Sessions** > **Grouping** > **Workspace**) with `setting(sessions.workspaces.enabled)` enabled, configured [workspaces](/docs/agents/run/agents-window.md#create-and-manage-workspaces) appear even before they have sessions. Open the Sessions header **...** menu and select **Separate Groups and Workspaces** to show custom groups and workspaces in separate sections. With this option turned off, workspaces with the same name share one row.
+
 ### Create a custom group
 
 Group related top-level sessions and [quick chats](/docs/agents/run/agents-window.md#start-a-quick-chat), including work across projects:

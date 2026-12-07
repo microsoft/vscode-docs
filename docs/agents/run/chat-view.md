@@ -136,7 +136,7 @@ When sessions have unread replies or running agents, status badges appear inside
 When you want to coordinate work across projects, move from the editor window to the {% data variables.copilot.agents_window %} without restarting supported tasks:
 
 * **Hand off the active session**: For a supported {% data variables.product.prodname_copilot_short %} session, select **More Actions** (`...`) > **Open in Agents Window** in the {% data variables.copilot.chat_view %} title bar.
-* **Open the workspace in the {% data variables.copilot.agents_window %}**: Select **Open in Agents** in the application title bar, then select an existing supported session from the sessions list.
+* **Open the workspace in the {% data variables.copilot.agents_window %}**: Select **Open in Agents** in the application title bar to hand off your current local folder or multi-root workspace to a new session, or focus an already-open {% data variables.copilot.agents_window %} and select an existing supported session from the sessions list.
 
 Review the [supported session types and continuation steps](/docs/agents/run/sessions/manage-sessions.md#continue-between-the-chat-view-and-agents-window) first: [legacy Local harness](/docs/agents/run/agent-harnesses.md) sessions and sessions from the {% data variables.product.prodname_openai_codex %} extension remain editor-only.
 

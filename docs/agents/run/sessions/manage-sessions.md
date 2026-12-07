@@ -57,6 +57,13 @@ For a supported {% data variables.product.prodname_copilot_short %} session with
 * **From the {% data variables.copilot.agents_window %}**: Select **Open in Editor** in the title bar. The editor opens the project with the session available in the {% data variables.copilot.chat_view %}.
 * **From the {% data variables.copilot.chat_view %}**: Select **Open in Agents Window** from the view's **...** menu.
 
+For local [multi-root workspaces](/docs/agents/run/agents-window.md#work-across-multiple-folders-and-workspaces):
+
+* **Open in Agents**: Selects the named workspace when `setting(sessions.workspaces.enabled)` is enabled `feature(agents-window-workspaces)` for a saved `.code-workspace` window, or hands off all folders to the new-session composer for unsaved multi-root windows and when workspaces are disabled.
+* **Open in Editor**: Focuses or reopens the `.code-workspace` editor window when the session's folders still match the workspace file. If folders were added or changed, **Open in Editor** opens a new editor window with all of the session's folders.
+* **Untrusted workspaces**: Running **Open in Agents** from a Restricted Mode workspace without an active draft opens a Quick Chat instead of preselecting the untrusted workspace.
+* **Known limits**: Remote multi-root windows (SSH, WSL, or tunnels) hand off only the first folder, and **Open in Editor** opens the folder rather than the `.code-workspace` file. Handing off an active chat draft keeps only the draft's single folder.
+
 From an SSH, WSL, or tunnel editor window, opening the {% data variables.copilot.agents_window %} selects the same remote and folder.
 
 Supported tunnel connections can also reopen the same session in either window. From a Dev Container editor window, **Open in Agents Window** opens a supported chat from the running container when it uses the folder's default configuration. See [continue chats from Dev Container editor windows](/docs/agents/run/dev-containers.md#continue-chats-from-dev-container-editor-windows) for fallback cases and automatic discovery. For SSH and WSL windows, and when you select **Open in Editor** from a project Dev Container, switching windows opens the folder without continuing the session.
