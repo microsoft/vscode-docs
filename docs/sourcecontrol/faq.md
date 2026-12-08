@@ -1,7 +1,7 @@
 ---
 ContentId: 431b4458-34c4-4aba-a0ee-eaddf7cd91a1
 MetaDescription: Check Git, SSH, and {% data variables.product.prodname_github %} Enterprise support in {% data variables.product.prodname_vscode %}.
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 Keywords:
 - source control
 - scm
@@ -25,6 +25,10 @@ The former Azure Repos extension that provided TFVC support is deprecated and is
 ### Can I use another source control provider?
 
 Yes. Git support is built into {% data variables.product.prodname_vscode_shortname %}, and extensions can contribute support for other source control systems. Search the Extensions view (`kb(workbench.view.extensions)`) for `@category:"scm providers"`.
+
+### Can I use a SHA-256 Git repository?
+
+Yes. The built-in Git extension supports repositories that use SHA-256 object IDs. To show the full 64-character commit ID, set `setting(git.commitShortHashLength)` to `64`.
 
 ## Authentication
 

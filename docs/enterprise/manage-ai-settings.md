@@ -1,6 +1,6 @@
 ---
 ContentId: f8a9c3d2-4e7b-5f1a-b6c8-9d0e2f3a7b4c
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Manage enterprise AI controls that affect {% data variables.product.prodname_vscode_shortname %} and {% data variables.product.prodname_copilot_short %}.
 ---
 
@@ -496,10 +496,10 @@ Control which permission levels developers can select and the initial level for 
 | Managed setting | Effect in {% data variables.product.prodname_vscode_shortname %} |
 |-----------------|------------------------------------------------------------------|
 | `permissions.disableBypassPermissionsMode` | Set to `"disable"` to disable **Allow all** in the permissions picker. |
-| `permissions.disableAssistedPermissionsMode` | Set to `true` to disable **Assisted permissions** in the permissions picker. |
+| `permissions.disableAssistedPermissionsMode` | Set to `true` to disable **{% data variables.copilot.assisted_permissions_caps %}** in the permissions picker. |
 | `permissions.defaultMode` | Sets the initial permission level. Supported values are `"manual"`, `"assisted"`, and `"allow-all"`. |
 
-For example, start sessions with **Assisted permissions** when available, while preventing **Allow all**:
+For example, start sessions with **{% data variables.copilot.assisted_permissions_caps %}** when available, while preventing **Allow all**:
 
 ```json
 {
@@ -535,7 +535,7 @@ When no managed rule lists are configured, {% data variables.product.prodname_vs
 
 * **Any managed `permissions.allow` list turns on approval-by-default for unmatched calls, including `[]`.** An empty list permits nothing, so every shell, file, URL, MCP, and custom-tool call prompts for approval.
 * **Declaring `permissions.deny` or `permissions.ask` also turns on approval-by-default for unmatched shell, file, and URL requests.** For server-managed settings, an empty `deny` or `ask` list (`[]`) has the same effect whenever the key is present.
-* **Managed approval prompts are strictly one-time.** They offer only **Allow Once** and **Skip**. Selecting **Allow all**, using **Assisted permissions**, or relying on saved session or persistent approvals does not settle these prompts, so developers see a prompt every time.
+* **Managed approval prompts are strictly one-time.** They offer only **Allow Once** and **Skip**. Selecting **Allow all**, using **{% data variables.copilot.assisted_permissions_caps %}**, or relying on saved session or persistent approvals does not settle these prompts, so developers see a prompt every time.
 
 > [!CAUTION]
 > **Avoid `{"overridable": []}` when piloting permission rules with server-managed team overrides.** In server-managed deployments, the value inside `overridable` in `copilot/managed-settings.json` is the enterprise default delivered to every user outside a mapped team. Unlike scalar keys such as `model`, permission list keys have no `"unmanaged"` value. Setting `{"overridable": []}` at the enterprise level to pilot rules for one team delivers `[]` to everyone else and prompts non-members for one-time approval on every tool call. Omit `permissions.allow`, `permissions.ask`, and `permissions.deny` from `copilot/managed-settings.json` unless you intend to enable approval-by-default across the enterprise. To test rules with a pilot group first, deliver them to that group through MDM or file-based settings instead. See [Override enterprise-managed settings for teams](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/override-settings-for-teams).
@@ -575,7 +575,7 @@ Use the `ChatToolsEligibleForAutoApproval` device policy to configure tool appro
 
 * For Local harness `feature(local-harness)` sessions, setting a tool to `false` requires manual approval for that tool and removes its auto-approval option.
 
-* For {% data variables.product.prodname_copilot_short %} harness sessions, a tool marked `false` removes **Allow all** from the permissions picker for the whole session. It does not require confirmation for each call to that tool. **Assisted permissions** and saved session approvals can still approve it.
+* For {% data variables.product.prodname_copilot_short %} harness sessions, a tool marked `false` removes **Allow all** from the permissions picker for the whole session. It does not require confirmation for each call to that tool. **{% data variables.copilot.assisted_permissions_caps %}** and saved session approvals can still approve it.
 
 For {% data variables.product.prodname_copilot_short %} session-level restrictions, use [managed permission levels](#manage-permission-levels). Verify the actual approval behavior in the intended harness. A policy value in diagnostics alone does not demonstrate per-call confirmation.
 

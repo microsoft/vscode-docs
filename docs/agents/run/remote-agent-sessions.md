@@ -1,6 +1,6 @@
 ---
 ContentId: c7e2f4a1-8d3b-4a6e-9c5d-2f1b3e8a7d4c
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Continue agent work from another machine or start tasks on a remote host with {% data variables.product.prodname_vscode_shortname %}.
 ---
 # Run and manage remote agent sessions
@@ -32,15 +32,13 @@ Choose the workflow that matches what you want to do:
 | Edit and debug a remote project while using chat. | Open the project through [Remote Development](#work-in-a-remote-workspace), then use the {% data variables.copilot.chat_view %}. | A remote workspace open in the editor. This is different from opening an existing agent conversation. |
 | Run agent tasks without keeping a development machine online. | Start a [cloud session](/docs/agents/run/cloud-sandbox-sessions.md) `feature(cloud-sessions)`. | Managed cloud compute. Starting a cloud session doesn't move an existing session from your own host into the cloud. |
 
-Opening a remote project in the editor is a separate workflow, described under [Use remote sessions in the {% data variables.copilot.chat_view %}](#use-remote-sessions-in-the-chat-view). To sync or search past session transcripts across devices instead of connecting to a live host, see [Save, sync, and query session history](/docs/agents/run/sessions/session-history.md#enable-or-disable-session-sync-experimental).
+Opening a remote project in the editor is a separate workflow, described under [Use remote sessions in the {% data variables.copilot.chat_view %}](#use-remote-sessions-in-the-chat-view). To sync or search past session transcripts across devices instead of connecting to a live host, see [Save, sync, and query session history](/docs/agents/run/sessions/session-history.md#enable-or-disable-session-sync) `feature(session-sync)`.
 
 ## Make a host available for remote access
 
 Enable remote access to start or continue agent sessions from another device while the project, tools, and execution stay on the host machine. Remote clients can access its Agent Host-backed sessions, such as a {% data variables.product.prodname_copilot_short %} session. **Local** harness sessions `feature(local-harness)` and older extension-host sessions aren't shared this way.
 
 Run these steps on the host machine to make it available for remote access.
-
-In the {% data variables.copilot.agents_window %}, you can alternatively [use the Experimental sharing setup form](#share-this-computer-with-the-setup-form-experimental) to compare connection methods before starting sharing.
 
 If you're already connected to an SSH host, WSL distribution, or dev tunnel, you can instead [share that remote as a {% data variables.copilot.github_environment %}](#share-a-remote-as-a-github-environment) from the client machine.
 
@@ -91,6 +89,8 @@ On the **client machine**, where you want to interact with the remote session:
 The session's files, tools, and execution remain on the host machine. If you don't see the task, check the selected host and [session filters](/docs/agents/run/sessions/manage-sessions.md#find-a-missing-session).
 
 For other supported {% data variables.product.prodname_copilot_short %} clients, use that client's environment connection controls. Registration makes the machine discoverable; it doesn't guarantee that every client supports the same harnesses, sessions, or actions.
+
+{% data variables.copilot.github_environments_caps %} sharing works independently of [session sync](/docs/agents/run/sessions/session-history.md#session-sync-and-github-environments) `feature(session-sync)` (`setting(chat.sessionSync.enabled)`), which uploads read-only history. When both are on, they share the same session identity and do not create duplicate entries. For a session listed as read-only through session sync, selecting **{% data variables.copilot.github_environments_caps %}** in **Remote Connections** on the same computer makes that existing session continuable remotely while {% data variables.product.prodname_vscode_shortname %} stays open and the host stays online.
 
 ## Start a remote session
 
@@ -160,6 +160,9 @@ Then, on the device you want to connect from:
     * **Continue a task:** Select its existing session from the sessions list, review the conversation, and send a follow-up.
     * **Start a new task:** Start a new session, choose a folder on the host and an available agent, then enter your task. Check the selected host and folder before sending the prompt.
 
+> [!TIP]
+> To jump directly from an active session in {% data variables.product.prodname_vscode_shortname %} to the browser or your phone, enable `setting(chat.agentHost.openOnWebAndMobile.enabled)` and [continue the session on the web or mobile](/docs/agents/run/sessions/manage-sessions.md#continue-a-session-on-the-web-or-mobile) `feature(continue-on-web-and-mobile)`. **Continue on** > **Web** opens a direct `vscode.dev/agents/env/<environment-id>/<session-id>` or `vscode.dev/agents/tunnel/<tunnel>/<session-id>` link (on `insiders.vscode.dev` in Insiders) that selects the host, connects, and opens the session automatically.
+
 ### Set up a dev tunnel
 
 Skip this step if you use {% data variables.copilot.github_environments %} or already have a tunnel running.
@@ -224,13 +227,13 @@ Use the Remote Environments editor in the installed {% data variables.copilot.ag
 
 You can also [create and manage standalone Dev Containers](/docs/agents/run/dev-containers.md#create-a-container-without-a-project-experimental) here, on this computer or a connected host. Unlike a connection to an existing machine, each standalone container provides a new workspace with its files in a container volume. See the [container engine requirements](/docs/agents/run/dev-containers.md#choose-a-container-engine-experimental) for Docker and WSL containers.
 
-The **This Computer** section manages how this computer is shared. It requires `setting(sessions.chat.experimental.remoteEnvironmentsThisComputer)`, which is on by default. With the default sharing controls, choose **{% data variables.copilot.github_environments_caps %}** (when available), **Dev Tunnels**, or **Off**, or select **Rename Sharing Name** to change the name other clients see. Alternatively, [use the Experimental sharing setup form](#share-this-computer-with-the-setup-form-experimental) to choose a method before applying it. Local sessions continue to run on this computer whether sharing is on or off.
+The **This computer** section above **Other environments** manages how this computer is shared. Choose **{% data variables.copilot.github_environments_caps %}** (when available), **Dev Tunnels**, or **Off** to apply a sharing choice immediately, or select **Rename Sharing Name** to change the name other clients see. Local sessions continue to run on this computer whether sharing is on or off.
 
 The **Other environments** table lists known SSH hosts, dev tunnels, and WSL distributions on Windows. When support for [{% data variables.copilot.github_environments %}](#github-environments) is available and enabled, it also lists your registered machines, including offline ones. These are user-shared machines, not the managed environments used by cloud sessions.
 
 Remote environment management requires `setting(sessions.chat.experimental.environmentPicker)`, `setting(sessions.chat.experimental.environmentPickerManageRemotes)`, and `setting(chat.remoteAgentHostsEnabled)`. All three settings are on by default.
 
-![Screenshot showing the Remote Environments editor in the Agents window.](../images/remote-agent-sessions/remote-environments-editor-2.png)
+![Screenshot showing the Remote Environments editor in the Agents window with the Sandbox Profile column.](../images/remote-agent-sessions/remote-environments-editor-2026120701.png)
 
 #### Open remote environment management
 
@@ -243,25 +246,6 @@ You can also open the editor from the **Environment** picker:
 1. Open the **Environment** picker and select **Manage**.
 
     ![Screenshot showing the Environment picker and its Manage entry.](../images/remote-agent-sessions/environment-picker-manage.png)
-
-#### Share this computer with the setup form (Experimental)
-
-To compare connection methods before starting sharing, enable `setting(sessions.chat.remoteEnvironments.sharingSetup)`. This Experimental setting is off by default and requires the **This Computer** section to be enabled.
-
-On the host machine:
-
-1. [Open remote environment management](#open-remote-environment-management).
-1. In **This Computer**, select **Share This Computer**.
-1. Choose a connection method and review the sharing name. Selecting a method alone doesn't start sharing.
-1. Select **Start Sharing** and complete any sign-in or confirmation prompts.
-
-From the client machine, [continue an existing session](#continue-an-existing-remote-session) or [start a remote session](#start-a-remote-session). Sharing enables access to the host's supported sessions, tools, and workspace resources. Review [remote connection security](/docs/agents/run/security.md#remote-connections-and-github-environments) before starting sharing.
-
-To switch methods, select **Change Connection Type** next to **Stop Sharing**, choose another method, then select **Switch Method**. Switching stops sharing with the current method before starting the new one.
-
-To end remote access, select **Stop Sharing**. This doesn't stop running agent tasks. If a sharing change fails, select **Open Sharing Log** in the error message for details.
-
-Turning off `setting(sessions.chat.remoteEnvironments.sharingSetup)` restores the previous **Off**, **{% data variables.copilot.github_environments_caps %}**, and **Dev Tunnels** controls.
 
 #### Share a remote as a {% data variables.copilot.github_environment %}
 
@@ -318,6 +302,19 @@ On an SSH host or dev tunnel's row, select **More Actions** (`...`) > **Configur
 * **Use Remote {% data variables.product.prodname_vscode_shortname %}**: Uses an open editor window on the remote computer when available. Agents stop when that window closes.
 
 Keep the remote computer awake and online with either choice. Selecting a choice doesn't apply it immediately. For a disconnected environment, **Save** applies the choice the next time you connect without connecting now. For a connected environment, **Save and Reconnect** applies the choice and reconnects. If reconnection fails, the preference remains saved, but you need to reconnect before continuing.
+
+#### Assign a sandbox profile to a remote
+
+`feature(sandbox-profiles)`
+
+Use the **Sandbox Profile** column in **Other environments** to assign a reusable sandbox configuration to a connected remote host for new {% data variables.product.prodname_copilot_short %} sessions.
+
+* **Assign or reset:** Connect to the host, then choose a profile in its **Sandbox Profile** column, or choose **Default** to use your Settings editor sandbox values. Widen the editor if the column is hidden on narrow layouts. If the picker is disabled while connected, [update the remote server](#update-a-remote-server).
+* **Disconnected hosts:** The picker is disabled while disconnected and displays the last-known profile remembered on this computer. Reconnect to refresh or change it.
+* **Profiles from another device:** When a host uses a profile that isn't saved on this computer, the dropdown displays `<Profile> (on host)`. Open the dropdown and select **Save "<Profile>" to My Profiles** to save a local copy.
+* **Out-of-sync profiles:** When your local copy differs from the host's copy, hovering the picker shows `(out of sync)` and an inline **Sync** button appears when one copy is known to be newer. Hover **Sync** to see which copy is newer, or select it to push this computer's version to the host.
+
+To create, edit, or delete profiles with **Sandbox: Manage Sandbox Profiles** and review how profiles interact with Settings editor values, session toggles, and enterprise policies, see [Use sandbox profiles for remote hosts](/docs/agents/run/agent-sandboxing.md#use-sandbox-profiles-for-remote-hosts).
 
 #### Update a remote server
 
@@ -401,7 +398,7 @@ Turning off `setting(chat.remoteSessions.tools.enabled)` removes the remote dele
 | Remote connection options are missing | Confirm that `setting(chat.remoteAgentHostsEnabled)` is on. Turning it off prevents this client from connecting to remote agent hosts. For {% data variables.copilot.github_environments %}, also check the feature-specific requirements below. |
 | The host is offline or won't connect | Keep the host awake and online, with its application or Agent Host running. Connecting to an offline registered machine doesn't start the host. Use [connection troubleshooting](#troubleshoot-a-connection-experimental) for diagnostics and recovery actions, or check [SSH setup](/docs/remote/ssh.md) or [dev tunnel setup](/docs/remote/tunnels.md) for your connection method. |
 | A session is missing | Check the connected host, supported session types, workspace group, and [sessions list filters](/docs/agents/run/sessions/manage-sessions.md#find-a-missing-session). Starting a new session doesn't resume a missing one. |
-| A transcript is visible but can't accept messages | Reconnect to the host. A cached transcript or [synced history](/docs/agents/run/sessions/session-history.md) is not a live connection. |
+| A transcript is visible but can't accept messages | Reconnect to the host. A cached transcript or [synced history](/docs/agents/run/sessions/session-history.md#session-sync-and-github-environments) is read-only and is not a live connection. If the session appears through session sync, select **{% data variables.copilot.github_environments_caps %}** in **Remote Connections** on the host computer and keep {% data variables.product.prodname_vscode_shortname %} open to continue it remotely. |
 | **Sandbox trusted CA is not installed** appears, or sandboxed tools report certificate errors | For Windows and macOS hosts, follow the [remote certificate-trust steps](/docs/agents/run/agent-sandboxing.md#remote-environments). Run the certificate commands on the host, not the client computer. |
 
 ### Troubleshoot a connection (Experimental)

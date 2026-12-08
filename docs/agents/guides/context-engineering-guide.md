@@ -1,6 +1,6 @@
 ---
 ContentId: f8820661-7772-47e6-b63e-ac59f6752d9c
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Set up a context engineering workflow in {% data variables.product.prodname_vscode_shortname %} with custom instructions, Agent Skills, and custom agents.
 ---
 # Set up a context engineering flow in {% data variables.product.prodname_vscode_shortname %}

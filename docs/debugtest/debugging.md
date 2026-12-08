@@ -1,6 +1,6 @@
 ---
 ContentId: 4E9A74AA-D778-4D1C-B369-83763B3C340F
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Debug applications in {% data variables.product.prodname_vscode %} with breakpoints, step controls, variable inspection, and the Debug Console.
 MetaSocialImage: images/debugging/debugging-social.png
 ---
@@ -83,6 +83,9 @@ The selected stack frame determines which variables and expressions are availabl
 To filter variables by name or value, focus the **VARIABLES** section, use `kb(list.find)`, and enter a search term.
 
 You can also hover over an expression in the editor to inspect its current value. A variable assigned on the highlighted line doesn't have its new value until that line runs.
+
+> [!TIP]
+> To investigate a failure with an AI agent in the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md), right-click an active session in **CALL STACK** or a variable, scope, or watch expression in **VARIABLES** or **WATCH** and select **Add to Chat**. Learn more about [adding debug session context](/docs/chat/copilot-chat-context.md#add-debug-session-context) or follow the [bug-fixing guide](/docs/agents/guides/fix-a-bug-with-agents.md).
 
 ### Debug console REPL
 
@@ -246,4 +249,4 @@ Debugger extensions define their supported launch configurations, breakpoint typ
 * [Configure debugging](/docs/debugtest/debugging-configuration.md) - Create and customize reusable `launch.json` configurations.
 * [Debug Node.js applications](/docs/nodejs/nodejs-debugging.md) - Learn about the built-in JavaScript and Node.js debugger.
 * [Fix coding errors with Copilot](/docs/editing/copilot-smart-actions.md#fix-coding-errors) - Use AI-assisted tools to investigate and fix problems.
-* [Fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md#apply-the-workflow-to-your-own-project): use your reproduction and debugger findings to add a regression test and verify a focused fix.
+* [Debug and fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md): pair an agent with the debugger, runtime tools, and regression tests to confirm a root cause and verify a minimal fix.

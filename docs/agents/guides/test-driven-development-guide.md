@@ -1,6 +1,6 @@
 ---
 ContentId: a9c5f4d2-8e91-4b3a-9d2c-7f1e3b8a6c4d
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Practice test-driven development with AI in {% data variables.product.prodname_vscode_shortname %}, using failing tests and review checkpoints.
 Keywords:
 - ai
@@ -171,5 +171,5 @@ The Local harness is deprecated `feature(local-harness)`. If you already use cus
 
 ## Next steps
 
-* Apply a failing-test-first workflow to [fix an API bug](/docs/agents/guides/fix-a-bug-with-agents.md).
+* Apply a failing-test-first workflow to [debug and fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
 * Use existing tests to [refactor safely](/docs/agents/guides/refactor-safely.md).

@@ -1,6 +1,6 @@
 ---
 ContentId: 3b7e6d52-0c41-4f8a-9d2e-1a5c7b9e4f60
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Choose approval controls for each agent harness and manage terminal command approvals in {% data variables.product.prodname_vscode_shortname %}.
 keywords:
 - copilot
@@ -39,7 +39,7 @@ Learn how approvals and sandboxing protect your development environment.
 
 A [tool approval](#tool-approval) gives {% data variables.product.prodname_copilot_short %} permission to take a specific action, such as running a terminal command. When {% data variables.product.prodname_copilot_short %} asks, you can approve or decline that action without changing the session's permission level.
 
-The [permission level](#permission-levels) is a session-wide preset that determines when {% data variables.product.prodname_copilot_short %} asks for your approval. With **Manual permissions**, you review actions that aren't already approved. **Assisted permissions** uses a model to decide which actions need your review. **Allow all** skips ordinary tool confirmations. None of these levels overrides organization policy or expands sandbox access.
+The [permission level](#permission-levels) is a session-wide preset that determines when {% data variables.product.prodname_copilot_short %} asks for your approval. With **Manual permissions**, you review actions that aren't already approved. **{% data variables.copilot.assisted_permissions_caps %}** uses a model to decide which actions need your review. **Allow all** skips ordinary tool confirmations. None of these levels overrides organization policy or expands sandbox access.
 
 ### Tool approval
 
@@ -58,10 +58,10 @@ In the chat input, open the permissions picker and choose how much review you wa
 | Permission level | When to choose it |
 |---|---|
 | **Manual permissions** (default) | You want to review actions that the runtime hasn't approved and that no rule or saved approval covers. Manual doesn't mean that every command prompts. |
-| **Assisted permissions** | You want a model to assess proposed actions and ask you about those that need review. The reviewer can make mistakes. You can [give the reviewer instructions](#customize-assisted-permissions). |
+| **{% data variables.copilot.assisted_permissions_caps %}** | You want a model to assess proposed actions and ask you about those that need review. The reviewer can make mistakes. You can [give the reviewer instructions](#customize-assisted-permissions). |
 | **Allow all** | You trust the workspace and want to skip ordinary tool confirmations, including for destructive actions. This doesn't override organization policy or grant access outside an enabled sandbox. |
 
-To start new {% data variables.product.prodname_copilot_short %} sessions with a particular permission level, set `approvals` in `setting(chat.defaultConfiguration)`. For example, to start with **Assisted permissions**, add this to your settings:
+To start new {% data variables.product.prodname_copilot_short %} sessions with a particular permission level, set `approvals` in `setting(chat.defaultConfiguration)`. For example, to start with **{% data variables.copilot.assisted_permissions_caps %}**, add this to your settings:
 
 ```json
 {
@@ -178,9 +178,9 @@ To turn sandboxing on or off for the current session, select **Sandboxing for te
 
 ### Advanced approval options
 
-#### Customize Assisted permissions
+#### Customize {% data variables.copilot.assisted_permissions %}
 
-With **Assisted permissions**, a model reviews proposed tool calls to decide whether they can run automatically or need your confirmation. Use `setting(chat.permissions.assisted.instructions)` to specify which actions it should ask you to approve and which it can approve automatically. For example, ask before installing packages or pushing changes, but approve test runs:
+With **{% data variables.copilot.assisted_permissions_caps %}**, a model reviews proposed tool calls to decide whether they can run automatically or need your confirmation. Use `setting(chat.permissions.assisted.instructions)` to specify which actions it should ask you to approve and which it can approve automatically. For example, ask before installing packages or pushing changes, but approve test runs:
 
 ```json
 {
@@ -188,7 +188,7 @@ With **Assisted permissions**, a model reviews proposed tool calls to decide whe
 }
 ```
 
-These instructions guide approval decisions, not the tasks the agent performs. Changes apply to open sessions using **Assisted permissions**. Your instructions take precedence over the reviewer's default guidance, but can't override permission rules, organization policy, or sandbox restrictions. They are model guidance, not guaranteed checks.
+These instructions guide approval decisions, not the tasks the agent performs. Changes apply to open sessions using **{% data variables.copilot.assisted_permissions_caps %}**. Your instructions take precedence over the reviewer's default guidance, but can't override permission rules, organization policy, or sandbox restrictions. They are model guidance, not guaranteed checks.
 
 The reviewer also considers your answers to questions and plan reviews, including when you decline an action. It doesn't treat requests from automations or other agents as requests you made yourself.
 
@@ -196,7 +196,7 @@ The reviewer also considers your answers to questions and plan reviews, includin
 
 In **Autopilot** mode, {% data variables.product.prodname_copilot_short %} continues working across turns without waiting for you to send another prompt, until it determines that your request is complete. Select **Autopilot** from the mode picker in the chat input.
 
-Autopilot doesn't replace the session's [permission level](#permission-levels). With **Assisted permissions**, tool calls still undergo model-based review rather than receiving unrestricted approval. Sandbox restrictions also remain in effect. If an unattended Assisted permissions session needs a person to approve running outside the sandbox, that command can't proceed outside it.
+Autopilot doesn't replace the session's [permission level](#permission-levels). With **{% data variables.copilot.assisted_permissions_caps %}**, tool calls still undergo model-based review rather than receiving unrestricted approval. Sandbox restrictions also remain in effect. If an unattended {% data variables.copilot.assisted_permissions %} session needs a person to approve running outside the sandbox, that command can't proceed outside it.
 
 By default, Autopilot relies on the agent to signal that the task is complete. Turn on the experimental `setting(chat.autopilot.advanced.enabled)` setting to have a separate model check progress against your original request after each turn. If it finds unfinished work, its feedback guides the agent's next turn.
 
@@ -211,7 +211,7 @@ To skip ordinary tool confirmations across workspaces, turn on `setting(chat.too
 
 Your organization can use a policy for `setting(chat.tools.eligibleForAutoApproval)` to mark specific tools as ineligible for automatic approval. In {% data variables.product.prodname_copilot_short %} sessions, this removes **Allow all** from the permissions picker for the entire session, not just for the listed tools.
 
-This restriction doesn't require you to approve every call to those tools. **Assisted permissions** or saved approvals can still let them run automatically. The same policy behaves differently in the deprecated Local harness `feature(local-harness)`. See [tool approval policy by harness](/docs/enterprise/manage-ai-settings.md#limit-automatic-approval-for-specific-tools) for details.
+This restriction doesn't require you to approve every call to those tools. **{% data variables.copilot.assisted_permissions_caps %}** or saved approvals can still let them run automatically. The same policy behaves differently in the deprecated Local harness `feature(local-harness)`. See [tool approval policy by harness](/docs/enterprise/manage-ai-settings.md#limit-automatic-approval-for-specific-tools) for details.
 
 ## {% data variables.product.prodname_anthropic_claude_short %} permission modes
 
@@ -265,7 +265,7 @@ In a Local session, open the permissions picker in the chat input:
 | **Allow all** | Automatically approves tool calls without asking. |
 | **Autopilot (Preview)** | Automatically approves tool calls and continues working until the agent determines the task is complete. |
 
-Unlike the {% data variables.product.prodname_copilot_short %} harness, Local treats **Autopilot** as a permission level, not a separate mode. **Assisted permissions** isn't available. Use `setting(chat.permissions.default)` to set the starting level for new Local chats, rather than `setting(chat.defaultConfiguration)`.
+Unlike the {% data variables.product.prodname_copilot_short %} harness, Local treats **Autopilot** as a permission level, not a separate mode. **{% data variables.copilot.assisted_permissions_caps %}** isn't available. Use `setting(chat.permissions.default)` to set the starting level for new Local chats, rather than `setting(chat.defaultConfiguration)`.
 
 > [!CAUTION]
 > **Allow all** and **Autopilot** skip ordinary tool confirmations. Agent mistakes or prompt injection can cause unintended changes. Use **Default permissions** when you want to review actions that aren't already approved.

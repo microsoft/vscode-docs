@@ -1,6 +1,6 @@
 ---
 ContentId: 9a4e6c1b-7d2f-4e8a-b3c5-1f90d4a2e6b8
-DateApproved: 11/30/2026
+DateApproved: 12/9/2026
 MetaDescription: Configure Auto model selection, Copilot Fusion, and model routers to choose language models automatically in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: images/language-models/chat-response-selected-model.png
 Keywords:

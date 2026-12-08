@@ -19,15 +19,17 @@ async function fixture(t) {
   let chatFailure = false;
   const chats = [];
   const release = { number: 10, title: '1.148.0', state: 'open' };
-  const older = { number: 9, title: '1.147.0', state: 'closed' };
+  const older = { number: 9, title: '1.147.0', state: 'open' };
+  const closed = { number: 8, title: '1.146.0', state: 'closed' };
   let items = [
     { number: 123, title: 'Explain fixture navigation', state: 'closed', assignees: ['reader'] },
     { number: 124, title: 'Describe fixture editing <img src=x onerror=alert(1)>', state: 'open', assignees: [] }
   ];
   let olderItems = [];
+  let availableReleases = [release, older, closed];
   const github = {
     async account() { return account; },
-    async milestones() { if (releaseFailure) throw new Error('Release lookup failed'); return [release, older]; },
+    async milestones() { if (releaseFailure) throw new Error('Release lookup failed'); return structuredClone(availableReleases); },
     async releaseTpis(number) {
       if (failure) throw new Error(failure);
       return structuredClone(number === 10 ? items : olderItems);
@@ -41,16 +43,43 @@ async function fixture(t) {
   const f = await createArticleFixture({ workflowOptions: { tpiOptions: { github }, editor } });
   let dispose = async () => {};
   t.after(async () => { try { await dispose(); } finally { await f.dispose(); } });
-  return { ...f, github, editor, chats, release, older,
+  return { ...f, github, editor, chats, release, older, closed,
     setAccount(value) { account = value; }, failList(value = 'GitHub list failed') { failure = value; },
     failReleases() { releaseFailure = true; }, failChat() { chatFailure = true; },
     setItems(value) { items = value; }, setOlderItems(value) { olderItems = value; },
+    setReleases(value) { availableReleases = value; },
     beforeDispose(callback) { dispose = callback; },
     load: input => f.workflow.dispatch('tpi-load', input || {}),
     item: (number = 123, extra = {}) => ({ account, release: 10, number, ...extra }),
     mark: (number = 123, documented = true) => f.workflow.dispatch('tpi-documented', { account, release: 10, number, documented })
   };
 }
+
+test('milestones requests open GitHub milestones and filters out closed releases', async t => {
+  const endpoints = [];
+  const github = createGitHub(async args => {
+    endpoints.push(args[3]);
+    return [
+      { number: 10, title: '1.148.0', state: 'open' },
+      { number: 8, title: '1.146.0', state: 'closed' },
+      { number: 7, title: 'Backlog', state: 'open' }
+    ];
+  });
+  const releases = await github.milestones();
+  assert.deepEqual(endpoints, ['repos/microsoft/vscode/milestones?state=open&per_page=100&page=1']);
+  assert.deepEqual(releases, [{ title: '1.148.0', number: 10, state: 'open' }]);
+
+  const f = await fixture(t);
+  const initial = await f.load();
+  assert.deepEqual(initial.releases.map(item => item.number), [10, 9]);
+  await assert.rejects(f.load({ release: 8 }), /open release/);
+
+  await f.load({ release: 9 });
+  f.setReleases([f.release, { ...f.older, state: 'closed' }, f.closed]);
+  const afterClose = await f.load();
+  assert.equal(afterClose.selected, null);
+  assert.deepEqual(afterClose.releases.map(item => item.number), [10]);
+});
 
 test('release TPIs use the repository milestone endpoint with complete pagination and both issue states', async () => {
   const endpoints = [];
@@ -176,6 +205,7 @@ test('browser loads release TPIs, launches one chat, and persists the reversible
   await page.goto(`${server.url}/findings`);
   await page.getByRole('link', { name: 'Release TPIs', exact: true }).click();
   await page.locator('#tpi-release:enabled').waitFor();
+  assert.deepEqual(await page.locator('#tpi-release option').allTextContents(), ['Select a release', '1.148.0', '1.147.0']);
   assert.equal(await page.getByLabel('Intended product channel', { exact: true }).inputValue(), 'insiders');
   await page.getByLabel('Release', { exact: true }).selectOption('10');
   await page.getByText('2 of 2 TPIs', { exact: true }).waitFor();
