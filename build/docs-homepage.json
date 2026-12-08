@@ -198,10 +198,10 @@
   "latest": [
     {
       "type": "release",
-      "title": "VS Code 1.149 release",
-      "description": "Try faster editor rendering and syntax highlighting, preview PDFs right in VS Code, and catch hidden secrets in security reviews.",
-      "link": "/updates/v1_149",
-      "image": "/assets/updates/1_149/release-highlights.webp"
+      "title": "VS Code 1.150 release",
+      "description": "Try multi-repo agent sessions and pick up agent work on web or mobile. Share debugger context in chat.",
+      "link": "/updates/v1_150",
+      "image": "/assets/updates/1_150/release-highlights.webp"
     },
     {
       "type": "documentation",
