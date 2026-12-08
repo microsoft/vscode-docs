@@ -1,8 +1,8 @@
 {
   "enabled": true,
-  "version": "2026-11-25-local-harness",
+  "version": "2026-12-09-copilot-day",
   "messages": [
     "<a href=\"https://ignite.microsoft.com/sessions?source=vsc-website-banner\" target=\"_blank\" rel=\"noopener\">🎬 Watch the VS Code session recordings from Microsoft Ignite.</a>",
-    "<a href=\"/blogs/2026/11/18/copilot-harness?source=vsc-website-banner\" target=\"_blank\" rel=\"noopener\">⚠️ The Local harness is deprecated and will be removed in February 2027. Learn about the move to the Copilot harness.</a>"
+    "<a href=\"http://aka.ms/githubcopilotday?source=vsc-website-banner\" target=\"_blank\" rel=\"noopener\">💡 Join us live on December 15 for GitHub Copilot Day and see how to use Copilot wherever you work, including VS Code.</a>"
   ]
 }

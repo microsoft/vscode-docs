@@ -1,6 +1,6 @@
 ---
 ContentId: 37fd3bd2-4209-49f6-bec5-c544d6b1b289
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Set up {% data variables.product.prodname_copilot %} in {% data variables.product.prodname_vscode_shortname %}, understand billing and data use, and manage your account.
 ---
 # Set up {% data variables.product.prodname_copilot %} in {% data variables.product.prodname_vscode_shortname %}

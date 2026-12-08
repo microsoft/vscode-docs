@@ -1,6 +1,6 @@
 ---
 ContentId: 526fd4d2-eec4-4ac9-8d3b-9ca8ee0ce032
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Isolate agent tasks in {% data variables.product.prodname_vscode_shortname %} worktrees, integrate reviewed changes, and reclaim disk space safely.
 MetaSocialImage: ../images/agent-harnesses/agents-window-new-worktree-2.png
 Keywords:
@@ -54,10 +54,12 @@ Choose the interface that fits how you want to work:
 
 | Interface | Workflow |
 |---|---|
-| [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md#choose-where-an-agent-makes-changes) | Choose **New Worktree** and a base branch in the session input. Coordinate sessions across projects or view several side by side. |
+| [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md#choose-where-an-agent-makes-changes) | Choose **New Worktree** and a base branch in the session input, or **New Worktree for All Folders** `feature(agents-window-workspaces)` for a multi-folder workspace. Coordinate sessions across projects or view several side by side. |
 | [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md#work-in-separate-worktrees) `feature(editor-worktrees)` | In {% data variables.product.prodname_vscode_shortname %} Insiders, enable editor worktree support for a single local Git folder. Choose **New Worktree** before the first prompt. The editor's folder location follows the chat you open. |
 
 Each interface has its own controls and defaults. Follow the linked setup instructions, and confirm the session's working directory and branch before editing, running commands, or committing.
+
+In multi-folder {% data variables.copilot.agents_window %} sessions, **New Worktree** isolates the default folder and prompts **Move to a New Worktree?** before the agent edits another Git repository. **New Worktree for All Folders** (requires `setting(sessions.workspaces.enabled)`) creates worktrees for every Git repository up front, while non-Git folders are edited in place and only the default folder's base branch can be chosen.
 
 ## Review and integrate changes
 

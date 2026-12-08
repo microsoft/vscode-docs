@@ -67,3 +67,7 @@ computer_use_caps: 'Computer use'
 github_environment: 'GitHub environment'
 github_environments: 'GitHub environments'
 github_environments_caps: 'GitHub Environments'
+
+## Assisted permissions
+assisted_permissions: 'assisted permissions'
+assisted_permissions_caps: 'Assisted permissions'

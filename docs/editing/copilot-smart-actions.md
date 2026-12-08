@@ -1,6 +1,6 @@
 ---
 ContentId: f0f31de2-a344-4ee6-8d5b-d3ac4e11e149
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Use AI smart actions in {% data variables.product.prodname_vscode_shortname %} to generate commit messages, rename symbols, and fix errors.
 ---
 # AI smart actions in {% data variables.product.prodname_vscode %}
@@ -51,7 +51,7 @@ Use **Fix** for a reported problem, such as a compiler error or lint warning.
 
 ![Screenshot showing the Fix and Explain Code Actions for a diagnostic in the editor.](images/copilot-smart-actions/copilot-code-action-fix.png)
 
-If the code produces incorrect results without a diagnostic, provide a reproduction and expected behavior in chat. Follow the workflow to [investigate and fix a bug in your project](/docs/agents/guides/fix-a-bug-with-agents.md#apply-the-workflow-to-your-own-project).
+If the code produces incorrect results without a diagnostic, provide a reproduction and expected behavior in chat. Follow the workflow to [debug and fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
 
 ## Rename symbols
 

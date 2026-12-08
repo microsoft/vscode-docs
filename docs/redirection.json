@@ -98,6 +98,7 @@
     { "from": "/docs/copilot/guides/browser-agent-testing-guide", "to": "/docs/agents/guides/browser-agent-testing-guide", "status": 301 },
     { "from": "/docs/copilot/guides/debug-with-copilot", "to": "/docs/agents/guides/fix-a-bug-with-agents", "status": 301 },
     { "from": "/docs/agents/guides/debug-with-copilot", "to": "/docs/agents/guides/fix-a-bug-with-agents", "status": 301 },
+    { "from": "/docs/agents/guides/debug-runtime-failure", "to": "/docs/agents/guides/fix-a-bug-with-agents", "status": 301 },
     { "from": "/docs/copilot/guides/mcp-developer-guide", "to": "/api/extension-guides/ai/ai-extensibility-overview", "status": 301 },
     { "from": "/docs/agents/guides/mcp-developer-guide", "to": "/api/extension-guides/ai/ai-extensibility-overview", "status": 301 },
     { "from": "/docs/copilot/guides/code-review-with-copilot", "to": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review", "status": 301 },

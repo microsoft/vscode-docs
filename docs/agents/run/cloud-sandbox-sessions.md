@@ -1,6 +1,6 @@
 ---
 ContentId: 9b18cd39-21c1-4f77-a0ab-c54f221998b7
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 FeatureStatus: cloud-sessions
 MetaDescription: Run and continue cloud sessions from {% data variables.product.prodname_vscode_shortname %} without keeping your development machine online.
 Keywords:
@@ -106,6 +106,8 @@ To pick up the same task, open its existing session rather than create another *
 In the {% data variables.copilot.agents_window %}, opening or restoring a cloud chat connects to or wakes its environment. To wait until you start composing or explicitly connect, turn off `setting(chat.agentHost.cloudSandbox.autoConnectOnOpen)`.
 
 In the {% data variables.copilot.chat_view %}, opening an existing cloud session connects to its environment if it is already online, but doesn't automatically wake an offline environment.
+
+To open an active cloud session directly in the browser-based {% data variables.copilot.agents_window %} or GitHub Mobile, enable `setting(chat.agentHost.openOnWebAndMobile.enabled)` and use [Continue on Web or Mobile](/docs/agents/run/sessions/manage-sessions.md#continue-a-session-on-the-web-or-mobile) `feature(continue-on-web-and-mobile)`.
 
 A recorded transcript can be available even when the environment isn't connected. Reading history is different from resuming live work. If the session is read-only, check whether the environment is still available and connect before trying to send a message.
 

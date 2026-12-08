@@ -1,6 +1,6 @@
 ---
 ContentId: 9e4d2f7a-6b8c-4a1e-9d3f-2c5b8a4e7f12
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Review a pull request, address reviewer comments, and fix failing CI checks with an agent in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: ../images/agents-window/agents-window-changes.png
 Keywords:
@@ -114,7 +114,7 @@ If the pull request already has reviewer feedback or failing checks, address the
 When managing multiple active pull requests in the {% data variables.copilot.agents_window %}, you can also use these built-in workflows:
 
 * **One-click session-list actions** `feature(sessions-list-inline-actions)`: Enable `setting(sessions.list.inlineActions)` to run **Fix Checks**, **Address Comments**, or **Fix Checks & Address Comments** directly from a session row without switching conversations. See [Fix checks and address comments from the sessions list](/docs/agents/run/sessions/organize-sessions.md#fix-checks-and-address-comments-from-the-sessions-list).
-* **Automated blocker monitoring** `feature(agent-merge)`: Enable [{% data variables.copilot.agent_merge %}](/docs/agents/run/agents-window.md#finish-a-pull-request-with-agent-merge) to monitor a pull request for review comments, CI failures, or merge conflicts. Review its safeguards carefully because enabling {% data variables.copilot.agent_merge %} switches the session to Autopilot with Assisted permissions and pushes updates to the pull request branch.
+* **Automated blocker monitoring** `feature(agent-merge)`: Enable [{% data variables.copilot.agent_merge %}](/docs/agents/run/agents-window.md#finish-a-pull-request-with-agent-merge) to monitor a pull request for review comments, CI failures, or merge conflicts. Review its safeguards carefully because enabling {% data variables.copilot.agent_merge %} switches the session to Autopilot with {% data variables.copilot.assisted_permissions %} and pushes updates to the pull request branch.
 
 ## 5. Verify, commit, and sync the pull request
 

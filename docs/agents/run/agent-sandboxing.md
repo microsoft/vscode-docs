@@ -1,6 +1,6 @@
 ---
 ContentId: 51cb4cc4-4f0a-4af7-b3c9-8c07795202cb
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Configure file system and network isolation for {% data variables.product.prodname_copilot_short %} agents and troubleshoot sandbox failures.
 keywords:
 - copilot
@@ -17,7 +17,7 @@ keywords:
 
 Agent sandboxing restricts which files terminal commands can read or change and which network destinations they can reach. The restrictions also apply to programs those commands start, such as build scripts and package managers.
 
-This guide covers {% data variables.product.prodname_copilot_short %} harness sessions in VS Code using the default shell on your machine or a connected remote machine. Use it to [turn on and verify sandboxing](#turn-on-sandboxing-where-commands-run), [adjust file access](#configure-file-system-access), [configure network access](#configure-network-access), or [troubleshoot a blocked operation](#troubleshoot-agent-sandboxing). The deprecated Local harness and the optional custom terminal tool have [separate compatibility guidance](#local-harness-sessions-and-custom-terminal-tools).
+This guide covers {% data variables.product.prodname_copilot_short %} harness sessions in {% data variables.product.prodname_vscode_shortname %} using the default shell on your machine or a connected remote machine. Use it to [turn on and verify sandboxing](#turn-on-sandboxing-where-commands-run), [adjust file access](#configure-file-system-access), [configure network access](#configure-network-access), [use sandbox profiles for remote hosts](#use-sandbox-profiles-for-remote-hosts), or [troubleshoot a blocked operation](#troubleshoot-agent-sandboxing). The deprecated Local harness and the optional custom terminal tool have [separate compatibility guidance](#local-harness-sessions-and-custom-terminal-tools).
 
 ## Sandboxing by harness
 
@@ -101,15 +101,7 @@ On Windows, a proxy, domain restrictions, or credential masking also requires [a
 
 Use `setting(chat.agent.sandbox.enabled)` to choose the default: `on` or `off`. The default is `off`. Start a new session and run `/sandbox policy` to check the result.
 
-Changing the default isn't the same as changing a session that already has an explicit sandbox selection. Use the [session toggle](#control-sandboxing-for-the-current-session) for that session.
-
-<a name="configure-sandboxing-for-an-agent-host-session"></a>
-
-### Use sandboxing across windows and machines
-
-Connecting to a remote session doesn't move its commands to your computer. Use the session toggle to change sandboxing for that session on the remote machine. Defaults for new sessions come from the remote machine's effective sandbox configuration.
-
-File paths and network destinations are evaluated where commands run. For example, a local development server on the remote machine isn't a server on your laptop. When saving [user-level path permissions](#choose-the-scope-of-a-path-approval), note that those permissions are forwarded to connected Agent Hosts.
+Changing the default isn't the same as changing a session that already has an explicit sandbox selection. Use the [session toggle](#control-sandboxing-for-the-current-session) for that session. To apply different sandbox defaults to specific remote machines, [use sandbox profiles for remote hosts](#use-sandbox-profiles-for-remote-hosts) `feature(sandbox-profiles)`.
 
 ### When your organization manages sandboxing
 
@@ -292,6 +284,69 @@ On Windows, masking requires [local-network access](#configure-network-access). 
 
 For the configuration reference, see [AI sandbox and network settings](/docs/agents/reference/ai-settings.md#sandboxing-and-network-access).
 
+<a name="configure-sandboxing-for-an-agent-host-session"></a>
+
+## Use sandbox profiles for remote hosts
+
+`feature(sandbox-profiles)`
+
+Connecting to a remote session keeps command execution on the remote machine, where file paths and network destinations are evaluated. For example, a local development server on the remote machine isn't a server on your laptop. By default, {% data variables.product.prodname_vscode_shortname %} forwards your Settings editor sandbox values, including [user-level path permissions](#choose-the-scope-of-a-path-approval), to connected Agent Hosts.
+
+When you work across multiple remote environments with different security needs, create named **sandbox profiles** and assign them per host in **Manage Remote Environments** in the {% data variables.copilot.agents_window %}.
+
+When a new {% data variables.product.prodname_copilot_short %} session starts on a remote host, {% data variables.product.prodname_vscode_shortname %} resolves sandbox configuration in this order, from highest to lowest precedence:
+
+1. **Organization-managed sandbox policy:** Managed restrictions always apply and can't be relaxed by a profile or session control.
+1. **Current session toggle:** The **Sandboxing for terminal** toggle in the permissions picker overrides only that session. New sessions start with the host's assigned profile again.
+1. **Assigned host sandbox profile:** Overrides the default sandbox settings for new sessions on that remote host.
+1. **Settings editor sandbox values:** Used when the host is set to **Default**, and for settings that profiles don't include, such as `setting(chat.agent.sandbox.credentials.envVars)`.
+
+Run `/sandbox policy` in a new session on the remote host to confirm the effective configuration.
+
+### Create and edit sandbox profiles
+
+Sandbox profiles are stored in a per-machine library shared across {% data variables.product.prodname_vscode_shortname %} profiles and the {% data variables.copilot.agents_window %} on that computer. They aren't synced through {% data variables.product.prodname_settings_sync %}.
+
+1. Run **Sandbox: Manage Sandbox Profiles** from the Command Palette (`kb(workbench.action.showCommands)`).
+
+1. Select **New Profile**. {% data variables.product.prodname_vscode_shortname %} creates a profile copied from your current Settings editor sandbox values.
+
+1. Enter a unique **Name** between one and 80 characters, then configure settings across the **Sandbox**, **Network**, **File System**, and **Credentials** groups.
+
+![Screenshot showing the Sandbox Profiles modal editor with a saved profile selected and Network settings displayed.](../images/agent-sandboxing/sandbox-profiles-editor-2026120701.png)
+
+Valid changes save automatically and push immediately to connected remote hosts using that profile. Invalid edits, such as a duplicate name or invalid JSON in **User-Configured Paths**, aren't saved until you fix them.
+
+A profile includes sandbox enablement, bypass requests, MCP and LSP server sandboxing, outbound and local network access, allowed and denied domains, developer-tool access, user-configured paths, and Git and GitHub CLI authentication. It doesn't include `setting(chat.agent.sandbox.credentials.envVars)`, which continues to come from Settings editor values.
+
+To remove a profile from this computer, select **Delete Profile** in the profile list. You can't delete a profile while any remote environment is known to use it, including a disconnected host's last-known assignment. Reassign those environments to another profile or **Default** first.
+
+### Assign a profile to a remote host
+
+1. In the {% data variables.copilot.agents_window %}, run **Agents: Manage Remote Environments** from the Command Palette (`kb(workbench.action.showCommands)`).
+
+1. Connect to the remote host.
+
+1. In the **Sandbox Profile** column on the host's row, select a profile, or select **Default** to return new sessions on that host to your Settings editor sandbox values.
+
+1. Start a new session on the remote host and run `/sandbox policy` to verify the active restrictions.
+
+Keep these assignment behaviors in mind:
+
+* Assigning a profile pushes a copy of it to the remote host and applies to new sessions on that host. Existing sessions keep their current sandbox toggle state.
+* While a host is disconnected, its **Sandbox Profile** picker is disabled and shows the last-known profile remembered on this computer. Connect to refresh or change it.
+* If the picker is disabled while connected, the remote host needs a newer server version that supports sandbox profiles. On narrow layouts, widen the editor if the **Sandbox Profile** column is hidden.
+
+### Keep profiles in sync across devices and offline edits
+
+Each profile tracks when it was last changed so edits stay consistent across disconnected hosts and multiple client devices:
+
+* **Offline edits:** If you edit a profile while an assigned host is disconnected, {% data variables.product.prodname_vscode_shortname %} automatically pushes your newer local copy to the host when it reconnects.
+* **Profiles assigned from another device:** When you connect from a computer that doesn't have the host's assigned profile locally, the **Sandbox Profile** dropdown displays `<Profile> (on host)`. Open the dropdown and select **Save "<Profile>" to My Profiles** to save a copy to this computer's library.
+* **Out-of-sync copies and the Sync button:** If another device edits a host's profile, reconnecting from this computer doesn't overwrite the host's newer copy. Instead, hovering the dropdown shows `(out of sync)`, and an inline **Sync** button appears next to the picker when one copy is known to be newer. Hover **Sync** to see whether the host has a newer version from another device or lacks your latest local changes. Select **Sync** to push this computer's copy to the host as the latest version.
+
+If you select **Enable Local Network Access** in a chat sandbox warning for a remote session with an assigned profile, {% data variables.product.prodname_vscode_shortname %} enables local network access on that profile. When the profile is in this computer's library, the updated profile also pushes to other connected hosts using it.
+
 ## Troubleshoot agent sandboxing
 
 Run `/sandbox policy` first to identify the execution machine and effective restrictions. Then follow the guidance for the problem you see:
@@ -304,6 +359,7 @@ Run `/sandbox policy` first to identify the execution machine and effective rest
 | A Windows command can't reach the sandbox proxy. | Check [local-network access](#check-windows-sandbox-proxy-access). |
 | Tools report HTTPS, certificate-verification, or authentication errors. | Check [sandbox CA certificate trust](#trust-the-sandbox-ca-certificate-on-windows-and-macos). A certificate error doesn't necessarily mean an account or token is invalid. |
 | The sandbox toggle is locked or a restriction can't be relaxed. | Check [organization-managed sandboxing](#when-your-organization-manages-sandboxing). |
+| A remote session uses unexpected sandbox settings or shows `(out of sync)` in **Manage Remote Environments**. | Check the host's **Sandbox Profile** column and [sync or reassign the profile](#use-sandbox-profiles-for-remote-hosts). If the picker is disabled on a connected host, update the remote server. |
 
 ### Install missing sandbox dependencies
 
