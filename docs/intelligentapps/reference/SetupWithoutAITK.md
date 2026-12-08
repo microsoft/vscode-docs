@@ -32,7 +32,7 @@ For [Deepseek Qualcomm NPU](https://github.com/microsoft/olive-recipes/blob/main
 
 #### Example: AMD NPU
 
-For [Deepseek AMD NPU](https://github.com/microsoft/olive-recipes/blob/main/deepseek-ai-DeepSeek-R1-Distill-Qwen-1.5B/aitk/deepseek_vitis_ai_config.json.config), `runtimeOverwrite.executeEp` is `CUDAExecutionProvider`, so the base requirements file is [NvidiaGPU](https://github.com/microsoft/olive-recipes/blob/main/.aitk/requirements/requirements-NvidiaGPU.txt). `executeRuntimeFeatures` includes `AutoGptq`, so the feature requirements file is [AutoGptq](https://github.com/microsoft/olive-recipes/blob/main/.aitk/requirements/requirements-NvidiaGPU-AutoGptq.txt). Use Python 3.10 for this virtual environment.
+For [Deepseek AMD NPU](https://github.com/microsoft/olive-recipes/blob/main/deepseek-ai-DeepSeek-R1-Distill-Qwen-1.5B/aitk/deepseek_vitis_ai_config.json.config), `runtimeOverwrite.executeRequirement` is `AMD/Quark_py3.10.17`, so the base requirements file is [AMD/Quark_py3.10.17](https://github.com/microsoft/olive-recipes/blob/main/.aitk/requirements/AMD/Quark_py3.10.17.txt). There are no feature requirements. Use Python 3.10 for this virtual environment.
 
 ## Set up the environment for model inference
 
