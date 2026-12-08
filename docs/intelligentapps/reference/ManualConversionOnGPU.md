@@ -63,6 +63,7 @@ After completing this command, the optimized model is saved in: `./model/model_n
 
 > ⚠️ If optimization fails during context binary generation, rerun the command. The process will resume from the last completed step.
 
+For other config files, follow [Set up the environment manually](/docs/intelligentapps/reference/SetupWithoutAITK.md).
 
 ## Manual run inference samples
 The optimized model can be used for inference using [ONNX Runtime QNN Execution Provider](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html) and [ONNX Runtime GenAI](https://onnxruntime.ai/docs/genai/). Inference must be run on a **Windows Copilot+ PC with a Qualcomm NPU.**
