@@ -134,3 +134,7 @@ The **Run and Debug** view configuration dropdown will now show the new configur
 ### Cannot launch program because corresponding JavaScript cannot be found
 
 You've likely not set `"sourceMap": true` in your `tsconfig.json` or `outFiles` in your `launch.json` and the {% data variables.product.prodname_vscode_shortname %} Node.js debugger can't map your TypeScript source code to the running JavaScript. Turn on source maps and rebuild your project.
+
+## Next steps
+
+Follow a TypeScript example to [investigate a runtime error with an agent](/docs/agents/guides/fix-a-bug-with-agents.md) using paused debugger state. The guide also covers live process inspection with `dbgjs`.

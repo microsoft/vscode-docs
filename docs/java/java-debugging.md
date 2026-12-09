@@ -100,6 +100,8 @@ You can have the debugger break when a variable changes its value. Note that the
 
 ![Data Breakpoint](images/java-debugging/data-breakpoint.png)
 
+If a field changes unexpectedly, pause at a data breakpoint and [use the value and call stack to investigate the change with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
+
 ### Breakpoint - Logpoints
 
 [Logpoints](/blogs/2018/07/12/introducing-logpoints-and-auto-attach.md#introducing-logpoints) are also supported by the Java Debugger. Logpoints allow you to send output to the Debug Console without editing code. They're different from breakpoints because they don't stop the execution flow of your application.
