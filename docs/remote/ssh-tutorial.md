@@ -138,6 +138,8 @@ You can use the bash shell to browse the file system on the VM. You can also bro
 
 ### Use post-quantum algorithms (optional)
 
+Post-quantum algorithms are designed to resist attacks from large-scale quantum computers. Common public-key algorithms, such as RSA and elliptic-curve cryptography, are vulnerable to these attacks, and attackers can record encrypted traffic today to decrypt it later. For an introduction to post-quantum cryptography, see the Microsoft [Quantum-safe overview](https://quantum.microsoft.com/vision/quantum-cryptography-overview).
+
 An SSH connection uses separate algorithms for different jobs. The key exchange protects the data of the session, the host key proves the identity of the VM, and your user key proves your identity. OpenSSH supports hybrid post-quantum algorithms, which combine a post-quantum algorithm with a classical one:
 
 * Key exchange `mlkem768x25519-sha256`: requires OpenSSH 9.9 or later on both your local machine and the VM. OpenSSH 10.0 and later use it by default.
