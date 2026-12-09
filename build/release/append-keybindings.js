@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const files = ['doc.keybindings.win.json', 'doc.keybindings.osx.json', 'doc.keybindings.linux.json'];
+const { keybindingFiles } = require('./cleanup-keybindings');
 
 const [baseDir, additionsDir] = process.argv.slice(2);
 
@@ -42,7 +42,7 @@ function extractBody(content, file) {
 	return lines.slice(openIndex + 1, closeIndex);
 }
 
-for (const file of files) {
+for (const file of keybindingFiles) {
 	const basePath = path.join(baseDir, file);
 	const additionsPath = path.join(additionsDir, file);
 

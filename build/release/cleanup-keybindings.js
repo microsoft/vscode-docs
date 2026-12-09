@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const keybindingsDir = path.join(__dirname, '..', 'keybindings');
-const files = ['doc.keybindings.win.json', 'doc.keybindings.osx.json', 'doc.keybindings.linux.json'];
+const keybindingFiles = ['doc.keybindings.win.json', 'doc.keybindings.osx.json', 'doc.keybindings.linux.json'];
 
 /**
  * @typedef {{ key: string, command: string, when?: unknown, args?: unknown, [property: string]: unknown }} Keybinding
@@ -81,7 +81,7 @@ function cleanupKeybindings(content) {
 }
 
 if (require.main === module) {
-	for (const file of files) {
+	for (const file of keybindingFiles) {
 		const filePath = path.join(keybindingsDir, file);
 		if (!fs.existsSync(filePath)) {
 			console.log(`Skipping ${file} (not found)`);
@@ -96,4 +96,4 @@ if (require.main === module) {
 	}
 }
 
-module.exports = { cleanupKeybindings };
+module.exports = { cleanupKeybindings, keybindingFiles };
