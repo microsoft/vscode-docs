@@ -1,6 +1,6 @@
 ---
 ContentId: 645513c2-9e7d-4ed1-b923-f2c45974f30d
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Find and fix a bug in {% data variables.product.prodname_vscode %} with a small JavaScript example, breakpoints, stepping, and variable inspection.
 MetaSocialImage: images/debugging/debugging-social.png
 ---
@@ -141,3 +141,4 @@ You reproduced the problem, inspected the calculation, identified its cause, and
 * [Debug your own code](/docs/debugtest/debugging.md#prerequisites) with the runtime and debugger for your language.
 * [Explore debugging tools](/docs/debugtest/debugging.md#data-inspection), including watches, the call stack, and conditional breakpoints.
 * [Create a reusable debug configuration](/docs/debugtest/debugging-configuration.md) when your application needs arguments, environment variables, or a different entry point.
+* For a bug in your own project, [work with an agent to diagnose the failure and check the fix with a regression test](/docs/agents/guides/fix-a-bug-with-agents.md).

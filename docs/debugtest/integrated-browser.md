@@ -1,6 +1,6 @@
 ---
 ContentId: f8e2a7c1-9d3b-4e5f-a6c8-1b2d3e4f5a6b
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Preview and debug web apps with the integrated browser in {% data variables.product.prodname_vscode_shortname %} and configure browser behavior.
 MetaSocialImage: images/debugging/debugging-social.png
 ---
@@ -311,6 +311,8 @@ Before sending the prompt, [mark up the attached screenshot](/docs/chat/copilot-
 Capture the console output from the current page and attach it as context to your chat prompt. This is useful for debugging runtime errors or unexpected behavior in your web app.
 
 Select **Add Console Logs to Chat** from the browser toolbar or run the **Browser: Add Console Logs to Chat** command.
+
+If a console error doesn't explain why the page failed, [use the logs to investigate the failure with an agent](/docs/agents/guides/fix-a-bug-with-agents.md). Include the steps that trigger the error and what you expected to happen.
 
 Learn more about [adding context to chat](/docs/chat/copilot-chat-context.md).
 

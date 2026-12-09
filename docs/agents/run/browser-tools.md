@@ -1,6 +1,6 @@
 ---
 ContentId: 21b8fb7a-a3e9-4cdf-9d88-ba7b9146dcc2
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Use browser tools with agents in {% data variables.product.prodname_vscode_shortname %} to inspect web apps, test user flows, and fix issues.
 Keywords:
 - ai
@@ -207,6 +207,8 @@ Implement the profile form from the requirements. Start the app and use the brow
 ```prompt
 Open http://localhost:3000 and reproduce this issue: submitting the checkout form twice creates duplicate orders. Find the cause, fix it, and repeat the same browser steps to verify that only one order is created.
 ```
+
+If the browser shows the symptom but not the cause, [combine the reproduction with debugger evidence](/docs/agents/guides/fix-a-bug-with-agents.md) and verify the fix with a regression test.
 
 </details>
 

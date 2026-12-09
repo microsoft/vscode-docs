@@ -1,6 +1,6 @@
 ---
 ContentId: d44f1a5c-5454-4037-92d5-c2bf5d4cffed
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Run and debug tests in {% data variables.product.prodname_vscode_shortname %}, inspect coverage, and use optional AI assistance to add tests.
 ---
 # Testing
@@ -135,6 +135,8 @@ Use the **Show Output** button in the Test Explorer to view the test output in t
 > For help with a current failure, hover over the failed test in the Test Explorer and select **Fix Test Failure** (sparkle icon). You can also attach failure output to chat. Review the suggested change against the expected behavior, then rerun the test and related tests. See [Investigate test failures](/docs/agents/guides/test-code-with-ai.md#run-tests-and-investigate-failures) for how to distinguish a test problem from an implementation bug.
 
 ![Screenshot showing the Test Explorer, highlighting the "Fix Test Failure" button, and the editor that shows a suggestion from Copilot on how to fix the failing test.](images/testing/copilot-fix-test-failure.png)
+
+When a test exposes a bug in your application, [investigate the cause with an agent and use the test to verify the fix](/docs/agents/guides/fix-a-bug-with-agents.md).
 
 ## Test coverage
 

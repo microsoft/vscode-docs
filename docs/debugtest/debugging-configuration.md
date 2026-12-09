@@ -1,6 +1,6 @@
 ---
 ContentId: f8ea7d84-9b4e-4f42-874e-25aa6c7fa244
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Create and customize launch.json configurations in {% data variables.product.prodname_vscode %} for launching, attaching, and multi-target debugging.
 MetaSocialImage: images/debugging/debugging-social.png
 ---
@@ -147,6 +147,8 @@ As an alternative to editing the configuration yourself, {% data variables.produ
 
 > [!IMPORTANT]
 > Verify generated commands, arguments, and environment variables before running the configuration.
+
+Once the configuration starts your app, [use breakpoints to verify an agent's hypothesis](/docs/agents/guides/fix-a-bug-with-agents.md) before changing code.
 
 ## Variable substitution
 

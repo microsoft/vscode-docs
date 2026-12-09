@@ -18,6 +18,11 @@ Steps performed:
   1. Optimize PNG images in the release-notes media folder (convert to WebP)
   2. Optimize MP4 videos in the release-notes media folder
   3. Create Insiders release notes for the next version
+  4. Generate the social image for the next version
+
+Before making changes, the script checks that Node.js and sharp can render
+text to WebP. In WSL, it can use Windows Node.js for Step 4 if the current
+runtime fails this check and node.exe can render from the same checkout.
 
 Arguments:
   version         The current release version (e.g. 1.114.0)
@@ -37,6 +42,15 @@ Derived values:
 Example:
   ./build/release/docs-release-part2.sh 1.114.0 2026-05-07
 EOF
+}
+
+check_social_image_runtime() {
+    "$1" -e '
+        require("sharp")({ text: { text: "VS Code" } }).webp().toBuffer().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+        });
+    '
 }
 
 # Check for help flag
@@ -97,6 +111,29 @@ echo ""
 
 cd "$ROOT_DIR"
 
+if ! command -v node >/dev/null; then
+    echo "Error: Node.js is required to create the Insiders release notes. Install Node.js 20.19 or later." >&2
+    exit 1
+fi
+
+SOCIAL_IMAGE_NODE=node
+if ! runtime_error=$(check_social_image_runtime node 2>&1); then
+    if [[ -n "${WSL_DISTRO_NAME:-}" ]] && command -v node.exe >/dev/null; then
+        if windows_error=$(check_social_image_runtime node.exe 2>&1); then
+            SOCIAL_IMAGE_NODE=node.exe
+            echo "Using Windows Node.js for Step 4 because WSL Node.js cannot render the social image."
+            echo ""
+        else
+            runtime_error+=$'\n'"Windows Node.js: $windows_error"
+        fi
+    fi
+    if [[ "$SOCIAL_IMAGE_NODE" == node ]]; then
+        printf 'Error: Cannot render the release social image with sharp.\n%s\n' "$runtime_error" >&2
+        echo "Use Node.js 20.19 or later and run npm ci in a checkout with dependencies installed for your OS." >&2
+        exit 1
+    fi
+fi
+
 # Step 1: Optimize images
 echo "--- Step 1: Optimize images ---"
 if [ -d "$MEDIA_FOLDER" ]; then
@@ -122,15 +159,7 @@ echo ""
 
 # Step 4: Generate social media image for Insiders release
 echo "--- Step 4: Generate social media image ---"
-if command -v magick &> /dev/null; then
-    bash "$ROOT_DIR/build/assets/generate-social-image.sh" "1.$NEXT_RELEASE_NUMBER"
-elif command -v convert &> /dev/null; then
-    bash "$ROOT_DIR/build/assets/generate-social-image-im6.sh" "1.$NEXT_RELEASE_NUMBER"
-else
-    echo "Skipping: ImageMagick not found ('magick' or 'convert')."
-    echo "  macOS:  brew install imagemagick"
-    echo "  Ubuntu: sudo apt install imagemagick"
-fi
+"$SOCIAL_IMAGE_NODE" build/assets/generate-social-image.js "1.$NEXT_RELEASE_NUMBER"
 echo ""
 
 echo "=== Release preparation (Part 2) complete ==="

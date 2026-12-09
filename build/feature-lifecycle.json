@@ -49,6 +49,10 @@
       "label": "Agents window word wrap",
       "state": "experimental"
     },
+    "agents-window-workspaces": {
+      "label": "Workspaces in the Agents window",
+      "state": "experimental"
+    },
     "automatic-session-cleanup": {
       "label": "Automatic session cleanup",
       "state": "preview"
@@ -79,6 +83,10 @@
     },
     "computer-use": {
       "label": "Computer use",
+      "state": "experimental"
+    },
+    "continue-on-web-and-mobile": {
+      "label": "Continue sessions on web and mobile",
       "state": "experimental"
     },
     "copilot-connectors": {
@@ -161,6 +169,14 @@
     },
     "rubber-duck": {
       "label": "Rubber Duck",
+      "state": "experimental"
+    },
+    "sandbox-profiles": {
+      "label": "Sandbox profiles",
+      "state": "experimental"
+    },
+    "session-sync": {
+      "label": "Session sync",
       "state": "experimental"
     },
     "sessions-list-inbox": {

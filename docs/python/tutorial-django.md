@@ -49,11 +49,11 @@ The [Python Environments extension](/docs/python/environments.md) supports multi
     > [!TIP]
     > You can also create environments by using the **Python** sidebar. Expand **Environment Managers** and select the **+** button for Quick Create, which uses sensible defaults.
 
-    ![Django tutorial: opening the Command Palette in {% data variables.product.prodname_vscode_shortname %}](images/shared/command-palette.png)
+    ![Screenshot showing the Command Palette with Python: Select Interpreter highlighted.](images/shared/command-palette.png)
 
 1. The selected environment appears on the right side of the {% data variables.product.prodname_vscode_shortname %} status bar, with the **('.venv': venv)** indicator showing that you're using a virtual environment:
 
-    ![Django tutorial: selected environment showing in the {% data variables.product.prodname_vscode_shortname %} status bar](images/shared/environment-in-status-bar.png)
+    ![Screenshot showing the selected Python virtual environment in the Status Bar.](images/shared/environment-in-status-bar.png)
 
 1. Install Django in the virtual environment using one of these methods:
 
@@ -104,7 +104,7 @@ To create a minimal Django app, then, it's necessary to first create the Django 
     python manage.py migrate
     ```
 
-    When you run the server the first time, it creates a default SQLite database in the file `db.sqlite3` that is intended for development purposes, but can be used in production for low-volume web apps. For additional information about databases, see the [Types of databases](#types-of-databases) section.
+    Running `python manage.py migrate` applies Django's initial migrations and creates the default SQLite database file, `db.sqlite3`. It is intended for development purposes, but can be used in production for low-volume web apps. For additional information about databases, see the [Types of databases](#types-of-databases) section.
 
 1. To verify the Django project, make sure your virtual environment is activated, then start Django's development server using the command `python manage.py runserver`. The server runs on the default port 8000, and you see output like the following output in the terminal window:
 
@@ -125,7 +125,7 @@ To create a minimal Django app, then, it's necessary to first create the Django 
 
 1. `kbstyle(Ctrl+click)` the `http://127.0.0.1:8000/` URL in the terminal output window to open your default browser to that address. If Django is installed correctly and the project is valid, you see the default page shown below. The {% data variables.product.prodname_vscode_shortname %} terminal output window also shows the server log.
 
-    ![Django tutorial: default view of empty Django project](images/django-tutorial/django-empty-project-success.png)
+    ![Screenshot showing Django's default success page for a new project.](images/django-tutorial/django-empty-project-success.png)
 
 1. When you're done, close the browser window and stop the server in {% data variables.product.prodname_vscode_shortname %} using `kbstyle(Ctrl+C)` as indicated in the terminal output window.
 
@@ -175,7 +175,7 @@ To create a minimal Django app, then, it's necessary to first create the Django 
 
 1. In the {% data variables.product.prodname_vscode_shortname %} Terminal, again with the virtual environment activated, run the development server with `python manage.py runserver` and open a browser to  `http://127.0.0.1:8000/` to see a page that renders "Hello, Django".
 
-    ![Django tutorial: the basic Django app running in a browser](images/django-tutorial/app-in-browser-01.png)
+    ![Screenshot showing the basic Django app displaying Hello, Django in a browser.](images/django-tutorial/app-in-browser-01.png)
 
 ## Create a debugger launch profile
 
@@ -183,7 +183,7 @@ You're probably already wondering if there's an easier way to run the server and
 
 1. Switch to **Run** view in {% data variables.product.prodname_vscode_shortname %} (using the left-side activity bar or `kb(workbench.action.debug.start)`). You may see the message "To customize Run and Debug create a launch.json file". This means that you don't yet have a `launch.json` file containing debug configurations. {% data variables.product.prodname_vscode_shortname %} can create that for you if you click on the **create a launch.json file** link:
 
-    ![Django tutorial: initial view of the debug panel](images/shared/debug-panel-initial-view.png)
+    ![Screenshot showing the Run and Debug view before a launch configuration is created.](images/shared/debug-panel-initial-view.png)
 
 1. Select the link and {% data variables.product.prodname_vscode_shortname %} will prompt for a debug configuration. Select **Django** from the dropdown and {% data variables.product.prodname_vscode_shortname %} will populate a new `launch.json` file with a Django run configuration. The `launch.json` file contains a number of debugging configurations, each of which is a separate JSON object within the `configuration` array.
 
@@ -215,7 +215,7 @@ You're probably already wondering if there's an easier way to run the server and
 
 1. Test the configuration by selecting the **Run** > **Start Debugging** menu command, or selecting the green **Start Debugging** arrow next to the list (`kb(workbench.action.debug.continue)`):
 
-    ![Django tutorial: start debugging/continue arrow on the debug toolbar](images/django-tutorial/debug-continue-arrow.png)
+    ![Screenshot showing the Python: Django launch configuration and its Start Debugging button.](images/django-tutorial/debug-continue-arrow.png)
 
 1. `kbstyle(Ctrl+click)` the `http://127.0.0.1:8000/` URL in the terminal output window to open the browser and see that the app is running properly.
 
@@ -275,29 +275,29 @@ Debugging gives you the opportunity to pause a running program on a particular l
 
     The breakpoint appears as a red dot in the left margin:
 
-    ![Django tutorial: a breakpoint set on the first line of the hello_there function](images/django-tutorial/debug-breakpoint-set.png)
+    ![Screenshot showing a breakpoint set in the hello_there function.](images/django-tutorial/debug-breakpoint-set.png)
 
 1. Start the debugger by selecting the **Run** > **Start Debugging** menu command, or selecting the green **Start Debugging** arrow next to the list (`kb(workbench.action.debug.continue)`):
 
-    ![Django tutorial: start debugging/continue arrow on the debug toolbar](images/django-tutorial/debug-continue-arrow.png)
+    ![Screenshot showing the Python: Django launch configuration and its Start Debugging button.](images/django-tutorial/debug-continue-arrow.png)
 
     Observe that the status bar changes color to indicate debugging:
 
-    ![Django tutorial: appearance of the debugging status bar](images/django-tutorial/debug-status-bar.png)
+    ![Screenshot showing the Status Bar while the Python Django debugger is running.](images/django-tutorial/debug-status-bar.png)
 
     A debugging toolbar (shown below) also appears in {% data variables.product.prodname_vscode_shortname %} containing commands in the following order: Pause (or Continue, `kb(workbench.action.debug.continue)`), Step Over (`kb(workbench.action.debug.stepOver)`), Step Into (`kb(workbench.action.debug.stepInto)`), Step Out (`kb(workbench.action.debug.stepOut)`), Restart (`kb(workbench.action.debug.restart)`), and Stop (`kb(workbench.action.debug.stop)`). See [{% data variables.product.prodname_vscode_shortname %} debugging](/docs/debugtest/debugging.md) for a description of each command.
 
-    ![Django tutorial: the {% data variables.product.prodname_vscode_shortname %} debug toolbar](images/shared/debug-toolbar.png)
+    ![Screenshot showing the {% data variables.product.prodname_vscode_shortname %} debug toolbar controls.](images/shared/debug-toolbar.png)
 
 1. Output appears in a "Python Debug Console" terminal. Open a browser and navigate to `http://127.0.0.1:8000/hello/VSCode`. Before the page renders, {% data variables.product.prodname_vscode_shortname %} pauses the program at the breakpoint you set. The small yellow arrow on the breakpoint indicates that it's the next line of code to run.
 
-    ![Django tutorial: {% data variables.product.prodname_vscode_shortname %} paused at a breakpoint](images/django-tutorial/debug-program-paused.png)
+    ![Screenshot showing the debugger paused at a breakpoint in hello_there.](images/django-tutorial/debug-program-paused.png)
 
 1. Use Step Over to run the `now = datetime.now()` statement.
 
 1. On the left side of the {% data variables.product.prodname_vscode_shortname %} window, you see a **Variables** pane that shows local variables, such as `now`, as well as arguments, such as `name`. Below that are panes for **Watch**, **Call Stack**, and **Breakpoints** (see [{% data variables.product.prodname_vscode_shortname %} debugging](/docs/debugtest/debugging.md) for details). In the **Locals** section, try expanding different values. You can also double-click values (or use `kb(debug.setVariable)`) to modify them. Changing variables such as `now`, however, can break the program. Developers typically make changes only to correct values when the code didn't produce the right value to begin with.
 
-    ![Django tutorial: local variables and arguments in {% data variables.product.prodname_vscode_shortname %} during debugging](images/django-tutorial/debug-local-variables.png)
+    ![Screenshot showing local variables and arguments in the Run and Debug view.](images/django-tutorial/debug-local-variables.png)
 
 1. When a program is paused, the **Debug Console** panel (which is different from the "Python Debug Console" in the Terminal panel) lets you experiment with expressions and try out bits of code using the current state of the program. For example, once you've stepped over the line `now = datetime.now()`, you might experiment with different date/time formats. In the editor, select the code that reads `now.strftime("%A, %d %B, %Y at %X")`, then right-click and select **Debug: Evaluate** to send that code to the debug console, where it runs:
 
@@ -321,7 +321,7 @@ Debugging gives you the opportunity to pause a running program on a particular l
 
 1. Step through a few more lines of code, if you'd like, then select Continue (`kb(workbench.action.debug.continue)`) to let the program run. The browser window shows the result:
 
-    ![Django tutorial: result of the modified program](images/django-tutorial/debug-run-result.png)
+    ![Screenshot showing the Django page with the formatted greeting and date.](images/django-tutorial/debug-run-result.png)
 
 1. Change the line in the code to use different datetime format, for example `now.strftime("%a, %d %b, %y at %X")`, and then save the file. The Django server will automatically reload, which means the changes will be applied without the need to restart the debugger. Refresh the page on the browser to see the update.
 
@@ -337,7 +337,7 @@ During your work with Django or any other library, you may want to examine the c
 
 - **Peek Definition** (`kb(editor.action.peekDefinition)`, also on the right-click context menu), is similar, but displays the class definition directly in the editor (making space in the editor window to avoid obscuring any code). Press `kbstyle(Escape)` to close the Peek window or use the **x** in the upper right corner.
 
-    ![Django tutorial: Peek Definition showing the Flask class inline](images/django-tutorial/peek-definition.png)
+    ![Screenshot showing Django's HttpResponse class in Peek Definition.](images/django-tutorial/peek-definition.png)
 
 ## Use a template to render a page
 
@@ -584,11 +584,11 @@ With the code snippet in place, you can quickly create templates for the Home, A
 
 1. In the `templates/hello` folder, create a new file named `home.html`, Then start typing `djext` to see the snippet appear as a completion:
 
-    ![Django tutorial: autocompletion for the djextlayout code snippet](images/django-tutorial/autocomplete-for-code-snippet.png)
+    ![Screenshot showing the djextlayout code snippet in the completion list.](images/django-tutorial/autocomplete-for-code-snippet.png)
 
     When you select the completion, the snippet's code appears with the cursor on the snippet's insertion point:
 
-    ![Django tutorial: insertion of the djextlayout code snippet](images/django-tutorial/code-snippet-inserted.png)
+    ![Screenshot showing the boilerplate inserted by the djextlayout code snippet.](images/django-tutorial/code-snippet-inserted.png)
 
 1. At the insertion point in the "title" block, write `Home`, and in the "content" block, write `<p>Home page for the {% data variables.product.prodname_vscode %} Django tutorial.</p>`, then save the file. These lines are the only unique parts of the extended page template:
 
@@ -621,7 +621,7 @@ With the code snippet in place, you can quickly create templates for the Home, A
 
 With all the page templates in place, save `views.py`, run the app, and open a browser to the home page to see the results. Navigate between the pages to verify that the page templates are properly extending the base template.
 
-![Django tutorial: app rendering a common nav bar from the base template](images/django-tutorial/full-app.png)
+![Screenshot showing the Django app with a shared navigation bar from its base template.](images/django-tutorial/full-app.png)
 
 ## Work with data, data models, and migrations
 
@@ -633,7 +633,7 @@ With Django, you work with your database almost exclusively through the models y
 1. Run `python manage.py makemigrations` to generate scripts in the `migrations` folder that migrate the database from its current state to the new state.
 1. Run `python manage.py migrate` to apply the scripts to the actual database.
 
-The migration scripts effectively record all the incremental changes you make to your data models over time. By applying the migrations, Django updates the database to match your models. Because each incremental change has its own script, Django can automatically migrate *any* previous version of a database (including a new database) to the current version. As a result, you need concern yourself only with your models in `models.py`, never with the underlying database schema or the migration scripts. You let Django do that part!
+Migration files record schema changes over time. Django applies them in order to bring a database up to the state described by the migration history. Keep migration files with the project, and review them when you change models, especially when a migration also needs to transform existing data or when you deploy to production.
 
 In code, too, you work exclusively with your model classes to store and retrieve data; Django handles the underlying details. The one exception is that you can write data into your database using the Django administrative utility [loaddata command](https://docs.djangoproject.com/en/3.1/ref/django-admin/#loaddata). This utility is often used to initialize a data set after the `migrate` command has initialized the schema.
 
@@ -647,9 +647,9 @@ For these reasons, consider using a production-level data store such as [Postgre
 
 ### Define models
 
-A Django model is again a Python class derived from `django.db.model.Models`, which you place in the app's `models.py` file. In the database, each model is automatically given a unique ID field named `id`. All other fields are defined as properties of the class using types from `django.db.models` such as `CharField` (limited text), `TextField` (unlimited text), `EmailField`, `URLField`, `IntegerField`, `DecimalField`, `BooleanField`. `DateTimeField`, `ForeignKey`, and `ManyToMany`, among others. (See the [Model field reference](https://docs.djangoproject.com/en/3.1/ref/models/fields/) in the Django documentation for details.)
+A Django model is a Python class derived from `django.db.models.Model`, which you place in the app's `models.py` file. In the database, each model is automatically given a unique ID field named `id`. Other fields are defined as class attributes using types from `django.db.models`, such as `CharField`, `TextField`, `EmailField`, `URLField`, `IntegerField`, `DecimalField`, `BooleanField`, `DateTimeField`, `ForeignKey`, and `ManyToManyField`. See the [Model field reference](https://docs.djangoproject.com/en/3.1/ref/models/fields/) in the Django documentation for details.
 
-Each field takes some attributes, like `max_length`. The `blank=True` attribute means the field is optional; `null=true` means that a value is optional. There is also a `choices` attribute that limits values to values in an array of data value/display value tuples.
+Each field takes attributes such as `max_length`. `blank=True` controls whether a field can be empty in forms and validation. `null=True` controls whether the database stores an empty value as `NULL`. The `choices` attribute limits a field's values to a list of value and display-value pairs.
 
 For example, add the following class in `models.py` to define a data model that represents dated entries in a simple message log:
 
@@ -761,7 +761,7 @@ With your models in place and the database migrated, you can store and retrieve 
 
 1. Run the app and open a browser to the home page. Select the **Log Message** link on the nav bar, which should display the message logging page:
 
-    ![Django tutorial: the message logging page added to the app](images/django-tutorial/message-logging-page.png)
+    ![Screenshot showing the Django app's message logging form.](images/django-tutorial/message-logging-page.png)
 
 1. Enter a message, select **Log**, and you should be taken back to the home page. The home page doesn't yet show any of the logged messages yet (which you remedy in a moment). Feel free to log a few more messages as well. If you want, peek in the database using a tool like SQLite Browser to see that records have been created. Open the database as read-only, or otherwise remember to close the database before using the app, otherwise the app will fail because the database is locked.
 
@@ -858,7 +858,7 @@ With your models in place and the database migrated, you can store and retrieve 
 
 1. Start the app and open a browser to the home page, which should now display messages:
 
-    ![Django tutorial: app home page displaying message from the database](images/django-tutorial/app-with-message-list.png)
+    ![Screenshot showing the Django home page with messages retrieved from the database.](images/django-tutorial/app-with-message-list.png)
 
 1. Stop the app when you're done.
 
@@ -870,11 +870,11 @@ Fortunately, the Python Extension for {% data variables.product.prodname_vscode_
 
 1. In `templates/hello/home.html`, set breakpoints on both the `{% if message_list %}` and `{% for message in message_list %}` lines, as indicated by the yellow arrows in the image below:
 
-    ![Django tutorial: breakpoints set in a Django page template](images/django-tutorial/template-breakpoints.png)
+    ![Screenshot showing breakpoints set on conditional and loop tags in a Django template.](images/django-tutorial/template-breakpoints.png)
 
 1. Run the app in the debugger and open a browser to the home page. (If you're already running the debugger, you don't have to restart the app after setting breakpoints; just refresh the page.) Observe that {% data variables.product.prodname_vscode_shortname %} breaks into the debugger in the template on the `{% if %}` statement and shows all the context variables in the **Variables** pane:
 
-    ![Django tutorial: debugger stopped at breakpoints in the page template](images/django-tutorial/template-debugger.png)
+    ![Screenshot showing the debugger paused at a conditional in a Django template.](images/django-tutorial/template-debugger.png)
 
 1. Use the Step Over (`kb(workbench.action.debug.stepOver)`) command to step through the template code. Observe that the debugger steps over all declarative statements and pauses at any procedural code. For example, stepping through the `{% for message in message_list %}` loops lets you examine each value in `message` and lets you step to lines like `<td>\{{ message.log_date | date:'d M Y' }}</td>`.
 
@@ -923,11 +923,11 @@ Perform the following steps to enable the administrative interface:
 
 1. A login page appears, courtesy of `django.contrib.auth`. Enter your superuser credentials.
 
-    ![Django tutorial: default Django login prompt](images/django-tutorial/login-prompt.png)
+    ![Screenshot showing the Django administration login form.](images/django-tutorial/login-prompt.png)
 
 1. Once you're authenticated, you see the default administration page, through which you can manage users and groups:
 
-    ![Django tutorial: the default Django administrative interface](images/django-tutorial/default-admin-interface.png)
+    ![Screenshot showing the Django administration page with Groups and Users.](images/django-tutorial/default-admin-interface.png)
 
 You can customize the administrative interface as much as you like. For example, you could provide capabilities to edit and remove entries in the database. For more information on making customizations, refer to the [Django admin site documentation](https://docs.djangoproject.com/en/3.1/ref/contrib/admin/).
 

@@ -1,6 +1,6 @@
 ---
 ContentId: 85ce0bcc-d2b8-4b7c-b744-5eddce9a8d00
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Build, run, and debug a Vue app in {% data variables.product.prodname_vscode %} with IntelliSense, code navigation, and linting.
 ---
 # Using Vue in {% data variables.product.prodname_vscode %}

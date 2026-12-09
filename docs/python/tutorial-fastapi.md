@@ -29,7 +29,7 @@ To set up a codespace for this tutorial, navigate to [this project's GitHub repo
 
 For this tutorial, select the **dictionarybased** branch:
 
-![dictionarybased branch selected in the python-sample-vscode-fastapi-tutorial GitHub repo](images/fastapi-tutorial/dictionarybased_github_branch.png)
+![Screenshot showing the dictionarybased branch selected in the python-sample-vscode-fastapi-tutorial GitHub repository.](images/fastapi-tutorial/dictionarybased_github_branch.png)
 
 Then, select **Code** > **Codespaces** > **Create Codespace on \<dictionarybased\>** branch to create and open a codespace for your project.
 
@@ -75,15 +75,15 @@ We will install FastAPI for creating the app, [uvicorn](https://uvicorn.dev) to 
 
 9. Then select the latest version of Python available on your machine:
 
-    ![List of available global environments that can be used to create a virtual environment](images/fastapi-tutorial/create_environment_interpreters_list.png)
+    ![Screenshot showing the list of available global Python installations for creating a virtual environment.](images/fastapi-tutorial/create_environment_interpreters_list.png)
 
 10. Select the `requirements.txt` file from the dropdown list, so the dependencies are automatically installed, and then select **OK**:
 
-    ![Check box selected to install dependencies from requirements.txt file](images/fastapi-tutorial/create_environment_select_requirements.png)
+    ![Screenshot showing the requirements.txt checkbox selected to install dependencies.](images/fastapi-tutorial/create_environment_select_requirements.png)
 
 The virtual environment will be created, the dependencies automatically installed, and the environment selected for your workspace to be used by the Python extension. You can confirm it's been selected by checking the bottom right corner of {% data variables.product.prodname_vscode_shortname %}:
 
-![Environment in the Status bar](images/shared/environment-in-status-bar.png)
+![Screenshot showing the selected Python virtual environment in the Status bar.](images/shared/environment-in-status-bar.png)
 
 >**Note**: If you don't find the newly created environment information on the Status bar, you can click on the Python interpreter indicator (or run the **Python: Select Interpreter** command from the Command Palette) and manually select the virtual environment.
 
@@ -111,7 +111,7 @@ Let's create the application!
 
 5. From the dropdown menu, select the **FastAPI** configuration option from the list:
 
-    ![Dropdown with debugger configuration options, with FastAPI being highlighted](images/fastapi-tutorial/fastapi_debug_config_option.png)
+    ![Screenshot showing the debug configuration dropdown with the FastAPI option highlighted.](images/fastapi-tutorial/fastapi_debug_config_option.png)
 
     This automatically creates a debug configuration that invokes uvicorn to start the application server through the debugger and allows you to step through the source code to inspect its behavior. You should see something like the following in the terminal:
 
@@ -121,7 +121,7 @@ Let's create the application!
 
 7. `kbstyle(Ctrl+Click)` the `http://127.0.0.1:8000/` URL in the terminal to open your default browser to that address:
 
-    ![Hello World message displayed in the browser](images/fastapi-tutorial/helloworld_browser.png)
+    ![Screenshot showing the Hello World JSON message displayed in the browser.](images/fastapi-tutorial/helloworld_browser.png)
 
     Congratulations! Your FastAPI app is up and running!
 
@@ -155,11 +155,11 @@ The three steps below are optional, but given that FastAPI uses type hints exten
 
 2. Search for "python type checking mode" and set it to `basic` for basic type checking. Pylance will now show diagnostics and warnings to catch simple type-related errors. Alternatively, you can set it to `strict` to enforce more advanced [type checking rules](https://microsoft.github.io/pyright/#/configuration?id=diagnostic-rule-defaults).
 
-    ![Python Analysis Type Checking Mode options (off, basic and strict) in Settings editor](images/fastapi-tutorial/type_checking_mode_setting.png)
+    ![Screenshot showing the Python Analysis Type Checking Mode options (off, basic, and strict) in the Settings editor.](images/fastapi-tutorial/type_checking_mode_setting.png)
 
 3. Next, search for "Python inlay type hints", and enable inlay hints for **Variable Types** and **Function Return Types**:
 
-    ![Two Python Analysis Type Hints settings being enabled in the Settings editor: for Function Return Types and for Variable Types](images/fastapi-tutorial/function_and_variable_return_type_hint_settings.png)
+    ![Screenshot showing the Function Return Types and Variable Types inlay hints settings enabled in the Settings editor.](images/fastapi-tutorial/function_and_variable_return_type_hint_settings.png)
 
 ## Create routes
 
@@ -213,43 +213,43 @@ Now we need a place to store the grocery list items. For simplicity, let's start
 
     If you have enabled type hints in the previous section, you might notice Pylance adds inlay hints with the function return type, as well as the types for `item_ids` and `item_id`. You can optionally double-click on each suggestion to insert them into the code:
 
-    ![Inlay function return and variable type hints being displayed by Pylance throughout the sample code](images/fastapi-tutorial/pylance_inlay_hints.png)
+    ![Screenshot showing Pylance inlay hints for function return types and variable types in the add_item function.](images/fastapi-tutorial/pylance_inlay_hints.png)
 
     Now let's check if this route is working as expected. The fastest way to do so is to use both {% data variables.product.prodname_vscode_shortname %}'s debugger and FastAPI's `/docs` endpoint, which provides information about all the available API routes and lets you interact with the API to explore their parameters and responses. This documentation is generated dynamically based on the metadata and type hints defined in the FastAPI application.
 
 4. Add a breakpoint next to the `if quantity <= 0` statement, by clicking on the left margin of the line number (or `kb(editor.debug.action.toggleBreakpoint)`). The debugger will stop prior to the execution of that line, so you can inspect the code line by line.
 
-    ![Breakpoint set next to the first line in the add_item function](images/fastapi-tutorial/debugger_breakpoint.png)
+    ![Screenshot showing a breakpoint set on the first line of the add_item function.](images/fastapi-tutorial/debugger_breakpoint.png)
 
 5. Start the debugger (`kb(workbench.action.debug.start)`), and then navigate to `http://127.0.0.1:8000/docs` in the browser.
 
     There should be a Swagger interface with the two endpoints available in the app: `/items` and root (`/`).
 
-    ![Swagger UI displaying two endpoints: /items and /](images/fastapi-tutorial/fastapi_first_swagger_page.png)
+    ![Screenshot showing the Swagger UI displaying the / and /items endpoints.](images/fastapi-tutorial/fastapi_first_swagger_page.png)
 
 6. Select the down arrow next to the `/items` route to expand it, and then the **Try it out** button that appears on the right side.
 
-    !["Try it out" button displayed next to the /items route in the Swagger UI](images/fastapi-tutorial/fastapi_tryitout_button.png)
+    ![Screenshot showing the Try it out button highlighted for the /items route in the Swagger UI.](images/fastapi-tutorial/fastapi_tryitout_button.png)
 
 7. Add a grocery list item by passing a string to the `item_name` field and a number to `quantity`. For example, you could provide apple as the `item_name` and 2 as the `quantity`.
 
 8. Select **Execute**.
 
-    ![Execute button displayed below the /items route](images/fastapi-tutorial/fastapi_execute_button.png)
+    ![Screenshot showing the Execute button highlighted below the /items route in the Swagger UI.](images/fastapi-tutorial/fastapi_execute_button.png)
 
 9. Open {% data variables.product.prodname_vscode_shortname %} again and notice the debugger has stopped at the breakpoint you set earlier.
 
-    ![Debugger stopped at the breakpoint set in the add_item function](images/fastapi-tutorial/fastapi_breakpoint_hit.png)
+    ![Screenshot showing the debugger paused at the breakpoint in the add_item function.](images/fastapi-tutorial/fastapi_breakpoint_hit.png)
 
     On the left side, all local and global variables defined at this point are displayed in the Variables window, under the **Run and Debug** view. In our example, `item_name` is set to 'apple' and `quantity` is set to 2 under the locals variable view, as well as an empty `grocery_list` dictionary under the globals variable view.
 
-    ![Variables window displayed in the Run and Debug view, with the item and grocery_list variables highlighted](images/fastapi-tutorial/fastapi_debugger_variables.png)
+    ![Screenshot showing the Variables pane in the Run and Debug view with item_name and quantity under Locals and grocery_list highlighted under Globals.](images/fastapi-tutorial/fastapi_debugger_variables.png)
 
     Now let's use {% data variables.product.prodname_vscode_shortname %}'s Debug Console to do some exploration.
 
 10. Select the `quantity <= 0` statement, right-click on the editor and select **Evaluate in Debug Console**:
 
-    ![Evaluate in Debug Console option displayed in the context menu when right-clicking on a line of code](images/fastapi-tutorial/fastapi_evaluate_debug_console.png)
+    ![Screenshot showing the Evaluate in Debug Console option highlighted in the editor context menu.](images/fastapi-tutorial/fastapi_evaluate_debug_console.png)
 
     This opens the Debug Console and runs the selected expression. As expected in our example, the expression evaluates to `False`.
 
@@ -371,7 +371,7 @@ For the steps below, make sure you have the following requirements installed on 
 
 2. Select **Python 3**:
 
-    ![Python 3 option selected in the Dev Containers configuration files list](images/fastapi-tutorial/devcontainers_python3.png)
+    ![Screenshot showing the Python 3 template selected in the Dev Containers configuration list.](images/fastapi-tutorial/devcontainers_python3.png)
 
 3. Select the default version.
 
@@ -379,7 +379,7 @@ For the steps below, make sure you have the following requirements installed on 
 
     We can optionally install [Features](https://github.com/devcontainers/features) to be included in the container. For this tutorial, we will install [Redis Server](https://github.com/itsmechlark/features/tree/main/src/redis-server), a community contributed Feature that installs and adds the proper dev container setup for Redis.
 
-    ![Redis Server option selected in the Dev Containers configuration files list](images/fastapi-tutorial/devcontainers_redis_server_feature.png)
+    ![Screenshot showing the Redis Server feature selected in the Dev Containers feature list.](images/fastapi-tutorial/devcontainers_redis_server_feature.png)
 
     This creates a `.devcontainer` folder in your workspace, with a `devcontainer.json` file. Let's make some edits to this file so the container setup includes steps such as installing the {% data variables.product.prodname_vscode_shortname %} extensions we need as well as the project dependencies.
 
@@ -428,13 +428,13 @@ Once it's done, you will have a fully configured Linux-based workspace with Pyth
 
 Once the container is set up, you will notice an indicator on the bottom left corner of {% data variables.product.prodname_vscode_shortname %}:
 
-![Dev Containers indicator displayed on the bottom left corner of {% data variables.product.prodname_vscode_shortname %}](images/fastapi-tutorial/devcontainer_indicator.png)
+![Screenshot showing the Dev Container indicator in the bottom-left corner of the {% data variables.product.prodname_vscode_shortname %} Status bar.](images/fastapi-tutorial/devcontainer_indicator.png)
 
 >**Note**: Double check that the Python and Pylance extensions have been successfully installed in the container by opening the Extensions view (`kb(workbench.view.extensions)`) and searching for them. If not, you can install them by running **Install in Dev Container**.
 
 The selected Python interpreter information is available on the Status bar at the bottom right corner, matching the version specified in the `devcontainer.json` file:
 
-![Python interpreter selection](images/fastapi-tutorial/devcontainer_python_interpreter.png)
+![Screenshot showing the container Python interpreter displayed in the Status bar.](images/fastapi-tutorial/devcontainer_python_interpreter.png)
 
 >**Note**: If you don't find the Python interpreter information on the Status bar, you can click on the Python interpreter indicator (or run the **Python: Select Interpreter** command from the Command Palette) and manually select the Python interpreter in the container.
 
@@ -458,7 +458,7 @@ First, let's start by replacing the dictionary with a Redis client object that c
 
 2. Put the cursor on "redis" in the editor, and click on the displayed light bulb (or `kb(editor.action.quickFix)`). Then select **Add 'import redis'**.
 
-    ![Light bulb displayed next to the Redis variable, with the option to add the import statement](images/fastapi-tutorial/fastapi_add_redis_quickfix.png)
+    ![Screenshot showing the Quick Fix menu next to the undefined redis symbol with the option to add 'import redis'.](images/fastapi-tutorial/fastapi_add_redis_quickfix.png)
 
     >**Tip**: You can set up Pylance to automatically add imports by looking for the **Auto Import Completions** setting in the Settings editor (`kb(workbench.action.openSettings)`) and enabling it.
 
@@ -486,7 +486,7 @@ First, let's start by replacing the dictionary with a Redis client object that c
 
 5. If you have inlay hints enabled, Pylance should show a variable type hint next to `item_id_str`. You can optionally double-click to accept it:
 
-    ![Variable type hint displayed next to the item_id_str variable](images/fastapi-tutorial/pylance_redis_typehint.png)
+    ![Screenshot showing the Pylance variable type inlay hint next to the item_id_str variable.](images/fastapi-tutorial/pylance_redis_typehint.png)
 
 6. If the item doesn't exist, then `item_id_str` is `None`. So now we can delete the line with the following content:
 

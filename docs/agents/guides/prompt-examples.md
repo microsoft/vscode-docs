@@ -1,6 +1,6 @@
 ---
 ContentId: 9d8f3a2b-5c6e-4f7a-8b9c-1d2e3f4a5b6c
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Adapt chat prompts in {% data variables.product.prodname_vscode_shortname %} to explore code, plan, edit, debug, test, review pull requests, and automate.
 ---
 # Prompt examples
@@ -148,7 +148,7 @@ Run the relevant tests and report the command, results, and any tests not run.
 
 ## Debug and fix issues
 
-Use **Agent** to diagnose and fix issues across files, or **Ask** to trace the root cause before making edits. For pairing chat with breakpoints and logpoints, see [Debug a runtime failure](/docs/agents/guides/debug-runtime-failure.md).
+Use **Agent** to diagnose and fix issues across files, or **Ask** to trace the root cause before making edits. For pairing chat with breakpoints, logpoints, and runtime inspection tools, see [Debug and fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
 
 ```prompt
 Investigate this runtime failure without editing any files:

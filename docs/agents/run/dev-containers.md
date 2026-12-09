@@ -1,6 +1,6 @@
 ---
 ContentId: 6e9a4f2c-8b1d-4d7a-9c3e-5f2a8b4d1e67
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Run agent sessions inside project or standalone Dev Containers on this computer or a remote host in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: ../images/agents-window/agents-window-ui-annotated.png
 Keywords:
