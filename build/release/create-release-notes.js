@@ -35,7 +35,7 @@ Creates a new release notes file from a template.
 Arguments:
   releaseNumber   The VS Code minor version number (e.g. 111)
   releaseDate     The release date in YYYY-MM-DD format (e.g. 2026-04-02)
-  milestone       The milestone name (e.g. "v1.111")
+  milestone       The milestone name (e.g. "1.111.0")
   lastUpdated     (Insiders only) The last updated date in YYYY-MM-DD format
 
 Options:
@@ -46,8 +46,8 @@ If no arguments are provided, you will be prompted to enter the values.
 The Order sequence number is auto-incremented from the previous release.
 
 Examples:
-  node build/release/create-release-notes.js 111 2026-04-02 "v1.111"
-  node build/release/create-release-notes.js --insiders 111 2026-04-02 "v1.111" 2026-04-10`);
+  node build/release/create-release-notes.js 111 2026-04-02 "1.111.0"
+  node build/release/create-release-notes.js --insiders 111 2026-04-02 "1.111.0" 2026-04-10`);
 }
 
 /**
@@ -87,44 +87,6 @@ function parseMonthYear(dateStr) {
 	const month = MONTHS[parseInt(parts[1], 10) - 1];
 	const year = parts[0];
 	return { month, year };
-}
-
-/**
- * Copy images from templates/images to release-notes/images/1_<releaseNumber>/.
- * Creates the target directory if it doesn't exist.
- */
-function copyInsidersImages(releaseNumber) {
-	const targetDir = path.join(RELEASE_NOTES_IMAGES_DIR, `1_${releaseNumber}`);
-
-	if (!fs.existsSync(targetDir)) {
-		fs.mkdirSync(targetDir, { recursive: true });
-	}
-
-	if (!fs.existsSync(TEMPLATE_IMAGES_DIR)) {
-		console.warn(`Warning: Template images directory not found: ${TEMPLATE_IMAGES_DIR}`);
-		return;
-	}
-
-	const files = fs.readdirSync(TEMPLATE_IMAGES_DIR);
-	let copiedCount = 0;
-
-	for (const file of files) {
-		const srcPath = path.join(TEMPLATE_IMAGES_DIR, file);
-		const destPath = path.join(targetDir, file);
-
-		// Skip if not a file
-		if (!fs.statSync(srcPath).isFile()) {
-			continue;
-		}
-
-		fs.copyFileSync(srcPath, destPath);
-		copiedCount++;
-		console.log(`  Copied: ${path.relative(ROOT, destPath)}`);
-	}
-
-	if (copiedCount === 0) {
-		console.warn(`Warning: No images found in ${TEMPLATE_IMAGES_DIR}`);
-	}
 }
 
 function validateReleaseNumber(num) {
@@ -262,12 +224,6 @@ async function main() {
 	console.log(`  Version:        1.${releaseNumber}`);
 	console.log(`  Milestone:      ${milestone}`);
 	console.log(`  Date:           ${formattedDate}`);
-
-	// Copy images from templates folder for Insiders releases
-	if (isInsiders) {
-		console.log(`\nCopying images to release-notes/images/1_${releaseNumber}/:`);
-		copyInsidersImages(releaseNumber);
-	}
 }
 
 main().catch((err) => {
