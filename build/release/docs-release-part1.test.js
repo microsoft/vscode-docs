@@ -13,6 +13,14 @@ const { prepareStableRelease } = require('./docs-release-part1');
 
 const args = ['1.114.0', '2026-04-02', 'a'.repeat(40)];
 const scripts = ['update-vscode-version.js', 'append-keybindings.js', 'generate-social-image.js', 'update-dates.js'];
+const isolatedStateFlags = [
+	'--user-data-dir',
+	'--extensions-dir',
+	'--shared-data-dir',
+	'--agent-plugins-dir',
+	'--agents-user-data-dir',
+	'--agents-extensions-dir',
+];
 
 function fixture(t, content, { failAt, missingExport } = {}) {
 	const root = fs.mkdtempSync(path.join(os.tmpdir(), 'docs release part1 '));
@@ -27,7 +35,7 @@ function fixture(t, content, { failAt, missingExport } = {}) {
 	const steps = [];
 	let exportRoot;
 	const cmd = path.join(root, 'Insiders install', 'bin', 'code-insiders.cmd');
-	const profiles = [];
+	const stateDirs = [];
 	function run(command, argv, options) {
 		if (command === 'where.exe') {
 			if (process.platform === 'win32') return `${cmd}\r\n`;
@@ -37,15 +45,21 @@ function fixture(t, content, { failAt, missingExport } = {}) {
 			const agents = argv.includes('--agents');
 			const output = argv.at(-1);
 			exportRoot = path.dirname(output);
-			profiles.push(argv.at(-3));
 			steps.push(agents ? 'agents export' : 'editor export');
-			assert.ok(argv.includes('--transient'));
+			assert.equal(argv.includes('--transient'), false);
 			assert.ok(argv.includes('--disable-extensions'));
+			for (const flag of isolatedStateFlags) {
+				const index = argv.indexOf(flag);
+				assert.notEqual(index, -1, `Expected ${flag} in export args`);
+				const dir = argv[index + 1];
+				assert.ok(path.isAbsolute(dir), `Expected absolute path for ${flag}`);
+				assert.ok(dir.startsWith(`${exportRoot}${path.sep}`), `Expected ${flag} inside export root`);
+				stateDirs.push(dir);
+			}
 			assert.equal(options.cwd, root);
 			if (process.platform === 'win32') {
 				assert.equal(command, path.join(root, 'Insiders install', 'Code - Insiders.exe'));
 				assert.equal(options.env.ELECTRON_RUN_AS_NODE, undefined);
-				assert.ok(path.isAbsolute(argv.at(-3)));
 			}
 			fs.mkdirSync(output);
 			const binding = { key: 'ctrl+a', command: agents ? 'agents.test' : 'editor.test' };
@@ -63,7 +77,7 @@ function fixture(t, content, { failAt, missingExport } = {}) {
 			runCommand(command, [path.join(__dirname, step), ...argv.slice(1)], { stdio: 'pipe' });
 		}
 	}
-	return { root, notes, keybindings, steps, run, profiles, exportRoot: () => exportRoot };
+	return { root, notes, keybindings, steps, run, stateDirs, exportRoot: () => exportRoot };
 }
 
 test('preserves existing Stable notes and publishes cleaned keybindings from both exports', t => {
@@ -72,7 +86,7 @@ test('preserves existing Stable notes and publishes cleaned keybindings from bot
 	prepareStableRelease(args, f);
 	assert.equal(fs.readFileSync(f.notes, 'utf8'), content);
 	assert.deepEqual(f.steps, ['sharp probe', scripts[0], 'editor export', 'agents export', ...scripts.slice(1)]);
-	assert.equal(new Set(f.profiles).size, 2);
+	assert.equal(new Set(f.stateDirs).size, isolatedStateFlags.length * 2);
 	assert.equal(fs.existsSync(f.exportRoot()), false);
 	for (const file of keybindingFiles) {
 		const bindings = JSON.parse(fs.readFileSync(path.join(f.keybindings, file), 'utf8'));
