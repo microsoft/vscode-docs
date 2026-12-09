@@ -172,7 +172,7 @@ To use a post-quantum key and require post-quantum key exchange:
         KexAlgorithms mlkem768x25519-sha256
     ```
 
-    With these settings, the connection fails instead of falling back to classical algorithms if either side doesn't support them.
+    With these settings, the connection fails instead of falling back to classical algorithms if either side doesn't support post-quantum key exchange.
 
 1. Check which algorithms the connection uses:
 
