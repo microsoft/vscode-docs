@@ -82,11 +82,11 @@ The action provides the image as context to inline chat. Verify that the descrip
 
 Use a failing test as the starting point for an investigation, while preserving the behavior its assertions are meant to check.
 
-1. In the Test Explorer, hover over a failing test.
-1. Select **Fix Test Failure** (sparkle icon).
+1. In **Test Explorer**, **Test Results**, or **Failure Peek**, hover over a failing test and select **Fix Test Failure** (sparkle icon), or choose the **Fix Test Failure** Quick Fix in the editor.
+1. To attach the failure to chat without auto-sending so you can write your own diagnosis prompt, right-click the test or result (or its editor gutter indicator) and select **Add to Chat**, or use **Add Context** (`+`) > **Test Results** in the {% data variables.copilot.chat_view %}.
 1. Review the proposed test and implementation changes, then rerun the failed test and related tests.
 
-Before accepting a fix, [identify whether the failure comes from test setup, an incorrect expectation, or an implementation bug](/docs/agents/guides/test-code-with-ai.md#run-tests-and-investigate-failures). Don't weaken assertions solely to obtain a passing result.
+Before accepting a fix, [identify whether the failure comes from test setup, an incorrect expectation, or an implementation bug](/docs/agents/guides/test-code-with-ai.md#4-run-tests-and-investigate-failures). Don't weaken assertions solely to obtain a passing result.
 
 If the action isn't available, attach the failure output and expected behavior to a request in the {% data variables.copilot.chat_view %}.
 

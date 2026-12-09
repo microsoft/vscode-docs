@@ -1,148 +1,216 @@
 ---
 ContentId: 9f84b21e-5b76-4c3a-a5dd-2021ab343f1f
 DateApproved: 12/9/2026
-MetaDescription: Add and run tests for existing code with AI in {% data variables.product.prodname_vscode %}, then review assertions, failures, and coverage.
+MetaDescription: Add and run tests for existing code with an agent in {% data variables.product.prodname_vscode_shortname %}, using Test Explorer, coverage, and diff review.
+MetaSocialImage: ../images/agents-overview/chat-view-expanded.png
+Keywords:
+- ai
+- agents
+- testing
+- test explorer
+- test coverage
+- unit tests
+- chat view
 ---
 # Test existing code with AI
 
-Adding tests to an existing project involves more than generating test code. You need to identify which behavior matters, follow the project's conventions, and verify that the assertions catch incorrect results.
+Adding tests to an existing codebase involves more than generating test code. You need to find which production paths lack coverage, reconcile requirements with existing callers, isolate external dependencies without mocking away the logic under test, and verify that assertions catch regressions.
 
-This guide shows you how to use an agent in {% data variables.product.prodname_vscode %} to add tests for existing code, run them, investigate failures, and review the result. Start with one function or module, then expand coverage after you validate the first set of tests.
+In this guide, you pair an agent in the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) with {% data variables.product.prodname_vscode %}'s built-in testing tools, test coverage, and test result attachments to add and validate tests for existing code in your own repository. Start with one under-tested module, then expand coverage after you verify the first set of tests.
 
-The walkthrough uses the {% data variables.product.prodname_copilot_short %} harness in the {% data variables.copilot.chat_view %} to collaborate over code in the current workspace. To compare this approach with assigning higher-level tasks in the {% data variables.copilot.agents_window %}, see [Choose how you work](/docs/agents/overview.md#choose-how-you-work).
+The walkthrough uses the {% data variables.product.prodname_copilot_short %} harness in the {% data variables.copilot.chat_view %} to collaborate alongside your editor and Test Explorer. To compare this approach with delegating higher-level tasks in the {% data variables.copilot.agents_window %}, see [Choose how you work](/docs/agents/overview.md#choose-how-you-work).
 
 ## Prerequisites
 
 **Project:** Your repository. **Harness:** {% data variables.product.prodname_copilot_short %}. **Interface:** {% data variables.copilot.chat_view %}.
 
 * [Set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).
-* Open an existing project in {% data variables.product.prodname_vscode_shortname %}.
-* Install the project's dependencies and any runtime needed to run its tests.
+* Open a trusted repository in {% data variables.product.prodname_vscode_shortname %} with its dependencies and test runtime installed.
 
-A testing extension is optional for running tests in the terminal. To discover and run tests in the Test Explorer, install an appropriate [testing extension](/docs/debugtest/testing.md#extensions-for-testing).
+* Commit or stash unrelated work and create a [development branch](/docs/sourcecontrol/branches-worktrees.md) before making edits.
 
-## Identify the testing setup
+* Review the [recommended security baseline](/docs/agents/run/security.md#recommended-security-baseline) before letting an agent run commands on an existing repository.
 
-Reuse the project's framework and test conventions instead of introducing a new test runner. This helps new tests work with existing test commands and avoids adding a second setup to maintain.
+* Install a [testing extension](/docs/debugtest/testing.md#extensions-for-testing) for your language or framework. Without a testing extension, or in isolated Git worktrees, standalone remote agent host sessions, and cloud sessions, the agent runs your project's test command in the shell instead.
 
-Match the runtime or interpreter, working directory, environment setup, and runner options to the project's usual test run. An agent's terminal command doesn't necessarily use the same configuration as Test Explorer.
+## 1. Identify the testing setup and baseline
 
-1. Open the {% data variables.copilot.chat_view %} (`kb(workbench.action.chat.open)`), start a new chat, and select **{% data variables.product.prodname_copilot_short %}** as the **Session Target** and **Agent** from the agent picker.
+Reuse the project's test framework, helpers, and conventions instead of introducing a new runner. Running a baseline first ensures you can separate pre-existing failures from problems introduced by new tests.
+
+1. Open the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) (`kb(workbench.action.chat.open)`), start a new chat, and keep **{% data variables.product.prodname_copilot_short %}** as the **Session Target**, **Agent** as the role, and **Manual permissions** enabled.
+
+    > [!TIP]
+    > If you plan to run tests and coverage repeatedly, consider switching to [**{% data variables.copilot.assisted_permissions_caps %}**](/docs/agents/run/approvals.md#permission-levels) so routine test runs can proceed without interrupting you on every iteration while higher-risk commands still ask for confirmation.
 
 1. Ask the agent to inspect the project before making changes:
 
     ```prompt
     Inspect this project's testing setup. Identify the test framework,
-    where tests belong, and the commands for running a single test file
-    and the related suite. Include the runtime or interpreter, working
-    directory, required environment setup, and runner options.
-    Find an existing test that demonstrates the project's naming,
-    assertions, and mocking conventions.
+    test file locations, and commands for running a single test file,
+    running the related suite, and collecting coverage. Note any required
+    runtime, working directory, environment variables, or runner options,
+    and cite one existing test file that shows the project's naming,
+    assertion, and mocking conventions.
     Do not edit files or install dependencies.
     ```
 
-1. Confirm that the identified commands use the intended environment and test selection, then ask the agent to run the relevant existing tests as a baseline. Record any failures so you can distinguish them from failures introduced by new tests.
+1. Run the relevant existing tests as a baseline and record any pre-existing failures:
 
-If the project has no tests, ask the agent to propose a framework and a minimal setup first. Review the proposal before asking it to install dependencies or change configuration.
+    * **With a testing extension:** Ask the agent to run the relevant test file or suite with the built-in **Run tests** tool, or run the tests yourself in Test Explorer.
+    * **With a shell command:** Run the command directly in chat with a leading `!` (for example, `!npm test -- src/utils/filterPosts.test.ts`) to capture stdout, stderr, and exit status in the transcript without calling the agent, or ask the agent to run it under **Manual permissions**.
 
-If tests pass in Test Explorer but fail in the agent's terminal, compare the environment, runner options, and selected tests before changing assertions or implementation code. Provide a known working command and the failure output to help the agent isolate the difference.
+If the project has no tests yet, ask the agent to propose a framework and minimal setup first. Review the proposal before asking it to install dependencies or change configuration.
+
+If tests pass in Test Explorer but fail in the agent's terminal, compare the runtime, working directory, environment variables, and runner options before changing tests or production code.
 
 > [!TIP]
-> To reuse your testing conventions and safeguards across sessions, see [Make the workflow repeatable](#make-the-workflow-repeatable).
+> To reuse your testing conventions and safeguards across sessions, see [Make the workflow repeatable](#6-make-the-workflow-repeatable).
 
-## Define the behavior to test
+## 2. Find untested behavior and agree on cases
 
-Choose a small scope and describe its expected behavior. A focused set of tests is easier to review for missing cases and incorrect assumptions. Include the source file and a representative existing test as [context in your prompt](/docs/chat/chat-overview.md#add-context-to-your-prompts) so the agent can follow the project's patterns.
+Adding tests to existing code works best when you start from concrete coverage gaps and real callers rather than guessing what might be missing. Keep the scope to one module or boundary at a time so every test case remains straightforward to review.
 
-Use requirements or documented behavior to define expected results. Asking the agent to infer every expectation from the implementation risks generating tests that preserve an existing bug.
+1. Identify uncovered paths in your target module:
 
-For example, if your project has a username validator with the following requirements, adapt this prompt to its function and file names:
+    * **Ask the agent to run coverage:** When your testing extension supports coverage in a matching local workspace, ask the agent to run the existing tests with coverage on your target files (using the **Run tests** tool in coverage mode) and summarize uncovered branches.
+    * **Inspect coverage in the editor:** Run tests with coverage from Test Explorer, review uncovered lines in the **Test Coverage** view or the inline gutter overlay (`kb(testing.toggleInlineCoverage)`), and attach the run summary to chat with **Add Context** (`+`) > **Test Results**. Learn more about [adding test results context](/docs/chat/copilot-chat-context.md#add-test-results-context).
 
-```prompt
-Propose unit tests for `validateUsername` without editing files yet.
-The requirements are:
-* Accept names containing 3 to 20 ASCII letters, digits, or underscores.
-* Reject names outside that length range.
-* Reject spaces and other characters.
+1. Attach the source files and a representative existing test as [context in your prompt](/docs/chat/copilot-chat-context.md#add-files-and-folders-as-context) (for example, `#filterPosts.ts`, `#postService.ts`, and an existing `.test.ts` file).
 
-Include valid examples, both length boundaries, and invalid inputs.
-Compare the proposed cases with existing tests and identify missing
-coverage. Flag any behavior that needs clarification.
-```
+1. Describe the expected behavior from requirements or documented contracts, not only from reading the current code. Asking the agent to infer every expectation from the implementation risks locking in an existing bug.
 
-Review the proposed cases before generating code. For this example, useful boundary cases include lengths of 2, 3, 20, and 21. Testing at and just outside each limit helps catch off-by-one errors. Decide separately how inputs such as `null` should behave if the contract doesn't specify them, so the agent doesn't invent a requirement.
+    For example, suppose your blog app already has basic destination-search tests, but coverage shows untested branches in `src/utils/filterPosts.ts` and `src/services/postService.ts`. Adapt this prompt to your modules:
 
-## Add tests without changing implementation code
+    ```prompt
+    Based on the coverage results, existing callers, and existing tests,
+    propose unit tests for src/utils/filterPosts.ts and
+    src/services/postService.ts without editing files yet.
 
-Keeping implementation code unchanged lets the tests expose existing bugs and keeps any fixes separate for review. After you agree on the cases, ask the agent to implement _only_ the tests:
+    Expected behavior:
+    - Combined destination and author filtering ignores case and leading
+      or trailing whitespace in the destination query.
+    - Posts with missing optional metadata (such as author or destination)
+      do not throw and are excluded only when a filter requires that field.
+    - fetchFilteredPosts returns an empty array when the API returns no
+      posts and surfaces a clear error when the fetch rejects.
 
-```prompt
-Add the agreed tests using the existing framework and test conventions.
-Reuse existing test helpers where appropriate. Do not change implementation
-code, add dependencies, or refactor unrelated tests.
-Keep expected results explicit rather than computing them with the
-function under test.
-```
+    Stub only the HTTP fetch boundary in postService tests so the real
+    filtering logic still executes. Separate documented requirements from
+    observed current behavior, and flag any ambiguous edge cases or
+    potential bugs before writing code.
+    ```
 
-Inspect the generated tests. Check that they call the intended code and assert observable results, rather than only checking that execution completes. Keep expected results independent of the function under test: if the test uses that function to calculate the expected value, the same bug can affect both values and let the test pass.
+1. Review the proposed cases before generating code. Confirm boundary inputs, error paths, and mocking boundaries, and explicitly decide how any ambiguous edge cases should behave so the agent doesn't invent requirements.
 
-## Run tests and investigate failures
+## 3. Add tests without changing production code
 
-Start with the smallest test selection that covers the changes to get faster feedback and make failures easier to isolate. Ask the agent:
+Keeping production code unchanged enables the new tests to expose existing defects and keeps bug fixes separate for review.
 
-```prompt
-Run the new tests with the project's existing test command. Report the
-command, the pass and fail counts, and any skipped tests. If tests fail,
-explain whether the cause is test setup, an incorrect expectation, or
-a possible implementation bug. Do not change implementation code or weaken
-assertions to make the tests pass.
-```
+1. After you agree on the test cases, ask the agent to implement only the tests:
 
-The agent can use available [tools](/docs/agents/run/tools.md) to run tests and inspect their output. Review commands before approving execution. If execution is blocked or the required environment is unavailable, run the command yourself and provide the failure output. Treat tests that weren't run as unverified.
+    ```prompt
+    Add the agreed tests using the existing framework, test helpers, and
+    file conventions. Stub only the external fetch boundary and exercise
+    the real filtering logic. Keep expected results explicit rather than
+    computing them with the code under test.
+    Do not change production code, add dependencies, or refactor
+    unrelated tests.
+    ```
 
-Identify the cause before accepting a fix. A failing test can reveal a bug, but it can also reflect faulty test setup or an incorrect expectation:
+1. Inspect the generated tests in the editor. Check that they exercise the intended public entry points, assert observable outputs or error states, and keep expected values independent of the code under test.
 
-* **Test setup problem**: correct imports, fixtures, or configuration, then rerun the tests.
-* **Incorrect expectation**: compare the assertion with the agreed requirements before changing it.
-* **Implementation bug**: keep the test that exposes the defect and decide whether to fix the implementation as a separate step.
+If the agent edits a production file prematurely, undo that file in the [working set](/docs/agents/run/review-code-edits.md#review-pending-edits-with-the-working-set) or [restore the previous checkpoint](/docs/agents/run/review-code-edits.md#restore-a-checkpoint) and repeat the request with a narrower scope.
 
-Don't accept deleted assertions, skipped tests, or changed expected values solely to obtain a passing result. After the targeted tests pass, run the related suite to check for interactions with existing tests.
+## 4. Run tests and investigate failures
 
-### Use Test Explorer assistance
+Start with the smallest test selection that covers your new tests to get fast feedback and isolate failures.
 
-If a testing extension exposes a failing test in the Test Explorer, hover over the failed test and select **Fix Test Failure** (sparkle icon) to request help from {% data variables.product.prodname_copilot_short %}. Review the suggested change against the expected behavior before accepting it, then rerun the test.
+1. Ask the agent to run the new tests and classify any failures without editing code yet:
 
-## Review assertions and coverage
+    ```prompt
+    Run the new test file using the built-in Run tests tool if available,
+    or the project's test command otherwise. Report the pass, fail, and
+    skip counts. If any test fails, explain whether the cause is test
+    setup, an incorrect expectation, or a possible implementation bug.
+    Do not edit production code or weaken assertions to make tests pass.
+    ```
 
-Before keeping the changes, [review the diff](/docs/agents/run/review-code-edits.md) and test output:
+1. Review tool approval prompts before approving commands. If a required environment or service isn't available to the agent, run the command yourself (or with `!` in chat) and treat unexecuted tests as unverified.
 
-* Confirm that each assertion checks an agreed requirement, including relevant boundary and error cases.
-* Check that tests are independent and don't rely on live services, shared mutable state, or timing unless those dependencies are intentional. Accidental dependencies can make tests pass or fail depending on execution order or environment.
-* Verify that mocks don't replace the behavior the tests are supposed to exercise. Otherwise, a passing test might only confirm the mock's configured response.
-* Confirm that implementation code and unrelated files remain unchanged.
-* Check the actual execution results, including failures and skipped tests, rather than relying only on the agent's summary.
+1. Classify each failure before accepting any edit:
 
-If your runner supports [test coverage](/docs/debugtest/testing.md#test-coverage), use it to find untested branches and decide which behavior to cover next. Coverage shows which code executed, not whether the assertions are correct. A passing suite, even with high coverage, doesn't prove that the implementation is correct.
+    * **Test setup problem**: Fix imports, fixtures, mocks, or runner configuration, then rerun the tests.
+    * **Incorrect expectation**: Compare the assertion against the agreed requirements and callers before updating the test.
+    * **Implementation bug**: Keep the failing test as evidence of the defect and fix the production code in a separate step (or follow [Debug and fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md)).
 
-## Make the workflow repeatable
+After the targeted tests pass, run the related test suite to check for regressions or unintended interactions with existing tests.
 
-Save the test commands, framework, mocking conventions, and test-quality safeguards in your project's [custom instructions](/docs/agent-customization/custom-instructions.md). This helps the agent follow the same guidance across sessions without you repeating it in every prompt. Keep the instructions in version control to share them with your team.
+### Hand off failing tests from Testing UI to chat
 
-Alongside your project's conventions, include safeguards such as:
+When you run tests in Test Explorer or the editor in a local Editor-window session, choose between two Testing UI handoffs depending on whether you want diagnosis first or an immediate fix attempt:
 
-```markdown
-* Do not delete or weaken assertions, skip tests, or change expected
-  values solely to make failing tests pass.
-* If an assertion appears incorrect, explain why and ask for confirmation
-  before changing it.
-* Run the relevant tests after changes. Report failures, skipped tests,
-  and tests you could not run.
-```
+* **Attach without sending (diagnose first):** Select **Add Context** (`+`) > **Test Results** in chat to pick an individual failing test, all failing tests from the latest run, or a recent test run summary. You can also right-click a test or failure in **Test Explorer**, **Test Results**, **Failure Peek**, or the **editor gutter** and select **Add to Chat**. Both options attach structured test result chips and focus the chat input without sending, so you can ask the agent to diagnose the failure without modifying production code.
 
-Custom instructions guide the agent but don't enforce these safeguards. Review the diff and test results even when instructions are in place.
+* **Investigate, fix, and rerun in one step:** Select **Fix Test Failure** (sparkle icon) on a failing test in **Test Explorer**, **Test Results**, or **Failure Peek**, or choose the **Fix Test Failure** Quick Fix in the editor. This attaches the failure snapshot to the active local chat session and submits a prompt asking the agent to determine whether the cause is an implementation bug, test setup issue, or incorrect expectation, apply a fix, and rerun the test with **Run tests**. Review whether the resulting diff modifies the test or production code before keeping it.
+
+For details on test result chips and supported session types, see [Add test results context](/docs/chat/copilot-chat-context.md#add-test-results-context).
+
+## 5. Review assertions, mocks, and coverage
+
+Before keeping or committing the new tests, inspect both the code diff and the actual test output:
+
+1. Step through modified and new files with the [working set](/docs/agents/run/review-code-edits.md#review-pending-edits-with-the-working-set) above the chat input, selecting **Keep** or **Undo** as you verify each edit, then check the full diff in the **Source Control** view.
+
+1. Verify test quality against your checklist:
+
+    * **Requirements match:** Each assertion checks an agreed behavior, boundary, or error path rather than only confirming that execution completes.
+    * **Clean mocking boundary:** Mocks stop at external collaborators (such as the HTTP fetch call in `postService.ts`) and don't replace the production logic under test (such as `filterPosts`).
+    * **Test isolation:** Tests don't depend on live services, shared mutable state, execution order, or brittle timing unless explicitly intended.
+    * **Scope and results:** Production files and unrelated tests remain unchanged, and actual test output confirms no skipped cases or silently weakened assertions.
+
+1. For complex suites or subtle mocks, optionally ask for a read-only second opinion with [Rubber Duck](/docs/agents/run/review-code-edits.md#get-a-second-opinion-with-rubber-duck) `feature(rubber-duck)`:
+
+    ```prompt
+    /rubber-duck Review the new tests for tautological assertions,
+    over-mocking that hides real behavior, missing error or boundary
+    cases, and accidental changes to production code.
+    ```
+
+1. Rerun tests with [test coverage](/docs/debugtest/testing.md#test-coverage) (in Test Explorer or via the agent's **Run tests** tool in coverage mode) to confirm that the targeted branches now execute and identify what to cover next. Coverage shows which lines ran, not whether the assertions are strong enough to catch bugs.
+
+## 6. Make the workflow repeatable
+
+{% action-card title="Save your project's testing conventions" display="sidebar" %}
+Store test commands, mocking boundaries, and assertion safeguards in workspace instructions so every agent session starts with the right rules.
+
+* [Open Instructions in {% data variables.product.prodname_vscode_shortname %}](vscode://chat-customizations/open?page=instructions)
+* [Configure AI for your codebase](/docs/agents/guides/customize-copilot-guide.md)
+{% /action-card %}
+
+Save your project's test framework, targeted test commands, mocking conventions, and assertion safeguards in workspace instructions so you don't repeat them in every chat.
+
+1. Run **Chat: Open Customizations** from the Command Palette (`kb(workbench.action.showCommands)`) and select **Instructions** in the Agent Customizations editor.
+
+1. Open your existing workspace instructions, or select `+` next to **Workspace** to create project-wide instructions (or [file-scoped instructions](/docs/agent-customization/custom-instructions.md#apply-instructions-to-specific-files-or-tasks) targeting your test files, such as `**/*.test.ts`).
+
+1. Add your verified test commands, preferred test helpers, mocking boundaries, and safeguards such as:
+
+    ```markdown
+    * Do not delete or weaken assertions, skip tests, or change expected
+      values solely to make failing tests pass.
+    * If a test fails, classify whether the cause is test setup, an
+      incorrect expectation, or an implementation bug before changing code.
+    * Stub external I/O boundaries only. Do not mock the module under test.
+    * Run the relevant tests after changes and report pass, fail, skip
+      counts, and any checks that could not run.
+    ```
+
+1. Save the instructions in version control and [verify them in a new chat](/docs/agent-customization/custom-instructions.md#verify-your-instructions).
+
+If you prefer to create instructions files manually, add them to `.github/copilot-instructions.md` or `AGENTS.md` at the repository root. Instructions guide the agent but don't enforce file boundaries, so keep reviewing the diff and actual test results.
 
 ## Next steps
 
 * Follow a complete workflow to [debug and fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
 * Practice [test-driven development with AI](/docs/agents/guides/test-driven-development-guide.md), with review checkpoints between writing a failing test, implementing behavior, and refactoring.
-* Try [testing web apps with browser agent tools](/docs/agents/guides/browser-agent-testing-guide.md).
+* Try [validating web apps with browser agent tools](/docs/agents/guides/browser-agent-testing-guide.md).

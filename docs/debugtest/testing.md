@@ -48,7 +48,7 @@ You can find extensions that support testing by looking in the [Visual Studio Ma
 <div class="marketplace-extensions-testing-tools-curated"></div>
 
 > [!TIP]
-> For AI help, ask an agent to [inspect your project's testing setup](/docs/agents/guides/test-code-with-ai.md#identify-the-testing-setup) and recommend a framework only if one isn't already configured. Review the proposal before installing dependencies. You can also use `/setupTests` (Experimental) when it is offered in your session's slash-command list.
+> For AI help, ask an agent to [inspect your project's testing setup](/docs/agents/guides/test-code-with-ai.md#1-identify-the-testing-setup-and-baseline) and recommend a framework only if one isn't already configured. Review the proposal before installing dependencies. You can also use `/setupTests` (Experimental) when it is offered in your session's slash-command list.
 
 ## Automatic test discovery in Testing view
 
@@ -72,7 +72,7 @@ In the **More Actions** menu, you can access more functionality, such as sort an
 If you add new tests or change your tests, use the **Refresh Tests** button to refresh the list of tests in the Test Explorer. You can also use the **Test Explorer: Reload tests** command in the Command Palette (`kb(workbench.action.showCommands)`).
 
 > [!NOTE]
-> Depending on the testing extension, you might first have to configure the test framework or test runner to discover the tests in your project. For more information, consult the documentation of the testing extension. For AI-assisted setup, [identify the project's framework and test commands](/docs/agents/guides/test-code-with-ai.md#identify-the-testing-setup) before making changes.
+> Depending on the testing extension, you might first have to configure the test framework or test runner to discover the tests in your project. For more information, consult the documentation of the testing extension. For AI-assisted setup, [identify the project's framework and test commands](/docs/agents/guides/test-code-with-ai.md#1-identify-the-testing-setup-and-baseline) before making changes.
 
 ## Write tests with AI
 
@@ -100,7 +100,7 @@ The following workflow uses the {% data variables.product.prodname_copilot_short
 
 If a test fails, identify whether the cause is test setup, an incorrect expectation, or an implementation bug before accepting a fix. Don't weaken assertions, skip tests, or change expected values solely to obtain a passing result.
 
-For a complete walkthrough, follow [Test existing code with AI](/docs/agents/guides/test-code-with-ai.md). It covers baseline tests, failure diagnosis, assertion quality, and coverage. An agent can run test commands in the terminal without a testing extension; Test Explorer discovery still requires an appropriate extension.
+For a complete walkthrough, follow [Test existing code with AI](/docs/agents/guides/test-code-with-ai.md). It covers baseline tests, failure diagnosis, assertion quality, and coverage. In matching local Editor-window workspaces with a testing extension, the agent can run discovered tests (including coverage) directly through built-in test tools. Without a testing extension, the agent can still run test commands in the terminal.
 
 To develop new behavior rather than cover existing code, follow [test-driven development with AI](/docs/agents/guides/test-driven-development-guide.md), with review checkpoints between writing a failing test, implementing the behavior, and refactoring.
 
@@ -132,9 +132,9 @@ Use the **Show Output** button in the Test Explorer to view the test output in t
 ![Test Results panel](images/testing/test-results-panel.png)
 
 > [!TIP]
-> For help with a current failure, hover over the failed test in the Test Explorer and select **Fix Test Failure** (sparkle icon). You can also attach failure output to chat. Review the suggested change against the expected behavior, then rerun the test and related tests. See [Investigate test failures](/docs/agents/guides/test-code-with-ai.md#run-tests-and-investigate-failures) for how to distinguish a test problem from an implementation bug.
+> For AI help with a failing test in a local Editor-window chat session, right-click the test or result in **Test Explorer**, **Test Results**, **Failure Peek**, or the **editor gutter** and select **Add to Chat** (or use **Add Context** (`+`) > **Test Results** in chat) to attach structured failure context without sending. To send the failure directly to the active chat session to investigate, fix, and rerun tests, select **Fix Test Failure** (sparkle icon) in **Test Explorer**, **Test Results**, or **Failure Peek**, or choose the **Fix Test Failure** Quick Fix in the editor. Review the suggested change against the expected behavior before keeping it. See [Run tests and investigate failures](/docs/agents/guides/test-code-with-ai.md#4-run-tests-and-investigate-failures) for how to distinguish a test problem from an implementation bug.
 
-![Screenshot showing the Test Explorer, highlighting the "Fix Test Failure" button, and the editor that shows a suggestion from Copilot on how to fix the failing test.](images/testing/copilot-fix-test-failure.png)
+![Screenshot showing the Test Explorer, highlighting the "Fix Test Failure" button, and a chat session with a request to fix the failing test.](images/testing/copilot-fix-test-failure-2026120901.png)
 
 ## Test coverage
 

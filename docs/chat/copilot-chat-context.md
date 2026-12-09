@@ -1,11 +1,11 @@
 ---
 ContentId: 5d8a707d-a239-4cc7-92ee-ccc763e8eb9c
 DateApproved: 12/9/2026
-MetaDescription: Add files, folders, images, {% data variables.product.prodname_github %} items, browser content, and debug sessions as context to AI prompts in {% data variables.product.prodname_vscode %}.
+MetaDescription: Add files, folders, images, browser content, debug sessions, and test results as context to AI prompts in {% data variables.product.prodname_vscode_shortname %}.
 ---
 # Add context to chat
 
-Providing relevant context helps the AI give more accurate responses. Add files, folders, editor selections, images, {% data variables.product.prodname_github %} items, web URLs, browser content, and debug sessions directly to your prompt when you want the AI to consider specific details.
+Providing relevant context helps the AI give more accurate responses. Add files, folders, editor selections, images, {% data variables.product.prodname_github %} items, web URLs, browser content, debug sessions, and test results directly to your prompt when you want the AI to consider specific details.
 
 > [!NOTE]
 > Unless otherwise noted, the features on this page work in [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot) across both the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) and the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md). For context pickers that apply only to the deprecated Local harness, see [Local harness context options (Deprecated)](#local-harness-context-options-deprecated).
@@ -147,6 +147,18 @@ In the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md), 
 * **Paused-frame details**: While paused at a breakpoint, use **Add Context** (`+`) > **Debug Session** to attach variables, scopes, watch expressions, or an evaluated expression, or right-click an item in **VARIABLES** or **WATCH** and select **Add to Chat**.
 
 Attaching a debug session sends a point-in-time snapshot of the session state, call stack, breakpoints, watch expressions, loaded variables, and recent **Debug Console** output. It doesn't give the agent live debugger control. Review attached debug context for secrets or sensitive values before sending.
+
+## Add test results context
+
+In local Editor-window [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) sessions (including Remote-SSH, WSL, and Dev Containers windows), attach structured test results or failures to help the agent investigate test failures and coverage gaps:
+
+* **From the chat input:** Select **Add Context** (`+`) > **Test Results** after running tests in {% data variables.product.prodname_vscode_shortname %}, then pick an individual failing test, all failing tests from the latest run, or a recent test run summary (including pass, fail, skip, and coverage summaries).
+
+* **From Testing views and the editor:** Right-click a test or result in **Test Explorer**, **Test Results**, **Failure Peek**, or the **editor gutter** and select **Add to Chat**. This attaches the test result chip and file location and focuses the chat input without sending, so you can write your own diagnosis or fix prompt.
+
+Select an attached test result chip to navigate to the test file or **Test Results** view, or hover over it for a quick preview. Review attached test output for secrets or sensitive data before sending. Test result attachments aren't supported in standalone remote agent host sessions or cloud sessions.
+
+Learn how to diagnose failures and review test assertions in [Test existing code with AI](/docs/agents/guides/test-code-with-ai.md#4-run-tests-and-investigate-failures).
 
 <a name="-mentions"></a>
 
