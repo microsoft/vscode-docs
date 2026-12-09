@@ -39,6 +39,8 @@ function fixture(t, content, { failAt, missingExport } = {}) {
 			exportRoot = path.dirname(output);
 			profiles.push(argv.at(-3));
 			steps.push(agents ? 'agents export' : 'editor export');
+			assert.ok(argv.includes('--transient'));
+			assert.ok(argv.includes('--disable-extensions'));
 			assert.equal(options.cwd, root);
 			if (process.platform === 'win32') {
 				assert.equal(command, path.join(root, 'Insiders install', 'Code - Insiders.exe'));

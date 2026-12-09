@@ -26,7 +26,7 @@ npm run docs-release-part2 -- 1.151.0 2026-12-23
 
 Run `npm ci` in the operating system that will run the release scripts. Node.js 20.19 or later and a working Sharp text renderer are required. Don't share `node_modules` between Windows and WSL. If the WSL runtime can't render the social image, the scripts try `node.exe` from the same checkout for that step.
 
-* Part 1 prepares the Stable release. Put a current `code-insiders` CLI on `PATH` to export the editor and Agents window keybindings. The export uses a temporary profile so it doesn't reuse your open Insiders windows. In WSL, it uses the Windows Insiders installation when available.
+* Part 1 prepares the Stable release. Put a current `code-insiders` CLI on `PATH` to export the editor and Agents window keybindings. The export launches Insiders with `--transient` and a temporary user-data directory so it doesn't reuse your open Insiders windows. Both exports run with extensions disabled. In WSL, it uses the Windows Insiders installation when available.
 * Part 2 optimizes the current release's media in place and prepares the next Insiders release. Put FFmpeg with the `libx264` and `libwebp` encoders on `PATH`. The image optimizer can use `cwebp` instead of FFmpeg for WebP. Review the generated media and Markdown changes before publishing.
 
 Existing Bash entry points still work. To run the media optimizer directly, use `node build/assets/optimize-media.js <images|videos> <media-folder>`.
