@@ -148,6 +148,8 @@ In the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md), 
 
 Attaching a debug session sends a point-in-time snapshot of the session state, call stack, breakpoints, watch expressions, loaded variables, and recent **Debug Console** output. It doesn't give the agent live debugger control. Review attached debug context for secrets or sensitive values before sending.
 
+When you're paused at the point of failure, [check a root-cause hypothesis with an agent](/docs/agents/guides/fix-a-bug-with-agents.md) using the snapshot before asking for a fix.
+
 <a name="-mentions"></a>
 
 ## Local harness context options (Deprecated)

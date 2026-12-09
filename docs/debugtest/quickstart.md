@@ -141,3 +141,4 @@ You reproduced the problem, inspected the calculation, identified its cause, and
 * [Debug your own code](/docs/debugtest/debugging.md#prerequisites) with the runtime and debugger for your language.
 * [Explore debugging tools](/docs/debugtest/debugging.md#data-inspection), including watches, the call stack, and conditional breakpoints.
 * [Create a reusable debug configuration](/docs/debugtest/debugging-configuration.md) when your application needs arguments, environment variables, or a different entry point.
+* For a bug in your own project, [work with an agent to diagnose the failure and check the fix with a regression test](/docs/agents/guides/fix-a-bug-with-agents.md).

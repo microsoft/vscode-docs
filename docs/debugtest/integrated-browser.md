@@ -312,6 +312,8 @@ Capture the console output from the current page and attach it as context to you
 
 Select **Add Console Logs to Chat** from the browser toolbar or run the **Browser: Add Console Logs to Chat** command.
 
+If a console error doesn't explain why the page failed, [use the logs to investigate the failure with an agent](/docs/agents/guides/fix-a-bug-with-agents.md). Include the steps that trigger the error and what you expected to happen.
+
 Learn more about [adding context to chat](/docs/chat/copilot-chat-context.md).
 
 ## Permissions
