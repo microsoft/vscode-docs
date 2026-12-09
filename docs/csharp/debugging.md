@@ -199,6 +199,8 @@ Checking **All Exceptions** will configure the debugger to stop when an exceptio
 
 Checking **User-Unhandled Exceptions** will configure the debugger to stop when an exception is caught in non-user code after having been thrown in user code or traveled through user code. Exceptions that become user-unhandled aren't always a bug in the process being debugged -- it could be that user code is implementing an API and is expected to raise an exception. In many cases there is an actual problem, so, by default, the debugger will stop when an exception becomes user-unhandled.
 
+When the debugger stops on an unexpected exception, [use the exception details and call stack to trace the cause with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
+
 ### Exception Conditions
 
 Both checkboxes support conditions to break on only selected exception types. To edit the condition, select the pencil icon (see image above) or right-click on the entry and invoke **Edit Condition**. The condition is a comma-separated list of exception types to break on, or if the list starts with '!', a list of exception types to ignore.
