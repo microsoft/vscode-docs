@@ -65,7 +65,7 @@ This command generates a 4096-bit RSA key pair, which works with the Azure porta
 
 You're then prompted to enter a passphrase. A passphrase protects your private key if someone copies it. When the command finishes, it prints the location of your public key, for example `.ssh/id_rsa.pub`. The public key file always has the private key file name followed by `.pub`.
 
-> [!NOTE]
+> [!IMPORTANT]
 > RSA keys aren't post-quantum. If both your local machine and your VM run OpenSSH 10.6 or later, you can add a hybrid post-quantum key after you create the VM. For more information, see [Use post-quantum algorithms](#use-post-quantum-algorithms-optional).
 
 ## Add SSH key to your VM
