@@ -1,6 +1,6 @@
 ---
 ContentId: 9f84b21e-5b76-4c3a-a5dd-2021ab343f1f
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Add and run tests for existing code with AI in {% data variables.product.prodname_vscode %}, then review assertions, failures, and coverage.
 ---
 # Test existing code with AI
@@ -143,6 +143,6 @@ Custom instructions guide the agent but don't enforce these safeguards. Review t
 
 ## Next steps
 
-* Follow a complete workflow to [fix an API bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
+* Follow a complete workflow to [debug and fix a bug with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
 * Practice [test-driven development with AI](/docs/agents/guides/test-driven-development-guide.md), with review checkpoints between writing a failing test, implementing behavior, and refactoring.
 * Try [testing web apps with browser agent tools](/docs/agents/guides/browser-agent-testing-guide.md).

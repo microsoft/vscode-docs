@@ -1,7 +1,7 @@
 ---
 ContentId: beb86509-a36f-4e3b-a32e-b3d8c3966dd7
 MetaDescription: Create an Azure Linux VM, set up SSH key authentication, and connect with {% data variables.product.prodname_vscode %} Remote - SSH to edit and debug remote code.
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 ---
 # Remote development over SSH
 

@@ -39,16 +39,12 @@ and provide captions and a descriptive transcript for narrated content. -->
   <video src="images/1_<release number>/release-highlights.mp4" poster="images/1_<release number>/release-highlights.webp" title="Video showing the highlights of VS Code 1.<release number>." controls></video>
 </details>
 %ENDIF % -->
+<br/>
+Happy coding!
 <!-- RELEASE_HIGHLIGHTS_END -->
 
 <!-- %IF STABLE %
-<p class="release-update-guidance">Already installed? Use <strong>Check for Updates</strong> in VS Code. For upcoming features, use the <a href="https://code.visualstudio.com/insiders">Insiders build</a>.</p>
-%ENDIF % -->
-
-<!-- %IF IN_PRODUCT %
-Happy Coding!
-
----
+<p class="release-update-guidance">Already installed this update? Use <strong>Check for Updates</strong> in VS Code. For upcoming features, use the <a href="https://code.visualstudio.com/insiders">Insiders build</a>.</p>
 %ENDIF % -->
 
 <!-- TOC

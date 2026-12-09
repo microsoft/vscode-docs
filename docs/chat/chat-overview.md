@@ -1,6 +1,6 @@
 ---
 ContentId: 557a7e74-f77e-488d-90ea-fd2cfecfffda
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Use chat in {% data variables.product.prodname_vscode_shortname %} to ask about code, send requests, add context, and review AI-generated changes.
 ---
 # Work with chat messages and responses
@@ -91,6 +91,8 @@ Providing the right context helps the AI generate more relevant and accurate res
 * **Vision**: attach images, such as screenshots or UI mockups, as context for your prompt.
 
 * **Browser elements**: select elements from the [integrated browser](/docs/debugtest/integrated-browser.md) to add HTML, CSS, and screenshot context to your prompt.
+
+* **Debug sessions**: attach an active running or paused [debug session](/docs/chat/copilot-chat-context.md#add-debug-session-context), or specific paused variables, scopes, and watch expressions, from the debugger in the {% data variables.copilot.chat_view %}.
 
 Learn more about [managing context for AI](/docs/chat/copilot-chat-context.md).
 
@@ -218,10 +220,13 @@ Use these settings to adjust the chat transcript:
 | Sticky prompts | Use `setting(chat.stickyScroll.enabled)` to pin the current prompt to the top of the transcript while you scroll. |
 | Request timestamps | Use `setting(chat.verbose)` to show or hide request and completion timestamps. Hover over a completion timestamp to view the elapsed response time. |
 | Persistent progress (Experimental) | Use `setting(chat.persistentProgress)` to keep a progress indicator visible until an agent response finishes. Choose a colored or monochrome **Draw** animation, or turn the indicator off. |
+| Response stats (Experimental) | Use `setting(chat.responseStats)` to show working time and output tokens while a response runs (for example, `Working · 12s · 1.1k tokens`). Choose **Progress with Message** (default), **Progress**, **Title**, or **Off**. Use `setting(chat.responseStatsTokens)` to show output tokens as a cumulative **Count** or latest model call **Speed** (`tk/s`). |
 
 To adjust reasoning and tool-call details, select **More Actions** > **View Mode** in the {% data variables.copilot.chat_view %}, or use `setting(chat.persistentProgressVerbosity)` (Experimental). **Compact** (default) previews tool calls as they run and collapses completed groups, **Verbose** keeps tool calls expanded, and **Conversation** groups reasoning and tool calls into collapsed sections.
 
 Persistent progress defaults to **Draw**. The verbosity setting has no effect when persistent progress is **Off**.
+
+Response stats exclude time spent waiting for your confirmation and also add the working time to the footer of a finished response unless `setting(chat.responseStats)` is **Off**. **Title** places stats after the chat title in both the {% data variables.copilot.chat_view %} and the {% data variables.copilot.agents_window %}. **Progress** and **Progress with Message** show nothing while persistent progress is **Off**. Token counts update as each model call finishes and include subagent output when reported, while token speed appears only when the agent reports model call timing.
 
 For more chat preferences, see the [AI settings reference](/docs/agents/reference/ai-settings.md#chat-experience).
 

@@ -1,6 +1,6 @@
 ---
 ContentId: 87225324-0ae8-4dd8-bce1-bb38ec4f29b1
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 MetaDescription: Explore a codebase with an agent in {% data variables.product.prodname_vscode_shortname %}, inspect how a feature works, and evaluate trade-offs before editing code.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:

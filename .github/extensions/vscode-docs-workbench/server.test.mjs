@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { get } from 'node:http';
+import { articleAssets } from './article-canvas.mjs';
 import { createHttpDiagnostics, createWorkbenchServer } from './server.mjs';
 
 test('HTTP diagnostics preserve failure details without failing the agent session', async () => {
@@ -11,8 +12,8 @@ test('HTTP diagnostics preserve failure details without failing the agent sessio
   await log(new Error('Not found.'), { status: 404, level: 'warning', method: 'GET', path: '/missing' });
   await log(new Error('Storage unavailable'), { status: 500, level: 'error', method: 'GET', path: '/bootstrap' });
   assert.deepEqual(notifications, [
-    { message: 'Docs workbench: GET /missing (HTTP 404, warning): Not found.', level: 'warning' },
-    { message: 'Docs workbench: GET /bootstrap (HTTP 500, error): Storage unavailable', level: 'warning' }
+    { message: 'Docs workflow: GET /missing (HTTP 404, warning): Not found.', level: 'warning' },
+    { message: 'Docs workflow: GET /bootstrap (HTTP 500, error): Storage unavailable', level: 'warning' }
   ]);
 });
 
@@ -21,17 +22,16 @@ test('serves UI, validates host/origin/token, and invokes explicit action author
   const authorizations = [];
   const server = await createWorkbenchServer({
     snapshot: async () => ({ milestone: '1.145.0' }),
-    dispatch: async (action, input) => { actions.push({ action, input }); return { ok: true }; },
-    milestones: async () => []
-  }, async action => { authorizations.push(action); }, () => {});
+    dispatch: async (action, input) => { actions.push({ action, input }); return { ok: true }; }
+  }, async action => { authorizations.push(action); }, () => {}, { assetEntries: articleAssets });
   t.after(() => server.close());
   const page = await fetch(server.url);
   assert.equal(page.status, 200);
   const html = await page.text();
-  assert.match(html, /Docs workbench/);
-  assert.match(html, /type="module" src="\/app\.mjs"/);
+  assert.match(html, /Docs workflow/);
+  assert.match(html, /type="module" src="\/article-app\.mjs"/);
   assert.match(page.headers.get('content-security-policy'), /script-src 'self'/);
-  for (const route of ['/app.mjs', '/presentation.mjs', '/dom.mjs', '/board.mjs']) {
+  for (const route of ['/article-app.mjs', '/workflow-shell.mjs', '/dom.mjs', '/review-chat.mjs']) {
     const script = await fetch(`${server.url}${route}`);
     assert.equal(script.status, 200);
     assert.match(script.headers.get('content-type'), /text\/javascript/);
@@ -59,12 +59,12 @@ test('authorization failure never dispatches a mutation', async t => {
   let dispatched = false;
   const server = await createWorkbenchServer({
     snapshot: async () => ({}), dispatch: async () => { dispatched = true; }
-  }, async () => { throw new Error('Cancelled'); }, () => {});
+  }, async () => { throw new Error('Cancelled'); }, () => {}, { assetEntries: articleAssets });
   t.after(() => server.close());
   const { token } = await (await fetch(`${server.url}/bootstrap`)).json();
   const result = await fetch(`${server.url}/action`, {
     method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Workbench-Token': token, Origin: server.url },
-    body: JSON.stringify({ action: 'close-confirm', input: { confirmed: true } })
+    body: JSON.stringify({ action: 'refresh', input: {} })
   });
   assert.equal(result.status, 500);
   assert.equal(dispatched, false);
@@ -74,7 +74,7 @@ test('browser startup requests do not create fatal session notifications', async
   const diagnostics = [];
   const server = await createWorkbenchServer({
     snapshot: async () => ({ milestone: '1.145.0' })
-  }, async () => {}, (error, context) => { diagnostics.push({ message: error.message, ...context }); });
+  }, async () => {}, (error, context) => { diagnostics.push({ message: error.message, ...context }); }, { assetEntries: articleAssets });
   t.after(() => server.close());
   for (const method of ['GET', 'HEAD']) {
     assert.equal((await fetch(`${server.url}/favicon.ico`, { method })).status, 204);
@@ -95,7 +95,7 @@ test('unexpected server failures remain visible as HTTP and error-level diagnost
   const diagnostics = [];
   const server = await createWorkbenchServer({
     snapshot: async () => { throw new Error('Storage unavailable'); }
-  }, async () => {}, (error, context) => { diagnostics.push({ message: error.message, ...context }); });
+  }, async () => {}, (error, context) => { diagnostics.push({ message: error.message, ...context }); }, { assetEntries: articleAssets });
   t.after(() => server.close());
   const response = await fetch(`${server.url}/bootstrap`);
   assert.equal(response.status, 500);

@@ -5,27 +5,18 @@ import { once } from 'node:events';
 import { randomBytes } from 'node:crypto';
 import { WorkbenchError } from './state.mjs';
 
-const assets = new Map([
-  ['/', ['index.html', 'text/html; charset=utf-8']],
-  ['/app.mjs', ['app.mjs', 'text/javascript; charset=utf-8']],
-  ['/presentation.mjs', ['presentation.mjs', 'text/javascript; charset=utf-8']],
-  ['/dom.mjs', ['dom.mjs', 'text/javascript; charset=utf-8']],
-  ['/board.mjs', ['board.mjs', 'text/javascript; charset=utf-8']],
-  ['/style.css', ['style.css', 'text/css; charset=utf-8']]
-]);
-
 export function createHttpDiagnostics(session) {
   return (error, context) => {
     // Error-level SDK logs fail the agent turn; HTTP errors belong to the requesting page.
-    return session.log(`Docs workbench: ${context.method} ${context.path} (HTTP ${context.status}, ${context.level}): ${error.message}`, {
+    return session.log(`Docs workflow: ${context.method} ${context.path} (HTTP ${context.status}, ${context.level}): ${error.message}`, {
       level: 'warning'
     }).catch(reportingError => {
-      process.stderr.write(`Docs workbench could not report an HTTP diagnostic: ${reportingError.message}\n`);
+      process.stderr.write(`Docs workflow could not report an HTTP diagnostic: ${reportingError.message}\n`);
     });
   };
 }
 
-export async function createWorkbenchServer(workbench, authorize, log, { assetEntries = assets } = {}) {
+export async function createWorkbenchServer(workbench, authorize, log, { assetEntries = new Map() } = {}) {
   const token = randomBytes(32).toString('hex');
   const files = new Map(await Promise.all([...assetEntries].map(async ([route, [file, type]]) =>
     [route, { body: await readFile(new URL(`./${file}`, import.meta.url)), type }])));
@@ -57,8 +48,6 @@ export async function createWorkbenchServer(workbench, authorize, log, { assetEn
           response.writeHead(204).end();
         } else if (pathname === '/bootstrap') {
           json(200, { token, state: await workbench.snapshot() });
-        } else if (pathname === '/milestones') {
-          json(200, await workbench.milestones());
         } else if (/^\/assets\/[a-f0-9-]{36}$/.test(pathname)) {
           const asset = await workbench.asset(pathname.slice('/assets/'.length));
           const size = (await stat(asset.file)).size;

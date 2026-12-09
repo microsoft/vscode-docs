@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
-import { itemKey, milestoneName, WorkbenchError } from './state.mjs';
+import { itemKey, WorkbenchError } from './state.mjs';
 import reviewChat from '../../../build/workflow/review-chat.js';
 
 const execute = promisify(execFile);
@@ -59,28 +59,9 @@ export function createGitHub(run = runGh) {
       if (rows.length < 100) return result;
     }
   }
-  async function pullRequests() {
-    const items = [];
-    let cursor = null;
-    do {
-      const result = await api('graphql', 'POST', {
-        query: `query($cursor:String){repository(owner:"microsoft",name:"vscode-docs"){
-          pullRequests(first:100,after:$cursor,states:OPEN,orderBy:{field:UPDATED_AT,direction:DESC}){
-            nodes{number title url state updatedAt createdAt isDraft headRefOid reviewDecision author{login}
-              labels(first:100){nodes{name}} assignees(first:100){nodes{login}}}
-            pageInfo{hasNextPage endCursor}}}}`,
-        variables: { cursor }
-      });
-      if (result.errors) throw new WorkbenchError(result.errors.map(error => error.message).join('; '), 502);
-      const connection = result.data.repository.pullRequests;
-      items.push(...connection.nodes.map(item => normalize(item, 'microsoft/vscode-docs', 'pr')));
-      cursor = connection.pageInfo.hasNextPage ? connection.pageInfo.endCursor : null;
-    } while (cursor);
-    return items;
-  }
   async function milestones() {
-    return (await pages('repos/microsoft/vscode/milestones?state=all'))
-      .filter(item => /^\d+\.\d+\.\d+$/.test(item.title))
+    return (await pages('repos/microsoft/vscode/milestones?state=open'))
+      .filter(item => /^\d+\.\d+\.\d+$/.test(item.title) && item.state === 'open')
       .map(item => ({ title: item.title, number: item.number, state: item.state }));
   }
   async function releaseTpis(milestone) {
@@ -93,32 +74,6 @@ export function createGitHub(run = runGh) {
     if (!reviewChat.prRepositories.includes(repository)) throw new WorkbenchError('Choose a supported documentation repository.');
     return (await pages(`repos/${repository}/pulls?state=open&sort=updated&direction=desc`))
       .map(item => normalize(item, repository, 'pr'));
-  }
-  async function queue(name, milestone) {
-    if (name === 'pulls') return pullRequests();
-    if (name === 'issues') {
-      return (await pages('repos/microsoft/vscode-docs/issues?state=open'))
-        .filter(item => !item.pull_request).map(item => normalize(item, 'microsoft/vscode-docs', 'issue'));
-    }
-    if (name !== 'tpis') throw new WorkbenchError('Unknown GitHub queue.');
-    const query = encodeURIComponent(`is:issue milestone:${milestoneName(milestone)} label:testplan-item`);
-    const items = [];
-    for (let page = 1; ; page++) {
-      const result = await api(`search/issues?q=${query}&per_page=100&page=${page}`);
-      if (!Array.isArray(result?.items) || !Number.isInteger(result.total_count) || result.total_count < 0) {
-        throw new WorkbenchError('GitHub returned an unexpected test plan search response.', 502);
-      }
-      if (result.incomplete_results || result.total_count > 1000) {
-        throw new WorkbenchError('GitHub test plan search is incomplete or exceeds the 1,000-result limit. Cached work has been retained.', 502);
-      }
-      for (const item of result.items.filter(item => !item.pull_request)) {
-        const repo = /^https:\/\/api\.github\.com\/repos\/([^/]+\/[^/]+)$/.exec(item.repository_url || '')?.[1];
-        if (!repo) throw new WorkbenchError('GitHub returned a test plan without a repository identity.', 502);
-        sourceIdentity(`${repo}:issue:${item.number}`);
-        items.push(normalize(item, repo, 'issue'));
-      }
-      if (result.items.length < 100 || page * 100 >= result.total_count) return items.filter(isDocumentationTpi);
-    }
   }
   async function detail(key) {
     const { repo, kind, number } = sourceIdentity(key);
@@ -139,21 +94,15 @@ export function createGitHub(run = runGh) {
     };
   }
   return {
-    api, pages, queue, milestones, releaseTpis, openPullRequests, detail,
-    account: async () => (await api('user')).login,
-    async canTriage() {
-      const { permissions } = await api('repos/microsoft/vscode-docs');
-      return !!permissions && ['admin', 'maintain', 'push', 'triage'].some(permission => permissions[permission] === true);
-    }
+    api, pages, milestones, releaseTpis, openPullRequests, detail,
+    account: async () => (await api('user')).login
   };
 }
 
-export function contextVersion(item, operationId) {
-  const comments = (item.comments || []).filter(comment => !operationId || !comment.body.includes(`<!-- vscode-docs-workbench:close:${operationId} -->`));
+export function contextVersion(item) {
   return createHash('sha256').update(JSON.stringify({
     title: item.title, body: item.body, head: item.kind === 'pr' ? item.sourceVersion : '',
-    state: item.state, merged: item.merged, comments, reviews: item.reviews || [],
-    reviewComments: item.reviewComments || [], assignees: item.assignees,
-    labels: item.labels.filter(label => !operationId || label !== 'invalid')
+    state: item.state, merged: item.merged, comments: item.comments || [], reviews: item.reviews || [],
+    reviewComments: item.reviewComments || [], assignees: item.assignees, labels: item.labels
   })).digest('hex');
 }

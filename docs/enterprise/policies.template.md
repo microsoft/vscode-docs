@@ -1,10 +1,10 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 200bf922-3684-45ee-a8dd-43191d6b3f8b
-DateApproved: 12/2/2026
+DateApproved: 12/9/2026
 
-VSCodeCommitHash: ece165ef0878f6e663a4dd0f1ef99fd318f64443
-VSCodeVersion: 1.149.0
+VSCodeCommitHash: 8d578c35358882e1372cc5bd96e1c3e4fdc28525
+VSCodeVersion: 1.150.0
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Deploy and verify enterprise policies for {% data variables.product.prodname_vscode %} on managed Windows, macOS, and Linux devices.

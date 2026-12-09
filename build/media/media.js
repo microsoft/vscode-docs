@@ -118,6 +118,21 @@ function captureEvidence(file, expectedHash, source) {
     }
     const changes = approvedWorkspaceChanges(m.workspace.files, m.workspace.after, storyboard.workspace.allowedChanges);
     if (!isDeepStrictEqual(changes, m.workspace.changes)) throw new Error('Live-AI workspace change evidence does not match.');
+    const switches = storyboard.video.steps.filter(step => step.kind === 'switch-window');
+    const segments = m.video.segments || [];
+    if (segments.length !== switches.length || (m.windowSwitches || []).length !== switches.length ||
+        switches.some((step, index) => {
+          const segment = segments.at(index);
+          const evidence = m.windowSwitches.at(index);
+          return segment?.file !== step.file || segment.surface !== step.surface || segment.status !== 'candidate' ||
+            segment.width !== storyboard.profile.width || segment.height !== storyboard.profile.height ||
+            !Number.isFinite(segment.durationSeconds) || segment.durationSeconds < 4 ||
+            segment.durationSeconds > storyboard.video.maxDurationSeconds ||
+            (storyboard.video.maxDurationSeconds > 30 && segment.validationMethod !== 'ffmpeg-showinfo') ||
+            evidence?.file !== step.file || evidence.surface !== step.surface;
+        })) {
+      throw new Error('Live-AI capture lacks matching window-switch segment evidence.');
+    }
     if (storyboard.video.browserUrl) {
       const browser = m.browserCapture;
       const windowCamera = storyboard.video.browserCamera === 'window';
@@ -136,8 +151,10 @@ function captureEvidence(file, expectedHash, source) {
   } else if (m.workspace && m.workspace.check !== 'unchanged') {
     throw new Error('Capture failed or did not finish its privacy and cleanup checks.');
   }
-  const entry = [m.asset, m.highlighted, m.video].find(asset => asset && path.join(directory, asset.file || '') === source);
-  if (!entry || entry.status === 'failed' || (entry === m.video && entry.status !== 'candidate')) throw new Error('Source is not a successful asset in the capture manifest.');
+  if (m.ai !== 'live-approved' && (m.video?.segments || m.windowSwitches)) throw new Error('Unexpected window-switch evidence.');
+  const videos = [m.video, ...(m.video?.segments || [])].filter(Boolean);
+  const entry = [m.asset, m.highlighted, ...videos].find(asset => asset && path.join(directory, asset.file || '') === source);
+  if (!entry || entry.status === 'failed' || (videos.includes(entry) && entry.status !== 'candidate')) throw new Error('Source is not a successful asset in the capture manifest.');
   fingerprint(confinedFile(directory, entry.file), entry);
   if (entry === m.highlighted) {
     if (!Array.isArray(entry.rectangles) || !entry.rectangles.length || entry.sourceSha256 !== m.asset?.sha256 ||
@@ -145,7 +162,7 @@ function captureEvidence(file, expectedHash, source) {
     fingerprint(confinedFile(directory, entry.sourceFile), m.asset);
   }
   return {path: file, sha256: capture.sha256, storyboard: m.storyboard, asset: entry.file,
-    ...((m.ai === 'live-approved' || m.mode === 'git-demo') && entry === m.video ? {maxDurationSeconds: m.video.maxDurationSeconds} : {}),
+    ...((m.ai === 'live-approved' || m.mode === 'git-demo') && videos.includes(entry) ? {maxDurationSeconds: m.video.maxDurationSeconds} : {}),
     ...(entry === m.highlighted ? {rectangles: entry.rectangles} : {})};
 }
 

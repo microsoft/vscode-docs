@@ -483,3 +483,90 @@ test('full decoding verifies every frame and retains only review samples', async
     assert.ok(fs.existsSync(file));
   }
 });
+
+test('window switches finalize each segment before following the next window, then validate every segment', async t => {
+  const fixture = liveRecording(t);
+  fixture.story.targets.agents = {selector: '#agents'};
+  const switchStep = {kind: 'switch-window', surface: 'agents', target: 'agents', file: 'agents.webm'};
+  fixture.story.video.steps.splice(1, 0, switchStep);
+  const events = new EventEmitter();
+  const log = [];
+  const agents = {
+    on: (...args) => events.on(...args), off: (...args) => events.off(...args),
+    setDefaultTimeout: timeout => assert.equal(timeout, 4000),
+    locator: selector => selector === '#approval' ? {isVisible: async () => false} : {
+      waitFor: async () => log.push('agents:wait'),
+      filter: () => ({waitFor: async () => log.push('agents:assert')})
+    },
+    screencast: {
+      start: async options => {
+        log.push(`start:${path.basename(options.path)}`);
+        fs.writeFileSync(options.path, 'Private synthetic agents recording.');
+        options.onFrame({data: jpegHeader()});
+        options.onFrame({data: jpegHeader()});
+      },
+      showActions: async () => {},
+      stop: async () => log.push('stop:agents')
+    }
+  };
+  const validated = [];
+  const application = new EventEmitter();
+  const run = dependencies => recordStoryboardVideo(fixture.page, application, fixture.story, fixture.directory, 'unused', async () => {}, {
+    validateVideo: async (file, _encoder, _profile, _application, options) => {
+      validated.push([path.basename(file), options.reviewDirectory]);
+      return {durationSeconds: 4, width: 1920, height: 1080};
+    },
+    ...dependencies
+  });
+  await assert.rejects(() => run({}), /require a live-AI recording and the runner/);
+  assert.equal(fixture.state.sent, 0);
+
+  const result = await run({switchWindow: async (step, signal) => {
+    assert.deepEqual(step, switchStep);
+    assert.equal(signal.aborted, false);
+    assert.equal(fixture.state.stopped, true);
+    assert.equal(fixture.state.sent, 1);
+    application.emit('window', agents);
+    assert.equal(events.listenerCount('dialog'), 1, 'A newly opened window is guarded before it is verified.');
+    log.push('switch');
+    return agents;
+  }});
+  assert.deepEqual(log, ['switch', 'start:agents.webm', 'agents:wait', 'agents:assert', 'stop:agents']);
+  assert.deepEqual(validated, [['editor-find.webm', undefined], ['agents.webm', 'video-review-agents']]);
+  assert.equal(result.file, 'editor-find.webm');
+  assert.deepEqual(result.segments.map(({file, surface, status, capturedFrames}) => ({file, surface, status, capturedFrames})),
+    [{file: 'agents.webm', surface: 'agents', status: 'candidate', capturedFrames: 2}]);
+  const switched = result.actions.find(action => action.kind === 'switch-window');
+  assert.ok(Number.isInteger(result.segments[0].startElapsedMs) && result.segments[0].startElapsedMs >= 0 &&
+    result.segments[0].startElapsedMs <= switched.elapsedMs, 'A later segment records its start on the action clock.');
+  assert.equal(result.startElapsedMs, undefined);
+  assert.equal(events.listenerCount('dialog'), 0);
+  assert.equal(fixture.events.listenerCount('dialog'), 0);
+  assert.equal(application.listenerCount('window'), 0);
+
+  const prompted = liveRecording(t);
+  prompted.story.targets.agents = {selector: '#agents'};
+  prompted.story.video.steps.splice(1, 0, switchStep);
+  const opened = new EventEmitter();
+  await assert.rejects(() => recordStoryboardVideo(prompted.page, application, prompted.story, prompted.directory, 'unused', async () => {}, {
+    switchWindow: (_step, signal) => new Promise((_, reject) => {
+      signal.addEventListener('abort', () => reject(new Error('The window switch was stopped.')));
+      application.emit('window', opened);
+      opened.emit('dialog', {});
+    }),
+    validateVideo: async () => assert.fail('Failed runs are not validated as candidates.')
+  }), /Unexpected page dialog/);
+  assert.equal(prompted.state.asserted, false);
+  assert.equal(opened.listenerCount('dialog'), 0);
+  assert.equal(application.listenerCount('window'), 0);
+
+  const failing = liveRecording(t);
+  failing.story.targets.agents = {selector: '#agents'};
+  failing.story.video.steps.splice(1, 0, switchStep);
+  await assert.rejects(() => recordStoryboardVideo(failing.page, application, failing.story, failing.directory, 'unused', async () => {}, {
+    switchWindow: async () => { throw new Error('No agents window showed the switch target.'); },
+    validateVideo: async () => assert.fail('Failed runs are not validated as candidates.')
+  }), /video.steps\[1\] \(switch-window\) failed: No agents window/);
+  assert.equal(failing.state.stopped, true);
+  assert.equal(failing.state.asserted, false);
+});
