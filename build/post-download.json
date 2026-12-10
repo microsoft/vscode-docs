@@ -14,10 +14,11 @@
       "image": "/assets/updates/1_150/release-highlights.webp"
     },
     {
-      "type": "documentation",
-      "title": "Learn the editor",
-      "description": "Create, preview, and debug a small app while learning the editor. No AI required.",
-      "link": "/docs/editing/getting-started/editor-tutorial"
+      "type": "blog",
+      "title": "VS Code Sweeper: reviewing 25,000 issues",
+      "description": "Learn how the VS Code team used AI to review 25,000 open issues and what it took before a bot could close one.",
+      "link": "/blogs/2026/12/10/vscode-sweeper",
+      "image": "/assets/blogs/2026/12/10/vscode-sweeper-social-image.png"
     },
     {
       "type": "documentation",
