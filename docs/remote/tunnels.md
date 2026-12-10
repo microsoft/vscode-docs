@@ -40,11 +40,13 @@ You may create and use tunnels through the `code` [CLI](/docs/configure/command-
 
     ![{% data variables.product.prodname_vscode_shortname %} download options with CLI highlighted](images/tunnels/tunneling-download.png)
 
-    You can also install and unpack the CLI through the terminal of your remote machine. This may be especially helpful if your remote doesn't have a UI:
+    You can also install and unpack the CLI through the terminal of your remote machine. This may be especially helpful if your remote doesn't have a UI. This example is for Alpine Linux x64. Find its SHA-256 hash in the **Linux CLI (x64)** entry under **See SHA-256 hashes** on the [download page](https://code.visualstudio.com/download). Replace `<sha256-from-download-page>` with that hash. For other platforms, choose the matching CLI download and published hash.
 
     ```bash
-    curl -Lk 'https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64' --output vscode_cli.tar.gz
-
+    curl --fail --location --proto '=https' --proto-redir '=https' \
+      'https://code.visualstudio.com/sha/download?build=stable&os=cli-alpine-x64' \
+      --output vscode_cli.tar.gz &&
+    printf '%s  %s\n' '<sha256-from-download-page>' vscode_cli.tar.gz | sha256sum -c - &&
     tar -xf vscode_cli.tar.gz
     ```
 
