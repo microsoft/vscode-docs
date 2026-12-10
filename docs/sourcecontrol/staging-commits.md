@@ -286,6 +286,8 @@ To perform an AI-powered code review of your uncommitted changes:
 
     ![Screenshot showing code review results as overlay comments in the editor.](images/staging-commits/copilot-code-review-results.png)
 
+If your uncommitted changes modify behavior without matching test updates, you can also [ask an agent to propose and run tests for your diff](/docs/agents/guides/test-code-with-ai.md#1-scope-what-to-test-and-agree-on-cases) before committing.
+
 ### Generate commit messages with AI
 
 Select the sparkle icon <i class="codicon codicon-sparkle"></i> in the commit message input box to generate a message. Review and edit it before committing.

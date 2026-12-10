@@ -176,6 +176,8 @@ After you run tests with coverage, you can view the coverage results in differen
 
 	![Test Coverage toolbar](images/testing/test-coverage-toolbar.png)
 
+To turn uncovered lines into targeted tests with optional AI assistance, attach the coverage run summary in chat with **Add Context** (`+`) > **Test Results** (or ask an agent to run tests with coverage) and [scope what to test before editing files](/docs/agents/guides/test-code-with-ai.md#1-scope-what-to-test-and-agree-on-cases).
+
 ## Task integration
 
 Tasks in {% data variables.product.prodname_vscode_shortname %} can be configured to run scripts and start processes within {% data variables.product.prodname_vscode_shortname %}, without having to enter a command line or write new code. In {% data variables.product.prodname_vscode_shortname %}, you can define a default test task that runs your tests, and optionally create keyboard shortcuts to run the tests.

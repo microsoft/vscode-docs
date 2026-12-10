@@ -124,6 +124,8 @@ with the **Format Document** command or the (`kb(editor.action.formatDocument)`)
 **Pester** 3.40 preinstalled. To update **Pester** or to install the latest version on other
 platforms, follow the [Pester installation instructions][34].
 
+For optional AI assistance, [add and review tests with an agent](/docs/agents/guides/test-code-with-ai.md) using your project's existing Pester `Describe` and `It` conventions, mocking boundaries, and test runner.
+
 ## PowerShell extension settings
 
 You can customize {% data variables.product.prodname_vscode_shortname %} [settings][06] from the **File** > **Preferences** > **Settings** menu item.
