@@ -559,6 +559,23 @@ For an end-to-end setup with a ready-made dashboard, see [Monitor AI coding agen
 
 Set the auth header with the `OTEL_EXPORTER_OTLP_HEADERS` environment variable. See the [Langfuse OTel docs](https://langfuse.com/docs/opentelemetry/introduction) for details.
 
+### cetra
+
+[cetra](https://cetra.sh/) is an open-source LLM observability and evaluation platform that runs as a single binary and ingests OTLP.
+
+{% data variables.product.prodname_vscode_shortname %} configuration:
+
+```json
+{
+  "github.copilot.chat.otel.enabled": true,
+  "github.copilot.chat.otel.exporterType": "otlp-http",
+  "github.copilot.chat.otel.otlpEndpoint": "https://eu1.cetra.sh",
+  "github.copilot.chat.otel.captureContent": true
+}
+```
+
+For a self-hosted cetra server, set `otlpEndpoint` to its URL. Set the auth header with the `OTEL_EXPORTER_OTLP_HEADERS` environment variable (`Authorization=Bearer%20<cetra-api-key>`), using a cetra API key with the `ingest` scope. The `cetra agents setup copilot` command prints these settings. See the [cetra Copilot docs](https://cetra.sh/docs/integrations/copilot/) for details.
+
 ### Other backends
 
 Any OTLP-compatible backend works, including [Grafana Tempo](https://grafana.com/oss/tempo/), [Honeycomb](https://www.honeycomb.io/), and [Datadog](https://www.datadoghq.com/). Refer to each backend's documentation for OTLP ingestion setup.
