@@ -59,7 +59,7 @@ If you don't have an SSH key pair, open a bash shell or the command line and typ
 ssh-keygen -t rsa -b 4096
 ```
 
-This command generates a 4096-bit RSA key pair, which works with the Azure portal and with most SSH servers. At the `Enter file in which to save the key` prompt, press `kbstyle(Enter)` to save the key in the default location, a `.ssh` folder in your user directory, with the file name `id_rsa`. If you enter a different file name, use that file name in the next steps.
+This command generates a 4096-bit RSA key pair, which works with the Azure portal and with most SSH servers. At the `Enter file in which to save the key` prompt, press `kbstyle(Enter)` to save the key in the default location, a `.ssh` folder in your user directory, with the file name `id_rsa`. If you enter a different file name, use it in the next steps, and add `-i <path-to-private-key>` to the `ssh user@hostname` commands in this tutorial. Before you connect with Remote - SSH, add the host by running **Remote-SSH: Add New SSH Host** and entering `ssh -i <path-to-private-key> user@hostname`, as described in [Remember hosts and advanced settings](/docs/remote/ssh.md#remember-hosts-and-advanced-settings).
 
 ![Screenshot showing a terminal running ssh-keygen -t rsa -b 4096 and prompting for the file in which to save the key.](images/ssh-tutorial/ssh-keygen-rsa-2026120801.png)
 
@@ -186,12 +186,12 @@ To use a post-quantum key and require post-quantum key exchange:
 
     * `remote software version` shows the OpenSSH version of the VM.
     * `kex: algorithm: mlkem768x25519-sha256` confirms the post-quantum key exchange.
-    * `Server accepts key:` followed by `MLDSA44-ED25519` confirms that the VM accepted your post-quantum key.
+    * `Server accepts key:` with `MLDSA44-ED25519`, followed by `Authenticated to <hostname> ([<ip-address>]:22) using "publickey".` with no other `Offering public key` line in between, confirms that you signed in with your post-quantum key.
     * `kex: host key algorithm:` shows the host key type of the VM. Most VMs use classical host keys, such as `ssh-ed25519` or `rsa-sha2-512`. If your VM also has an `ssh-mldsa44-ed25519` host key, add `HostKeyAlgorithms ssh-mldsa44-ed25519` to the host entry to require it. If SSH asks you to confirm a new host key, compare its fingerprint with the `MLDSA44-ED25519` fingerprint on the VM first.
 
 1. Choose **my-vm** when you run **Remote-SSH: Connect to Host**.
 
-Keep your RSA key in the VM's `authorized_keys` file until you confirm that the post-quantum key works.
+Keep your RSA key in the VM's `authorized_keys` file until the `ssh -v` check confirms that you signed in with your post-quantum key.
 
 ## Create your Node.js application
 
