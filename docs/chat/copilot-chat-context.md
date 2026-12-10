@@ -160,7 +160,7 @@ In local Editor-window [{% data variables.copilot.chat_view %}](/docs/agents/run
 
 Select an attached test result chip to navigate to the test file or **Test Results** view, or hover over it for a quick preview. Review attached test output for secrets or sensitive data before sending. Test result attachments aren't supported in standalone remote agent host sessions or cloud sessions.
 
-Learn how to diagnose failures and review test assertions in [Test existing code with AI](/docs/agents/guides/test-code-with-ai.md#4-run-tests-and-investigate-failures).
+Learn how to diagnose failures and review test assertions in [Test existing code with AI](/docs/agents/guides/test-code-with-ai.md#3-investigate-failing-tests).
 
 <a name="-mentions"></a>
 

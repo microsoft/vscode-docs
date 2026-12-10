@@ -86,7 +86,7 @@ Use a failing test as the starting point for an investigation, while preserving 
 1. To attach the failure to chat without auto-sending so you can write your own diagnosis prompt, right-click the test or result (or its editor gutter indicator) and select **Add to Chat**, or use **Add Context** (`+`) > **Test Results** in the {% data variables.copilot.chat_view %}.
 1. Review the proposed test and implementation changes, then rerun the failed test and related tests.
 
-Before accepting a fix, [identify whether the failure comes from test setup, an incorrect expectation, or an implementation bug](/docs/agents/guides/test-code-with-ai.md#4-run-tests-and-investigate-failures). Don't weaken assertions solely to obtain a passing result.
+Before accepting a fix, [identify whether the failure comes from test setup, an incorrect expectation, or an implementation bug](/docs/agents/guides/test-code-with-ai.md#3-investigate-failing-tests). Don't weaken assertions solely to obtain a passing result.
 
 If the action isn't available, attach the failure output and expected behavior to a request in the {% data variables.copilot.chat_view %}.
 
