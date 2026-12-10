@@ -212,10 +212,10 @@
     },
     {
       "type": "blog",
-      "title": "The Copilot harness: Building on a shared foundation",
-      "description": "Learn why VS Code is moving from the Local harness to the Copilot harness.",
-      "link": "/blogs/2026/11/18/copilot-harness",
-      "image": "/assets/blogs/2026/11/18/copilot-harness-social-image.png"
+      "title": "VS Code Sweeper: reviewing 25,000 issues",
+      "description": "Learn how the VS Code team used AI to review 25,000 open issues and what it took before a bot could close one.",
+      "link": "/blogs/2026/12/10/vscode-sweeper",
+      "image": "/assets/blogs/2026/12/10/vscode-sweeper-social-image.png"
     }
   ]
 }
