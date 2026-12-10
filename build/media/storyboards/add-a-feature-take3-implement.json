@@ -1,0 +1,221 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "add-a-feature-take3-implement",
+  "article": "docs/agents/guides/add-a-feature.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Copilot Fusion Max",
+    "requests": "In Interactive mode on the existing plan session, ask Copilot to implement the approved plan in plan.md across src/lib/filter.js, src/routes/blog/+page.svelte, and src/lib/filter.test.js without running terminal commands, then open View All Edits in the Working Set and click an inline file link in Chat.",
+    "tools": "Workspace read and edit tools limited to src/lib/filter.js, src/lib/filter.test.js, src/lib/filter.edge-cases.test.js, and src/routes/blog/+page.svelte. No terminal commands or dependency installs."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "demo-travel-blog-capture",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [
+      "src/lib/filter.js",
+      "src/lib/filter.test.js",
+      "src/lib/filter.edge-cases.test.js",
+      "src/routes/blog/+page.svelte"
+    ],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "agentRole": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-mode-picker-item"
+    },
+    "agentMode": {
+      "scope": ".interactive-input-part",
+      "selector": ".agent-host-mode-button"
+    },
+    "permissionsPicker": {
+      "scope": ".interactive-input-part",
+      "selector": ".agent-host-permissions-button"
+    },
+    "modelPicker": {
+      "scope": ".interactive-input-part",
+      "selector": ".model-picker-split"
+    },
+    "chatInputLines": {
+      "scope": ".interactive-input-part .chat-editor-container",
+      "selector": ".view-lines"
+    },
+    "chatInputBox": {
+      "scope": ".interactive-input-part .chat-editor-container",
+      "selector": ".native-edit-context[role='textbox']"
+    },
+    "cancelRequest": {
+      "scope": ".interactive-input-part",
+      "selector": "a.action-label.codicon-stop-circle"
+    },
+    "workingSetTitle": {
+      "scope": ".chat-editing-session-container.chat-session-working-set",
+      "selector": ".working-set-title"
+    },
+    "viewAllEditsButton": {
+      "scope": ".chat-editing-session-container.chat-session-working-set .chat-editing-session-actions",
+      "role": "button",
+      "name": "View All Edits",
+      "exact": false
+    },
+    "diffEditor": {
+      "scope": ".part.editor",
+      "selector": ".monaco-diff-editor",
+      "first": true
+    },
+    "inlineResponseLink": {
+      "scope": ".interactive-response",
+      "selector": ".chat-inline-anchor-widget",
+      "first": true
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "confirmationWidget2Buttons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-confirmation-widget-buttons"
+    },
+    "questionCarousel": {
+      "selector": ".chat-question-carousel-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "assert",
+      "target": "agentRole",
+      "text": "Agent",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "agentMode",
+      "text": "Interactive",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "permissionsPicker",
+      "text": "Manual permissions",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "modelPicker",
+      "text": "Fusion",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "file": "add-a-feature-take3-implement.png",
+    "alt": "Screenshot showing the reviewed plan open beside Chat in Interactive mode with Manual permissions before implementation.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "add-a-feature-take3-implement.webm",
+    "title": "Video showing implementing the reviewed plan and inspecting diffs in the Working Set in VS Code.",
+    "maxDurationSeconds": 120,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "confirmationWidget2Buttons",
+      "questionCarousel",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 400
+      },
+      {
+        "kind": "click",
+        "target": "chatInputLines"
+      },
+      {
+        "kind": "type",
+        "target": "chatInputBox",
+        "text": "Implement the approved plan in plan.md across src/lib/filter.js, src/routes/blog/+page.svelte, and src/lib/filter.test.js. Skip terminal commands.",
+        "delayMs": 45
+      },
+      {
+        "kind": "key",
+        "target": "chatInputBox",
+        "key": "Enter"
+      },
+      {
+        "kind": "wait-for",
+        "target": "cancelRequest",
+        "state": "visible"
+      },
+      {
+        "kind": "wait-for",
+        "target": "cancelRequest",
+        "state": "hidden"
+      },
+      {
+        "kind": "assert",
+        "target": "workingSetTitle",
+        "text": "files changed",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 1000
+      },
+      {
+        "kind": "click",
+        "target": "viewAllEditsButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "diffEditor",
+        "state": "visible"
+      },
+      {
+        "kind": "pause",
+        "ms": 1500
+      },
+      {
+        "kind": "click",
+        "target": "inlineResponseLink"
+      },
+      {
+        "kind": "pause",
+        "ms": 1200
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

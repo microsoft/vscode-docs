@@ -274,6 +274,18 @@ test('validates screenshot highlights without allowing unknown targets, colors, 
   }
 });
 
+test('validates optional portable workspace.name without path separators, traversal, or reserved names', () => {
+  const story = structuredClone(find);
+  delete story.fixture;
+  story.workspace = {name: 'test-code-sample', entry: 'example.js'};
+  validateStoryboard(story);
+  for (const name of ['', 'a/b', 'a\\b', '..', 'foo..bar', 'sample.', 'CON', 'nul.txt', 'C:sample']) {
+    const invalid = structuredClone(story);
+    invalid.workspace.name = name;
+    assert.throws(() => validateStoryboard(invalid), /Invalid storyboard/);
+  }
+});
+
 function fakePage() {
   const state = {text: 'Beta', clicks: 0, events: []};
   const observed = {

@@ -1,0 +1,169 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "fix-a-bug-take0-repro-bug",
+  "article": "docs/agents/guides/fix-a-bug-with-agents.md",
+  "channel": "insiders",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Claude Sonnet 5.5",
+    "requests": "No new model requests. Reproduce the destination search crash live on http://localhost:5173/blog in VS Code's Integrated Browser (whole-window camera) with Debug Console open, showing the TypeError thrown when typing 'Japan'.",
+    "tools": "None (read-only local browser reproduction of the unfixed filter.js bug)."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "fix-a-bug-sample",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "destinationInput": {
+      "surface": "browser",
+      "selector": "#destination"
+    },
+    "authorSelect": {
+      "surface": "browser",
+      "selector": "#author"
+    },
+    "storyCount": {
+      "surface": "browser",
+      "selector": ".search p[role='status']"
+    },
+    "debugConsole": {
+      "selector": ".repl .monaco-list-rows"
+    },
+    "debugConsoleList": {
+      "selector": ".repl .monaco-list"
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "destinationInput",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "storyCount",
+      "text": "7 stories",
+      "match": "contains"
+    },
+    {
+      "kind": "wait-for",
+      "target": "debugConsole",
+      "state": "visible"
+    }
+  ],
+  "capture": {
+    "file": "fix-a-bug-take0-repro-bug.png",
+    "alt": "Screenshot showing the Travel Stories blog page above the Debug Console before reproducing the destination search TypeError.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "fix-a-bug-take0-repro-bug.webm",
+    "title": "Video showing destination search throwing an uncaught TypeError in VS Code's Debug Console.",
+    "browserUrl": "http://localhost:5173/blog",
+    "browserCamera": "window",
+    "maxDurationSeconds": 30,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 400
+      },
+      {
+        "kind": "click",
+        "target": "destinationInput"
+      },
+      {
+        "kind": "key",
+        "target": "destinationInput",
+        "key": "Tab"
+      },
+      {
+        "kind": "key",
+        "target": "authorSelect",
+        "key": "ArrowDown"
+      },
+      {
+        "kind": "assert",
+        "target": "storyCount",
+        "text": "2 stories",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 450
+      },
+      {
+        "kind": "click",
+        "target": "destinationInput"
+      },
+      {
+        "kind": "type",
+        "target": "destinationInput",
+        "text": "Japan",
+        "delayMs": 85
+      },
+      {
+        "kind": "assert",
+        "target": "debugConsole",
+        "text": "TypeError",
+        "match": "contains"
+      },
+      {
+        "kind": "click",
+        "target": "debugConsoleList"
+      },
+      {
+        "kind": "key",
+        "target": "debugConsoleList",
+        "key": "Home"
+      },
+      {
+        "kind": "pause",
+        "ms": 950
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

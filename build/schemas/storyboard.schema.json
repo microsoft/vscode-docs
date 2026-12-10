@@ -163,6 +163,13 @@
       "additionalProperties": false,
       "required": ["entry"],
       "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9._-]{0,62}[a-zA-Z0-9_-])?$",
+          "description": "Portable folder name of the sample workspace, without parent directories or path separators. Resolve against --workspace-root or pass --workspace explicitly at capture time."
+        },
         "entry": {"$ref": "#/$defs/fileName"},
         "allowedChanges": {
           "type": "array", "minItems": 0, "maxItems": 10, "uniqueItems": true,

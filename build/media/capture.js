@@ -341,11 +341,22 @@ async function captureEditor(options, dependencies = {}) {
   if (needsPreparation && !options.waitForReady && !dependencies.confirmReady && (!process.stdin.isTTY || !process.stdout.isTTY)) {
     throw new Error('Folder capture requires an interactive terminal, or --wait-for-ready for an explicit chat readiness response.');
   }
-  if (storyboard.workspace && (typeof options.workspace !== 'string' || !path.isAbsolute(options.workspace) ||
-      typeof options.captureProfile !== 'string' || !path.isAbsolute(options.captureProfile))) {
-    throw new Error('Existing-workspace capture requires absolute --workspace and --capture-profile paths.');
+  if (options.workspace && options.workspaceRoot) {
+    throw new Error('Supply either --workspace or --workspace-root, not both.');
   }
-  if (!storyboard.workspace && (options.workspace || options.captureProfile)) {
+  if (storyboard.workspace && options.workspaceRoot !== undefined) {
+    if (!storyboard.workspace.name) {
+      throw new Error('Resolving --workspace-root requires workspace.name in the storyboard.');
+    }
+    if (typeof options.workspaceRoot !== 'string' || !path.isAbsolute(options.workspaceRoot)) {
+      throw new Error('Existing-workspace capture requires an absolute --workspace-root path.');
+    }
+  }
+  if (storyboard.workspace && (((!options.workspaceRoot && (typeof options.workspace !== 'string' || !path.isAbsolute(options.workspace))) ||
+      typeof options.captureProfile !== 'string' || !path.isAbsolute(options.captureProfile)))) {
+    throw new Error('Existing-workspace capture requires absolute --workspace (or --workspace-root with workspace.name) and --capture-profile paths.');
+  }
+  if (!storyboard.workspace && (options.workspace || options.workspaceRoot || options.captureProfile)) {
     throw new Error('Workspace and profile options require an existing-workspace storyboard.');
   }
   if (options.waitForReady && !needsPreparation) {
@@ -377,7 +388,25 @@ async function captureEditor(options, dependencies = {}) {
     throw new Error('Capture output must be an existing private directory outside the repository and its ancestors.');
   }
   const launch = dependencies.launch || (launchOptions => require('playwright-core')._electron.launch(launchOptions));
-  const existingWorkspace = storyboard.workspace ? fs.realpathSync(options.workspace) : undefined;
+  let existingWorkspace;
+  if (storyboard.workspace) {
+    if (options.workspaceRoot) {
+      const workspaceRoot = fs.realpathSync(options.workspaceRoot);
+      if (!fs.statSync(workspaceRoot).isDirectory()) {
+        throw new Error('Capture --workspace-root must be an existing directory.');
+      }
+      const candidate = path.join(workspaceRoot, storyboard.workspace.name);
+      const info = fs.lstatSync(candidate);
+      const resolved = fs.realpathSync(candidate);
+      if (info.isSymbolicLink() || !info.isDirectory() || !isWithinRoot(workspaceRoot, resolved) ||
+          path.dirname(resolved) !== workspaceRoot) {
+        throw new Error('Resolved workspace must be a direct non-link directory inside --workspace-root.');
+      }
+      existingWorkspace = resolved;
+    } else {
+      existingWorkspace = fs.realpathSync(options.workspace);
+    }
+  }
   if (existingWorkspace && (!fs.statSync(existingWorkspace).isDirectory() ||
       isWithinRoot(existingWorkspace, output) || isWithinRoot(output, existingWorkspace))) {
     throw new Error('Capture output must be separate from the existing workspace.');
@@ -770,7 +799,7 @@ async function captureEditor(options, dependencies = {}) {
 async function main(args = process.argv.slice(2)) {
   if (args.length === 1 && args[0] === '--help') {
     console.log('Usage: node build/media/capture.js --executable <Code.exe> --revision <build-commit> --output <private-directory> [--storyboard <file>] [--video --ffmpeg <encoder.exe>]');
-    console.log('Existing workspace: --workspace <folder> --capture-profile <dedicated-directory> [--wait-for-ready]');
+    console.log('Existing workspace: --workspace <folder> (or --workspace-root <root-folder> with workspace.name) --capture-profile <dedicated-directory> [--wait-for-ready]');
     console.log('Prepared-session screenshots: add --prepared-session for a reviewed observation-only sample storyboard.');
     console.log('Live-AI videos: --live-ai <approved-storyboard-sha256> --video --wait-for-ready. Approve AI use and the exact script separately before launch.');
     console.log('Git demo: --git-demo <approved-storyboard-sha256> --video --wait-for-ready. Approve one synthetic first commit; no AI, remotes, or personal profile.');
@@ -797,7 +826,7 @@ async function main(args = process.argv.slice(2)) {
   for (let index = 0; index < args.length; index++) {
     const option = args.at(index);
     const value = ['--video', '--rehearse', '--wait-for-ready', '--prepared-session'].includes(option) ? true : args.at(++index);
-    if (!['--executable', '--revision', '--output', '--storyboard', '--video', '--rehearse', '--ffmpeg', '--validation-ffmpeg', '--workspace', '--capture-profile', '--wait-for-ready', '--prepared-session', '--live-ai', '--git-demo'].includes(option) ||
+    if (!['--executable', '--revision', '--output', '--storyboard', '--video', '--rehearse', '--ffmpeg', '--validation-ffmpeg', '--workspace', '--workspace-root', '--capture-profile', '--wait-for-ready', '--prepared-session', '--live-ai', '--git-demo'].includes(option) ||
         options.has(option) || !value || (typeof value === 'string' && value.startsWith('--'))) {
       throw new Error('Supply each capture option once with a value; use --help for usage.');
     }
@@ -818,6 +847,7 @@ async function main(args = process.argv.slice(2)) {
     ffmpeg: options.get('--ffmpeg'),
     validationFfmpeg: options.get('--validation-ffmpeg'),
     workspace: options.get('--workspace'),
+    workspaceRoot: options.get('--workspace-root'),
     captureProfile: options.get('--capture-profile'),
     waitForReady: options.has('--wait-for-ready'),
     preparedSession: options.has('--prepared-session'),

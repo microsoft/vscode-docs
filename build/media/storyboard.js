@@ -128,6 +128,11 @@ function validateStoryboard(value) {
       'gitDemo commitMessage must not have leading or trailing whitespace.');
   } else {
     requireScalarFields(value.workspace, schema.$defs.workspace, 'workspace', ['allowedChanges', 'excludedDirectories']);
+    if (Object.hasOwn(value.workspace, 'name')) {
+      requireValue(!value.workspace.name.includes('..') &&
+        !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(value.workspace.name),
+      'workspace.name must be a single portable folder name without traversal or reserved names.');
+    }
     if (Object.hasOwn(value.workspace, 'excludedDirectories')) {
       const rule = schema.$defs.workspace.properties.excludedDirectories;
       requireArray(value.workspace.excludedDirectories, rule, 'workspace.excludedDirectories');

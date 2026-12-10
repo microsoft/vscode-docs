@@ -1,0 +1,200 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "test-code-take4-review-and-coverage",
+  "article": "docs/agents/guides/test-code-with-ai.md",
+  "channel": "insiders",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Claude Sonnet 5.5",
+    "requests": "No new model requests. Inspect the Working Set multi-file diff via View All Edits, click Keep All Edits, and rerun Test Explorer coverage to confirm updated coverage across filterPosts.js and postService.js.",
+    "tools": "Local UI diff review and Test Explorer coverage run (no model calls or file modifications)."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "test-code-sample",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "agentRole": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-mode-picker-item"
+    },
+    "workingSetTitle": {
+      "scope": ".chat-editing-session-container.chat-session-working-set",
+      "selector": ".working-set-title"
+    },
+    "viewAllEditsButton": {
+      "scope": ".chat-editing-session-container.chat-session-working-set .chat-editing-session-actions",
+      "role": "button",
+      "name": "View All Edits",
+      "exact": false
+    },
+    "keepAllButton": {
+      "scope": ".chat-editing-session-container.chat-session-working-set .chat-editing-session-actions",
+      "role": "button",
+      "name": "Keep All Edits",
+      "exact": false
+    },
+    "diffEditor": {
+      "scope": ".part.editor",
+      "selector": ".monaco-diff-editor",
+      "first": true
+    },
+    "runCoverageButton": {
+      "scope": ".part.sidebar",
+      "role": "button",
+      "name": "Run Tests with Coverage",
+      "exact": false,
+      "first": true
+    },
+    "coverageFilterPosts": {
+      "selector": ".test-coverage-list-item:has-text('filterPosts.js')",
+      "first": true
+    },
+    "coveragePostService": {
+      "selector": ".test-coverage-list-item:has-text('postService.js')",
+      "first": true
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "confirmationWidget2Buttons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-confirmation-widget-buttons"
+    },
+    "questionCarousel": {
+      "selector": ".chat-question-carousel-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "assert",
+      "target": "agentRole",
+      "text": "Agent",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "workingSetTitle",
+      "text": "files changed",
+      "match": "contains"
+    },
+    {
+      "kind": "wait-for",
+      "target": "viewAllEditsButton",
+      "state": "visible"
+    },
+    {
+      "kind": "wait-for",
+      "target": "runCoverageButton",
+      "state": "visible"
+    }
+  ],
+  "capture": {
+    "file": "test-code-take4-review-and-coverage.png",
+    "alt": "Screenshot showing the Chat Working Set and Test Explorer ready to review edits and verify updated test coverage.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "test-code-take4-review-and-coverage.webm",
+    "title": "Video showing reviewing the Working Set multi-file diff, keeping edits, and verifying updated coverage in Test Explorer.",
+    "maxDurationSeconds": 45,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "confirmationWidget2Buttons",
+      "questionCarousel",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 400
+      },
+      {
+        "kind": "click",
+        "target": "viewAllEditsButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "diffEditor",
+        "state": "visible"
+      },
+      {
+        "kind": "pause",
+        "ms": 1400
+      },
+      {
+        "kind": "click",
+        "target": "keepAllButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "keepAllButton",
+        "state": "hidden"
+      },
+      {
+        "kind": "pause",
+        "ms": 500
+      },
+      {
+        "kind": "click",
+        "target": "runCoverageButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "coverageFilterPosts",
+        "state": "visible"
+      },
+      {
+        "kind": "wait-for",
+        "target": "coveragePostService",
+        "state": "visible"
+      },
+      {
+        "kind": "assert",
+        "target": "coveragePostService",
+        "text": "postService.js",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 1200
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

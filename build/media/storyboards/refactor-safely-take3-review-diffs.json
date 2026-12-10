@@ -1,0 +1,218 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "refactor-safely-take3-review-diffs",
+  "article": "docs/agents/guides/refactor-safely.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Copilot Fusion Max",
+    "requests": "No new model requests. Inspect the completed refactor response and Working Set from the Copilot session: open View All Edits multi-file diff, follow inline Chat links to BlogFilters.svelte and blog.test.js, and click Keep All Edits.",
+    "tools": "None (UI review of existing completed Copilot session edits only)."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "demo-travel-blog-capture",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "agentRole": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-mode-picker-item"
+    },
+    "permissionsPicker": {
+      "scope": ".interactive-input-part",
+      "selector": ".agent-host-permissions-button"
+    },
+    "workingSetTitle": {
+      "scope": ".chat-editing-session-container.chat-session-working-set",
+      "selector": ".working-set-title"
+    },
+    "viewAllEditsButton": {
+      "scope": ".chat-editing-session-container.chat-session-working-set .chat-editing-session-actions",
+      "role": "button",
+      "name": "View All Edits",
+      "exact": false
+    },
+    "keepAllButton": {
+      "scope": ".chat-editing-session-container.chat-session-working-set .chat-editing-session-actions",
+      "role": "button",
+      "name": "Keep All Edits",
+      "exact": false
+    },
+    "diffEditor": {
+      "scope": ".part.editor",
+      "selector": ".monaco-diff-editor",
+      "first": true
+    },
+    "inlineFiltersLink": {
+      "scope": ".interactive-list",
+      "selector": "a:visible:has-text('BlogFilters.svelte')",
+      "first": true
+    },
+    "inlineTestLink": {
+      "scope": ".interactive-list",
+      "selector": "a:visible:has-text('blog.test.js')",
+      "first": true
+    },
+    "filtersEditorTab": {
+      "scope": ".part.editor .tabs-container",
+      "role": "tab",
+      "name": "BlogFilters.svelte",
+      "exact": false,
+      "first": true
+    },
+    "testEditorTab": {
+      "scope": ".part.editor .tabs-container",
+      "role": "tab",
+      "name": "blog.test.js",
+      "exact": false,
+      "first": true
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "confirmationWidget2Buttons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-confirmation-widget-buttons"
+    },
+    "questionCarousel": {
+      "selector": ".chat-question-carousel-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "assert",
+      "target": "agentRole",
+      "text": "Agent",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "permissionsPicker",
+      "text": "Manual permissions",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "workingSetTitle",
+      "text": "files changed",
+      "match": "contains"
+    },
+    {
+      "kind": "wait-for",
+      "target": "viewAllEditsButton",
+      "state": "visible"
+    }
+  ],
+  "capture": {
+    "file": "refactor-safely-take3-review-diffs.png",
+    "alt": "Screenshot showing the completed refactor response and Working Set in VS Code.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "refactor-safely-take3-review-diffs.webm",
+    "title": "Video showing reviewing refactored diffs in the Working Set and opening inline file links in VS Code.",
+    "maxDurationSeconds": 30,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "confirmationWidget2Buttons",
+      "questionCarousel",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 600
+      },
+      {
+        "kind": "click",
+        "target": "viewAllEditsButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "diffEditor",
+        "state": "visible"
+      },
+      {
+        "kind": "pause",
+        "ms": 1300
+      },
+      {
+        "kind": "click",
+        "target": "inlineFiltersLink"
+      },
+      {
+        "kind": "assert",
+        "target": "filtersEditorTab",
+        "text": "BlogFilters.svelte",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 1000
+      },
+      {
+        "kind": "click",
+        "target": "inlineTestLink"
+      },
+      {
+        "kind": "assert",
+        "target": "testEditorTab",
+        "text": "blog.test.js",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 1000
+      },
+      {
+        "kind": "click",
+        "target": "keepAllButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "workingSetTitle",
+        "state": "hidden"
+      },
+      {
+        "kind": "pause",
+        "ms": 700
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

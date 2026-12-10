@@ -1,0 +1,202 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "fix-a-bug-take3-review-and-test",
+  "article": "docs/agents/guides/fix-a-bug-with-agents.md",
+  "channel": "insiders",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Claude Sonnet 5.5",
+    "requests": "No new model requests. Inspect the 2-file Working Set multi-file diff, click Keep, and run !node --test directly in chat to confirm all tests including the regression test pass.",
+    "tools": "Local UI diff review and direct ! terminal command execution in the chat transcript."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "fix-a-bug-sample",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "agentRole": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-mode-picker-item"
+    },
+    "permissionsPicker": {
+      "scope": ".interactive-input-part",
+      "selector": ".agent-host-permissions-button"
+    },
+    "workingSetTitle": {
+      "scope": ".chat-editing-session-container.chat-session-working-set",
+      "selector": ".working-set-title"
+    },
+    "viewAllEditsButton": {
+      "scope": ".chat-editing-session-container.chat-session-working-set .chat-editing-session-actions",
+      "role": "button",
+      "name": "View All Edits",
+      "exact": false
+    },
+    "keepAllButton": {
+      "scope": ".chat-editing-session-container.chat-session-working-set .chat-editing-session-actions",
+      "role": "button",
+      "name": "Keep All Edits",
+      "exact": false
+    },
+    "diffEditor": {
+      "scope": ".part.editor",
+      "selector": ".monaco-diff-editor",
+      "first": true
+    },
+    "chatInputLines": {
+      "scope": ".interactive-input-part .chat-editor-container",
+      "selector": ".view-lines"
+    },
+    "chatInputBox": {
+      "scope": ".interactive-input-part .chat-editor-container",
+      "selector": ".native-edit-context[role='textbox']"
+    },
+    "chatTranscript": {
+      "selector": ".interactive-list"
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "confirmationWidget2Buttons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-confirmation-widget-buttons"
+    },
+    "questionCarousel": {
+      "selector": ".chat-question-carousel-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "assert",
+      "target": "agentRole",
+      "text": "Agent",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "permissionsPicker",
+      "text": "Assisted permissions",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "workingSetTitle",
+      "text": "2 files changed",
+      "match": "contains"
+    },
+    {
+      "kind": "wait-for",
+      "target": "viewAllEditsButton",
+      "state": "visible"
+    }
+  ],
+  "capture": {
+    "file": "fix-a-bug-take3-review-and-test.png",
+    "alt": "Screenshot showing the reviewed multi-file diff, accepted edits, and passing regression test output in VS Code.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "fix-a-bug-take3-review-and-test.webm",
+    "title": "Video showing reviewing agent diffs, accepting changes, and running unit tests directly in VS Code Chat.",
+    "maxDurationSeconds": 30,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "confirmationWidget2Buttons",
+      "questionCarousel",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 500
+      },
+      {
+        "kind": "click",
+        "target": "viewAllEditsButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "diffEditor",
+        "state": "visible"
+      },
+      {
+        "kind": "pause",
+        "ms": 1300
+      },
+      {
+        "kind": "click",
+        "target": "keepAllButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "workingSetTitle",
+        "state": "hidden"
+      },
+      {
+        "kind": "pause",
+        "ms": 500
+      },
+      {
+        "kind": "click",
+        "target": "chatInputLines"
+      },
+      {
+        "kind": "type",
+        "target": "chatInputBox",
+        "text": "!node --test src/lib/filter.test.js src/lib/blog.test.js",
+        "delayMs": 45
+      },
+      {
+        "kind": "key",
+        "target": "chatInputBox",
+        "key": "Enter"
+      },
+      {
+        "kind": "assert",
+        "target": "chatTranscript",
+        "text": "fail 0",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 1400
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}
