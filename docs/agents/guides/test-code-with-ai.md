@@ -20,7 +20,7 @@ In this guide, you pair an agent in the [{% data variables.copilot.chat_view %}]
 
 The walkthrough uses the {% data variables.product.prodname_copilot_short %} harness in the {% data variables.copilot.chat_view %} so you can work alongside your editor and Test Explorer. To compare this approach with delegating higher-level tasks in the {% data variables.copilot.agents_window %}, see [Choose how you work](/docs/agents/overview.md#choose-how-you-work).
 
-<!-- TODO: Capture and add a walkthrough demo video showing testing existing code in the Chat view: checking coverage or uncommitted changes for filterPosts and postService, proposing and running tests without changing production code, handing off a failing test via Test Results and Add to Chat, reviewing the working-set diff, and verifying updated coverage. -->
+<video src="images/test-code-with-ai/test-code-with-ai-demo-2026121001.mp4" title="Video showing testing existing code in the {% data variables.copilot.chat_view %}: running coverage in Test Explorer, attaching Test Results to propose test cases, adding tests without changing production code to expose a bug, handing off the failing test via Add to Chat to fix it, reviewing the Working Set diff, and verifying updated coverage." controls muted></video>
 
 ## Prerequisites
 
