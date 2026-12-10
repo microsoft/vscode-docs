@@ -142,7 +142,7 @@ Run **Chat: Open Customizations** to open the [Agent Customizations editor](/doc
 |---|---|
 | Manage independent tasks | Select **Open in Agents** to use the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md). Use [separate worktrees](/docs/agents/guides/delegate-two-tasks.md) when changes must stay separate. |
 | Delegate part of a task | Ask for a [subagent](/docs/agents/run/subagents.md#delegate-a-task) to investigate a bounded question and report back. |
-| Continue work from another device | Register your host through **Remote Connections** with [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#make-a-host-available-for-remote-access). `feature(github-environments)` Keep the host running and reachable. |
+| Continue work from another device | Register your host through **Remote Connections** with [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#make-a-host-available-for-remote-access). Keep the host running and reachable. |
 | Work without keeping my machine online | Follow [cloud session setup](/docs/agents/run/cloud-sandbox-sessions.md#prerequisites), then select **Cloud** for a new session. `feature(cloud-sessions)` |
 | Repeat a task automatically | Enter `/automate` in the {% data variables.copilot.agents_window %} to [turn the task into an automation](/docs/agents/run/automations.md#create-an-automation-from-chat). Review the proposed prompt and schedule, then check a manual run before enabling recurring work. |
 
