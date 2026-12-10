@@ -208,6 +208,8 @@ Implement the profile form from the requirements. Start the app and use the brow
 Open http://localhost:3000 and reproduce this issue: submitting the checkout form twice creates duplicate orders. Find the cause, fix it, and repeat the same browser steps to verify that only one order is created.
 ```
 
+If the browser shows the symptom but not the cause, [combine the reproduction with debugger evidence](/docs/agents/guides/fix-a-bug-with-agents.md) and verify the fix with a regression test.
+
 </details>
 
 <details>

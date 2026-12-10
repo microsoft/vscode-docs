@@ -507,6 +507,8 @@ The Python Debugger extension supports [breakpoints](/docs/debugtest/debugging.m
 
 Breakpoints can also be set to trigger based on expressions, hit counts, or a combination of both. The Python Debugger extension supports hit counts that are integers, in addition to integers preceded by the ==, >, >=, <, <=, and % operators. For example, you could set a breakpoint to trigger after five occurrences by setting a hit count of `>5`  For more information, see [conditional breakpoints](/docs/debugtest/debugging.md#conditional-breakpoints) in the main {% data variables.product.prodname_vscode_shortname %} debugging article.
 
+If a bug only occurs for certain inputs, set a conditional breakpoint to pause on those inputs. Then [use the paused state to investigate with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
+
 ### Invoking a breakpoint in code
 
 In your Python code, you can call `debugpy.breakpoint()` at any point where you want to pause the debugger during a debugging session.

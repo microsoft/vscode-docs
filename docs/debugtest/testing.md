@@ -136,6 +136,8 @@ Use the **Show Output** button in the Test Explorer to view the test output in t
 
 ![Screenshot showing the Test Explorer, highlighting the "Fix Test Failure" button, and a chat session with a request to fix the failing test.](images/testing/copilot-fix-test-failure-2026120901.png)
 
+When a test exposes a bug in your application, [investigate the cause with an agent and use the test to verify the fix](/docs/agents/guides/fix-a-bug-with-agents.md).
+
 ## Test coverage
 
 Test coverage is a measure of how much of your code is covered by your tests. It helps you identify areas of your code that are not being tested. {% data variables.product.prodname_vscode_shortname %} supports running tests with coverage and viewing the coverage results if the corresponding testing extension support test coverage.

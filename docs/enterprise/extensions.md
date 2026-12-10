@@ -80,6 +80,14 @@ Organizations can centrally manage allowed extensions by using the `AllowedExten
 
 ![Screenshot showing the AllowedExtensions policy in the Local Group Policy Editor.](images/policies/allowed-extensions-local-gp-editor.png)
 
+To configure the policy in Group Policy Editor, open **AllowedExtensions**, select **Enabled**, and enter the JSON object for the allowlist in the policy text box. Use the same schema as the `setting(extensions.allowed)` setting value, without the `extensions.allowed` key:
+
+```json
+{"microsoft": true, "github": true, "ms-azuretools.vscode-containers": false}
+```
+
+To configure this or any other policy without Group Policy Editor, see [Configure policies without Group Policy Editor](/docs/enterprise/policies.md#configure-policies-without-group-policy-editor). For macOS and Linux, see [Enterprise policies](/docs/enterprise/policies.md).
+
 > [!IMPORTANT]
 > If there's a syntax error in the policy value, the `extensions.allowed` setting is not applied. Run **Developer: Show Logs** from the Command Palette (`kb(workbench.action.showCommands)`), select **Window**, and check for errors.
 

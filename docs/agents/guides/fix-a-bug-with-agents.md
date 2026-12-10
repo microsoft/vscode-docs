@@ -131,7 +131,7 @@ For web, JavaScript, TypeScript, or desktop apps, you can also let the agent gat
 
 ## 4. Add a failing regression test first
 
-Once live evidence confirms the root cause, encode the failing condition in a test before changing production code. A failing regression test proves your suite can catch the bug and gives the agent a clear verification target.
+Once you confirm the root cause, check whether an existing test already catches the bug. If the test checks the expected behavior and fails because of the bug, use it as your regression test and [continue to the fix](#5-implement-a-minimal-fix-and-verify-behavior). Otherwise, add a focused regression test before changing production code.
 
 1. Ask the agent to add focused regression tests without changing production code yet:
 
@@ -166,11 +166,11 @@ After the failing test captures the expected behavior, ask the agent to fix only
     fields safely without changing existing filter results, return shapes,
     or dependencies.
 
-    Run the new regression tests and the related test suite, and report the
+    Run the regression tests and the related test suite, and report the
     results.
     ```
 
-1. Confirm that the new regression tests and existing suite pass using the built-in **Run tests** tool or your project's test command.
+1. Confirm that the regression tests and existing suite pass using the built-in **Run tests** tool or your project's test command.
 
 1. Review the agent's pending changes with the [working set](/docs/agents/run/review-code-edits.md#review-pending-edits-with-the-working-set) above the chat input, stepping through modified files and selecting **Keep** or **Undo** as you verify each edit.
 

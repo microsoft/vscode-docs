@@ -148,6 +148,8 @@ As an alternative to editing the configuration yourself, {% data variables.produ
 > [!IMPORTANT]
 > Verify generated commands, arguments, and environment variables before running the configuration.
 
+Once the configuration starts your app, [use breakpoints to verify an agent's hypothesis](/docs/agents/guides/fix-a-bug-with-agents.md) before changing code.
+
 ## Variable substitution
 
 Use variables in `launch.json` to avoid hard-coded paths and values. For example:

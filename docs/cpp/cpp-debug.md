@@ -54,6 +54,8 @@ Function breakpoints enable you to break execution at the beginning of a functio
 
 Expressions in the **Watch** section take effect in the application being debugged; an expression that modifies the value of a variable will modify that variable for the duration of the program.
 
+If a watch expression shows an unexpected value, share it and the paused call stack with an agent to [trace how your program reached that state](/docs/agents/guides/fix-a-bug-with-agents.md).
+
 ## Inspect CPU registers
 
 When execution pauses during a debug session, you can inspect CPU registers in the **Variables** section of the **Run and Debug** view. Expand the **Registers** scope to load the available register groups for the selected stack frame.

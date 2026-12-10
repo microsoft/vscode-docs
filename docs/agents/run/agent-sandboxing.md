@@ -105,7 +105,7 @@ Changing the default isn't the same as changing a session that already has an ex
 
 ### When your organization manages sandboxing
 
-Enterprise-managed sandboxing (Preview) can require sandboxing and restrict file or network access. If policy prevents bypass, the session toggle is locked in the on position. You can't relax those restrictions by changing a local setting or approving a tool call.
+Enterprise-managed sandboxing can require sandboxing and restrict file or network access. If policy prevents bypass, the session toggle is locked in the on position. You can't relax those restrictions by changing a local setting or approving a tool call.
 
 If your organization requires sandboxing and the execution environment doesn't support it, commands can't run. Follow the [troubleshooting steps](#troubleshoot-agent-sandboxing) or contact your administrator.
 

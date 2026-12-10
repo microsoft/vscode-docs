@@ -54,7 +54,7 @@ You can get the ADMX and ADML files from either an existing installation or by d
 Make the templates available to your management tool before configuring values:
 
 * For Active Directory environments, copy the ADMX and language-specific ADML files to the [Central Store](https://learn.microsoft.com/troubleshoot/windows-client/group-policy/create-and-manage-central-store).
-* For cloud-managed devices, import the ADMX and ADML files into your management solution, then configure and assign the imported administrative template policies.
+* For cloud-managed devices, import the ADMX and ADML files into your management solution, then configure and assign the imported administrative template policies. For Microsoft Intune, see [Import custom ADMX templates](https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates).
 * For a local test, install the files as described below.
 
 <details>
@@ -95,6 +95,27 @@ Configured values are written under `Software\Policies\Microsoft\VSCode` in the 
 Apply the Group Policy Object or assign the policy configuration through your device management solution to a test group first. After the device receives the configuration, restart {% data variables.product.prodname_vscode_shortname %} and follow [Verify policy enforcement](#verify-policy-enforcement).
 
 For the `UpdateMode` example, confirm that the report lists `UpdateMode` with the value `none` and that the application's updater is disabled. This policy does not control [package-manager or extension updates](/docs/enterprise/updates.md#update-policy).
+
+### Configure policies without Group Policy Editor
+
+If you don't use Group Policy Editor, configure each policy as a registry value under `Software\Policies\Microsoft\VSCode`. Use `HKEY_LOCAL_MACHINE` to apply a policy to all users on a device, or `HKEY_CURRENT_USER` to apply it to one user. If a policy is set in both places, the `HKEY_LOCAL_MACHINE` value applies.
+
+* **Value name:** The policy name from the [policy reference](#vs-code-enterprise-policy-reference), such as `AllowedExtensions`.
+* **Value type and data:**
+    * Boolean policies: `REG_DWORD`. Use `1` for `true` and `0` for `false`.
+    * Number policies: `REG_DWORD` or `REG_QWORD`.
+    * String and enum policies: `REG_SZ` or `REG_MULTI_SZ`.
+    * Object and array policies: `REG_SZ` or `REG_MULTI_SZ`, containing JSON.
+
+For example, to allow all extensions from Microsoft and GitHub, plus the Prettier extension, create a `REG_SZ` value named `AllowedExtensions` with this data:
+
+```json
+{"microsoft": true, "github": true, "esbenp.prettier-vscode": true}
+```
+
+Keys without a period, such as `microsoft`, are publisher IDs. Keys with a period, such as `esbenp.prettier-vscode`, are extension IDs. Extensions that don't match a key are blocked. For all supported values, see [Configure allowed extensions](/docs/enterprise/extensions.md#configure-allowed-extensions).
+
+To create and deploy registry values, use your device management solution. If your solution supports custom ADMX templates, you can import the {% data variables.product.prodname_vscode_shortname %} templates instead of creating registry values. For Microsoft Intune, see [Import custom ADMX templates](https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates).
 
 ## macOS configuration profiles
 

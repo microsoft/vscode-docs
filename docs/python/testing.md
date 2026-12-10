@@ -142,6 +142,8 @@ If you have more than one configuration entry with `"purpose": ["debug-test"]`, 
 
 For more information on debugging or to understand how it works in {% data variables.product.prodname_vscode_shortname %}, read the [Python debugging configurations](/docs/python/debugging.md) and general {% data variables.product.prodname_vscode_shortname %} [Debugging](/docs/debugtest/debugging.md) articles.
 
+If stepping through a failing test points to a bug in your Python code, [use the paused session to confirm the cause with an agent](/docs/agents/guides/fix-a-bug-with-agents.md) and the test to verify the fix.
+
 ## Run tests in parallel
 
 Support for running tests in parallel with pytest is available through the `pytest-xdist` package. Visit their [documentation](https://pytest-xdist.readthedocs.io/en/stable/), for more information on how to use `pytest-xdist`.
