@@ -81,7 +81,7 @@ The confidence score and second review shown here are explained later in this po
 | --- | --- |
 | Decision | Propose close: duplicate of [#48123](https://github.com/microsoft/vscode/issues/48123), an older issue about punctuation ordering in Sort Lines |
 | Confidence | 0.94 |
-| Proposed comment | "Thanks for the report. This is covered by #48123, which discusses punctuation ordering in Sort Lines Ascending and includes the same quoted-prefix behavior. This report adds a useful double-quoted JSON example: `abc-def` sorts before `abc`, although the unquoted values sort in the opposite order." |
+| Proposed comment | "Thanks for the report. This is covered by #48123, which discusses punctuation ordering in Sort Lines Ascending and includes the same quoted-prefix behavior. This report adds a useful double-quoted JSON example: `"abc-def"` sorts before `"abc"`, although the unquoted values sort in the opposite order." |
 | Second review | Confirmed: "Both come from Sort Lines using localeCompare, which orders punctuation by Unicode collation rather than by ASCII. … ASCII symbol ordering fixes both." |
 | Outcome | Closed as a duplicate on November 6, 2026, without a person, by the automatic close described later in this post. No reply since. |
 
