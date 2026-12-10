@@ -1,8 +1,9 @@
 {
   "enabled": true,
-  "version": "2026-12-09-copilot-day",
+  "version": "2026-12-10-vscode-sweeper",
   "messages": [
+    "<a href=\"/blogs/2026/12/10/vscode-sweeper?source=vsc-website-banner\" target=\"_blank\" rel=\"noopener\">🧹 Read how we used AI to review 25,000 VS Code issues.</a>",
     "<a href=\"https://ignite.microsoft.com/sessions?source=vsc-website-banner\" target=\"_blank\" rel=\"noopener\">🎬 Watch the VS Code session recordings from Microsoft Ignite.</a>",
-    "<a href=\"http://aka.ms/githubcopilotday?source=vsc-website-banner\" target=\"_blank\" rel=\"noopener\">💡 Join us live on December 15 for GitHub Copilot Day and see how to use Copilot wherever you work, including VS Code.</a>"
+    "<a href=\"http://aka.ms/githubcopilotday?source=vsc-website-banner\" target=\"_blank\" rel=\"noopener\">💡 Join us live on December 15 for GitHub Copilot Day.</a>"
   ]
 }
