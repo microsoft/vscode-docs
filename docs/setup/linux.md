@@ -56,7 +56,7 @@ To manually install the apt repository:
     URIs: https://packages.microsoft.com/repos/code
     Suites: stable
     Components: main
-    Architectures: amd64,arm64,armhf
+    Architectures: amd64,arm64
     Signed-By: /usr/share/keyrings/microsoft.gpg
     ```
 
