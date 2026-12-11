@@ -10,10 +10,10 @@
       "prepare": {
         "format": "png",
         "crop": {
-          "x": 0,
-          "y": 0,
-          "width": 1920,
-          "height": 1080
+          "x": 70,
+          "y": 822,
+          "width": 366,
+          "height": 206
         },
         "padding": {
           "top": 0,
