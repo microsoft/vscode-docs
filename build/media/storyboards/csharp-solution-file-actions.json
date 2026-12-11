@@ -1,0 +1,86 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "csharp-solution-file-actions",
+  "article": "docs/csharp/project-management.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "global.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "sidebar": {
+      "selector": ".part.sidebar"
+    },
+    "menus": {
+      "selector": ".monaco-submenu"
+    },
+    "contextMenu": {
+      "selector": ".context-view.monaco-menu-container.bottom.left"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "menus",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "sidebar",
+      "text": "Bank.slnx",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "contextMenu",
+      "text": "Solution File Management",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "menus",
+      "text": "New Project...",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "menus",
+      "text": "Add Existing Project...",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "menus",
+      "text": "Remove Project from Active Solution...",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "solution-file-actions.png",
+    "alt": "Screenshot showing the Solution File Management submenu for Bank.slnx with New Project, Add Existing Project, and Remove Project from Active Solution."
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

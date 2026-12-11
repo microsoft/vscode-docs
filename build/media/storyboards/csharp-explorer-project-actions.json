@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "csharp-explorer-project-actions",
+  "article": "docs/csharp/project-management.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "global.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "sidebar": {
+      "selector": ".part.sidebar"
+    },
+    "menu": {
+      "selector": ".context-view .monaco-menu",
+      "first": true
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "menu",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "sidebar",
+      "text": "Bank.csproj",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "menu",
+      "text": "Reveal in C# Project Details",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "menu",
+      "text": "Build",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "menu",
+      "text": "Restore",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "menu",
+      "text": "Debug",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "menu",
+      "text": "C# Package Management",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "explorer-project-actions.png",
+    "alt": "Screenshot showing the Explorer context menu for Bank.csproj with C# Dev Kit build, debug, and package management actions."
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

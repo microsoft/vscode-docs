@@ -1,0 +1,68 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "csharp-nuget-package-codelens",
+  "article": "docs/csharp/msbuild-files.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "global.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "editor": {
+      "selector": ".part.editor"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "editor",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "editor",
+      "text": "PackageReference",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "editor",
+      "text": "version: 4.3.0",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "editor",
+      "text": "latest:",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "nuget-package-codelens.png",
+    "alt": "Screenshot showing NuGet package CodeLens in Bank.csproj with the installed Serilog version, the latest available version, and the package source."
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

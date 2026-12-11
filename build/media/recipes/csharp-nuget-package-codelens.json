@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-nuget-package-codelens",
+  "storyboard": "build/media/storyboards/csharp-nuget-package-codelens.json",
+  "outputs": [
+    {
+      "id": "package-codelens",
+      "base": "docs/csharp/images/msbuild-files/nuget-package-codelens",
+      "source": "screenshot",
+      "prepare": {
+        "format": "png",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "background": "#1F1F1F"
+      },
+      "assets": [
+        "docs/csharp/images/msbuild-files/nuget-package-codelens.png"
+      ]
+    }
+  ]
+}

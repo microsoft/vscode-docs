@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-explorer-project-actions",
+  "storyboard": "build/media/storyboards/csharp-explorer-project-actions.json",
+  "outputs": [
+    {
+      "id": "project-actions",
+      "base": "docs/csharp/images/project-management/explorer-project-actions",
+      "source": "screenshot",
+      "prepare": {
+        "format": "png",
+        "crop": {
+          "x": 0,
+          "y": 40,
+          "width": 950,
+          "height": 580
+        },
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "background": "#1F1F1F"
+      },
+      "assets": [
+        "docs/csharp/images/project-management/explorer-project-actions.png"
+      ]
+    }
+  ]
+}

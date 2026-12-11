@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-workspace-development-mode",
+  "storyboard": "build/media/storyboards/csharp-workspace-development-mode.json",
+  "outputs": [
+    {
+      "id": "workspace-status",
+      "base": "docs/csharp/images/project-management/workspace-development-mode",
+      "source": "screenshot",
+      "prepare": {
+        "format": "png",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "background": "#1F1F1F"
+      },
+      "assets": [
+        "docs/csharp/images/project-management/workspace-development-mode.png"
+      ]
+    }
+  ]
+}
