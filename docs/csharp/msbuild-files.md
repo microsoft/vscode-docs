@@ -47,7 +47,7 @@ If your solution uses [central package management](https://learn.microsoft.com/n
 
 To include prerelease versions when you change a package version, enable the `setting(nuget.includePrereleasePackageVersions)` setting.
 
-![Screenshot showing the CodeLens above the Serilog package reference with the installed version, an available update, and the sample source.](images/msbuild-files/nuget-package-codelens.png)
+![Screenshot showing NuGet package CodeLens in Bank.csproj with the installed Serilog version, the latest available version, and the package source.](images/msbuild-files/nuget-package-codelens.png)
 
 For other ways to add, update, and remove packages, see [NuGet in {% data variables.product.prodname_vscode_shortname %}](/docs/csharp/package-management.md).
 

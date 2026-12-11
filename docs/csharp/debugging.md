@@ -32,7 +32,7 @@ There are three options:
 * **Start without Debugging** - This runs your project without a debugger attached.
 * **Step into New Instance** - This starts your project with a debugger attached but stops at the entrypoint of your code.
 
-![Screenshot showing the Explorer context menu for Bank.csproj with build, debug, and package management actions.](images/project-management/explorer-project-actions.png)
+![Screenshot showing the Explorer context menu for Bank.csproj with C# Dev Kit build, debug, and package management actions.](images/project-management/explorer-project-actions.png)
 
 ### Debug with Command Palette
 

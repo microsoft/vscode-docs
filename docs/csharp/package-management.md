@@ -89,6 +89,6 @@ For a .NET project, a package restore happens automatically when you create a pr
 
 For projects that use `<PackageReference>`, you can see the package references under the project's dependencies in the **C# Project Details** view.
 
-![Screenshot showing C# Project Details with Bank expanded, including Serilog under Packages and the Add NuGet Package action.](images/project-management/project-details-packages.png)
+![Screenshot showing the C# Project Details view with the Bank project Packages node expanded to Serilog 4.3.0 and the Add NuGet Package action.](images/project-management/project-details-packages.png)
 
 For more information on managing packages, see [Install and manage NuGet packages with the dotnet CLI](https://learn.microsoft.com/nuget/consume-packages/install-use-packages-dotnet-cli).

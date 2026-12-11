@@ -22,7 +22,7 @@ When you open a folder, C# Dev Kit chooses the mode as follows:
 * If the folder contains more than one solution file, C# Dev Kit prompts you to choose the solution to open. C# Dev Kit remembers your choice and opens the same solution the next time you open the folder.
 * If you open a [multi-root workspace](/docs/editing/workspaces/multi-root-workspaces.md), C# Dev Kit uses workspace development mode unless `setting(dotnet.defaultSolution)` specifies a solution.
 
-![Screenshot showing C# Workspace Dev Mode in the status bar with one project loaded.](images/project-management/workspace-development-mode.png)
+![Screenshot showing the C# Workspace Dev Mode status bar item, a Projects: 1 count, and the Bank project in the C# Project Details view.](images/project-management/workspace-development-mode.png)
 
 Workspace development mode is useful for folders that don't have a solution file, such as repositories that contain several independent projects. If your workspace contains more than 500 C# projects, C# Dev Kit asks you to open or create a solution that contains the projects you need, or to load all projects with reduced performance.
 
@@ -48,7 +48,7 @@ C# Dev Kit adds .NET actions to the Explorer context menu. Right-click an item t
 * **Folders**: **New .NET File** and **New .NET Project**, to create a file or project from a template.
 * **C# files and project files**: **Reveal in C# Project Details**, to show the owning project in the C# Project Details view.
 
-![Screenshot showing the Explorer context menu for Bank.csproj with build, debug, and package management actions.](images/project-management/explorer-project-actions.png)
+![Screenshot showing the Explorer context menu for Bank.csproj with C# Dev Kit build, debug, and package management actions.](images/project-management/explorer-project-actions.png)
 
 ### Manage the projects in a solution
 
@@ -66,7 +66,7 @@ If you right-click a project file that isn't part of the open solution, you can 
 
 The **C# Project Details** view in the Explorer shows the projects that C# Dev Kit loaded and their dependencies, such as package references, frameworks, analyzers, and project references.
 
-![Screenshot showing C# Project Details with Bank expanded, including Serilog under Packages and the Add NuGet Package action.](images/project-management/project-details-packages.png)
+![Screenshot showing the C# Project Details view with the Bank project Packages node expanded to Serilog 4.3.0 and the Add NuGet Package action.](images/project-management/project-details-packages.png)
 
 Right-click a project in the C# Project Details view to build, debug, or publish it, create a new file, add or remove project references, manage NuGet packages from the **C# Package Management** submenu, or manage user secrets. Select **Reveal in Explorer** to locate the project in the Explorer view.
 
