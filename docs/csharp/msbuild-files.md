@@ -31,8 +31,6 @@ When you open an MSBuild file, C# Dev Kit provides the following features:
 * **Outline**: Use the **Outline** view or **Go to Symbol in Editor** (`kb(workbench.action.gotoSymbol)`) to navigate between targets, property groups, item groups, and imports.
 * **Semantic highlighting**: Properties, items, package names, package versions, and MSBuild expressions are colorized based on their meaning.
 
-<!-- TODO: Add a screenshot showing MSBuild completions in a .csproj file. -->
-
 ## NuGet package CodeLens
 
 C# Dev Kit shows CodeLens information above the project element and above each NuGet package declaration, such as `<PackageReference>` and `<PackageVersion>`. This information lets you review and update your packages without leaving the file.
