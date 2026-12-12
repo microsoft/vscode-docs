@@ -218,6 +218,18 @@ For local automations, keep these execution requirements in mind:
 
 Cloud schedules run on GitHub rather than through your local scheduler. You can close the {% data variables.copilot.agents_window %} or turn off your computer without stopping the schedule.
 
+### Keep an Agent Host server running (Experimental)
+
+By default, a standalone or remote [Agent Host](/docs/agents/concepts/agent-host.md) server, such as a host started with `code agent host` or an SSH or dev tunnel host, shuts down about five minutes after the last client disconnects. Scheduled automations on that host don't run again until a client reconnects.
+
+Enable `setting(chat.automations.runInBackground)` (off by default) to keep supported Agent Host servers running without a connected client while scheduled work remains:
+
+* The server stays running while automations are enabled on the host and at least one enabled scheduled automation has a next occurrence before its end date, or an automation run is still in progress.
+
+* Disabling or deleting the last scheduled automation, reaching an end date before the next occurrence, or turning off `setting(chat.automations.runInBackground)` lets the server resume normal idle shutdown. Turning off the setting doesn't delete or disable saved automations, and it doesn't stop connected schedules or manual runs.
+
+* Keep the host computer awake and running. This setting keeps an existing Agent Host server alive. It doesn't wake a sleeping computer, restart a stopped host, or keep the desktop {% data variables.product.prodname_vscode_shortname %} app's local Agent Host running after you quit the application.
+
 ### Set an end date
 
 Set an end date for temporary work, such as a daily release summary that should run for two weeks. End dates are supported for automations on local or [remote Agent Hosts](/docs/agents/run/remote-agent-sessions.md), but not GitHub cloud automations.
