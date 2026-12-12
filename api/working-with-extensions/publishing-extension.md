@@ -620,7 +620,7 @@ Platform-specific extensions are useful if your extension has platform-specific 
 
 Platform-specific extensions are published as separate packages containing platform-specific content. You can specify the target platform by passing the `--target` flag, as shown below. If you don't pass this flag, that package will be used as a fallback for all platforms that have no platform-specific package.
 
-The currently available platforms are: `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `linux-armhf`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64` and `web`.
+The currently available platforms are: `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64` and `web`.
 
 If you want a platform-specific extension to also support running in the browser as a [web extension](/api/extension-guides/web-extensions), it **must** target the `web` platform when publishing. The `web` platform respects the `browser` entry point in the `package.json`. To disable the extension capabilities that are not supported in the `web`, we recommend using `when` clauses in the `package.json` instead of shipping separate `package.json` for the web platform or removing parts of the VSIX that do not work in the `web`.
 

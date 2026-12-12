@@ -13,7 +13,10 @@ By downloading and using {% data variables.product.prodname_vscode %}, you agree
 
 ## Installation
 
-{% data variables.product.prodname_vscode %} is officially distributed via the [Raspberry Pi OS](https://www.raspberrypi.com/software/operating-systems/) (previously called Raspbian) APT repository, in both 32-bit and 64-bit variants.
+{% data variables.product.prodname_vscode %} is officially distributed via the 64-bit [Raspberry Pi OS](https://www.raspberrypi.com/software/operating-systems/) (previously called Raspbian) APT repository.
+
+> [!NOTE]
+> 32-bit ARM Linux (armhf) is no longer supported after {% data variables.product.prodname_vscode_shortname %} release 1.150. See the [FAQ](/docs/supporting/faq.md#can-i-run-vs-code-on-32-bit-arm-linux) for details.
 
 You can install it by running:
 
