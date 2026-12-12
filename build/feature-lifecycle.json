@@ -109,10 +109,6 @@
       "label": "Forked skill context",
       "state": "experimental"
     },
-    "github-environments": {
-      "label": "GitHub environments",
-      "state": "preview"
-    },
     "image-generation": {
       "label": "Image generation",
       "state": "experimental"

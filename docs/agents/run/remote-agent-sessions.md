@@ -26,7 +26,7 @@ Choose the workflow that matches what you want to do:
 
 | Your task | Start here | What you need |
 |---------------|------------|---------------|
-| Continue an existing agent session from another machine. | Use [{% data variables.copilot.github_environments %}](#github-environments) `feature(github-environments)` from the {% data variables.copilot.agents_window %} on the client machine. | Register the host machine as a {% data variables.copilot.github_environment %} (a {% data variables.product.prodname_github %} feature for cross-client agent access, separate from GitHub Actions deployment environments) and sign in with the same {% data variables.product.prodname_github %} account on both machines. |
+| Continue an existing agent session from another machine. | Use [{% data variables.copilot.github_environments %}](#github-environments) from the {% data variables.copilot.agents_window %} on the client machine. | Register the host machine as a {% data variables.copilot.github_environment %} (a {% data variables.product.prodname_github %} feature for cross-client agent access, separate from GitHub Actions deployment environments) and sign in with the same {% data variables.product.prodname_github %} account on both machines. |
 | Run agent tasks on an SSH-accessible development server. | [Start a remote session](#start-a-remote-session) in the {% data variables.copilot.agents_window %}, choosing **SSH** and a folder on that server. | SSH access to the server. |
 | Connect through an existing dev tunnel or use a browser. | [Start a remote session](#start-a-remote-session) with **Dev Tunnels** in the installed app, or follow the [browser workflow](#use-the-agents-window-in-the-browser). | For a dev tunnel, an authenticated tunnel running on the host. For browser access, either a registered {% data variables.copilot.github_environment %} or a dev tunnel. The browser doesn't connect directly over SSH. |
 | Edit and debug a remote project while using chat. | Open the project through [Remote Development](#work-in-a-remote-workspace), then use the {% data variables.copilot.chat_view %}. | A remote workspace open in the editor. This is different from opening an existing agent conversation. |
@@ -50,7 +50,7 @@ If you're already connected to an SSH host, WSL distribution, or dev tunnel, you
 
 1. Choose a connection method to start sharing.
 
-    * **{% data variables.copilot.github_environments_caps %}** `feature(github-environments)`: Register the host as a {% data variables.copilot.github_environment %} for access from supported {% data variables.product.prodname_copilot_short %} clients.
+    * **{% data variables.copilot.github_environments_caps %}**: Register the host as a {% data variables.copilot.github_environment %} for access from supported {% data variables.product.prodname_copilot_short %} clients.
     * **Dev Tunnels**: Allow remote access from {% data variables.product.prodname_vscode_shortname %} or the browser-based {% data variables.copilot.agents_window %}.
 
 1. Complete any sign-in or confirmation prompts.
@@ -68,9 +68,9 @@ Connecting to a host doesn't by itself reopen a conversation. To continue a task
 
 To manage its customizations, keep the remote session selected and open **Customizations**. The editor uses that session's harness and remote workspace. It can show both host-owned customizations and supported customizations supplied by your connected client. Changes aren't necessarily limited to the selected session. See [Manage customizations for remote sessions](/docs/agent-customization/overview.md#manage-customizations-for-remote-sessions).
 
-### {% data variables.copilot.github_environments %}
+<a id="_github-environments-preview"></a>
 
-`feature(github-environments)`
+### {% data variables.copilot.github_environments %}
 
 [Enable remote access on the host](#make-a-host-available-for-remote-access) and select **{% data variables.copilot.github_environments_caps %}** to make it discoverable through your {% data variables.product.prodname_github %} account. Registration doesn't create a new machine or copy your code.
 
@@ -142,7 +142,7 @@ Use the browser-based {% data variables.copilot.agents_window %} to access remot
 
 Prepare the host using **one** of these methods (the browser doesn't connect directly over SSH):
 
-* **{% data variables.copilot.github_environments %}** `feature(github-environments)`: [Enable remote access on the host](#make-a-host-available-for-remote-access) with **{% data variables.copilot.github_environments_caps %}**. If it's already registered, you don't need to start a dev tunnel.
+* **{% data variables.copilot.github_environments %}**: [Enable remote access on the host](#make-a-host-available-for-remote-access) with **{% data variables.copilot.github_environments_caps %}**. If it's already registered, you don't need to start a dev tunnel.
 * **Dev tunnel:** Enable **Dev Tunnels** through [Remote Connections](#make-a-host-available-for-remote-access), [start a tunnel from the command line](#set-up-a-dev-tunnel), or use one that's already running.
 
 Then, on the device you want to connect from:
@@ -248,8 +248,6 @@ You can also open the editor from the **Environment** picker:
     ![Screenshot showing the Environment picker and its Manage entry.](../images/remote-agent-sessions/environment-picker-manage.png)
 
 #### Share a remote as a {% data variables.copilot.github_environment %}
-
-`feature(github-environments)`
 
 Share an SSH host, WSL distribution, or dev tunnel to continue its agent sessions through {% data variables.copilot.github_environments %}, including from another machine. Sharing requires {% data variables.copilot.github_environments %} to be enabled and available for your account, and a remote Agent Host that supports sharing.
 
