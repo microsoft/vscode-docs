@@ -167,7 +167,7 @@ Select the next phase's agent manually after reviewing the previous result. Veri
 
 ### Existing Local handoff workflows
 
-The Local harness is deprecated `feature(local-harness)`. If you already use custom-agent handoffs, see the [Local handoff guidance](/docs/agent-customization/custom-agents.md#handoffs) and [move your workflow to the Copilot harness](/docs/agents/run/move-to-copilot.md). Handoff buttons aren't required for the review-driven workflow in this guide.
+The Local harness is deprecated `feature(local-harness)`. If you already use custom-agent handoffs, see the [custom-agent handoff guidance](/docs/agent-customization/custom-agents.md#handoffs) and [move your workflow to the Copilot harness](/docs/agents/run/move-to-copilot.md). Handoffs aren't required for the review-driven workflow in this guide.
 
 ## Next steps
 

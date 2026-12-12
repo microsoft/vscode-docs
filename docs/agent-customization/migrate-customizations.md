@@ -232,6 +232,8 @@ The migrated files are not included in [Settings Sync](/docs/configure/settings-
 
 After migration, start a Copilot harness session and verify that the agents and instructions are available. See [custom agent locations](/docs/agents/reference/custom-agent-file-reference.md#custom-agent-file-locations) and [instruction file locations](/docs/agents/reference/custom-instructions-reference.md#user-instructions) for the supported destinations.
 
+If moved custom agents define legacy `handoffs` frontmatter, enable `setting(chat.agentHost.handoffs.enabled)` `feature(agent-host-handoffs)` to keep them working in {% data variables.product.prodname_copilot_short %} sessions while transitioning to `request_agent_handoff` instructions. Review the [handoff compatibility differences](/docs/agent-customization/custom-agents.md#compatibility-with-existing-handoffs-frontmatter), including model naming and send behavior.
+
 ## Move customizations from configured locations
 
 Use native Copilot folders rather than adding custom search locations. Native locations let the harness discover customizations without relying on the editor. {% data variables.copilot.copilot_cli %} and the {% data variables.copilot.github_copilot_app %} do not inherit {% data variables.product.prodname_vscode_shortname %} location settings.

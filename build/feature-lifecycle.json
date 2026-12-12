@@ -17,6 +17,10 @@
       "label": "BYOK models in Agent Host",
       "state": "experimental"
     },
+    "agent-host-handoffs": {
+      "label": "Agent Host custom-agent handoffs",
+      "state": "experimental"
+    },
     "agent-host-shell-initialization": {
       "label": "Shell initialization for Copilot Agent Host sessions",
       "state": "experimental"
