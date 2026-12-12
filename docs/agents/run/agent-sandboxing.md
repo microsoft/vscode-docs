@@ -185,7 +185,7 @@ The working directory and runtime defaults also contribute to the effective poli
 
 Files and folders you explicitly [attach to a message](/docs/chat/copilot-chat-context.md#add-files-as-context) can receive read access for the sandboxed session without changing settings. In **Manual permissions**, reading those attachments doesn't require another outside-workspace read approval. This doesn't permit edits.
 
-Attachments don't override denied paths or an organization's explicit read-only path list. A folder attachment doesn't include symlink targets outside that folder. Attaching a parent of the workspace or another writable folder doesn't grant read access to that whole parent. Attach specific files instead.
+File and folder attachments on disk don't override denied paths or an organization's explicit read-only path list. Pasted images, pasted text, and unsaved editors stay readable under those restrictions without adding sandbox path exceptions. A folder attachment doesn't include symlink targets outside that folder. Attaching a parent of the workspace or another writable folder doesn't grant read access to that whole parent. Attach specific files instead.
 
 ## Configure network access
 
