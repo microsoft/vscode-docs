@@ -92,6 +92,8 @@ For other supported {% data variables.product.prodname_copilot_short %} clients,
 
 {% data variables.copilot.github_environments_caps %} sharing works independently of [session sync](/docs/agents/run/sessions/session-history.md#session-sync-and-github-environments) `feature(session-sync)` (`setting(chat.sessionSync.enabled)`), which uploads read-only history. When both are on, they share the same session identity and do not create duplicate entries. For a session listed as read-only through session sync, selecting **{% data variables.copilot.github_environments_caps %}** in **Remote Connections** on the same computer makes that existing session continuable remotely while {% data variables.product.prodname_vscode_shortname %} stays open and the host stays online.
 
+To create, run, and manage scheduled automations on a connected {% data variables.copilot.github_environment %} host, enable `setting(chat.automations.githubEnvironments.enabled)` on both the host and client computers. See [Manage automations on a {% data variables.copilot.github_environment %} (Experimental)](/docs/agents/run/automations.md#manage-automations-on-a-github-environment-experimental).
+
 #### Open a {% data variables.copilot.github_environment %} folder in an editor
 
 Editor windows can't connect directly through {% data variables.copilot.github_environments %}. When you select **Open in Editor** in the {% data variables.copilot.agents_window %} on a session with a folder, {% data variables.product.prodname_vscode_shortname %} offers to also share the host computer through a dev tunnel and opens the remote folder in a desktop editor window.
