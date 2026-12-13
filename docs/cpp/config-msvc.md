@@ -29,7 +29,9 @@ To successfully complete this tutorial, you must do the following:
 
    You can also install the **Desktop development with C++** workload without a full Visual Studio IDE installation. From the Visual Studio [Downloads](https://visualstudio.microsoft.com/downloads/#remote-tools-for-visual-studio-2026) page, scroll down until you see **Tools for Visual Studio** under the **All Downloads** section and select the download for **Build Tools for Visual Studio 2026**.
 
-   ![Build Tools for Visual Studio download](images/msvc/build-tools-for-vs-2022.png)
+   The following screenshot shows the download for Visual Studio 2022. For this tutorial, select the 2026 version.
+
+   ![Build Tools for Visual Studio 2022 download](images/msvc/build-tools-for-vs-2022.png)
 
    This will launch the Visual Studio Installer, which will bring up a dialog showing the available Visual Studio Build Tools workloads. Check the **Desktop development with C++** workload, ensure that the MSVC build tools and a Windows SDK are selected, then select **Install**.
 
@@ -255,7 +257,9 @@ Now you're ready to start stepping through the code.
 1. Press **Step over** again to execute the `cout` statement. (Note that the C++ extension does not print any output to the **Debug Console** until the loop exits.)
 1. If you like, you can keep pressing **Step over** until all the words in the vector have been printed to the console. But if you are curious, try pressing the **Step Into** button to step through source code in the C++ standard library!
 
-   ![Breakpoint in gcc standard library header](images/cpp/gcc-system-header-stepping.png)
+   The following screenshot shows a GCC standard library header. With MSVC, you might see different source code when you step into the standard library.
+
+   ![Breakpoint in a GCC standard library header](images/cpp/gcc-system-header-stepping.png)
 
    To return to your own code, one way is to keep pressing **Step over**. Another way is to set a breakpoint in your code by switching to the `helloworld.cpp` tab in the code editor, putting the insertion point somewhere on the `cout` statement inside the loop, and pressing `kb(editor.debug.action.toggleBreakpoint)`. A red dot appears in the gutter on the left to indicate that a breakpoint has been set on this line.
 
@@ -331,7 +335,7 @@ You can view the C/C++ configuration UI by running the command **C/C++: Edit Con
 
 This opens the **C/C++ Configurations** page. When you make changes here, {% data variables.product.prodname_vscode_shortname %} writes them to a file called `c_cpp_properties.json` in the `.vscode` folder.
 
-![Command Palette](images/msvc/configurations-ui.png)
+![IntelliSense Configurations editor showing the Win32 configuration and the MSVC compiler path](images/msvc/configurations-ui.png)
 
 {% data variables.product.prodname_vscode %} places these settings in `.vscode\c_cpp_properties.json`. If you open that file directly, it should look something like this:
 
