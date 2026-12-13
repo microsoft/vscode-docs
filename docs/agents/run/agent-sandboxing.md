@@ -113,7 +113,7 @@ Administrators should use [{% data variables.product.prodname_copilot_short %} m
 
 ### Use sandboxing in Dev Containers
 
-Terminal sandboxing isn't supported inside [WSL containers](/docs/agents/run/dev-containers.md#choose-a-container-engine-experimental). Use Docker if your task requires sandboxing inside a Dev Container.
+Terminal sandboxing isn't supported inside [WSL containers or Apple containers](/docs/agents/run/dev-containers.md#choose-a-container-engine-experimental). Use Docker if your task requires sandboxing inside a Dev Container.
 
 When sandboxing is on for a new [Dev Container session that uses Docker](/docs/agents/run/dev-containers.md), {% data variables.product.prodname_vscode_shortname %} adds Docker options that let the sandbox run inside the container. A default container doesn't have all of these capabilities. Recreate an existing container with sandboxing on if it was started without them.
 

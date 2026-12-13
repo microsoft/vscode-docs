@@ -9,6 +9,7 @@ Keywords:
 - docker
 - wsl
 - wsl containers
+- apple container
 - container
 - isolated environment
 - agents window
@@ -25,25 +26,34 @@ Choose the starting point that fits your task:
 
 ## Choose a container engine (Experimental)
 
-On Windows, use [WSL containers](https://learn.microsoft.com/windows/wsl/wsl-container) instead of Docker to run Dev Containers in the {% data variables.copilot.agents_window %}. WSL containers are part of Windows Subsystem for Linux (WSL). Their `wslc` CLI runs Linux containers without requiring Docker Desktop.
+Run Dev Containers in the {% data variables.copilot.agents_window %} with Docker, or use a platform-native alternative without Docker Desktop:
 
-Install **one** of the following container engines on the host that runs the container, with its CLI on `PATH`. Docker isn't required when you use WSL containers (`wslc`).
+* On Windows, use [WSL containers](https://learn.microsoft.com/windows/wsl/wsl-container), which are part of Windows Subsystem for Linux (WSL) and provide the `wslc` CLI.
+
+* On macOS 26 or later with Apple silicon, use [Apple container](https://github.com/apple/container), which runs Linux containers in lightweight virtual machines with Apple's `container` CLI.
+
+Install **one** of the following container engines on the host that runs the container, with its CLI on `PATH`. Docker isn't required when you use WSL containers (`wslc`) or Apple container (`container`).
 
 * [Install and run Docker](/docs/devcontainers/containers.md#installation).
 * On Windows, use WSL 2.9.3 or later, which includes `wslc`.
+* On macOS 26 or later with Apple silicon, enable `setting(chat.agentHost.devContainer.appleContainer.enabled)` (off by default) and install Apple container. On this computer, you can run **Agents: Install Apple Container** from the Command Palette (`kb(workbench.action.showCommands)`) in the {% data variables.copilot.agents_window %} to download Apple's signed and notarized installer package from {% data variables.product.prodname_github %} and open it with macOS Installer. You can also install the `container` CLI separately, including on a connected macOS SSH or Tunnel host.
 
 Choose the engine for new containers with `setting(chat.agentHost.devContainer.containerEngine)`:
 
 * `docker` (default): Prefer Docker.
 * `wslc`: Prefer WSL containers on Windows.
-* `ask`: Prompt you to choose when you create a container interactively and both engines are available.
+* `appleContainer`: Prefer Apple container on macOS 26 with Apple silicon when `setting(chat.agentHost.devContainer.appleContainer.enabled)` is enabled.
+* `ask`: Prompt you to choose when you create a container interactively and more than one enabled engine is available.
 
-If the preferred engine isn't available on the host, the other available engine is used. Existing containers keep their engine, so changing the setting doesn't migrate them or prompt you to choose again when you reconnect.
+If the preferred engine isn't available on the host, another available enabled engine is used, with Docker preferred first. Existing containers keep their engine, so changing these settings doesn't migrate them or prompt you to choose again when you reconnect. While `setting(chat.agentHost.devContainer.appleContainer.enabled)` is off, new Dev Containers don't use Apple container, while existing Apple containers continue working.
 
-WSL containers run on Windows hosts. A WSL distribution used as a remote host is a Linux host and still requires Docker.
+Keep these platform details in mind:
+
+* **WSL containers:** Run on Windows hosts. A WSL distribution used as a remote host is a Linux host and still requires Docker.
+* **Apple container:** Installing or updating with **Agents: Install Apple Container** asks for an administrator password in macOS Installer. Updating stops Apple container's services and running containers first. If you installed Apple container another way, such as with Homebrew, update it with that tool instead. The first time Apple container's services start, they download a Linux kernel, so initial container startup can take longer.
 
 > [!IMPORTANT]
-> Terminal sandboxing isn't supported inside WSL containers. If your task requires [sandboxing in Dev Containers](/docs/agents/run/agent-sandboxing.md#use-sandboxing-in-dev-containers), use Docker.
+> Terminal sandboxing isn't supported inside WSL containers or Apple containers. Use Docker if your task requires [sandboxing in Dev Containers](/docs/agents/run/agent-sandboxing.md#use-sandboxing-in-dev-containers). Apple container also doesn't support Docker Compose Dev Container configurations (`dockerComposeFile`).
 
 ## Use your project's Dev Container
 
