@@ -92,6 +92,28 @@ For other supported {% data variables.product.prodname_copilot_short %} clients,
 
 {% data variables.copilot.github_environments_caps %} sharing works independently of [session sync](/docs/agents/run/sessions/session-history.md#session-sync-and-github-environments) `feature(session-sync)` (`setting(chat.sessionSync.enabled)`), which uploads read-only history. When both are on, they share the same session identity and do not create duplicate entries. For a session listed as read-only through session sync, selecting **{% data variables.copilot.github_environments_caps %}** in **Remote Connections** on the same computer makes that existing session continuable remotely while {% data variables.product.prodname_vscode_shortname %} stays open and the host stays online.
 
+To create, run, and manage scheduled automations on a connected {% data variables.copilot.github_environment %} host, enable `setting(chat.automations.githubEnvironments.enabled)` on both the host and client computers. See [Manage automations on a {% data variables.copilot.github_environment %} (Experimental)](/docs/agents/run/automations.md#manage-automations-on-a-github-environment-experimental).
+
+#### Open a {% data variables.copilot.github_environment %} folder in an editor
+
+Editor windows can't connect directly through {% data variables.copilot.github_environments %}. When you select **Open in Editor** in the {% data variables.copilot.agents_window %} on a session with a folder, {% data variables.product.prodname_vscode_shortname %} offers to also share the host computer through a dev tunnel and opens the remote folder in a desktop editor window.
+
+1. Connect to the host in the {% data variables.copilot.agents_window %} and open a session that has a folder.
+
+1. Select **Open in Editor** in the title bar.
+
+1. When prompted to share the host through a dev tunnel, select **Share and Open**.
+
+1. If the host doesn't have a Dev Tunnels sign-in for the same {% data variables.product.prodname_github %} account, select **Request Sign-In**. On the host computer, select **Sign In** in the notification (or run **Remote Tunnels: Turn on Remote Tunnel Access** from the Command Palette with that account), then select **Open in Editor** again on the client machine.
+
+The host stays listed once as a {% data variables.copilot.github_environment %} on the client, and **Remote Connections** on the host continues to show **{% data variables.copilot.github_environments_caps %}**. Because the folder opens in a standard [Remote - Tunnels](/docs/remote/tunnels.md) editor window, you can edit, run terminals, test, and debug against the remote files.
+
+Keep these requirements and limits in mind:
+
+* **Host window and sign-in:** An open {% data variables.product.prodname_vscode_shortname %} window on the host computer must start the dev tunnel using that host's own Dev Tunnels sign-in. Credentials don't cross the {% data variables.copilot.github_environment %} relay.
+* **Folder only:** **Open in Editor** opens the remote folder without continuing the agent session in the editor window. Editor chat actions such as **Add to Chat** from test results or the debug view attach context to a separate chat in that editor window's {% data variables.copilot.chat_view %}, not the original session in the {% data variables.copilot.agents_window %}.
+* **CLI-shared hosts:** Computers shared with `code agent host --github-environment` don't support starting a dev tunnel from **Open in Editor** yet.
+
 ## Start a remote session
 
 Start a new remote session to run a task in a project folder on another machine.
@@ -211,6 +233,8 @@ The **Remote Connections** control in the {% data variables.copilot.chat_view %}
 
 For an SSH, WSL, or tunnel remote shared as a {% data variables.copilot.github_environment %}, you can [keep sharing when you disconnect](#share-a-remote-as-a-github-environment) to continue its sessions through that environment.
 
+If you shared a dev tunnel alongside a {% data variables.copilot.github_environment %} through [**Open in Editor**](#open-a-github-environment-folder-in-an-editor), disconnecting from that environment prompts you to choose **Keep Dev Tunnel** (disconnect the {% data variables.copilot.github_environment %} and continue its sessions through the dev tunnel) or **Stop Dev Tunnel** (stop the dev tunnel and keep the host shared as a {% data variables.copilot.github_environment %} only). On the host, selecting **Off** in **Remote Connections** stops both.
+
 * **Disconnect a client** to end that client's connection. This doesn't stop the host or its running tasks.
 
 * **Stop sharing the host** by opening **Remote Connections** on the host and selecting **Off**. This stops sharing without changing the preferred connection method.
@@ -225,7 +249,7 @@ In the installed {% data variables.copilot.agents_window %}, discovering a machi
 
 Use the Remote Environments editor in the installed {% data variables.copilot.agents_window %} to find and manage your remote machines in one place. This editor is optional; you don't need to open it to follow the connection steps above.
 
-You can also [create and manage standalone Dev Containers](/docs/agents/run/dev-containers.md#create-a-container-without-a-project-experimental) here, on this computer or a connected host. Unlike a connection to an existing machine, each standalone container provides a new workspace with its files in a container volume. See the [container engine requirements](/docs/agents/run/dev-containers.md#choose-a-container-engine-experimental) for Docker and WSL containers.
+You can also [create and manage standalone Dev Containers](/docs/agents/run/dev-containers.md#create-a-container-without-a-project-experimental) here, on this computer or a connected host. Unlike a connection to an existing machine, each standalone container provides a new workspace with its files in a container volume. See the [container engine requirements](/docs/agents/run/dev-containers.md#choose-a-container-engine-experimental) for Docker, WSL containers, and Apple container.
 
 The **This computer** section above **Other environments** manages how this computer is shared. Choose **{% data variables.copilot.github_environments_caps %}** (when available), **Dev Tunnels**, or **Off** to apply a sharing choice immediately, or select **Rename Sharing Name** to change the name other clients see. Local sessions continue to run on this computer whether sharing is on or off.
 
@@ -425,6 +449,7 @@ For host connectivity or missing sessions, start with the [common checks](#troub
 | {% data variables.copilot.github_environments %} or the connection command is missing | Check feature availability, `setting(chat.agentHost.githubEnvironments.enabled)`, `setting(chat.remoteAgentHostsEnabled)`, and [organization policy](/docs/enterprise/manage-ai-settings.md#control-github-environments). |
 | The machine isn't listed | Confirm that sharing is on at the host and both clients use the same account. Refresh the environment picker. |
 | A discovered machine doesn't connect automatically | In the installed {% data variables.copilot.agents_window %}, connect explicitly the first time. Automatic reconnection requires `setting(chat.remoteAgentHostsAutoConnect)` and a previously connected online environment for the same profile and account. In the browser, prior connection history isn't required. After an explicit disconnect, connect manually again. |
+| **Open in Editor** can't open a folder on a {% data variables.copilot.github_environment %} | Confirm that the {% data variables.copilot.agents_window %} is connected to the host and that a {% data variables.product.prodname_vscode_shortname %} window is open on the host. If the host needs a Dev Tunnels sign-in for the same {% data variables.product.prodname_github %} account, select **Request Sign-In** and complete sign-in on the host, or run **Remote Tunnels: Turn on Remote Tunnel Access** on the host, then retry. Computers shared with `code agent host --github-environment` aren't supported yet. |
 
 ## Related resources
 

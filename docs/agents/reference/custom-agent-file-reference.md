@@ -76,8 +76,8 @@ Learn how to [create custom agents for your organization](https://docs.github.co
 The selected [agent harness](/docs/agents/run/agent-harnesses.md) determines which fields and tool names take effect. A shared file location does not imply identical behavior across harnesses.
 
 * **Local** `feature(local-harness)` supports the {% data variables.product.prodname_vscode_shortname %} tool names, subagent configuration, handoffs, and agent-scoped hooks described below.
-* **Copilot** supports custom agent configuration through its runtime. Use the field-specific guidance below and the [Copilot custom agent documentation](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-custom-agents). Local handoffs do not apply. See [Copilot-specific configuration](#copilot-specific-configuration) for fields recognized by the editor but not forwarded during agent conversion.
-* **Claude** uses its own [agent format](#claude-agent-format) and runtime behavior.
+* **Copilot** supports custom agent configuration through its runtime. Use the field-specific guidance below and the [Copilot custom agent documentation](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-custom-agents). For handoffs `feature(agent-host-handoffs)`, instruct the agent to call the `request_agent_handoff` tool with `setting(chat.agentHost.handoffs.enabled)`. Existing `handoffs` frontmatter is also translated at session launch for backward compatibility. See [Copilot-specific configuration](#copilot-specific-configuration) for fields recognized by the editor but not forwarded during agent conversion.
+* **Claude** uses its own [agent format](#claude-agent-format) and runtime behavior. For handoffs `feature(agent-host-handoffs)`, instruct the agent to call `request_agent_handoff` with `setting(chat.agentHost.handoffs.enabled)`. Legacy `handoffs` frontmatter translation doesn't apply.
 * **{% data variables.copilot.copilot_cloud_agent %}** has a separate [configuration reference](https://docs.github.com/en/copilot/reference/custom-agents-configuration).
 
 By default, the selected harness determines the editor's completions, hovers, and validation. Set `target: github-copilot` to interpret the file with the Copilot schema, or `target: vscode` to use the Local schema. The `target` field overrides file interpretation, not the harness that runs your session.
@@ -119,7 +119,7 @@ Fields are optional unless noted. Defaults and harness-specific behavior are lis
 | `infer` | Boolean | **Deprecated.** Use `user-invocable` and `disable-model-invocation` to control picker visibility and subagent invocation separately. |
 | `target` | String | Override the harness used to interpret the file in the editor: `vscode` for Local or `github-copilot` for Copilot. Omit it to follow the selected harness. This doesn't switch the session's harness. |
 | `mcp-servers` | Object or null | Agent-scoped MCP server definitions recognized by Copilot file editing. See [Copilot-specific configuration](#copilot-specific-configuration) for schema support and conversion limits. |
-| `handoffs` | Array of objects | Suggested transitions to another agent after a response in Local. See [Handoff fields](#handoff-fields). |
+| `handoffs` | Array of objects | Suggested transitions to another agent in Local. Translated for backward compatibility in Copilot when `setting(chat.agentHost.handoffs.enabled)` is enabled, though not part of the Copilot editor schema. See [Handoff fields](#handoff-fields). |
 | `hooks` | Object | Hook event map scoped to this agent. Supported by Local and Copilot, including plugin-provided agents. See [Agent-scoped hooks](/docs/agent-customization/hooks.md#agent-scoped-hooks). Local execution requires `setting(chat.useHooks)` and a trusted workspace. |
 
 ### Tools
@@ -214,7 +214,35 @@ These fields change the shared agent definition, not a personal visibility prefe
 
 ### Handoff fields
 
-Each object in the `handoffs` array defines a transition in the Local harness `feature(local-harness)`:
+#### Agent Host handoffs
+
+`feature(agent-host-handoffs)`
+
+For new custom agents in [Agent Host](/docs/agents/concepts/agent-host.md) sessions (**{% data variables.product.prodname_copilot_short %}**, **{% data variables.product.prodname_anthropic_claude_short %}**, and the [experimental {% data variables.product.prodname_openai_codex_short %} integration](/docs/agents/run/agent-harnesses.md#codex)), enable `setting(chat.agentHost.handoffs.enabled)` and instruct the agent in the Markdown body to call `request_agent_handoff`. In {% data variables.product.prodname_copilot_short %}, include `request_agent_handoff` in `tools` if the agent defines a restricted tool list.
+
+The `request_agent_handoff` tool accepts these arguments:
+
+| Argument | Type | Description |
+|----------|------|-------------|
+| `message` | String | Optional question shown above the handoff choices. |
+| `handoffs` | Array of objects, required | One to five handoff choices. Each object requires `label`, `agent`, and `prompt`, and accepts an optional `model`. |
+
+Each object in the tool's `handoffs` array uses these properties:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `label` | String, required | Short label for the choice. |
+| `agent` | String, required | Case-insensitive name of a user-invocable custom agent, or `agent` for the default agent. |
+| `prompt` | String, required | Prompt sent as the next user message in the same chat after approval. |
+| `model` | String | Model ID or exact display name from the current chat's model catalog. Omit to keep the current model. Unavailable, ambiguous, or policy-disabled models prevent choices from being offered. |
+
+`request_agent_handoff` runs only in interactive top-level chats (not subagent tasks) and always sends the selected prompt after confirmation.
+
+#### Legacy frontmatter handoffs
+
+`feature(local-harness)`
+
+Each object in the `handoffs` frontmatter array defines a transition in the Local harness:
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -222,7 +250,7 @@ Each object in the `handoffs` array defines a transition in the Local harness `f
 | `agent` | String, required | The target agent identifier. |
 | `prompt` | String, required | The prompt to pre-fill when the user selects the handoff. |
 | `send` | Boolean | Whether to submit the prompt automatically. Defaults to `false`. |
-| `model` | String | Model to select for the handoff. Use the qualified name in the format `<model name> (<vendor>)`, such as `<model name> (copilot)`. |
+| `model` | String | Model to select for the handoff. In Local, use the qualified name in the format `<model name> (<vendor>)`, such as `<model name> (copilot)`. |
 
 ```yaml
 handoffs:
@@ -233,7 +261,9 @@ handoffs:
     model: <model name> (copilot)
 ```
 
-Replace the model placeholder with an available model, or omit `model`. For a planning-to-implementation walkthrough, see [Handoffs](/docs/agent-customization/custom-agents.md#handoffs).
+Replace the model placeholder with an available model, or omit `model`.
+
+When `setting(chat.agentHost.handoffs.enabled)` is enabled, {% data variables.product.prodname_copilot_short %} sessions translate valid `handoffs` frontmatter (`label`, `agent`, `prompt`, and optional `model`) into `request_agent_handoff` instructions on session start or resume and add `request_agent_handoff` to restricted `tools` lists without modifying the source file. This automatic translation applies only to the {% data variables.product.prodname_copilot_short %} harness. In {% data variables.product.prodname_copilot_short %} sessions, `send: false` and `showContinueOn` don't apply, and `model` must match an available model ID or exact display name in the current chat. For a planning-to-implementation walkthrough, see [Handoffs](/docs/agent-customization/custom-agents.md#handoffs).
 
 ## Body
 

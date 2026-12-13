@@ -152,7 +152,7 @@ When you're paused at the point of failure, [check a root-cause hypothesis with 
 
 ## Add test results context
 
-In local Editor-window [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) sessions (including Remote-SSH, WSL, and Dev Containers windows), attach structured test results or failures to help the agent investigate test failures and coverage gaps:
+In editor-window [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) sessions (including Remote - SSH, WSL, Dev Containers, and Remote - Tunnels windows), attach structured test results or failures to help the agent investigate test failures and coverage gaps:
 
 * **From the chat input:** Select **Add Context** (`+`) > **Test Results** after running tests in {% data variables.product.prodname_vscode_shortname %}, then pick an individual failing test, all failing tests from the latest run, or a recent test run summary (including pass, fail, skip, and coverage summaries).
 

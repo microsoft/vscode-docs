@@ -147,12 +147,12 @@ Whether a newly written test fails or an existing test breaks after a code chang
 
 ### Hand off failing tests from Testing UI to chat
 
-When you run tests in Test Explorer or the editor in a local Editor-window session, choose between two Testing UI handoffs depending on whether you want diagnosis first or a direct fix attempt:
+When you run tests in Test Explorer or the editor in an editor-window {% data variables.copilot.chat_view %} session, choose between two Testing UI handoffs depending on whether you want diagnosis first or a direct fix attempt:
 
 | Need | How to hand off | What happens |
 |------|-----------------|--------------|
 | Diagnose first without editing code | Select **Add Context** (`+`) > **Test Results** in chat, or right-click a test or result in **Test Explorer**, **Test Results**, **Failure Peek**, or the **editor gutter** and select **Add to Chat**. | Attaches structured test result chips and file location and focuses chat without sending, so you can ask for diagnosis before any code changes. |
-| Investigate, fix, and rerun in one step | Select **Fix Test Failure** (sparkle icon) on a failing test in **Test Explorer**, **Test Results**, or **Failure Peek**, or choose the **Fix Test Failure** Quick Fix in the editor. | Attaches the failure snapshot to the active local chat session and sends a prompt to diagnose, apply a fix, and rerun the test. Review whether the diff edits the test or production code before keeping it. |
+| Investigate, fix, and rerun in one step | Select **Fix Test Failure** (sparkle icon) on a failing test in **Test Explorer**, **Test Results**, or **Failure Peek**, or choose the **Fix Test Failure** Quick Fix in the editor. | Attaches the failure snapshot to the active chat session and sends a prompt to diagnose, apply a fix, and rerun the test. Review whether the diff edits the test or production code before keeping it. |
 
 For details on test result chips and supported session types, see [Add test results context](/docs/chat/copilot-chat-context.md#add-test-results-context).
 

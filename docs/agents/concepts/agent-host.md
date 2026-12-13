@@ -100,6 +100,8 @@ For protocol definitions and implementation details, see the [Agent Host Protoco
 
 To run your own standalone Agent Host, use `code agent host`. By default, the command starts a server on localhost and protects it with a connection token. Use the `--tunnel` option to expose it through a dev tunnel.
 
+By default, a standalone Agent Host server shuts down about five minutes after the last client disconnects. To keep it running without connected clients while scheduled automations remain, enable `setting(chat.automations.runInBackground)` (Experimental). See [Keep an Agent Host server running](/docs/agents/run/automations.md#keep-an-agent-host-server-running-experimental).
+
 <a name="behavior-on-the-extension-host"></a>
 
 ## Local and existing extension-host sessions

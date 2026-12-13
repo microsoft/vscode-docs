@@ -30,6 +30,8 @@ You can choose to run an automation locally or in the cloud based on your needs:
 | **Local** | The task needs your local workspace, tools, or development environment. | Keep your computer awake and the agent available for scheduled runs. |
 | **Cloud** | You want unattended repository work on a schedule or in response to supported issue and pull request events. | Runs on GitHub, even when your computer is off. Requires an eligible repository and service access. |
 
+To create and manage local automations on another computer shared through [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#github-environments), see [Manage automations on a {% data variables.copilot.github_environment %} (Experimental)](#manage-automations-on-a-github-environment-experimental).
+
 GitHub service plans, permissions, billing, security, and supported triggers can change independently of {% data variables.product.prodname_vscode_shortname %}. Review [{% data variables.product.prodname_copilot %} automations](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations) before enabling unattended cloud runs.
 
 Automations start a run when a trigger fires. They are different from [cloud sessions](/docs/agents/run/cloud-sandbox-sessions.md), where you start an interactive task and reopen the same session to continue it. Creating a cloud session doesn't create an automation or schedule.
@@ -218,6 +220,18 @@ For local automations, keep these execution requirements in mind:
 
 Cloud schedules run on GitHub rather than through your local scheduler. You can close the {% data variables.copilot.agents_window %} or turn off your computer without stopping the schedule.
 
+### Keep an Agent Host server running (Experimental)
+
+By default, a standalone or remote [Agent Host](/docs/agents/concepts/agent-host.md) server, such as a host started with `code agent host` or an SSH or dev tunnel host, shuts down about five minutes after the last client disconnects. Scheduled automations on that host don't run again until a client reconnects.
+
+Enable `setting(chat.automations.runInBackground)` (off by default) to keep supported Agent Host servers running without a connected client while scheduled work remains:
+
+* The server stays running while automations are enabled on the host and at least one enabled scheduled automation has a next occurrence before its end date, or an automation run is still in progress.
+
+* Disabling or deleting the last scheduled automation, reaching an end date before the next occurrence, or turning off `setting(chat.automations.runInBackground)` lets the server resume normal idle shutdown. Turning off the setting doesn't delete or disable saved automations, and it doesn't stop connected schedules or manual runs.
+
+* Keep the host computer awake and running. This setting keeps an existing Agent Host server alive. It doesn't wake a sleeping computer, restart a stopped host, or keep the desktop {% data variables.product.prodname_vscode_shortname %} app's local Agent Host running after you quit the application.
+
 ### Set an end date
 
 Set an end date for temporary work, such as a daily release summary that should run for two weeks. End dates are supported for automations on local or [remote Agent Hosts](/docs/agents/run/remote-agent-sessions.md), but not GitHub cloud automations.
@@ -363,6 +377,30 @@ For cloud automations, edit, enable, disable, and delete actions update the auto
 
 > [!IMPORTANT]
 > Turning off `setting(chat.automations.cloud.enabled)` or `setting(chat.automations.enabled)` hides cloud automation controls in {% data variables.product.prodname_vscode_shortname %}, but it doesn't stop schedules or event triggers that are already active on GitHub. Disable or delete those cloud automations before turning off the settings.
+
+### Manage automations on a {% data variables.copilot.github_environment %} (Experimental)
+
+You can create, run, edit, monitor, and delete automations on another computer shared as a [{% data variables.copilot.github_environment %}](/docs/agents/run/remote-agent-sessions.md#github-environments). The automations run on the host computer using the host's own credentials, workspaces, and tools.
+
+To set up remote automation management:
+
+1. On both the host computer and the client computer, verify that `setting(chat.automations.enabled)` is enabled and explicitly set `setting(chat.automations.githubEnvironments.enabled)` to `true`. On the host, an explicit `true` value is required. An experiment rollout alone doesn't opt the host in.
+
+1. On the host computer, open the {% data variables.copilot.agents_window %}, [share the machine as a {% data variables.copilot.github_environment %}](/docs/agents/run/remote-agent-sessions.md#make-a-host-available-for-remote-access), and verify that Automations are turned on in the host's **Host Settings**.
+
+1. On the client computer, sign in with the same {% data variables.product.prodname_github %} account and [connect to the host](/docs/agents/run/remote-agent-sessions.md#github-environments).
+
+1. Add or open a session in the target host folder from the sessions view. The host only grants remote automation access to folders already shared with the client.
+
+After connecting, the host's automations and run history appear in **Automations** on the client. Select a host folder as the workspace when creating or duplicating an automation to run it on that host. To keep a standalone host server running for scheduled automations without a connected client, see [Keep an Agent Host server running (Experimental)](#keep-an-agent-host-server-running-experimental).
+
+Keep these requirements and limits in mind:
+
+* **Granted folders only:** Workspace-less (**Chat**) automations and file attachments outside the host's granted folders aren't supported over {% data variables.copilot.github_environments %}. Before each scheduled run of a remotely created or edited automation, the host rechecks folder access and records the run as failed if the folder grant was removed.
+* **New sessions only:** Host automations configured to continue a previous session can't be run or edited over a {% data variables.copilot.github_environment %} connection. Their run history and **Delete** action remain available.
+* **Connection and client opt-out:** While the host is disconnected or `setting(chat.automations.githubEnvironments.enabled)` is off on the client, the host's automations and history are hidden. They reappear automatically when you reconnect or turn the setting back on.
+* **Host opt-out:** Turning off `setting(chat.automations.githubEnvironments.enabled)` on the host blocks future remote management and **Run now** requests, but it doesn't stop schedules already saved on the host. Disable or delete those automations on the host to stop scheduled runs.
+* **CLI-shared hosts:** Computers shared with `code agent host --github-environment` don't yet have a UI to opt in to host Automations.
 
 ## Send a request later
 
