@@ -150,7 +150,7 @@ After you run tests with coverage, you can view the coverage results in differen
 
 * In the Test Coverage view
 
-    A tree view shows the tests with their coverage percentage. A color indicator also gives a visual cue about the coverage percentage. Hover over each line to see more details about the coverage results.
+    The tree shows coverage percentages for source files and, when available, their functions. A color indicator also gives a visual cue about the coverage percentage. Hover over each line to see more details about the coverage results.
 
     ![Test Coverage view](images/testing/test-coverage-view.png)
 
