@@ -46,7 +46,7 @@ If you're already connected to an SSH host, WSL distribution, or dev tunnel, you
 
 1. Open **Remote Connections** (antenna icon) in the {% data variables.copilot.agents_window %} title bar or the {% data variables.copilot.chat_view %} input area.
 
-    ![Screenshot showing the Remote Connections menu with {% data variables.copilot.github_environments_caps %} selected and the registered environment name.](../images/remote-agent-sessions/remote-connections-picker.png)
+    ![Screenshot showing the Remote Connections menu with {% data variables.copilot.github_environments_caps %} selected and the registered environment name.](../images/remote-agent-sessions/remote-connections-picker-2026121301.png)
 
 1. Choose a connection method to start sharing.
 
@@ -233,7 +233,7 @@ The **Other environments** table lists known SSH hosts, dev tunnels, and WSL dis
 
 Remote environment management requires `setting(sessions.chat.experimental.environmentPicker)`, `setting(sessions.chat.experimental.environmentPickerManageRemotes)`, and `setting(chat.remoteAgentHostsEnabled)`. All three settings are on by default.
 
-![Screenshot showing the Remote Environments editor in the Agents window with the Sandbox Profile column.](../images/remote-agent-sessions/remote-environments-editor-2026120701.png)
+![Screenshot showing the Remote Environments editor in the Agents window with the Sandbox Profile column.](../images/remote-agent-sessions/remote-environments-editor-2026121301.png)
 
 #### Open remote environment management
 

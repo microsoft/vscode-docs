@@ -201,7 +201,12 @@ Registering a development machine as a [{% data variables.copilot.github_environ
 
 Set the `ChatAgentHostGitHubEnvironments` device policy to `false` to prevent sharing a machine as a {% data variables.copilot.github_environment %} and discovering or connecting to other registered machines through this feature. The policy controls `setting(chat.agentHost.githubEnvironments.enabled)` and requires {% data variables.product.prodname_vscode_shortname %} 1.144 or later.
 
-The {% data variables.product.prodname_copilot_short %} runtime also enforces the `remoteControl` managed setting. Set `remoteControl.mode` to `disabled` to prevent a host from registering and to withdraw any existing registration.
+Use the `remoteControl.mode` managed setting to control access:
+
+* `disabled` blocks host registration and withdraws any existing registration.
+* `requireSSO` blocks host registration and withdraws any existing registration when the registering account doesn't match an approved GitHub.com organization or GitHub Enterprise Cloud host.
+
+If either policy blocks access, {% data variables.product.prodname_vscode_shortname %} also prevents sharing, discovery, and connections through {% data variables.copilot.github_environments %}. Neither `enabled` nor `requireSSO` starts sharing or forces the feature on.
 
 These controls don't govern all remote connectivity. Review SSH, dev tunnels, and other clients' policies separately before treating them as an organization-wide remote-access boundary.
 
