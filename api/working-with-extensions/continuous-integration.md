@@ -15,7 +15,10 @@ Extension integration tests can be run on CI services. The [`@vscode/test-electr
 
 You can also configure the CI to publish a new version of the extension automatically.
 
-The publish command is similar to publishing from a local environment using [`vsce`](https://github.com/microsoft/vscode-vsce), but you must somehow provide the Personal Access Token (PAT) in a secure way. By storing the PAT as a `VSCE_PAT` **secret variable**, `vsce` will be able to use it. Secret variables are never exposed, so they are safe to use in a CI pipeline.
+The publish command is similar to publishing from a local environment using [`vsce`](https://github.com/microsoft/vscode-vsce), but the CI needs a secure way to authenticate. Where your CI provider supports it, use [secure automated publishing](/api/working-with-extensions/publishing-extension.md#secure-automated-publishing-to-visual-studio-marketplace), which doesn't require you to store a Personal Access Token (PAT):
+
+- **GitHub Actions**: Trusted Publishing
+- **Azure Pipelines**: Microsoft Entra ID
 
 ## Azure Pipelines
 
@@ -80,17 +83,9 @@ You can enable the build to run continuously when pushing to a branch and even o
 
 ### Azure Pipelines automated publishing
 
-1. Set up `VSCE_PAT` as a secret variable using the [Azure DevOps secrets instructions](https://learn.microsoft.com/azure/devops/pipelines/process/variables?tabs=classic%2Cbatch#secret-variables).
+1. Follow the steps to [publish from Azure Pipelines with Microsoft Entra ID](/api/working-with-extensions/publishing-extension.md#publish-from-azure-pipelines-with-microsoft-entra-id) to create a service connection and add its identity to your publisher.
 2. Install `vsce` as a `devDependencies` (`npm install @vscode/vsce --save-dev`).
-3. Declare a `deploy` script in `package.json` without the PAT (by default, `vsce` will use the `VSCE_PAT` environment variable as the Personal Access Token).
-
-```json
-"scripts": {
-  "deploy": "vsce publish"
-}
-```
-
-4. Configure the CI so the build will also run when tags are created:
+3. Configure the CI so the build will also run when tags are created:
 
 ```yaml
 trigger:
@@ -102,16 +97,17 @@ trigger:
     - refs/tags/v*
 ```
 
-5. Add a `publish` step in `azure-pipelines.yml` that calls `npm run deploy` with the secret variable.
+4. Add a `publish` step in `azure-pipelines.yml`. Replace `<ServiceConnectionName>` with the name of your service connection.
 
 ```yaml
-- bash: |
-    echo ">>> Publish"
-    npm run deploy
+- task: AzureCLI@2
   displayName: Publish
   condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/'), eq(variables['Agent.OS'], 'Linux'))
-  env:
-    VSCE_PAT: $(VSCE_PAT)
+  inputs:
+    azureSubscription: <ServiceConnectionName>
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: npx @vscode/vsce publish --azure-credential
 ```
 
 The [condition](https://learn.microsoft.com/azure/devops/pipelines/process/conditions) property tells the CI to run the publish step only in certain cases.
@@ -121,8 +117,6 @@ In our example, the condition has three checks:
 - `succeeded()` - Publish only if the tests pass.
 - `startsWith(variables['Build.SourceBranch'], 'refs/tags/')` - Publish only if a tagged (release) build.
 - `eq(variables['Agent.OS'], 'Linux')` - Include if your build runs on multiple agents (Windows, Linux, etc.). If not, remove that part of the condition.
-
-Since `VSCE_PAT` is a secret variable, it is not immediately usable as an environment variable. Thus, we need to explicitly map the environment variable `VSCE_PAT` to the secret variable.
 
 ## GitHub Actions
 
@@ -156,17 +150,9 @@ jobs:
 
 ### GitHub Actions automated publishing
 
-1. Set up `VSCE_PAT` as an encrypted secret using the [GitHub Actions secrets instructions](https://docs.github.com/actions/security-guides/encrypted-secrets#creating-encrypted-secrets-for-a-repository).
-2. Install `vsce` as a `devDependencies` (`npm install @vscode/vsce --save-dev`).
-3. Declare a `deploy` script in `package.json` without the PAT.
-
-```json
-"scripts": {
-  "deploy": "vsce publish"
-}
-```
-
-4. Configure the CI so the build will also run when tags are created:
+1. [Create a Trusted Publishing policy](/api/working-with-extensions/publishing-extension.md#publish-with-github-actions-and-trusted-publishing) on the Marketplace for your repository and workflow file.
+2. Install `vsce` version 4.0.0 or later as a `devDependencies` (`npm install @vscode/vsce@latest --save-dev`).
+3. Configure the CI so the build will also run when a release is created:
 
 ```yaml
 on:
@@ -178,23 +164,28 @@ on:
     - created
 ```
 
-5. Add a `publish` job to the pipeline that calls `npm run deploy` with the secret variable.
+4. Add a `publish` job under `jobs` in the same workflow file:
 
 ```yaml
-- name: Publish
-  if: success() && startsWith(github.ref, 'refs/tags/') && matrix.os == 'ubuntu-latest'
-  run: npm run deploy
-  env:
-    VSCE_PAT: $\{{ secrets.VSCE_PAT }}
+  publish:
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    - name: Install Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22.x
+    - run: npm ci
+    - run: npx @vscode/vsce publish --oidc
 ```
 
-The [if](https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idif) property tells the CI to run the publish step only in certain cases.
-
-In our example, the condition has three checks:
-
-- `success()` - Publish only if the tests pass.
-- `startsWith(github.ref, 'refs/tags/')` - Publish only if a tagged (release) build.
-- `matrix.os == 'ubuntu-latest'` - Include if your build runs on multiple agents (Windows, Linux, etc.). If not, remove that part of the condition.
+The `needs` property runs the publish job only after the tests pass on all operating systems, and the [if](https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idif) property limits it to releases. The `id-token: write` permission lets the job request the OIDC token that Trusted Publishing uses.
 
 ## GitLab CI
 
@@ -215,6 +206,9 @@ test:
 ```
 
 ### GitLab CI automated publishing
+
+> [!IMPORTANT]
+> Marketplace Trusted Publishing doesn't support GitLab CI, so these steps use a PAT. Global PATs in Azure DevOps are retired on January 27, 2027. For more information, see [Retirement of global Personal Access Tokens in Azure DevOps](https://devblogs.microsoft.com/devops/retirement-of-global-personal-access-tokens-in-azure-devops/).
 
 1. Set up `VSCE_PAT` as a masked variable using the [GitLab CI documentation](https://docs.gitlab.com/ci/variables/#mask-a-cicd-variable).
 2. Install `vsce` as a `devDependencies` (`npm install @vscode/vsce --save-dev`).
