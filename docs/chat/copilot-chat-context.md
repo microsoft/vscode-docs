@@ -1,6 +1,6 @@
 ---
 ContentId: 5d8a707d-a239-4cc7-92ee-ccc763e8eb9c
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Add files, folders, images, browser content, debug sessions, and test results as context to AI prompts in {% data variables.product.prodname_vscode_shortname %}.
 ---
 # Add context to chat

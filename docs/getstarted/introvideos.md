@@ -1,6 +1,6 @@
 ---
 ContentId: f29747b9-0f4f-4f62-b0a7-037ffc49d972
-DateApproved: 12/14/2026
+DateApproved: 12/15/2026
 MetaDescription: Watch short getting-started demo videos for {% data variables.product.prodname_vscode %} covering the workspace layout, Command Palette, fast editing, and core workflows.
 MetaSocialImage: ../introvideos/images/opengraph/introvideos-social.png
 ---

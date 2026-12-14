@@ -1,6 +1,6 @@
 ---
 ContentId: b850af5c-5578-4981-a810-62050e0abfb8
-DateApproved: 12/3/2026
+DateApproved: 12/15/2026
 MetaDescription: Debug and fix a bug or runtime failure in {% data variables.product.prodname_vscode_shortname %} by pairing an AI agent with the debugger, runtime tools, and regression tests.
 MetaSocialImage: ../images/agents-overview/chat-view-expanded.png
 Keywords:

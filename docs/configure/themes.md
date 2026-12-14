@@ -1,6 +1,6 @@
 ---
 ContentId: CAC88BC7-90A5-4384-8A05-2187117C0F72
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Changing the color theme in {% data variables.product.prodname_vscode %}. You can use color themes provided by {% data variables.product.prodname_vscode_shortname %}, the community or create your own new themes.
 ---
 # Themes
@@ -220,7 +220,7 @@ To select a different File Icon Theme:
 
 By default, the **Seti** File Icon Theme is used and those are the icons you see in the Explorer view. {% data variables.product.prodname_vscode_shortname %} remembers your File Icon Theme selection across restarts. You can disable file icons by selecting **None**.
 
-{% data variables.product.prodname_vscode_shortname %} ships with two file icon themes: **Minimal** and **Seti**. To install more File Icon Themes, select the **Install Additional File Icon Themes** item in the File Icon Theme picker, which opens the Extensions view, filtered by icon themes.
+{% data variables.product.prodname_vscode_shortname %} ships with four file icon themes: **Minimal**, **Seti**, **VS Code Modern Icons**, and **VS Code Modern Color Icons**. To install more File Icon Themes, select the **Install Additional File Icon Themes** item in the File Icon Theme picker, which opens the Extensions view, filtered by icon themes.
 
 You can also browse the [{% data variables.product.prodname_vs_marketplace %}](https://marketplace.visualstudio.com/vscode/Themes) site directly to find available themes.
 

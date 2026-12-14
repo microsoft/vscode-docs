@@ -1,6 +1,6 @@
 ---
 ContentId: 76a5b461-bcbd-474f-9638-d4533c51a4e3
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Automate routine agent tasks locally or in GitHub from the {% data variables.copilot.agents_window %}, with schedules, repository triggers, and run history.
 MetaSocialImage: ../images/agents-window/agents-window-ui-annotated.png
 ---
@@ -380,7 +380,7 @@ For cloud automations, edit, enable, disable, and delete actions update the auto
 
 ### Manage automations on a {% data variables.copilot.github_environment %} (Experimental)
 
-You can create, run, edit, monitor, and delete automations on another computer shared as a [{% data variables.copilot.github_environment %}](/docs/agents/run/remote-agent-sessions.md#github-environments) `feature(github-environments)`. The automations run on the host computer using the host's own credentials, workspaces, and tools.
+You can create, run, edit, monitor, and delete automations on another computer shared as a [{% data variables.copilot.github_environment %}](/docs/agents/run/remote-agent-sessions.md#github-environments). The automations run on the host computer using the host's own credentials, workspaces, and tools.
 
 To set up remote automation management:
 

@@ -8,10 +8,10 @@
   "highlights": [
     {
       "type": "release",
-      "title": "Agent sessions across repos and devices",
-      "description": "Try multi-repo agent sessions and pick up agent work on web or mobile. Share debugger context in chat.",
-      "link": "/updates/v1_150",
-      "image": "/assets/updates/1_150/release-highlights.webp"
+      "title": "Keep agent work moving across devices",
+      "description": "Share sessions through GitHub environments, keep automations running after disconnecting, hand off between agents, and edit Markdown visually.",
+      "link": "/updates/v1_151",
+      "image": "/assets/updates/1_151/release-highlights.webp"
     },
     {
       "type": "blog",

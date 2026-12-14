@@ -1,6 +1,6 @@
 ---
 ContentId: 8d3f4a2e-9b1c-4f5e-a8d7-2c4b6e9f1a3d
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Review and undo agent edits in {% data variables.product.prodname_vscode %} with working sets, diffs, and checkpoints.
 ---
 # Review and revert agent changes
@@ -237,6 +237,12 @@ You can also enter `/rubber-duck <question>`, such as `/rubber-duck What edge ca
 
 Learn more about the [Rubber Duck agent](https://docs.github.com/en/copilot/concepts/agents/copilot-cli/rubber-duck).
 
+### Detect secrets with security review (Preview)
+
+When running an agentic security review with `/security-review` in [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot), enable `setting(chat.copilot.securityReview.secretDetection.enabled)` (off by default) to also scan for credentials without a recognizable token format, such as passwords, using {% data variables.product.prodname_github %}'s secret detection model.
+
+The setting applies to new and resumed sessions and requires preview features to be allowed by your organization. Secret detection consumes AI credits under the Secret Protection AI Credit SKU. Learn more about [secret scanning](https://docs.github.com/code-security/concepts/secret-security/secret-scanning).
+
 <a name="edit-requests-and-restore-checkpoints"></a>
 
 ## Undo changes at the right scope
@@ -314,6 +320,6 @@ For Local harness sessions, use `setting(chat.editing.autoAcceptDelay)` to autom
 
 ## Related resources
 
-* [Delegate two tasks without mixing their changes](/docs/agents/guides/delegate-two-tasks.md)
+* [Work on tasks in parallel with agents](/docs/agents/guides/parallel-agent-tasks.md)
 * [Agent sessions](/docs/agents/run/sessions/manage-sessions.md)
 * [Security considerations for using AI in {% data variables.product.prodname_vscode_shortname %}](/docs/agents/run/security.md)
