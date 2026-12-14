@@ -60,7 +60,7 @@ To change Docker's drive and folder sharing settings:
 
 1. Right-click on the Docker task bar item and select **Settings**.
 2. Go to **Resources > File Sharing** and check the drive(s) where your source code is located.
-3. If you see a message about your local firewall blocking the sharing action, see [this Docker KB article](https://web.archive.org/web/20200614160159/https://success.docker.com/article/error-a-firewall-is-blocking-file-sharing-between-windows-and-the-containers) for next steps.
+3. If a firewall blocks file sharing, see [Docker Desktop networking guidance](https://docs.docker.com/desktop/features/networking/#firewalls-and-endpoint-visibility). For older Docker for Windows setups that use DockerNAT, see the [archived Docker troubleshooting article](https://web.archive.org/web/20200614160159/https://success.docker.com/article/error-a-firewall-is-blocking-file-sharing-between-windows-and-the-containers).
 
 **macOS:**
 

@@ -220,7 +220,7 @@ If your job is canceled or failed, you can select job name to adjust the workflo
 >
 > If your re-evaluation has failed with output warning like `Microsoft Visual C++ Redistributable is not installed`, you need to manually install the following packages:
 > 1. [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version)
-> 2. (Optional for ARM64) Download from [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/downloads/). Also check `Desktop development with C++` workload during installation.
+> 2. (Optional for ARM64) [Install the Microsoft C++ Build Tools](https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line) and select the **Desktop development with C++** workload.
 
 ### (Optional) Add a workflow
 
