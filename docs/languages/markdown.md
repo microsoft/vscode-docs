@@ -235,7 +235,20 @@ Git change markers in the margin show added, modified, and deleted content as yo
 
 To copy a code sample without editing it, hover over a rendered fenced code block and select **Copy**. This copies the complete block.
 
+On a blank line in Editing mode, select **+** in the gutter or press `kb(markdown.editor.openInsertMenu)` to insert blocks such as tables, code blocks, or Mermaid diagrams. Set `setting(markdown.editor.insertActions.enabled)` to `false` to hide the gutter insert menu.
+
+Hold `kbstyle(Alt)` (`kbstyle(Option)` on macOS) and select a file link to open it to the side. To middle-click file links into a [modal editor](/docs/editing/getting-started/userinterface.md#modal-editors), enable `setting(workbench.editor.openLinksInModalOnMiddleClick)`.
+
 To return to the raw Markdown source, select **Text Editor** from the editor type dropdown in the breadcrumbs bar.
+
+#### Edit Mermaid flowcharts visually (Experimental)
+
+To edit Mermaid flowcharts directly in the Markdown editor, turn on `setting(markdown-mermaid.interactiveEditing.enabled)` (off by default) and switch to **Editing** mode:
+
+* Double-click a node or arrow to edit its label.
+* Drag from a connection point on a node to another node to connect them, or drag to empty space to create a connected node.
+
+The editor updates the underlying Mermaid source automatically as you make changes.
 
 ## Markdown preview
 

@@ -194,6 +194,14 @@ Setting it to `off` removes these limits without changing approval requirements 
 
 </details>
 
+### Chain tool calls with programmatic tool calling (Experimental)
+
+By default, the agent returns to the language model after every tool call. To reduce round trips and context noise on multi-step tool workflows, turn on `setting(chat.copilot.programmaticToolCalling.enabled)` (off by default) in User settings.
+
+In new and resumed {% data variables.product.prodname_copilot_short %} harness sessions, this setting offers the `run_program` tool so the agent can write and run a short JavaScript program locally in a restricted environment to chain dependent calls, loop over items, and filter large outputs before returning only the final result to the model. Every tool call made by the program still follows your normal [approvals and permissions](/docs/agents/run/approvals.md), hooks, and [sandbox settings](/docs/agents/run/agent-sandboxing.md).
+
+Learn more in [Programmatic tool calling for {% data variables.product.prodname_copilot %}](https://docs.github.com/copilot/concepts/prompting-and-context/programmatic-tool-calling).
+
 ## Control desktop applications
 
 `feature(computer-use)`

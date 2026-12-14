@@ -112,6 +112,11 @@ You can dismiss a modal editor by clicking outside of it, pressing `kbstyle(Esca
 > [!NOTE]
 > You can control this behavior with the `setting(workbench.editor.useModal)` setting. Set it to `off` to always open editors as regular tabs, `some` to open only configuration editors as modal overlays (default), or `all` to open all editors in a modal overlay.
 
+In chat and the [Markdown editor](/docs/languages/markdown.md#markdown-editor), you can also choose where file links open:
+
+* Hold `kbstyle(Alt)` (`kbstyle(Option)` on macOS) and select a link to open the file to the side.
+* Enable `setting(workbench.editor.openLinksInModalOnMiddleClick)` (off by default) to middle-click a file link and open it in a modal editor overlay. Press `kbstyle(Escape)` to return to your previous layout.
+
 ## Minimap
 
 A Minimap (code outline) gives you a high-level overview of your source code, which is useful for quick navigation and code understanding. A file's minimap is shown on the right side of the editor. You can select or drag the shaded area to quickly jump to different sections in your file.
