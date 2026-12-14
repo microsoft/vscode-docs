@@ -1,0 +1,182 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "fix-a-bug-take2-regression-and-fix",
+  "article": "docs/agents/guides/fix-a-bug-with-agents.md",
+  "channel": "insiders",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Claude Sonnet 5.5",
+    "requests": "One follow-up request in the existing Copilot session asking the agent to add a regression test for a post with missing location in src/lib/filter.test.js and implement the minimal fix in src/lib/filter.js without running terminal commands.",
+    "tools": "Workspace file reading and editing limited strictly to src/lib/filter.test.js and src/lib/filter.js."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "fix-a-bug-sample",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [
+      "src/lib/filter.test.js",
+      "src/lib/filter.js"
+    ],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "agentRole": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-mode-picker-item"
+    },
+    "permissionsPicker": {
+      "scope": ".interactive-input-part",
+      "selector": ".agent-host-permissions-button"
+    },
+    "chatTranscript": {
+      "selector": ".interactive-list"
+    },
+    "chatInputLines": {
+      "scope": ".interactive-input-part .chat-editor-container",
+      "selector": ".view-lines"
+    },
+    "chatInputBox": {
+      "scope": ".interactive-input-part .chat-editor-container",
+      "selector": ".native-edit-context[role='textbox']"
+    },
+    "cancelRequest": {
+      "scope": ".interactive-input-part",
+      "selector": "a.action-label.codicon-stop-circle"
+    },
+    "workingSetTitle": {
+      "scope": ".chat-editing-session-container.chat-session-working-set",
+      "selector": ".working-set-title"
+    },
+    "viewAllEditsButton": {
+      "scope": ".chat-editing-session-container.chat-session-working-set .chat-editing-session-actions",
+      "role": "button",
+      "name": "View All Edits",
+      "exact": false
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "confirmationWidget2Buttons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-confirmation-widget-buttons"
+    },
+    "questionCarousel": {
+      "selector": ".chat-question-carousel-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "assert",
+      "target": "agentRole",
+      "text": "Agent",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "permissionsPicker",
+      "text": "Assisted permissions",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "chatTranscript",
+      "text": "location",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "file": "fix-a-bug-take2-regression-and-fix.png",
+    "alt": "Screenshot showing the completed Copilot response with regression test and minimal fix in the Working Set.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "fix-a-bug-take2-regression-and-fix.webm",
+    "title": "Video showing Copilot adding a regression test and minimal fix for missing post locations in VS Code.",
+    "maxDurationSeconds": 120,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "confirmationWidget2Buttons",
+      "questionCarousel",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 400
+      },
+      {
+        "kind": "click",
+        "target": "chatInputLines"
+      },
+      {
+        "kind": "type",
+        "target": "chatInputBox",
+        "text": "Add a regression test for a post with missing location in src/lib/filter.test.js and implement the minimal fix in src/lib/filter.js. Skip terminal commands.",
+        "delayMs": 40
+      },
+      {
+        "kind": "key",
+        "target": "chatInputBox",
+        "key": "Enter"
+      },
+      {
+        "kind": "wait-for",
+        "target": "cancelRequest",
+        "state": "visible"
+      },
+      {
+        "kind": "wait-for",
+        "target": "cancelRequest",
+        "state": "hidden"
+      },
+      {
+        "kind": "assert",
+        "target": "workingSetTitle",
+        "text": "2 files changed",
+        "match": "contains"
+      },
+      {
+        "kind": "wait-for",
+        "target": "viewAllEditsButton",
+        "state": "visible"
+      },
+      {
+        "kind": "pause",
+        "ms": 1200
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

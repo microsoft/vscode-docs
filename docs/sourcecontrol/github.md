@@ -1,6 +1,6 @@
 ---
 ContentId: bd1be8cf-b745-4737-be48-db381ec3acc6
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Manage {% data variables.product.prodname_github %} pull requests and issues in {% data variables.product.prodname_vscode %}.
 Keywords:
 - source control
@@ -142,6 +142,8 @@ AI assistance is optional. To generate a pull request title and description, sel
 This action uses the utility model configured by `setting(chat.utilitySmallModel)`, not the model selected for a chat or agent session. See [utility model setup and requirements](/docs/agent-customization/language-models.md#change-the-model-for-utility-tasks).
 
 You can also [review proposed changes with AI](https://docs.github.com/en/copilot/using-github-copilot/code-review/using-copilot-code-review?tool=vscode) before creating the pull request. Review the feature requirements in that guide and select **Code Review** in the GitHub Pull Request view.
+
+Before opening or updating a pull request, you can also [check your branch diff for untested behavior and add tests with an agent](/docs/agents/guides/test-code-with-ai.md#1-scope-what-to-test-and-agree-on-cases).
 
 ## Issues
 

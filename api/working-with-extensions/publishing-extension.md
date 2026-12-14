@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 7EA90618-43A3-4873-A9B5-61CC131CE4EE
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Learn how to publish Visual Studio Code extensions to the public Marketplace and share them with other developers.
@@ -347,32 +347,35 @@ You are prompted to confirm the removal by typing the extension name. This actio
 
 ## Deprecating extensions
 
-You can just deprecate an extension or deprecate in favor of another extension or a setting. The deprecated extension will be rendered with a dimmed strike-through text in the UI:
+You can deprecate an extension from the [{% data variables.product.prodname_vs_marketplace %} publisher management page](https://marketplace.visualstudio.com/manage) when it is no longer maintained, has been replaced, or is no longer needed because its functionality is built into {% data variables.product.prodname_vscode_shortname %}.
 
-![Rust extension shown as deprecated in extension search](images/publishing-extension/deprecated-extension.png)
+When you mark an extension as deprecated in the {% data variables.product.prodname_vs_marketplace %}, you can optionally include:
 
-Each deprecated extension has a yellow warning icon in the bottom right corner of the extension tile (see the screenshot above). When hovering over the extension tile, you can see deprecation details next to this icon, whether:
+* A replacement extension so users can navigate directly to the recommended alternative.
+* A custom message that explains what changed or points users to built-in {% data variables.product.prodname_vscode_shortname %} features or settings.
+* Both a replacement extension and a custom message, or neither.
 
-- The extension was deprecated without any alternatives:
+You can update the deprecation guidance or remove the deprecated status from the publisher management page at any time without publishing a new extension version. Existing {% data variables.product.prodname_vscode_shortname %} deprecation entries were carried over to the {% data variables.product.prodname_vs_marketplace %}, so you don't need to recreate them.
 
-  ![Deprecated extension without alternatives](images/publishing-extension/deprecated-with-no-alternatives.png)
+On the {% data variables.product.prodname_vs_marketplace %}, the extension page remains accessible and displays a deprecation notice with your guidance. In {% data variables.product.prodname_vscode_shortname %}, deprecated extensions appear with dimmed strikethrough text and a yellow warning icon in the Extensions view and on the extension details page:
 
-- The extension was deprecated in favor of another extension:
+![Screenshot showing a deprecated extension with dimmed strikethrough text and a yellow warning icon in extension search.](images/publishing-extension/deprecated-extension.png)
 
-  ![Deprecated extension with an alternative extension](images/publishing-extension/deprecated-with-alternative-extension.png)
+Hovering over the extension tile or opening its details page displays the deprecation notice, any custom message you provided, and a link to the replacement extension if specified:
 
-- The extension was deprecated in favor of a setting:
+* Without a replacement extension:
 
-  ![Deprecated extension with an alternative setting](images/publishing-extension/deprecated-with-alternative-setting.png)
+  ![Screenshot showing a hover tooltip for a deprecated extension without alternatives.](images/publishing-extension/deprecated-with-no-alternatives.png)
 
-VS Code will not automatically migrate or uninstall already installed deprecated extensions. If a deprecated extension has an alternative extension, or a setting, VS Code will show a **Migrate** button to help you quickly switch to the specified alternative:
+* With a replacement extension:
 
-![Deprecated extension with a migrate button](images/publishing-extension/deprecated-migrate-button.png)
+  ![Screenshot showing a hover tooltip for a deprecated extension with a replacement extension link.](images/publishing-extension/deprecated-with-alternative-extension.png)
 
-To mark your extension as deprecated, please leave a comment in the [Deprecated extensions](https://github.com/microsoft/vscode-discussions/discussions/1) discussion thread.
+{% data variables.product.prodname_vscode_shortname %} does not automatically uninstall or migrate already-installed deprecated extensions. When a replacement extension is specified, {% data variables.product.prodname_vscode_shortname %} shows a **Migrate** button to help users switch to the recommended extension:
 
-> [!NOTE]
-> For now, extensions are not rendered as deprecated in the Marketplace. This functionality will be available later.
+![Screenshot showing a deprecated extension with a Migrate button in the Extensions view.](images/publishing-extension/deprecated-migrate-button.png)
+
+In {% data variables.product.prodname_vscode_shortname %}, Marketplace deprecation is advisory. Users receive a confirmation prompt before installing a deprecated extension, and deprecation alone does not block automatic updates.
 
 ## Packaging extensions
 
@@ -620,7 +623,7 @@ Platform-specific extensions are useful if your extension has platform-specific 
 
 Platform-specific extensions are published as separate packages containing platform-specific content. You can specify the target platform by passing the `--target` flag, as shown below. If you don't pass this flag, that package will be used as a fallback for all platforms that have no platform-specific package.
 
-The currently available platforms are: `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `linux-armhf`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64` and `web`.
+The currently available platforms are: `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64` and `web`.
 
 If you want a platform-specific extension to also support running in the browser as a [web extension](/api/extension-guides/web-extensions), it **must** target the `web` platform when publishing. The `web` platform respects the `browser` entry point in the `package.json`. To disable the extension capabilities that are not supported in the `web`, we recommend using `when` clauses in the `package.json` instead of shipping separate `package.json` for the web platform or removing parts of the VSIX that do not work in the `web`.
 

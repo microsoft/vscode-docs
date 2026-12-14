@@ -1,6 +1,6 @@
 ---
 ContentId: e0f478a1-d3e4-4d38-b312-f292b6a2c748
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Decide when to use Copilot Fusion, Auto, or an individual model, and compare models on coding tasks to balance quality, time, and cost.
 MetaSocialImage: ../images/compare-models/bake-off-results.png
 Keywords:
@@ -58,7 +58,7 @@ Start with the recommended configuration. See [Fusion setup and effort levels](/
 
 Review the result as you would any AI-generated change. If it meets your needs within your time and credit budget, keep using that approach. Fusion's additional model calls can use more time and AI credits. Compare alternatives if the extra work isn't helping.
 
-If you already prefer different models for recurring tasks, [create a model router](/docs/agent-customization/automatic-model-selection.md#use-model-routers) `feature(model-routers)` instead. Routers use your own model choices and routing criteria, with optional guidance for each kind of work. Model routers are available in {% data variables.product.prodname_vscode_shortname %} Insiders for Copilot harness sessions.
+If you already prefer different models for recurring tasks, [create a model router](/docs/agent-customization/automatic-model-selection.md#use-model-routers) `feature(model-routers)` instead. Routers use your own model choices and routing criteria, with optional guidance for each kind of work. Model routers are available for {% data variables.product.prodname_copilot_short %} harness sessions on desktop when you enable `setting(chat.copilot.modelRouter.enabled)`.
 
 ## Choose an individual model
 

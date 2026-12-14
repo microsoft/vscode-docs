@@ -1,6 +1,6 @@
 ---
 ContentId: 3a33f35b-cded-4f7f-8674-6f2ba5fca023
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Navigate the {% data variables.product.prodname_vscode %} interface, manage files in the Explorer, and customize your editor layout.
 ---
 # User interface
@@ -111,6 +111,11 @@ You can dismiss a modal editor by clicking outside of it, pressing `kbstyle(Esca
 
 > [!NOTE]
 > You can control this behavior with the `setting(workbench.editor.useModal)` setting. Set it to `off` to always open editors as regular tabs, `some` to open only configuration editors as modal overlays (default), or `all` to open all editors in a modal overlay.
+
+In chat and the [Markdown editor](/docs/languages/markdown.md#markdown-editor), you can also choose where file links open:
+
+* Hold `kbstyle(Alt)` (`kbstyle(Option)` on macOS) and select a link to open the file to the side.
+* Enable `setting(workbench.editor.openLinksInModalOnMiddleClick)` (off by default) to middle-click a file link and open it in a modal editor overlay. Press `kbstyle(Escape)` to return to your previous layout.
 
 ## Minimap
 

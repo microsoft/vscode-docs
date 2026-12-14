@@ -1,6 +1,6 @@
 ---
 ContentId: 4a7e9c21-5b3f-4e8d-9a12-7c6b4d2f8e35
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Reference for Agent Skills file locations, SKILL.md YAML frontmatter fields, forked context execution, and extension contributions in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: ../../agent-customization/images/customization/create-skill.png
 Keywords:
@@ -32,7 +32,7 @@ The following table gives a supported project and personal location for each har
 
 ### Codex
 
-To reuse repository skills with {% data variables.product.prodname_openai_codex %}, [configure the experimental Codex integration](/docs/agents/run/agent-harnesses.md#codex). In addition to native `.agents/skills/` discovery, this integration discovers workspace skills in `.github/skills/` before your first prompt, without additional skill-location configuration.
+In addition to native `.agents/skills/` discovery, the built-in [{% data variables.product.prodname_openai_codex %} integration](/docs/agents/run/agent-harnesses.md#codex) discovers workspace skills in `.github/skills/` before your first prompt, without additional skill-location configuration.
 
 If skills in `.github/skills/` have duplicate names across workspace roots, the primary root takes precedence.
 
@@ -165,7 +165,7 @@ Agent Skills is an open standard that enables portability across different AI ag
 * **{% data variables.product.prodname_copilot %} in {% data variables.product.prodname_vscode_shortname %}**: Available in chat and agent mode
 * **{% data variables.copilot.copilot_cli %}**: Accessible when working in the terminal
 * **{% data variables.copilot.github_copilot_app %}**: Available in the dedicated desktop experience
-* **{% data variables.product.prodname_openai_codex %} integration (Experimental)**: Discovers workspace skills in `.github/skills/` after you [set up the integration](/docs/agents/run/agent-harnesses.md#codex)
+* **{% data variables.product.prodname_openai_codex %} integration**: Discovers workspace skills in `.github/skills/` when using the [built-in Agent Host integration](/docs/agents/run/agent-harnesses.md#codex)
 
 Learn more about the Agent Skills standard at [agentskills.io](https://agentskills.io).
 
