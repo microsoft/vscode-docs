@@ -320,6 +320,6 @@ For Local harness sessions, use `setting(chat.editing.autoAcceptDelay)` to autom
 
 ## Related resources
 
-* [Delegate two tasks without mixing their changes](/docs/agents/guides/delegate-two-tasks.md)
+* [Work on tasks in parallel with agents](/docs/agents/guides/parallel-agent-tasks.md)
 * [Agent sessions](/docs/agents/run/sessions/manage-sessions.md)
 * [Security considerations for using AI in {% data variables.product.prodname_vscode_shortname %}](/docs/agents/run/security.md)

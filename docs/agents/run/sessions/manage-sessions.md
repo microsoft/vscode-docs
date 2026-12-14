@@ -236,7 +236,7 @@ Alternatively, use the controls in the {% data variables.copilot.agents_window %
 
 1. Enter a prompt and press `kbstyle(Enter)`. The nested session appears beneath its parent in the list.
 
-Each chat has its own title, history, and agent or model selection. For a hands-on workflow with isolated changes, follow [Delegate two tasks without mixing their changes](/docs/agents/guides/delegate-two-tasks.md).
+Each chat has its own title, history, and agent or model selection. For a hands-on workflow with isolated changes, follow [Work on tasks in parallel with agents](/docs/agents/guides/parallel-agent-tasks.md).
 
 #### Use different harnesses in a session
 
@@ -457,4 +457,4 @@ A folder move uses the destination's existing files, without moving or copying t
 
 * [Understand sessions and chats](/docs/agents/concepts/sessions.md)
 * [Use chat to send and steer requests](/docs/chat/chat-overview.md)
-* [Delegate two tasks without mixing their changes](/docs/agents/guides/delegate-two-tasks.md)
+* [Work on tasks in parallel with agents](/docs/agents/guides/parallel-agent-tasks.md)

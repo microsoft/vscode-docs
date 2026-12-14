@@ -108,5 +108,5 @@ You can also configure [automatic completion and deletion retention](/docs/agent
 
 ## Related resources
 
-* [Delegate two tasks without mixing their changes](/docs/agents/guides/delegate-two-tasks.md)
+* [Work on tasks in parallel with agents](/docs/agents/guides/parallel-agent-tasks.md)
 * [Manage agent sessions](/docs/agents/run/sessions/manage-sessions.md)

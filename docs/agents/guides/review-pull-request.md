@@ -135,4 +135,4 @@ Before pushing updates to the pull request branch, verify the final state yourse
 
 * [Review and revert agent changes](/docs/agents/run/review-code-edits.md) for inline diff feedback, checkpoints, and undo controls.
 * [Work with pull requests in the {% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md#work-with-pull-requests) for creating pull requests and configuring {% data variables.copilot.agent_merge %}.
-* [Delegate two tasks without mixing their changes](/docs/agents/guides/delegate-two-tasks.md) to run parallel worktrees and integrate the combined result.
+* [Work on tasks in parallel with agents](/docs/agents/guides/parallel-agent-tasks.md) to run parallel worktrees or coordinate sessions across projects.
