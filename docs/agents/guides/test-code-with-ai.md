@@ -1,6 +1,6 @@
 ---
 ContentId: 9f84b21e-5b76-4c3a-a5dd-2021ab343f1f
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Add tests for existing code and diagnose failing tests with an agent in {% data variables.product.prodname_vscode_shortname %}, using Test Explorer, coverage, and diff review.
 MetaSocialImage: ../images/agents-overview/chat-view-expanded.png
 Keywords:
