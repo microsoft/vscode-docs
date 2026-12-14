@@ -327,8 +327,6 @@ Keep the remote computer awake and online with either choice. Selecting a choice
 
 #### Assign a sandbox profile to a remote
 
-`feature(sandbox-profiles)`
-
 Use the **Sandbox Profile** column in **Other environments** to assign a reusable sandbox configuration to a connected remote host for new {% data variables.product.prodname_copilot_short %} sessions.
 
 * **Assign or reset:** Connect to the host, then choose a profile in its **Sandbox Profile** column, or choose **Default** to use your Settings editor sandbox values. Widen the editor if the column is hidden on narrow layouts. If the picker is disabled while connected, [update the remote server](#update-a-remote-server).
@@ -373,6 +371,14 @@ Run agents inside a container on a connected SSH, Tunnel, or WSL host to use its
 * For a fresh workspace without a project configuration, follow [Create a container without a project](/docs/agents/run/dev-containers.md#create-a-container-without-a-project-experimental).
 
 The main [Dev Container procedure](/docs/agents/run/dev-containers.md) covers setup, troubleshooting, and the different cleanup behavior of these two choices.
+
+### Use your own models and model routers on remote hosts (Experimental)
+
+For directly connected remote hosts (such as over SSH, dev tunnels, or WSL), you can make your local BYOK providers and model routers available in remote {% data variables.product.prodname_copilot_short %} sessions:
+
+* **BYOK models:** Enable `setting(chat.agentHost.byokModels.enabled)` `feature(agent-host-byok-models)` and `setting(chat.agentHost.byokModels.directEndpoints.enabled)` to share your BYOK provider groups with local and remote agent hosts. Remote hosts call provider endpoints directly, keep keys in memory only, support Azure providers with your Microsoft account, and receive only models with public HTTPS endpoints (local endpoints such as Ollama on `localhost` stay local-only). See [Bring your own language model key](/docs/agent-customization/model-providers.md#bring-your-own-language-model-key).
+
+* **Model routers:** With `setting(chat.copilot.modelRouter.enabled)` `feature(model-routers)`, {% data variables.product.prodname_vscode_shortname %} shares your local model routers with directly connected remote hosts (including Dev Containers). Routing runs on the remote host using models available there, and anyone connected to that host can read shared router configurations. Computers shared as [{% data variables.copilot.github_environments %}](#github-environments) don't receive local routers and instead offer routers stored on that machine. See [Use model routers on remote agent hosts](/docs/agent-customization/automatic-model-selection.md#use-model-routers-on-remote-agent-hosts).
 
 ### Preview a remote web app
 

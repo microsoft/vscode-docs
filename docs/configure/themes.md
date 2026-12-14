@@ -220,7 +220,7 @@ To select a different File Icon Theme:
 
 By default, the **Seti** File Icon Theme is used and those are the icons you see in the Explorer view. {% data variables.product.prodname_vscode_shortname %} remembers your File Icon Theme selection across restarts. You can disable file icons by selecting **None**.
 
-{% data variables.product.prodname_vscode_shortname %} ships with two file icon themes: **Minimal** and **Seti**. To install more File Icon Themes, select the **Install Additional File Icon Themes** item in the File Icon Theme picker, which opens the Extensions view, filtered by icon themes.
+{% data variables.product.prodname_vscode_shortname %} ships with four file icon themes: **Minimal**, **Seti**, **VS Code Modern Icons**, and **VS Code Modern Color Icons**. To install more File Icon Themes, select the **Install Additional File Icon Themes** item in the File Icon Theme picker, which opens the Extensions view, filtered by icon themes.
 
 You can also browse the [{% data variables.product.prodname_vs_marketplace %}](https://marketplace.visualstudio.com/vscode/Themes) site directly to find available themes.
 

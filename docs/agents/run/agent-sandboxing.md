@@ -101,7 +101,7 @@ On Windows, a proxy, domain restrictions, or credential masking also requires [a
 
 Use `setting(chat.agent.sandbox.enabled)` to choose the default: `on` or `off`. The default is `off`. Start a new session and run `/sandbox policy` to check the result.
 
-Changing the default isn't the same as changing a session that already has an explicit sandbox selection. Use the [session toggle](#control-sandboxing-for-the-current-session) for that session. To apply different sandbox defaults to specific remote machines, [use sandbox profiles for remote hosts](#use-sandbox-profiles-for-remote-hosts) `feature(sandbox-profiles)`.
+Changing the default isn't the same as changing a session that already has an explicit sandbox selection. Use the [session toggle](#control-sandboxing-for-the-current-session) for that session. To apply different sandbox defaults to specific remote machines, [use sandbox profiles for remote hosts](#use-sandbox-profiles-for-remote-hosts).
 
 ### When your organization manages sandboxing
 
@@ -288,8 +288,6 @@ For the configuration reference, see [AI sandbox and network settings](/docs/age
 
 ## Use sandbox profiles for remote hosts
 
-`feature(sandbox-profiles)`
-
 Connecting to a remote session keeps command execution on the remote machine, where file paths and network destinations are evaluated. For example, a local development server on the remote machine isn't a server on your laptop. By default, {% data variables.product.prodname_vscode_shortname %} forwards your Settings editor sandbox values, including [user-level path permissions](#choose-the-scope-of-a-path-approval), to connected Agent Hosts.
 
 When you work across multiple remote environments with different security needs, create named **sandbox profiles** and assign them per host in **Manage Remote Environments** in the {% data variables.copilot.agents_window %}.
@@ -367,6 +365,8 @@ Install packages and OS updates on the machine running the agent, not necessaril
 
 {% tabs id="sandbox-dependencies" %}
 {% tab label="Linux and WSL2" %}
+
+When a Linux agent host reports missing dependencies in chat, select **Repair** in the sandbox warning banner to preview and install missing packages interactively in a host terminal, or install them manually below.
 
 On Debian and Ubuntu, update the package index:
 

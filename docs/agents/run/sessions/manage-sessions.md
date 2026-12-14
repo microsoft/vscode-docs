@@ -46,6 +46,16 @@ Check these items before creating a replacement session:
 
 To find earlier work by topic, file, or pull request instead of browsing the list, [query session history](/docs/agents/run/sessions/session-history.md#query-session-history-with-chronicle). Synced history doesn't by itself provide access to a running agent.
 
+### Resume active sessions after a restart
+
+When {% data variables.product.prodname_vscode_shortname %} restarts (for example, to install an update), active local [{% data variables.product.prodname_copilot_short %} harness](/docs/agents/run/agent-harnesses.md#copilot) sessions continue automatically once {% data variables.product.prodname_vscode_shortname %} starts again. Sessions waiting for your input, such as a tool confirmation or a question, don't continue on their own, so {% data variables.product.prodname_vscode_shortname %} still warns you about them before restarting.
+
+Configure this behavior with `setting(chat.agentHost.resumeSessionsAfterRestart)`:
+
+* `afterRestart` (default): Continue active sessions after {% data variables.product.prodname_vscode_shortname %} restarts itself, but not after you quit.
+* `afterShutdown`: Continue active sessions after any graceful shutdown, including quitting {% data variables.product.prodname_vscode_shortname %}.
+* `off`: Don't continue active sessions automatically.
+
 ## Continue a session in another interface or app
 
 ### Continue between the Chat view and Agents window
