@@ -35,6 +35,12 @@ Get oriented in {% data variables.product.prodname_vscode %} with short, silent 
 |---|---|
 | <video src="images/introvideos/intro-git-source-control-2026121401.mp4" poster="images/introvideos/intro-git-source-control-poster-2026121401.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing initializing a local Git repository, staging and committing project files, editing calc.js, peeking inline gutter diffs, reviewing side-by-side diffs, and viewing commits in the Source Control Graph." controls muted></video> | **Git source control basics** (32s)<ul><li>Open Source Control (`kb(workbench.view.scm)`) to initialize a repository and make an initial commit</li><li>Edit code to see gutter change indicators, click them to peek inline diffs, and review red/green diffs side by side</li><li>Stage changes (`+`), commit updates, and inspect history in the Source Control Graph</li></ul>**Read more:** [Source control overview](/docs/sourcecontrol/overview.md), [Source control quickstart](/docs/sourcecontrol/quickstart.md) |
 
+## Customize and extend
+
+| Video | Details |
+|---|---|
+| <video src="images/introvideos/intro-settings-themes-extensions-2026121401.mp4" poster="images/introvideos/intro-settings-themes-extensions-poster-2026121401.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing opening Settings from the Manage gear icon, switching User and Workspace scopes, live-previewing Color Themes, searching Keyboard Shortcuts, and finding Prettier in the Extensions Marketplace." controls muted></video> | **Settings, themes, and extensions** (31s)<ul><li>Open Settings (`kb(workbench.action.openSettings)`) from the Manage gear icon to search User and Workspace settings</li><li>Live-preview Color Themes (`kb(workbench.action.selectTheme)`) and search Keyboard Shortcuts (`kb(workbench.action.openGlobalKeybindings)`)</li><li>Browse and preview extensions like Prettier in the Extensions view (`kb(workbench.view.extensions)`)</li></ul>**Read more:** [Settings](/docs/configure/settings.md), [Color themes](/docs/configure/themes.md), [Extension Marketplace](/docs/configure/extensions/extension-marketplace.md) |
+
 ## Next steps
 
 For more videos and tutorials, visit the official {% data variables.product.prodname_vscode_shortname %} YouTube channel, or follow a step-by-step written tutorial.
