@@ -50,9 +50,9 @@ pool:
 
 steps:
 
-- task: NodeTool@0
+- task: UseNode@1
   inputs:
-    versionSpec: '22.x'
+    version: '22.x'
   displayName: 'Install Node.js'
 
 - bash: |
@@ -63,7 +63,7 @@ steps:
 
 - bash: |
     echo ">>> Compile extension"
-    npm install && npm run compile
+    npm ci && npm run compile
     echo ">>> Compiled extension"
     echo ">>> Run sample integration test"
     npm test
@@ -142,7 +142,7 @@ jobs:
     runs-on: $\{{ matrix.os }}
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
     - name: Install Node.js
       uses: actions/setup-node@v4
       with:
