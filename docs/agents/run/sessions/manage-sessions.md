@@ -70,7 +70,7 @@ Supported tunnel connections can also reopen the same session in either window. 
 
 For [standalone Dev Containers](/docs/agents/run/dev-containers.md#create-a-container-without-a-project-experimental), **Open in Editor** can open the workspace and continue a supported session. This requires the Dev Containers extension pre-release, version 0.478.0 or later. For a container on WSL, the action is available only when this computer's Docker engine can access the environment's volume, as with a shared Docker Desktop engine. A separate Docker engine running only inside WSL isn't supported by this action.
 
-For a session on a computer shared as a [{% data variables.copilot.github_environment %}](/docs/agents/run/remote-agent-sessions.md#open-a-github-environment-folder-in-an-editor) `feature(github-environments)`, **Open in Editor** offers to also share the host through a dev tunnel and opens the remote folder in a desktop editor window without continuing the session. Editor actions such as **Add to Chat** work on the remote files in that editor window's {% data variables.copilot.chat_view %}, separate from the original session in the {% data variables.copilot.agents_window %}.
+For a session on a computer shared as a [{% data variables.copilot.github_environment %}](/docs/agents/run/remote-agent-sessions.md#open-a-github-environment-folder-in-an-editor), **Open in Editor** offers to also share the host through a dev tunnel and opens the remote folder in a desktop editor window without continuing the session. Editor actions such as **Add to Chat** work on the remote files in that editor window's {% data variables.copilot.chat_view %}, separate from the original session in the {% data variables.copilot.agents_window %}.
 
 To change the harness instead, see [Continue with a different harness](/docs/agents/run/agent-harnesses.md#continue-with-a-different-harness).
 
@@ -134,7 +134,7 @@ To return to the CLI, run the `copilot --resume` command that the CLI displays w
 
 | Where the session runs | How to continue |
 |---|---|
-| A remote host | Use [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#github-environments) `feature(github-environments)` or [SSH or dev tunnels](/docs/agents/run/remote-agent-sessions.md#choose-how-to-connect), then open the existing session. The host must remain running and reachable. |
+| A remote host | Use [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#github-environments) or [SSH or dev tunnels](/docs/agents/run/remote-agent-sessions.md#choose-how-to-connect), then open the existing session. The host must remain running and reachable. |
 | A managed cloud environment `feature(cloud-sessions)` | [Reconnect to the existing cloud session](/docs/agents/run/cloud-sandbox-sessions.md#continue-an-existing-cloud-session). Execution stays in the managed environment. |
 
 To move from local work to cloud execution, [start a separate cloud session](/docs/agents/run/cloud-sandbox-sessions.md#start-a-cloud-session).
@@ -169,7 +169,7 @@ Behavior depends on where the session runs:
 |---|---|---|
 | **Cloud session** `feature(cloud-sessions)` | Opens the cloud task in the browser-based {% data variables.copilot.agents_window %} (`vscode.dev/agents/cloud/<task-id>`, or `insiders.vscode.dev/agents/cloud/<task-id>` in Insiders). | Shows a QR code that opens the task in GitHub Mobile. |
 | **Local session (This Computer)** | Uses this computer's {% data variables.copilot.github_environment %}, or its active dev tunnel if dev tunnel sharing is on instead. If this computer isn't shared yet, {% data variables.product.prodname_vscode_shortname %} prompts to share it as a {% data variables.copilot.github_environment %}. | Prompts to share this computer as a {% data variables.copilot.github_environment %} if it isn't already shared as one, then shows a QR code for GitHub Mobile. |
-| **Remote session via {% data variables.copilot.github_environment %}** `feature(github-environments)` | Opens the host and session in the browser-based {% data variables.copilot.agents_window %}. | Shows a QR code that opens the session in GitHub Mobile. |
+| **Remote session via {% data variables.copilot.github_environment %}** | Opens the host and session in the browser-based {% data variables.copilot.agents_window %}. | Shows a QR code that opens the session in GitHub Mobile. |
 | **Remote session via dev tunnel** | Opens the tunnel host and session in the browser-based {% data variables.copilot.agents_window %}. | Not supported. GitHub Mobile connects through {% data variables.copilot.github_environments %}, not dev tunnels. |
 
 For local or remote-machine sessions, keep the host computer awake, online, and running {% data variables.product.prodname_vscode_shortname %} or its Agent Host while you continue on the web or mobile. If you recently shared your computer and **Continue on Mobile** reports that the session isn't on {% data variables.product.prodname_github %} yet, send another message in the session and try again.
