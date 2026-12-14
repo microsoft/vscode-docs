@@ -60,7 +60,7 @@
                         "topics": [
                             ["Adapt Agents to Your Project", "/docs/agents/guides/customize-copilot-guide"],
                             ["Context Engineering Workflow", "/docs/agents/guides/context-engineering-guide"],
-                            ["Run Parallel Tasks", "/docs/agents/guides/delegate-two-tasks"],
+                            ["Run Parallel Tasks", "/docs/agents/guides/parallel-agent-tasks"],
                             ["Continue a Cloud Session in Your Terminal", "/docs/agents/cloud-continuity-tutorial", { "secondary": true }]
                         ]
                     }],

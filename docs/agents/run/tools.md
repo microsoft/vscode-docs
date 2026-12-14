@@ -1,6 +1,6 @@
 ---
 ContentId: 8f2c4a1d-9e3b-4c5f-a7d8-6b9c2e4f1a3d
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Use agent tools in {% data variables.product.prodname_vscode_shortname %} to inspect code, run commands, verify results, and manage available capabilities.
 keywords:
 - copilot
@@ -163,7 +163,7 @@ The agent can use the integrated browser in {% data variables.product.prodname_v
 
 ### Coordinate work across sessions
 
-In {% data variables.product.prodname_copilot_short %} and {% data variables.product.prodname_anthropic_claude_short %} sessions, agents can create new sessions, inspect their status and recent context, and send follow-up messages. These tools are also available with the [experimental {% data variables.product.prodname_openai_codex_short %} integration](/docs/agents/run/agent-harnesses.md#codex).
+In {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude_short %}, and [{% data variables.product.prodname_openai_codex_short %}](/docs/agents/run/agent-harnesses.md#codex) Agent Host sessions, agents can create new sessions, inspect their status and recent context, and send follow-up messages.
 
 Tell the agent how the work relates to your current task and where it should run:
 
@@ -193,6 +193,14 @@ The experimental `setting(chat.agentHost.agentOrchestrationLimits)` setting defa
 Setting it to `off` removes these limits without changing approval requirements or input validation. Changes apply without restarting the Agent Host.
 
 </details>
+
+### Chain tool calls with programmatic tool calling (Experimental)
+
+By default, the agent returns to the language model after every tool call. To reduce round trips and context noise on multi-step tool workflows, turn on `setting(chat.copilot.programmaticToolCalling.enabled)` (off by default) in User settings.
+
+In new and resumed {% data variables.product.prodname_copilot_short %} harness sessions, this setting offers the `run_program` tool so the agent can write and run a short JavaScript program locally in a restricted environment to chain dependent calls, loop over items, and filter large outputs before returning only the final result to the model. Every tool call made by the program still follows your normal [approvals and permissions](/docs/agents/run/approvals.md), hooks, and [sandbox settings](/docs/agents/run/agent-sandboxing.md).
+
+Learn more in [Programmatic tool calling for {% data variables.product.prodname_copilot %}](https://docs.github.com/copilot/concepts/prompting-and-context/programmatic-tool-calling).
 
 ## Control desktop applications
 

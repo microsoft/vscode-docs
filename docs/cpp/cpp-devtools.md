@@ -105,6 +105,8 @@ CMake tools allow Copilot Chat to understand your build configuration, targets, 
 
 ![Screenshot of the {% data variables.copilot.chat_view %}, showing a prompt to fix failing unit tests, which invokes run ctest.](images/cpp-devtools/run-ctest-example.png)
 
+When CTest reports failures, classify whether the cause is test setup, an incorrect expectation, or an implementation bug before accepting edits. See [Investigate failing tests](/docs/agents/guides/test-code-with-ai.md#3-investigate-failing-tests) for a workflow that keeps assertions intact and separates test updates from production fixes.
+
 ---
 
 ### Tips for Effective Prompts
