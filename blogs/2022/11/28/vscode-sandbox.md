@@ -211,7 +211,7 @@ The "shared process" is not specific to Electron, but an implementation detail o
 
 The "extension host" is a process that runs all the installed extensions isolated from the renderer process. There is one extension host per opened window.
 
-The VS Code "workbench" window is the [main window](https://code.visualstudio.com/docs/getstarted/userinterface) users interact with to edit files, search, or debug. In this blog post, we refer to it simply as "workbench". The other windows are Process Explorer and Issue Reporter that can be accessed from the **Help** menu.
+The VS Code "workbench" window is the [main window](https://code.visualstudio.com/docs/editing/getting-started/userinterface) users interact with to edit files, search, or debug. In this blog post, we refer to it simply as "workbench". The other windows are Process Explorer and Issue Reporter that can be accessed from the **Help** menu.
 
 We use the term "IPC" to refer to inter-process communication. IPC is a way for one process to communicate with another process.
 
