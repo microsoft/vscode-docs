@@ -120,8 +120,6 @@ Right-click a preview or native visual and select **Show Source** to inspect its
 
 ## Generate and edit images
 
-`feature(image-generation)`
-
 Generate illustrations, UI mockups, or other image assets directly in chat. In a [{% data variables.product.prodname_copilot_short %} harness](/docs/agents/run/agent-harnesses.md) session, the agent uses a dedicated image-generation model, separate from the language model selected for the conversation.
 
 1. Verify that `setting(chat.copilot.imageGeneration.model)` is set to an image-generation model.
@@ -251,8 +249,6 @@ For an image background, run **Chat: Change Background Layout...** to repeat, st
 Backgrounds are hidden in high contrast themes to preserve chat readability. The background commands are also unavailable while a high contrast theme is active.
 
 #### Generate a chat background
-
-`feature(image-generation)`
 
 Generate a background from a text description instead of finding an image yourself. [Configure image generation](#generate-and-edit-images) and keep `setting(chat.agentSessions.appearanceTools.enabled)` turned on.
 
