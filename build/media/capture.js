@@ -414,8 +414,10 @@ async function captureEditor(options, dependencies = {}) {
   const runDirectory = fs.mkdtempSync(path.join(output, `${storyboard.id}-`));
   const runtime = path.join(runDirectory, 'runtime');
   const environment = launchEnvironment(runtime);
-  const workspace = existingWorkspace || path.join(runtime, gitDemo ? 'git-practice' : 'workspace');
-  const fixture = gitDemo ? undefined : path.join(workspace, storyboard.workspace?.entry || storyboard.fixture.file);
+  const workspace = existingWorkspace || path.join(runtime, gitDemo ? (storyboard.gitDemo.folderName || 'git-practice') : 'workspace');
+  const fixture = gitDemo
+    ? (storyboard.gitDemo.entry ? path.join(workspace, storyboard.gitDemo.entry) : undefined)
+    : path.join(workspace, storyboard.workspace?.entry || storyboard.fixture.file);
   const manifest = {
     schemaVersion: 1,
     storyboard: { id: storyboard.id, article: storyboard.article, file: 'storyboard.json',
@@ -483,7 +485,12 @@ async function captureEditor(options, dependencies = {}) {
     }
     const userDirectory = path.join(userData, 'User');
     fs.mkdirSync(userDirectory, {recursive: true});
-    if (gitDemo) prepareGitDemo(runtime, environment);
+    if (gitDemo) {
+      prepareGitDemo(runtime, environment);
+      for (const item of storyboard.gitDemo.seedFiles || []) {
+        fs.writeFileSync(path.join(workspace, item.file), item.content, 'utf8');
+      }
+    }
     const settings = {
       'workbench.colorTheme': storyboard.profile.theme,
       'window.zoomLevel': storyboard.profile.zoomLevel,
@@ -517,7 +524,7 @@ async function captureEditor(options, dependencies = {}) {
         '--force-device-scale-factor=1', '--locale=en',
         '--user-data-dir', userData,
         '--extensions-dir', extensions,
-        ...(preparedSession || singleRun ? [...(storyboard.capture.surface === 'agents' ? ['--agents'] : []), workspace] :
+        ...(preparedSession || singleRun ? [...(storyboard.capture.surface === 'agents' ? ['--agents'] : []), workspace, ...(gitDemo && fixture ? ['--goto', fixture] : [])] :
           [...(storyboard.workspace || storyboard.fixture?.openFolder ? [workspace, '--goto'] : []), fixture])
       ],
       env: environment,
@@ -608,8 +615,13 @@ async function captureEditor(options, dependencies = {}) {
       }
     };
     stage = 'steps';
-    if (gitDemo && fs.readdirSync(workspace).length) {
-      throw new Error('Git demo must start with an empty generated workspace. No actions were recorded.');
+    if (gitDemo) {
+      const expectedInitial = (storyboard.gitDemo.seedFiles || []).map(item => item.file).sort();
+      if (JSON.stringify(fs.readdirSync(workspace).sort()) !== JSON.stringify(expectedInitial)) {
+        throw new Error(expectedInitial.length
+          ? 'Git demo must start with only its approved generated starter files. No actions were recorded.'
+          : 'Git demo must start with an empty generated workspace. No actions were recorded.');
+      }
     }
     manifest.steps = await runSteps(page, storyboard, storyboard.steps, checkPrivacy, 'steps', Date.now(), surfaces);
     await checkPrivacy();

@@ -83,6 +83,11 @@ function validateSteps(steps, targets, label, requireAssertion, typingBudget = 1
     if (Object.hasOwn(step, 'target')) {
       requireTarget(step.target);
     }
+    if (Object.hasOwn(step, 'to')) {
+      requireTarget(step.to);
+      requireValue((Reflect.get(targets, step.target).surface || 'workbench') === (Reflect.get(targets, step.to).surface || 'workbench'),
+        `${label}[${index}] cannot drag across different capture surfaces.`);
+    }
     if (step.expectTextCycle) {
       const cycle = step.expectTextCycle;
       const cycleRule = schema.$defs.textCycle;
@@ -122,10 +127,28 @@ function validateStoryboard(value) {
   if (value.fixture) {
     requireScalarFields(value.fixture, schema.$defs.fixture, 'fixture');
   } else if (value.gitDemo) {
-    requireScalarFields(value.gitDemo, schema.properties.gitDemo, 'gitDemo');
+    requireScalarFields(value.gitDemo, schema.properties.gitDemo, 'gitDemo', ['seedFiles']);
     requireValue(gitDemo && !liveAI, 'gitDemo requires no-AI git-demo capture mode.');
     requireValue(value.gitDemo.commitMessage.trim() === value.gitDemo.commitMessage,
       'gitDemo commitMessage must not have leading or trailing whitespace.');
+    if (Object.hasOwn(value.gitDemo, 'folderName')) {
+      requireValue(!value.gitDemo.folderName.includes('..') &&
+        !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(value.gitDemo.folderName),
+      'gitDemo.folderName must be a single portable folder name without traversal or reserved names.');
+    }
+    const seededNames = [];
+    if (Object.hasOwn(value.gitDemo, 'seedFiles')) {
+      const rule = schema.properties.gitDemo.properties.seedFiles;
+      requireArray(value.gitDemo.seedFiles, rule, 'gitDemo.seedFiles');
+      for (const [index, item] of value.gitDemo.seedFiles.entries()) {
+        requireScalarFields(item, rule.items, `gitDemo.seedFiles[${index}]`);
+        seededNames.push(item.file);
+      }
+      requireValue(new Set(seededNames).size === seededNames.length, 'gitDemo.seedFiles filenames must be unique.');
+    }
+    if (Object.hasOwn(value.gitDemo, 'entry')) {
+      requireValue(seededNames.includes(value.gitDemo.entry), 'gitDemo.entry must name one of gitDemo.seedFiles.');
+    }
   } else {
     requireScalarFields(value.workspace, schema.$defs.workspace, 'workspace', ['allowedChanges', 'excludedDirectories']);
     if (Object.hasOwn(value.workspace, 'name')) {
@@ -269,7 +292,8 @@ function validateStoryboard(value) {
         'video.blockedTargets must be unique.');
       requireValue(value.video.steps.every(step =>
         (step.kind !== 'key' || Boolean(step.target)) &&
-        (!step.target || !value.video.blockedTargets.includes(step.target))),
+        (!step.target || !value.video.blockedTargets.includes(step.target)) &&
+        (!step.to || !value.video.blockedTargets.includes(step.to))),
       'single-run steps must target their keyboard input and must not act on blocked prompts.');
     } else {
       requireValue(!Object.hasOwn(value.video, 'maxDurationSeconds') && !Object.hasOwn(value.video, 'blockedTargets') &&
@@ -368,7 +392,16 @@ async function runSteps(page, storyboard, steps, checkPrivacy, phase = 'steps', 
             }
             expectation = {observed, next: cycle.values.at((position + 1) % cycle.values.length)};
           }
-          await target.click();
+          const clickOptions = {};
+          if (step.atX !== undefined || step.atY !== undefined) {
+            const box = await target.boundingBox();
+            if (!box) throw new Error(`Cannot click hidden or unpositioned target "${step.target}".`);
+            clickOptions.position = {
+              x: Math.round(box.width * ((step.atX ?? 50) / 100)),
+              y: Math.round(box.height * ((step.atY ?? 50) / 100))
+            };
+          }
+          await (Object.keys(clickOptions).length ? target.click(clickOptions) : target.click());
           if (expectation) {
             await assertText(expectation.observed, expectation.next, 'equals', privacy);
           }
@@ -377,9 +410,98 @@ async function runSteps(page, storyboard, steps, checkPrivacy, phase = 'steps', 
         case 'key':
           await (target || page.keyboard).press(step.key);
           break;
-        case 'hover':
-          await target.hover();
+        case 'hover': {
+          const hoverOptions = {};
+          if (step.atX !== undefined || step.atY !== undefined) {
+            const box = await target.boundingBox();
+            if (!box) throw new Error(`Cannot hover hidden or unpositioned target "${step.target}".`);
+            hoverOptions.position = {
+              x: Math.round(box.width * ((step.atX ?? 50) / 100)),
+              y: Math.round(box.height * ((step.atY ?? 50) / 100))
+            };
+          }
+          await (Object.keys(hoverOptions).length ? target.hover(hoverOptions) : target.hover());
           break;
+        }
+        case 'drag': {
+          const destination = locate(page, storyboard.targets, step.to, surfaces);
+          const stepsCount = step.steps ?? 16;
+          const targetPage = Reflect.get(storyboard.targets, step.target).surface === 'browser' ? surfaces.browser : page;
+          if (typeof target.boundingBox === 'function' && typeof destination.boundingBox === 'function' &&
+              typeof target.elementHandle === 'function' && typeof targetPage?.evaluate === 'function' && targetPage?.mouse) {
+            const srcBox = await target.boundingBox();
+            const dstBox = await destination.boundingBox();
+            if (!srcBox) throw new Error(`Cannot drag hidden or unpositioned target "${step.target}".`);
+            if (!dstBox) throw new Error(`Cannot drag to hidden or unpositioned target "${step.to}".`);
+            const srcX = srcBox.x + srcBox.width / 2;
+            const srcY = srcBox.y + srcBox.height / 2;
+            const dstX = dstBox.x + dstBox.width * ((step.toX ?? 50) / 100);
+            const dstY = dstBox.y + dstBox.height * ((step.toY ?? 50) / 100);
+            const handle = await target.elementHandle();
+            try {
+              await targetPage.mouse.move(srcX, srcY);
+              await targetPage.evaluate(({el, sx, sy}) => {
+                const dt = new DataTransfer();
+                globalThis.__docsStoryboardDrag = {dt, el, over: null};
+                el.dispatchEvent(new DragEvent('dragstart', {bubbles: true, cancelable: true, clientX: sx, clientY: sy, dataTransfer: dt}));
+              }, {el: handle, sx: srcX, sy: srcY});
+              for (let i = 1; i <= stepsCount; i++) {
+                const t = i / stepsCount;
+                const x = Math.round(srcX + (dstX - srcX) * t);
+                const y = Math.round(srcY + (dstY - srcY) * t);
+                await targetPage.mouse.move(x, y);
+                await targetPage.evaluate(({px, py}) => {
+                  const state = globalThis.__docsStoryboardDrag;
+                  const over = document.elementFromPoint(px, py);
+                  if (!state || !over) return;
+                  if (over !== state.over) {
+                    const prev = state.over;
+                    state.over = over;
+                    // HTML5 DnD order: dragenter fires on the new element before dragleave on the previous element.
+                    over.dispatchEvent(new DragEvent('dragenter', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                    prev?.dispatchEvent(new DragEvent('dragleave', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                  }
+                  over.dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                }, {px: x, py: y});
+                await targetPage.waitForTimeout(20);
+              }
+              for (let hold = 0; hold < 4; hold++) {
+                await targetPage.waitForTimeout(55);
+                await targetPage.evaluate(({px, py}) => {
+                  const state = globalThis.__docsStoryboardDrag;
+                  const over = document.elementFromPoint(px, py) || state?.over;
+                  if (state && over) {
+                    over.dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                  }
+                }, {px: Math.round(dstX), py: Math.round(dstY)});
+              }
+              await targetPage.evaluate(({px, py}) => {
+                const state = globalThis.__docsStoryboardDrag;
+                delete globalThis.__docsStoryboardDrag;
+                if (!state) return;
+                const over = document.elementFromPoint(px, py) || state.over;
+                over?.dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                over?.dispatchEvent(new DragEvent('drop', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                state.el.dispatchEvent(new DragEvent('dragend', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+              }, {px: Math.round(dstX), py: Math.round(dstY)});
+            } finally {
+              await handle?.dispose();
+            }
+          } else {
+            const options = {};
+            if (step.steps !== undefined) options.steps = step.steps;
+            if (step.toX !== undefined || step.toY !== undefined) {
+              const box = await destination.boundingBox();
+              if (!box) throw new Error(`Cannot drag to hidden or unpositioned target "${step.to}".`);
+              options.targetPosition = {
+                x: Math.round(box.width * ((step.toX ?? 50) / 100)),
+                y: Math.round(box.height * ((step.toY ?? 50) / 100))
+              };
+            }
+            await target.dragTo(destination, options);
+          }
+          break;
+        }
         case 'fill':
           await target.fill(step.text);
           break;

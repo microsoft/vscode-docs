@@ -1,26 +1,61 @@
 ---
 ContentId: f29747b9-0f4f-4f62-b0a7-037ffc49d972
 DateApproved: 12/15/2026
-MetaDescription: Watch introductory videos for {% data variables.product.prodname_vscode %} on the official {% data variables.product.prodname_vscode_shortname %} YouTube channel.
+MetaDescription: Watch short getting-started demo videos for {% data variables.product.prodname_vscode %} covering the workspace layout, Command Palette, fast editing, and core workflows.
 MetaSocialImage: ../introvideos/images/opengraph/introvideos-social.png
 ---
 # {% data variables.product.prodname_vscode_shortname %} introduction videos
 
-Start your journey with {% data variables.product.prodname_vscode %} by watching our introductory videos. These videos give you an overview of {% data variables.product.prodname_vscode_shortname %}'s features and quickly get you familiar with them.
+Get oriented in {% data variables.product.prodname_vscode %} with short, silent demo videos covering essential editor workflows. You don't need an account or extensions to follow these core editor basics.
 
-For the latest videos and tutorials, visit the official {% data variables.product.prodname_vscode_shortname %} YouTube channel. If you prefer a step-by-step written guide, check out our getting started tutorials.
+## Get oriented and navigate
+
+| Video | Details |
+|---|---|
+| <video src="images/introvideos/intro-workspace-ui-2026121301.mp4" poster="images/introvideos/intro-workspace-ui-poster-2026121301.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing browsing files in Explorer, switching views from the Activity Bar, editing files side by side, opening the Panel for Terminal and Problems, and checking the Status Bar." controls muted></video> | **Workspace and user interface tour** (27s)<ul><li>Browse files in Explorer (`kb(workbench.view.explorer)`) and switch views in the Activity Bar</li><li>Edit files side by side with Split Editor (`kb(workbench.action.splitEditor)`)</li><li>Toggle the Panel (`kb(workbench.action.togglePanel)`) for Terminal and Problems, and check the Status Bar</li></ul>**Read more:** [User interface overview](/docs/editing/getting-started/userinterface.md) |
+| <video src="images/introvideos/intro-command-palette-navigation-2026121301.mp4" poster="images/introvideos/intro-command-palette-navigation-poster-2026121301.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing opening files with Quick Open, jumping to symbols with @, and running Settings, Split Editor Right, and Toggle Word Wrap from the Command Palette." controls muted></video> | **Command Palette and fast navigation** (27s)<ul><li>Jump to any file with Quick Open (`kb(workbench.action.quickOpen)`)</li><li>Navigate directly to symbols with Go to Symbol (`kb(workbench.action.gotoSymbol)`)</li><li>Run editor commands from the Command Palette (`kb(workbench.action.showCommands)`)</li></ul>**Read more:** [Code navigation](/docs/editing/editingevolved.md), [Tips and tricks](/docs/editing/getting-started/tips-and-tricks.md) |
+
+## Edit and search code
+
+| Video | Details |
+|---|---|
+| <video src="images/introvideos/intro-fast-editing-2026121301.mp4" poster="images/introvideos/intro-fast-editing-poster-2026121301.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing multi-cursor editing, moving, duplicating, and commenting lines, smart expand selection, column cursors, and code folding in app.js." controls muted></video> | **Fast code editing** (26s)<ul><li>Edit multiple occurrences at once with Add Next Match (`kb(editor.action.addSelectionToNextFindMatch)`)</li><li>Reorder lines (`kb(editor.action.moveLinesDownAction)`) and toggle comments (`kb(editor.action.commentLine)`)</li><li>Expand selections structurally (`kb(editor.action.smartSelect.expand)`) and fold code blocks</li></ul>**Read more:** [Basic editing](/docs/editing/codebasics.md) |
+| <video src="images/introvideos/intro-search-replace-2026121301.mp4" poster="images/introvideos/intro-search-replace-poster-2026121301.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing in-file Find and Replace with Preserve Case, workspace regex search with file globs, side-by-side Replace diff preview, and opening results in a Search Editor." controls muted></video> | **Search and replace across files** (31s)<ul><li>Find (`kb(actions.find)`) and replace (`kb(editor.action.startFindReplaceAction)`) in a file with Preserve Case</li><li>Search across the workspace (`kb(workbench.action.findInFiles)`) using regex and file globs</li><li>Preview replace diffs side by side and open results in a Search Editor</li></ul>**Read more:** [Search and replace](/docs/editing/codebasics.md#search-across-files) |
+
+## Run and debug
+
+| Video | Details |
+|---|---|
+| <video src="images/introvideos/intro-integrated-terminal-2026121401.mp4" poster="images/introvideos/intro-integrated-terminal-poster-2026121401.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing opening the integrated terminal, listing project files, launching a Linux WSL shell, splitting terminal panes, and dragging a terminal tab beside app.js." controls muted></video> | **Integrated terminal** (39s)<ul><li>Toggle the terminal (`kb(workbench.action.terminal.toggleTerminal)`) directly in your project root</li><li>Choose any installed shell (such as PowerShell or Linux WSL) and split terminal panes (`kb(workbench.action.terminal.split)`)</li><li>Move a terminal into the editor area and drag its tab beside your code</li></ul>**Read more:** [Integrated terminal basics](/docs/terminal/basics.md) |
+| <video src="images/introvideos/intro-debugging-basics-2026121401.mp4" poster="images/introvideos/intro-debugging-basics-poster-2026121401.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing clicking the editor gutter to set a breakpoint, inspecting variables and Watch expressions, stepping over code, evaluating in the Debug Console, and filtering debugger extensions by category." controls muted></video> | **Debugging basics** (28s)<ul><li>Click the editor gutter to set a breakpoint and start debugging (`kb(workbench.action.debug.start)`)</li><li>Inspect Variables and Call Stack, track values in Watch, step over (`kb(workbench.action.debug.stepOver)`), and evaluate in the Debug Console</li><li>Filter the Extensions view by **Category > Debuggers** (`@category:"debuggers"`) for other languages</li></ul>**Read more:** [Debugging quickstart](/docs/debugtest/quickstart.md) |
+
+## Source control
+
+| Video | Details |
+|---|---|
+| <video src="images/introvideos/intro-git-source-control-2026121401.mp4" poster="images/introvideos/intro-git-source-control-poster-2026121401.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing initializing a local Git repository, staging and committing project files, editing calc.js, peeking inline gutter diffs, reviewing side-by-side diffs, and viewing commits in the Source Control Graph." controls muted></video> | **Git source control basics** (32s)<ul><li>Open Source Control (`kb(workbench.view.scm)`) to initialize a repository and make an initial commit</li><li>Edit code to see gutter change indicators, click them to peek inline diffs, and review red/green diffs side by side</li><li>Stage changes (`+`), commit updates, and inspect history in the Source Control Graph</li></ul>**Read more:** [Source control overview](/docs/sourcecontrol/overview.md), [Source control quickstart](/docs/sourcecontrol/quickstart.md) |
+
+## Customize and extend
+
+| Video | Details |
+|---|---|
+| <video src="images/introvideos/intro-settings-themes-extensions-2026121401.mp4" poster="images/introvideos/intro-settings-themes-extensions-poster-2026121401.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing opening Settings from the Manage gear icon, switching User and Workspace scopes, live-previewing Color Themes, searching Keyboard Shortcuts, and finding Prettier in the Extensions Marketplace." controls muted></video> | **Settings, themes, and extensions** (31s)<ul><li>Open Settings (`kb(workbench.action.openSettings)`) from the Manage gear icon to search User and Workspace settings</li><li>Live-preview Color Themes (`kb(workbench.action.selectTheme)`) and search Keyboard Shortcuts (`kb(workbench.action.openGlobalKeybindings)`)</li><li>Browse and preview extensions like Prettier in the Extensions view (`kb(workbench.view.extensions)`)</li></ul>**Read more:** [Settings](/docs/configure/settings.md), [Color themes](/docs/configure/themes.md), [Extension Marketplace](/docs/configure/extensions/extension-marketplace.md) |
+
+## Next steps
+
+For more videos and tutorials, visit the official {% data variables.product.prodname_vscode_shortname %} YouTube channel, or follow a step-by-step written tutorial.
 
 <div class="card-grid">
     <a class="card" href="https://www.youtube.com/@code">
         <i class="codicon codicon-play-circle" aria-hidden="true"></i>
         <p>Visit the {% data variables.product.prodname_vscode_shortname %} YouTube channel</p>
     </a>
-    <a class="card" href="/docs/agents/agents-tutorial">
-        <i class="codicon codicon-mortar-board" aria-hidden="true"></i>
-        <p>Get started with agents in {% data variables.product.prodname_vscode_shortname %}</p>
-    </a>
     <a class="card" href="/docs/editing/getting-started/editor-tutorial">
         <i class="codicon codicon-edit" aria-hidden="true"></i>
         <p>Learn the basics of editing in {% data variables.product.prodname_vscode_shortname %}</p>
+    </a>
+    <a class="card" href="/docs/agents/agents-tutorial">
+        <i class="codicon codicon-mortar-board" aria-hidden="true"></i>
+        <p>Get started with agents in {% data variables.product.prodname_vscode_shortname %}</p>
     </a>
 </div>
