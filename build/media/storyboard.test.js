@@ -371,3 +371,48 @@ test('privacy failure stops subsequent actions and reports the failing phase and
   }, 'video.steps'), /video.steps\[0\].*Privacy check failed/);
   assert.equal(fake.state.clicks, 1);
 });
+
+test('validates and executes drag steps with optional destination percentages and blocked-target checks', async () => {
+  const story = structuredClone(find);
+  story.steps = [{kind: 'drag', target: 'tab', to: 'editor', toX: 85, toY: 50, steps: 20}, find.steps.at(-1)];
+  validateStoryboard(story);
+  for (const step of [
+    {kind: 'drag', target: 'tab'},
+    {kind: 'drag', target: 'tab', to: 'missing'},
+    {kind: 'drag', target: 'tab', to: 'editor', toX: 101},
+    {kind: 'drag', target: 'tab', to: 'editor', toY: -1},
+    {kind: 'drag', target: 'tab', to: 'editor', steps: 0},
+    {kind: 'drag', target: 'tab', to: 'editor', steps: 41}
+  ]) {
+    assert.throws(() => validateStoryboard({...story, steps: [step, find.steps.at(-1)]}), /Invalid storyboard/);
+  }
+  const live = structuredClone(find);
+  delete live.fixture;
+  delete live.video.reset;
+  live.ai = 'live-approved';
+  live.liveAI = {provider: 'Test', model: 'Test', requests: 'Test', tools: 'None'};
+  live.workspace = {entry: 'example.js', environment: 'sample', allowedChanges: []};
+  Object.assign(live.capture, {mode: 'live-ai', surface: 'editor'});
+  live.steps = [find.steps.at(-1)];
+  live.targets.approval = {selector: '.approval'};
+  live.video.maxDurationSeconds = 20;
+  live.video.blockedTargets = ['approval'];
+  live.video.steps = [{kind: 'drag', target: 'tab', to: 'approval'}, find.steps.at(-1)];
+  assert.throws(() => validateStoryboard(live), /blocked prompts/);
+
+  const calls = [];
+  const dest = {boundingBox: async () => ({x: 100, y: 50, width: 1000, height: 600})};
+  const src = {dragTo: async (to, options) => calls.push({to, options})};
+  const page = {
+    locator: selector => (selector === '.dest' ? dest : src)
+  };
+  const dragTargets = {src: {selector: '.src'}, dest: {selector: '.dest'}};
+  await runSteps(page, {targets: dragTargets}, [
+    {kind: 'drag', target: 'src', to: 'dest'},
+    {kind: 'drag', target: 'src', to: 'dest', toX: 85, toY: 50, steps: 15}
+  ], async () => {});
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].to, dest);
+  assert.deepEqual(calls[0].options, {});
+  assert.deepEqual(calls[1].options, {steps: 15, targetPosition: {x: 850, y: 300}});
+});
