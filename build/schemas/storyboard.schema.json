@@ -38,9 +38,23 @@
       "required": ["content", "commitMessage"],
       "properties": {
         "content": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "\\S"},
-        "commitMessage": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[^\\r\\n]+$"}
+        "commitMessage": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[^\\r\\n]+$"},
+        "folderName": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9._-]{0,62}[a-zA-Z0-9_-])?$"},
+        "entry": {"$ref": "#/$defs/fileName"},
+        "expectedFile": {"$ref": "#/$defs/fileName"},
+        "commitCount": {"type": "integer", "minimum": 1, "maximum": 5},
+        "seedFiles": {
+          "type": "array", "minItems": 1, "maxItems": 10,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["file", "content"],
+            "properties": {
+              "file": {"$ref": "#/$defs/fileName"},
+              "content": {"type": "string", "minLength": 1, "maxLength": 4096}
+            }
+          }
+        }
       },
-      "description": "An initially empty generated git-practice folder. The one-pass video must create only README.md and one local commit with this content and message. Uses the isolated synthetic Git Demo identity; no remotes."
+      "description": "A generated isolated Git demo folder (empty git-practice by default, or seeded with approved starter files). Uses the isolated synthetic Git Demo identity; no remotes."
     },
     "targets": {
       "type": "object",

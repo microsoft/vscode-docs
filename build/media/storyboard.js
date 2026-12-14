@@ -127,10 +127,28 @@ function validateStoryboard(value) {
   if (value.fixture) {
     requireScalarFields(value.fixture, schema.$defs.fixture, 'fixture');
   } else if (value.gitDemo) {
-    requireScalarFields(value.gitDemo, schema.properties.gitDemo, 'gitDemo');
+    requireScalarFields(value.gitDemo, schema.properties.gitDemo, 'gitDemo', ['seedFiles']);
     requireValue(gitDemo && !liveAI, 'gitDemo requires no-AI git-demo capture mode.');
     requireValue(value.gitDemo.commitMessage.trim() === value.gitDemo.commitMessage,
       'gitDemo commitMessage must not have leading or trailing whitespace.');
+    if (Object.hasOwn(value.gitDemo, 'folderName')) {
+      requireValue(!value.gitDemo.folderName.includes('..') &&
+        !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(value.gitDemo.folderName),
+      'gitDemo.folderName must be a single portable folder name without traversal or reserved names.');
+    }
+    const seededNames = [];
+    if (Object.hasOwn(value.gitDemo, 'seedFiles')) {
+      const rule = schema.properties.gitDemo.properties.seedFiles;
+      requireArray(value.gitDemo.seedFiles, rule, 'gitDemo.seedFiles');
+      for (const [index, item] of value.gitDemo.seedFiles.entries()) {
+        requireScalarFields(item, rule.items, `gitDemo.seedFiles[${index}]`);
+        seededNames.push(item.file);
+      }
+      requireValue(new Set(seededNames).size === seededNames.length, 'gitDemo.seedFiles filenames must be unique.');
+    }
+    if (Object.hasOwn(value.gitDemo, 'entry')) {
+      requireValue(seededNames.includes(value.gitDemo.entry), 'gitDemo.entry must name one of gitDemo.seedFiles.');
+    }
   } else {
     requireScalarFields(value.workspace, schema.$defs.workspace, 'workspace', ['allowedChanges', 'excludedDirectories']);
     if (Object.hasOwn(value.workspace, 'name')) {

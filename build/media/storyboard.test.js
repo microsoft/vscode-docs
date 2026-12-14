@@ -448,3 +448,36 @@ test('validates and executes optional atX/atY percentages on click and hover ste
     ['click', {position: {x: 18, y: 10}}]
   ]);
 });
+
+test('validates optional gitDemo seedFiles, folderName, entry, expectedFile, and commitCount', () => {
+  const story = structuredClone(find);
+  delete story.fixture;
+  delete story.video.reset;
+  story.gitDemo = {
+    folderName: 'vscode101',
+    entry: 'calc.js',
+    expectedFile: 'calc.js',
+    commitCount: 2,
+    seedFiles: [
+      {file: 'app.js', content: 'console.log("app");\n'},
+      {file: 'calc.js', content: 'const total = price + quantity;\n'}
+    ],
+    content: 'const total = price * quantity;\n',
+    commitMessage: 'Fix total calculation'
+  };
+  story.capture = {...story.capture, mode: 'git-demo', surface: 'editor'};
+  story.steps = [find.steps.at(-1)];
+  story.targets.approval = {selector: '.test-approval'};
+  Object.assign(story.video, {steps: story.steps, maxDurationSeconds: 50, blockedTargets: ['approval']});
+  validateStoryboard(story);
+  for (const mutate of [
+    value => { value.gitDemo.entry = 'missing.js'; },
+    value => { value.gitDemo.seedFiles.push({file: 'app.js', content: 'dup\n'}); },
+    value => { value.gitDemo.commitCount = 6; },
+    value => { value.gitDemo.folderName = 'CON'; }
+  ]) {
+    const invalid = structuredClone(story);
+    mutate(invalid);
+    assert.throws(() => validateStoryboard(invalid), /Invalid storyboard/);
+  }
+});
