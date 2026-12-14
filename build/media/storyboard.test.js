@@ -416,3 +416,35 @@ test('validates and executes drag steps with optional destination percentages an
   assert.deepEqual(calls[0].options, {});
   assert.deepEqual(calls[1].options, {steps: 15, targetPosition: {x: 850, y: 300}});
 });
+
+test('validates and executes optional atX/atY percentages on click and hover steps', async () => {
+  const story = structuredClone(find);
+  story.steps = [
+    {kind: 'hover', target: 'editor', atX: 15, atY: 50},
+    {kind: 'click', target: 'editor', atX: 15, atY: 50},
+    find.steps.at(-1)
+  ];
+  validateStoryboard(story);
+  for (const step of [
+    {kind: 'hover', target: 'editor', atX: -1},
+    {kind: 'hover', target: 'editor', atY: 101},
+    {kind: 'click', target: 'editor', atX: 150},
+    {kind: 'click', target: 'editor', atY: -5}
+  ]) {
+    assert.throws(() => validateStoryboard({...story, steps: [step, find.steps.at(-1)]}), /Invalid storyboard/);
+  }
+  const calls = [];
+  const box = {
+    boundingBox: async () => ({x: 10, y: 20, width: 100, height: 40}),
+    hover: async options => calls.push(['hover', options]),
+    click: async options => calls.push(['click', options])
+  };
+  await runSteps({locator: () => box}, {targets: {margin: {selector: '.margin'}}}, [
+    {kind: 'hover', target: 'margin', atX: 18, atY: 50},
+    {kind: 'click', target: 'margin', atX: 18, atY: 25}
+  ], async () => {});
+  assert.deepEqual(calls, [
+    ['hover', {position: {x: 18, y: 20}}],
+    ['click', {position: {x: 18, y: 10}}]
+  ]);
+});

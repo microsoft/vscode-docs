@@ -278,6 +278,8 @@
       "type": "object", "additionalProperties": false, "required": ["kind", "target"],
       "properties": {
         "kind": {"const": "click"}, "target": {"$ref": "#/$defs/targetName"},
+        "atX": {"type": "integer", "minimum": 0, "maximum": 100},
+        "atY": {"type": "integer", "minimum": 0, "maximum": 100},
         "expectTextCycle": {"$ref": "#/$defs/textCycle"}
       }
     },
@@ -294,7 +296,11 @@
     },
     "hoverStep": {
       "type": "object", "additionalProperties": false, "required": ["kind", "target"],
-      "properties": {"kind": {"const": "hover"}, "target": {"$ref": "#/$defs/targetName"}}
+      "properties": {
+        "kind": {"const": "hover"}, "target": {"$ref": "#/$defs/targetName"},
+        "atX": {"type": "integer", "minimum": 0, "maximum": 100},
+        "atY": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
     },
     "keyStep": {
       "type": "object", "additionalProperties": false, "required": ["kind", "key"],

@@ -374,7 +374,16 @@ async function runSteps(page, storyboard, steps, checkPrivacy, phase = 'steps', 
             }
             expectation = {observed, next: cycle.values.at((position + 1) % cycle.values.length)};
           }
-          await target.click();
+          const clickOptions = {};
+          if (step.atX !== undefined || step.atY !== undefined) {
+            const box = await target.boundingBox();
+            if (!box) throw new Error(`Cannot click hidden or unpositioned target "${step.target}".`);
+            clickOptions.position = {
+              x: Math.round(box.width * ((step.atX ?? 50) / 100)),
+              y: Math.round(box.height * ((step.atY ?? 50) / 100))
+            };
+          }
+          await (Object.keys(clickOptions).length ? target.click(clickOptions) : target.click());
           if (expectation) {
             await assertText(expectation.observed, expectation.next, 'equals', privacy);
           }
@@ -383,9 +392,19 @@ async function runSteps(page, storyboard, steps, checkPrivacy, phase = 'steps', 
         case 'key':
           await (target || page.keyboard).press(step.key);
           break;
-        case 'hover':
-          await target.hover();
+        case 'hover': {
+          const hoverOptions = {};
+          if (step.atX !== undefined || step.atY !== undefined) {
+            const box = await target.boundingBox();
+            if (!box) throw new Error(`Cannot hover hidden or unpositioned target "${step.target}".`);
+            hoverOptions.position = {
+              x: Math.round(box.width * ((step.atX ?? 50) / 100)),
+              y: Math.round(box.height * ((step.atY ?? 50) / 100))
+            };
+          }
+          await (Object.keys(hoverOptions).length ? target.hover(hoverOptions) : target.hover());
           break;
+        }
         case 'drag': {
           const destination = locate(page, storyboard.targets, step.to, surfaces);
           const stepsCount = step.steps ?? 16;
