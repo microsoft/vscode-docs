@@ -163,7 +163,7 @@ The agent can use the integrated browser in {% data variables.product.prodname_v
 
 ### Coordinate work across sessions
 
-In {% data variables.product.prodname_copilot_short %} and {% data variables.product.prodname_anthropic_claude_short %} sessions, agents can create new sessions, inspect their status and recent context, and send follow-up messages. These tools are also available with the [experimental {% data variables.product.prodname_openai_codex_short %} integration](/docs/agents/run/agent-harnesses.md#codex).
+In {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude_short %}, and [{% data variables.product.prodname_openai_codex_short %}](/docs/agents/run/agent-harnesses.md#codex) Agent Host sessions, agents can create new sessions, inspect their status and recent context, and send follow-up messages.
 
 Tell the agent how the work relates to your current task and where it should run:
 

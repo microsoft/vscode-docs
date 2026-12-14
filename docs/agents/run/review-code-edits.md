@@ -198,7 +198,7 @@ The agent reads your comments, makes the requested edits, and resolves each comm
 
 `feature(agents-window-pr-comments)`
 
-In the {% data variables.copilot.agents_window %}, publish review comments to a session's open {% data variables.product.prodname_github %} pull request when it uses the {% data variables.product.prodname_copilot_short %} or Claude harness, or the [experimental Codex integration](/docs/agents/run/agent-harnesses.md#codex).
+In the {% data variables.copilot.agents_window %}, publish review comments to a session's open {% data variables.product.prodname_github %} pull request when it uses the {% data variables.product.prodname_copilot_short %}, Claude, or [Codex](/docs/agents/run/agent-harnesses.md#codex) harness.
 
 1. Enable the `setting(chat.experimental.agentsWindowPRComments)` setting.
 

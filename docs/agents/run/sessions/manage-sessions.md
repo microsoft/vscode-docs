@@ -60,7 +60,7 @@ Configure this behavior with `setting(chat.agentHost.resumeSessionsAfterRestart)
 
 ### Continue between the Chat view and Agents window
 
-Supported {% data variables.product.prodname_copilot_short %} and {% data variables.product.prodname_anthropic_claude_short %} sessions are available in both interfaces. {% data variables.product.prodname_openai_codex_short %} requires the [experimental Agent Host integration](/docs/agents/run/agent-harnesses.md#codex). Switching interfaces doesn't change the session's harness, workspace, or worktree.
+Supported {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude_short %}, and [{% data variables.product.prodname_openai_codex_short %} Agent Host](/docs/agents/run/agent-harnesses.md#codex) sessions are available in both interfaces. Switching interfaces doesn't change the session's harness, workspace, or worktree.
 
 For a supported {% data variables.product.prodname_copilot_short %} session with a project:
 
@@ -418,7 +418,7 @@ For the shared procedure in the regular editor window and {% data variables.copi
 
 `feature(automatic-session-cleanup)`
 
-For {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude_short %}, and the [experimental {% data variables.product.prodname_openai_codex_short %} integration](/docs/agents/run/agent-harnesses.md#codex), configure two separate inactivity periods. Both default to `0` (off). Use positive whole numbers of days, with `15` recommended:
+For {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude_short %}, and [{% data variables.product.prodname_openai_codex_short %}](/docs/agents/run/agent-harnesses.md#codex) Agent Host sessions, configure two separate inactivity periods. Both default to `0` (off). Use positive whole numbers of days, with `15` recommended:
 
 * `setting(chat.agentSessions.autoMarkAsDoneMergedSessionsAfterDays)`: Days before an eligible session is automatically marked done.
 * `setting(chat.agentSessions.autoDeleteMarkedAsDoneMergedSessionsAfterDays)`: Grace period after automatic completion before permanent deletion.
@@ -435,7 +435,7 @@ To retain or share conversation content separately, [export a chat as JSON or co
 
 ## Move a chat to another folder or worktree
 
-In the {% data variables.copilot.agents_window %}, continue a task in another folder or a new worktree without losing its conversation history. This requires a single-chat Agent Host session with one local folder. Use the {% data variables.product.prodname_copilot_short %} harness, or [{% data variables.product.prodname_openai_codex_short %} (Experimental)](/docs/agents/run/agent-harnesses.md#codex) in Interactive mode.
+In the {% data variables.copilot.agents_window %}, continue a task in another folder or a new worktree without losing its conversation history. This requires a single-chat Agent Host session with one local folder. Use the {% data variables.product.prodname_copilot_short %} harness, or [{% data variables.product.prodname_openai_codex_short %}](/docs/agents/run/agent-harnesses.md#codex) in Interactive mode.
 
 Ask the agent to move the chat. There isn't a separate move button:
 

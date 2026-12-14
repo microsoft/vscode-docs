@@ -165,7 +165,7 @@ Use handoffs to review one stage of a task before starting the next. For example
 
 `feature(agent-host-handoffs)`
 
-In [Agent Host](/docs/agents/concepts/agent-host.md) sessions (**{% data variables.product.prodname_copilot_short %}**, **{% data variables.product.prodname_anthropic_claude_short %}**, and the [experimental {% data variables.product.prodname_openai_codex_short %} integration](/docs/agents/run/agent-harnesses.md#codex)), custom-agent handoffs use the `request_agent_handoff` tool. Enable `setting(chat.agentHost.handoffs.enabled)` in User settings (off by default) to use them.
+In [Agent Host](/docs/agents/concepts/agent-host.md) sessions (**{% data variables.product.prodname_copilot_short %}**, **{% data variables.product.prodname_anthropic_claude_short %}**, and [**{% data variables.product.prodname_openai_codex_short %}**](/docs/agents/run/agent-harnesses.md#codex)), custom-agent handoffs use the `request_agent_handoff` tool. Enable `setting(chat.agentHost.handoffs.enabled)` in User settings (off by default) to use them.
 
 The following example uses the **{% data variables.product.prodname_copilot_short %}** harness. To use handoffs in **{% data variables.product.prodname_anthropic_claude_short %}** or **{% data variables.product.prodname_openai_codex_short %}** sessions, add the same `request_agent_handoff` instructions to a custom agent in that harness's [supported format and location](/docs/agents/reference/custom-agent-file-reference.md#custom-agent-file-locations).
 

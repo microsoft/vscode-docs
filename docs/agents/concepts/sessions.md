@@ -67,7 +67,7 @@ Sessions can run in parallel and keep running when you switch between them. To r
 
 ## Sessions across surfaces
 
-You can access and continue the same live **Copilot** or **Claude** session in the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) and the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md). To use **Codex** in both interfaces, configure the [experimental Codex integration](/docs/agents/run/agent-harnesses.md#codex). Switching between these interfaces doesn't create a session, fork the conversation, or change its harness, workspace, or worktree.
+You can access and continue the same live **Copilot**, **Claude**, or [Agent Host **Codex**](/docs/agents/run/agent-harnesses.md#codex) session in the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) and the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md). Switching between these interfaces doesn't create a session, fork the conversation, or change its harness, workspace, or worktree.
 
 Availability depends on the [harness requirements and organization policies](/docs/agents/run/agent-harnesses.md#requirements-and-setup). Navigation and management controls differ between interfaces.
 

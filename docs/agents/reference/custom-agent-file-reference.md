@@ -218,7 +218,7 @@ These fields change the shared agent definition, not a personal visibility prefe
 
 `feature(agent-host-handoffs)`
 
-For new custom agents in [Agent Host](/docs/agents/concepts/agent-host.md) sessions (**{% data variables.product.prodname_copilot_short %}**, **{% data variables.product.prodname_anthropic_claude_short %}**, and the [experimental {% data variables.product.prodname_openai_codex_short %} integration](/docs/agents/run/agent-harnesses.md#codex)), enable `setting(chat.agentHost.handoffs.enabled)` and instruct the agent in the Markdown body to call `request_agent_handoff`. In {% data variables.product.prodname_copilot_short %}, include `request_agent_handoff` in `tools` if the agent defines a restricted tool list.
+For new custom agents in [Agent Host](/docs/agents/concepts/agent-host.md) sessions (**{% data variables.product.prodname_copilot_short %}**, **{% data variables.product.prodname_anthropic_claude_short %}**, and [**{% data variables.product.prodname_openai_codex_short %}**](/docs/agents/run/agent-harnesses.md#codex)), enable `setting(chat.agentHost.handoffs.enabled)` and instruct the agent in the Markdown body to call `request_agent_handoff`. In {% data variables.product.prodname_copilot_short %}, include `request_agent_handoff` in `tools` if the agent defines a restricted tool list.
 
 The `request_agent_handoff` tool accepts these arguments:
 

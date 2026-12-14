@@ -36,7 +36,7 @@ Start with the Copilot harness for day-to-day coding and agent tasks. Choose ano
 | **Copilot** | Run tasks using the {% data variables.copilot.copilot_sdk_short %}, which provides the shared agent experience across {% data variables.product.prodname_copilot %} products. The agent works in the [Agent Host](/docs/agents/concepts/agent-host.md#session-lifetime-and-client-dependencies). | Sessions run independently of the editor window and can continue in the background after you close it, while the Agent Host stays running. You can also continue sessions across supported interfaces. See [Copilot requirements and limitations](#copilot). |
 | **Local** `feature(local-harness)` | Run tasks within {% data variables.product.prodname_vscode_shortname %}'s built-in agent harness. The agent works in {% data variables.product.prodname_vscode_shortname %}'s [extension host](/docs/agents/concepts/agent-host.md#local-and-existing-extension-host-sessions). | Available only while you migrate to the Copilot harness, until removal in February 2027. The session is tied to the editor window: closing that window stops the agent's ongoing work. See [Local requirements](#local). |
 | **Claude** | The {% data variables.product.prodname_anthropic_claude %} Agent SDK is integrated into {% data variables.product.prodname_vscode_shortname %}. | Sessions use Claude project configuration and provider workflows in your current workspace or an isolated worktree. See [Claude requirements](#claude). |
-| **Codex** | {% data variables.product.prodname_openai_codex %} runs through the {% data variables.product.prodname_openai_codex %} extension or the experimental Agent Host integration. | Sessions support interactive or background coding. Available interfaces depend on the integration. See [Codex requirements](#codex). |
+| **Codex** | {% data variables.product.prodname_openai_codex %} runs through the built-in Agent Host integration by default, or through the {% data variables.product.prodname_openai_codex %} extension. | Sessions support interactive or background coding. The built-in integration works in both the {% data variables.copilot.chat_view %} and the {% data variables.copilot.agents_window %}. See [Codex requirements](#codex). |
 | **Cloud** | The Copilot harness runs in a managed cloud environment. Cloud is an execution target, not a separate harness. | Use an interactive [cloud session](/docs/agents/run/cloud-sandbox-sessions.md) `feature(cloud-sessions)` and reconnect to continue work without keeping your own machine online. Cloud work uses a separate workspace rather than your local editor state. See [Cloud target requirements](#cloud-target). |
 
 For Agent Host sessions managed by desktop {% data variables.product.prodname_vscode_shortname %} on your machine, keep the application running. Closing an editor window is different from quitting the application. Tools provided by a window also require that window to stay connected.
@@ -132,7 +132,7 @@ To let a local {% data variables.product.prodname_copilot_short %} session inter
 
 ### Claude
 
-Claude support is enabled by default unless [enterprise-managed settings disable the harness](/docs/enterprise/manage-ai-settings.md#claude-and-codex-availability). When organization policy permits it, turn support on or off with `setting(chat.agentHost.claudeAgent.enabled)` (Experimental).
+Claude support is enabled by default unless [enterprise-managed settings disable the harness](/docs/enterprise/manage-ai-settings.md#claude-and-codex-availability). When organization policy permits it, turn support on or off with `setting(chat.agentHost.claudeAgent.enabled)`.
 
 To use Claude, configure one of these authentication and billing options:
 
@@ -154,20 +154,17 @@ See [Claude permission modes](/docs/agents/run/approvals.md#claude-permission-mo
 
 ### Codex
 
-Codex is not listed by default. Choose one of the following integrations. You don't need both.
-
-#### Extension-based integration
-
-To use Codex in the {% data variables.copilot.chat_view %}, install and enable the [OpenAI Codex extension](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt). Follow the extension's documentation for authentication and permissions.
-
-#### Agent Host integration (Experimental)
+The built-in Agent Host integration for {% data variables.product.prodname_openai_codex %} is enabled by default in both the {% data variables.copilot.agents_window %} and the {% data variables.copilot.chat_view %}, unless [enterprise-managed settings disable the harness](/docs/enterprise/manage-ai-settings.md#claude-and-codex-availability). You don't need to install the {% data variables.product.prodname_openai_codex %} extension to use it.
 
 > [!NOTE]
 > The Codex Agent Host integration is disabled when [enterprise-managed settings apply](/docs/enterprise/manage-ai-settings.md#claude-and-codex-availability), unless your administrator explicitly permits it. A ChatGPT account or the integration's user setting set to `true` doesn't override that restriction. Contact the IT team that deployed the settings to discuss access.
 
-Enable `setting(chat.agentHost.codexAgent.enabled)` to make Codex available in the {% data variables.copilot.agents_window %} without the {% data variables.product.prodname_openai_codex %} extension.
+#### Agent Host integration
 
-To also use this integration in the {% data variables.copilot.chat_view %}, enable `setting(chat.editor.codex.preferAgentHost)` and restart {% data variables.product.prodname_vscode_shortname %} when prompted. Only one Codex implementation appears in each window. In the **Session Target** UI control, this setting replaces the **Codex** choice contributed by the OpenAI extension.
+When organization policy permits it, control availability with these settings (both enabled by default):
+
+* `setting(chat.agentHost.codexAgent.enabled)`: Enable or disable the built-in {% data variables.product.prodname_openai_codex_short %} provider in the Agent Host.
+* `setting(chat.editor.codex.preferAgentHost)`: Route {% data variables.product.prodname_openai_codex_short %} sessions in the {% data variables.copilot.chat_view %} through the Agent Host instead of the OpenAI extension. Changing this setting prompts you to restart {% data variables.product.prodname_vscode_shortname %}. Only one Codex implementation appears in each window.
 
 Choose one of these access options for the Agent Host integration:
 
@@ -176,9 +173,13 @@ Choose one of these access options for the Agent Host integration:
 
 When both accounts are signed in, the model picker groups models by **Copilot** and **ChatGPT**. Your selection determines which account provides model access, and {% data variables.product.prodname_vscode_shortname %} saves that provider with the session.
 
-To use {% data variables.product.prodname_openai_codex_short %} without signing in to {% data variables.product.prodname_github %} _(Experimental)_, configure the Agent Host integration and sign in to ChatGPT as described above. The {% data variables.copilot.agents_window %} then shows ChatGPT-backed models while signed out of {% data variables.product.prodname_github %}. {% data variables.product.prodname_copilot_short %}-backed models prompt you to sign in to {% data variables.product.prodname_github %}, and the browser-based {% data variables.copilot.agents_window %} still requires {% data variables.product.prodname_github %} sign-in.
+To use {% data variables.product.prodname_openai_codex_short %} without signing in to {% data variables.product.prodname_github %} _(Experimental)_, sign in to ChatGPT as described above. The {% data variables.copilot.agents_window %} then shows ChatGPT-backed models while signed out of {% data variables.product.prodname_github %}. {% data variables.product.prodname_copilot_short %}-backed models prompt you to sign in to {% data variables.product.prodname_github %}, and the browser-based {% data variables.copilot.agents_window %} still requires {% data variables.product.prodname_github %} sign-in.
 
 See [Codex approval presets](/docs/agents/run/approvals.md#codex-approval-presets) for approval behavior and related cautions.
+
+#### Extension-based integration
+
+To use the [OpenAI Codex extension](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt) in the {% data variables.copilot.chat_view %} instead of the built-in Agent Host integration, install and enable the extension, disable `setting(chat.editor.codex.preferAgentHost)`, and restart {% data variables.product.prodname_vscode_shortname %} when prompted. Follow the extension's documentation for authentication and permissions.
 
 {% /tab %}
 {% tab label="Local" %}
@@ -224,7 +225,7 @@ A handoff continues an ongoing task with a different harness or execution enviro
 
 `feature(local-harness)`
 
-From a Local harness session, you can select another supported harness after work starts. Sessions that use the Copilot or Claude harness, and sessions that use the [experimental Codex integration](#codex), can receive these handoffs but can't hand off to another harness or to a cloud session.
+From a Local harness session, you can select another supported harness after work starts. Sessions that use the Copilot, Claude, or [Codex](#codex) Agent Host harness can receive these handoffs but can't hand off to another harness or to a cloud session.
 
 To hand off a Local harness session:
 

@@ -193,7 +193,7 @@ See [Claude subagents](https://code.claude.com/docs/en/sub-agents) for native co
 
 <a id="codex"></a>
 
-Ask {% data variables.product.prodname_openai_codex_short %} to delegate independent tasks and collect their results. It uses provider-native subagents and configuration. See [Codex subagents](https://developers.openai.com/codex/multi-agent) and the [experimental direct integration](/docs/agents/run/agent-harnesses.md#codex) for availability and setup.
+Ask {% data variables.product.prodname_openai_codex_short %} to delegate independent tasks and collect their results. It uses provider-native subagents and configuration. See [Codex subagents](https://developers.openai.com/codex/multi-agent) and the [Codex harness setup guide](/docs/agents/run/agent-harnesses.md#codex) for availability and setup.
 
 {% /tab %}
 {% /tabs %}
