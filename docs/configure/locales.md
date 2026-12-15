@@ -35,6 +35,8 @@ The display language can also be changed by editing the `argv.json` file directl
 
 ## Available locales
 
+The following table lists the locales maintained by Microsoft.
+
 Display Language | Locale
 -----------------|-------
 English (US) | `en`
@@ -51,13 +53,12 @@ Portuguese (Brazil) | `pt-br`
 Turkish | `tr`
 Polish | `pl`
 Czech | `cs`
-Hungarian | `hu`
-
-The table lists the locales that have a Language Pack published in the Marketplace. Not every one of those packs is still updated: the Hungarian (`hu`) pack, for example, was last published in August 2020 for VS Code 1.48. The languages that the VS Code team currently maintains are listed in the [vscode-loc repository](https://github.com/microsoft/vscode-loc#visual-studio-code-language-packs).
 
 ## Marketplace Language Packs
 
 As described above, {% data variables.product.prodname_vscode_shortname %} ships with English as the default display language, but other languages are available through [Marketplace Language Packs](https://marketplace.visualstudio.com/search?target=VSCode&category=Language%20Packs&sortBy=Installs).
+
+**Note**: The Hungarian and Bulgarian Language Packs are deprecated and no longer maintained.
 
 You can also search for Language Packs in the Extensions view (`kb(workbench.view.extensions)`) by typing the language you are looking for along with `category:"Language Packs"`.
 
