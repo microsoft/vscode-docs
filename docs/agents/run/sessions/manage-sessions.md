@@ -161,7 +161,7 @@ To turn on the handoff controls, open Settings (`kb(workbench.action.openSetting
 
 * **Local sessions on this computer:** Require the installed {% data variables.product.prodname_vscode_shortname %} (not connected to a remote window), `setting(chat.agentHost.githubEnvironments.enabled)`, `setting(chat.remoteAgentHostsEnabled)`, and [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#github-environments) availability.
 
-* **Cloud sessions:** Require [cloud sessions](/docs/agents/run/cloud-sandbox-sessions.md#prerequisites) (`setting(chat.agentHost.cloudSandbox.enabled)` and `setting(chat.remoteAgentHostsEnabled)`).
+* **Cloud sessions:** Require [cloud sessions](/docs/agents/run/cloud-sandbox-sessions.md#prerequisites) (`setting(chat.remoteAgentHostsEnabled)` and service access).
 
 * **Mobile handoff:** Requires GitHub Mobile on iOS or Android, signed in with the same {% data variables.product.prodname_github %} account you use in {% data variables.product.prodname_vscode_shortname %}. The **Continue on Mobile** dialog includes download links if the app isn't installed yet.
 

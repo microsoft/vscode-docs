@@ -37,7 +37,7 @@ Select **Ask** or **Agent** in chat, type `/plan` to plan a change, or select co
 | Build, fix, or test | [Agent](/docs/agents/guides/add-a-feature.md) | "Fix this failure and run the relevant tests." |
 | Edit selected code inline | [Inline chat](/docs/chat/inline-chat.md#use-editor-inline-chat) | "Handle empty input without changing other behavior." |
 | Validate a web app | [Browser tools](/docs/agents/run/browser-tools.md) | "Submit an empty form and verify the validation message." |
-| Work in a desktop app | [{% data variables.copilot.computer_use_caps %}](/docs/agents/run/tools.md#control-desktop-applications) `feature(computer-use)`. Requires setup in a local {% data variables.product.prodname_copilot_short %} session on macOS or Windows. | "Find this app's export options without changing its settings." |
+| Work in a desktop app | [{% data variables.copilot.computer_use_caps %}](/docs/agents/run/tools.md#control-desktop-applications) `feature(computer-use)` for local {% data variables.product.prodname_copilot_short %} sessions on macOS and Windows, or [cloud session {% data variables.copilot.computer_use %}](/docs/agents/run/cloud-sandbox-sessions.md#use-computer-use-and-preview-the-desktop-preview) (Preview) inside a cloud sandbox. | "Find this app's export options without changing its settings." |
 
 For assistance without writing a prompt:
 
