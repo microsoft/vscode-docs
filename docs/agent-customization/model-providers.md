@@ -162,7 +162,7 @@ To add a model with the Custom Endpoint provider:
 1. After configuring the model, select it from the model picker in chat. Restart {% data variables.product.prodname_vscode_shortname %} if the model does not appear immediately.
 
 > [!NOTE]
-> The Custom Endpoint provider replaces the deprecated OpenAI Compatible provider and supports additional API types. The `setting(github.copilot.chat.customOAIModels)` setting is deprecated.
+> Use the Custom Endpoint provider for new configurations. It replaces the OpenAI Compatible provider and supports additional API types. Existing models from `github.copilot.chat.customOAIModels` migrate to an OpenAI Compatible provider group.
 
 ### Verify your BYOK setup
 
