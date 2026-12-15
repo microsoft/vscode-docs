@@ -1,6 +1,7 @@
 ---
 name: docs-replay
 description: 'Check a bounded article procedure against a pinned VS Code build with a reviewed source-linked plan, an attended runner, and private results. No screenshots, live AI, publication, or automatic article edits.'
+user-invocable: false
 argument-hint: 'An article and an optional section or reader task.'
 ---
 
