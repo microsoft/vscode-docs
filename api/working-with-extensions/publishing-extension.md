@@ -62,7 +62,7 @@ The publishing tool checks the following constraints:
 Visual Studio Code uses [Azure DevOps](https://azure.microsoft.com/services/devops/) for its Marketplace services. This means that authentication, hosting, and management of extensions are provided through Azure DevOps.
 
 > [!IMPORTANT]
-> On December 1, 2026, global Personal Access Tokens (PATs) in Azure DevOps are retired. To keep publishing extensions, use [secure automated publishing](#secure-automated-publishing-to-visual-studio-marketplace) with federated identity instead of PATs. For more information, see [Retirement of global Personal Access Tokens in Azure DevOps](https://devblogs.microsoft.com/devops/retirement-of-global-personal-access-tokens-in-azure-devops/).
+> On January 27, 2027, global Personal Access Tokens (PATs) in Azure DevOps are retired. To keep publishing extensions, use [secure automated publishing](#secure-automated-publishing-to-visual-studio-marketplace) with federated identity instead of PATs. For more information, see [Retirement of global Personal Access Tokens in Azure DevOps](https://devblogs.microsoft.com/devops/retirement-of-global-personal-access-tokens-in-azure-devops/).
 
 ### Secure automated publishing to Visual Studio Marketplace
 
@@ -130,10 +130,7 @@ jobs:
       - run: npx @vscode/vsce publish --oidc
 ```
 
-<!--
-TODO: Document the minimum stable @vscode/vsce version that supports --oidc
-before publication.
--->
+Trusted Publishing requires `@vscode/vsce` 4.0.0 or later, which requires Node.js 22 or later.
 
 The Marketplace credential expires after 15 minutes. Each GitHub OIDC token can
 be exchanged only once. For more information, see
@@ -651,7 +648,7 @@ Managing multiple platform-specific VSIXs might get overwhelming, so we suggest 
 ### Publish an extension using Personal Access Tokens (Not Recommended)
 
 > [!IMPORTANT]
-> Global PATs in Azure DevOps are retired on December 1, 2026. We recommend that you use [secure automated publishing](#secure-automated-publishing-to-visual-studio-marketplace) with Microsoft Entra ID instead of PATs. For more information, see [Retirement of global Personal Access Tokens in Azure DevOps](https://devblogs.microsoft.com/devops/retirement-of-global-personal-access-tokens-in-azure-devops/).
+> Global PATs in Azure DevOps are retired on January 27, 2027. We recommend that you use [secure automated publishing](#secure-automated-publishing-to-visual-studio-marketplace) with Microsoft Entra ID instead of PATs. For more information, see [Retirement of global Personal Access Tokens in Azure DevOps](https://devblogs.microsoft.com/devops/retirement-of-global-personal-access-tokens-in-azure-devops/).
 
 #### Get a Personal Access Token
 
