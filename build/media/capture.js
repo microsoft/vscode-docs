@@ -130,10 +130,19 @@ async function selectBrowserCapture(application, driver, storyboard) {
   const browser = candidates[0];
   browser.setDefaultTimeout(15000);
   await browser.waitForFunction(() => document.readyState === 'complete' && document.fonts.status === 'loaded');
-  const readViewport = () => browser.evaluate(() => ({
-    cssWidth: innerWidth, cssHeight: innerHeight,
-    devicePixelRatio, visibility: document.visibilityState
-  }));
+  const readViewport = async () => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await browser.evaluate(() => ({
+          cssWidth: innerWidth, cssHeight: innerHeight,
+          devicePixelRatio, visibility: document.visibilityState
+        }));
+      } catch (error) {
+        if (attempt >= 2 || !/Execution context was destroyed/.test(error.message)) throw error;
+        await browser.waitForLoadState('domcontentloaded');
+      }
+    }
+  };
   const viewport = await readViewport();
   if (!Number.isFinite(viewport.cssWidth) || !Number.isFinite(viewport.cssHeight) ||
       viewport.cssWidth <= 0 || viewport.cssHeight <= 0 ||
@@ -527,7 +536,7 @@ async function captureEditor(options, dependencies = {}) {
         '--force-device-scale-factor=1', '--locale=en',
         '--user-data-dir', userData,
         '--extensions-dir', extensions,
-        ...(preparedSession || singleRun ? [...(storyboard.capture.surface === 'agents' ? ['--agents'] : []), workspace, ...(singleRun && fixture && storyboard.capture.surface !== 'agents' ? ['--goto', fixture] : [])] :
+        ...(preparedSession || singleRun ? [...(storyboard.capture.surface === 'agents' ? ['--agents'] : []), workspace, ...(singleRun && fixture && storyboard.capture.surface !== 'agents' && !storyboard.video?.browserUrl ? ['--goto', fixture] : [])] :
           [...(storyboard.workspace || storyboard.fixture?.openFolder ? [workspace, '--goto'] : []), fixture])
       ],
       env: environment,
@@ -624,8 +633,8 @@ async function captureEditor(options, dependencies = {}) {
             await scanPage(observed);
             break;
           } catch (error) {
-            // A window reloading for a switch replaces its document mid-scan; scan the new document rather than skipping it.
-            if (!followsWindows || attempt >= 2 || !/Execution context was destroyed/.test(error.message)) throw error;
+            // A reloading window or browser page replaces its document mid-scan; scan the new document rather than skipping it.
+            if (!(followsWindows || browserCapture) || attempt >= 2 || !/Execution context was destroyed/.test(error.message)) throw error;
             await observed.waitForLoadState('domcontentloaded');
           }
         }
@@ -656,9 +665,11 @@ async function captureEditor(options, dependencies = {}) {
       const bytes = browserImage ? browserImage.bytes : Buffer.from(encoded, 'base64');
       if (browserImage && (!Buffer.isBuffer(bytes) || bytes.length < 24)) throw new Error('Native browser capture did not produce image data.');
       const imageProfile = browserImage ? {...storyboard.profile, width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20)} : storyboard.profile;
-      if (browserImage && (imageProfile.width < 1280 || imageProfile.height < 720 ||
+      const minBrowserWidth = storyboard.video?.browserCamera === 'window' ? 640 : 1280;
+      const minBrowserHeight = storyboard.video?.browserCamera === 'window' ? 480 : 720;
+      if (browserImage && (imageProfile.width < minBrowserWidth || imageProfile.height < minBrowserHeight ||
           imageProfile.width > storyboard.profile.width || imageProfile.height > storyboard.profile.height)) {
-        throw new Error(`Native browser pixels must fit between 1280x720 and the capture window; received ${imageProfile.width}x${imageProfile.height}. No resizing was applied.`);
+        throw new Error(`Native browser pixels must fit between ${minBrowserWidth}x${minBrowserHeight} and the capture window; received ${imageProfile.width}x${imageProfile.height}. No resizing was applied.`);
       }
       validatePng(bytes, imageProfile.width, imageProfile.height);
       if (browserImage) Object.assign(manifest.browserCapture,
@@ -752,7 +763,7 @@ async function captureEditor(options, dependencies = {}) {
     }
     try {
       if (closed) {
-        fs.rmSync(runtime, {recursive: true, force: true});
+        fs.rmSync(runtime, {recursive: true, force: true, maxRetries: 10, retryDelay: 250});
       } else {
         manifest.runtimeRetained = true;
       }
