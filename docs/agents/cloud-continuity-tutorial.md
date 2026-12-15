@@ -1,6 +1,6 @@
 ---
 ContentId: 1e9a832b-694f-4ab6-85ce-cf4af9e71870
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 FeatureStatus: cloud-sessions
 MetaDescription: Explore a private repository in a cloud session, then continue the same session from a terminal with {% data variables.copilot.copilot_cli_short %}.
 MetaSocialImage: images/agents-overview/hero-copilot-cli-dark.png
@@ -18,7 +18,7 @@ If you haven't worked with agents before, start with the [agents quickstart](/do
 * [Install {% data variables.product.prodname_vscode_shortname %}](/download) and [set up {% data variables.product.prodname_copilot %}](/docs/setup/copilot.md).
 * Use a {% data variables.product.prodname_github %} account with access to cloud sessions. Availability depends on your account and organization.
 * Have an existing repository on GitHub.com.
-* Ensure the `setting(chat.agentHost.cloudSandbox.enabled)` setting is on in {% data variables.product.prodname_vscode_shortname %}.
+* Keep `setting(chat.remoteAgentHostsEnabled)` enabled in {% data variables.product.prodname_vscode_shortname %} (on by default).
 * [Install the latest {% data variables.copilot.copilot_cli_short %}](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli). Choose a native installation option if you don't already have Node.js. Your account and organization must allow CLI access and cloud connections.
 
 > [!NOTE]

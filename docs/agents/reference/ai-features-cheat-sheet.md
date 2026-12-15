@@ -1,6 +1,6 @@
 ---
 ContentId: de6f9f68-7dd5-4de3-a210-3db57882384b
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Choose AI features in {% data variables.product.prodname_vscode_shortname %} for coding, planning, testing, and reviewing changes.
 ---
 # AI features cheat sheet
@@ -37,7 +37,7 @@ Select **Ask** or **Agent** in chat, type `/plan` to plan a change, or select co
 | Build, fix, or test | [Agent](/docs/agents/guides/add-a-feature.md) | "Fix this failure and run the relevant tests." |
 | Edit selected code inline | [Inline chat](/docs/chat/inline-chat.md#use-editor-inline-chat) | "Handle empty input without changing other behavior." |
 | Validate a web app | [Browser tools](/docs/agents/run/browser-tools.md) | "Submit an empty form and verify the validation message." |
-| Work in a desktop app | [{% data variables.copilot.computer_use_caps %}](/docs/agents/run/tools.md#control-desktop-applications) `feature(computer-use)`. Requires setup in a local {% data variables.product.prodname_copilot_short %} session on macOS or Windows. | "Find this app's export options without changing its settings." |
+| Work in a desktop app | [{% data variables.copilot.computer_use_caps %}](/docs/agents/run/tools.md#control-desktop-applications) `feature(computer-use)` for local {% data variables.product.prodname_copilot_short %} sessions on macOS and Windows, or [cloud session {% data variables.copilot.computer_use %}](/docs/agents/run/cloud-sandbox-sessions.md#use-computer-use-and-preview-the-desktop-preview) (Preview) inside a cloud sandbox. | "Find this app's export options without changing its settings." |
 
 For assistance without writing a prompt:
 
@@ -140,9 +140,9 @@ Run **Chat: Open Customizations** to open the [Agent Customizations editor](/doc
 
 | I want to... | Start with |
 |---|---|
-| Manage independent tasks | Select **Open in Agents** to use the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md). Use [separate worktrees](/docs/agents/guides/delegate-two-tasks.md) when changes must stay separate. |
+| Manage independent tasks | Select **Open in Agents** to use the [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md). Use [separate worktrees](/docs/agents/guides/parallel-agent-tasks.md) when changes must stay separate. |
 | Delegate part of a task | Ask for a [subagent](/docs/agents/run/subagents.md#delegate-a-task) to investigate a bounded question and report back. |
-| Continue work from another device | Register your host through **Remote Connections** with [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#make-a-host-available-for-remote-access). `feature(github-environments)` Keep the host running and reachable. |
+| Continue work from another device | Register your host through **Remote Connections** with [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#make-a-host-available-for-remote-access). Keep the host running and reachable. |
 | Work without keeping my machine online | Follow [cloud session setup](/docs/agents/run/cloud-sandbox-sessions.md#prerequisites), then select **Cloud** for a new session. `feature(cloud-sessions)` |
 | Repeat a task automatically | Enter `/automate` in the {% data variables.copilot.agents_window %} to [turn the task into an automation](/docs/agents/run/automations.md#create-an-automation-from-chat). Review the proposed prompt and schedule, then check a manual run before enabling recurring work. |
 

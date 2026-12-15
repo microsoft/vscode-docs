@@ -1,6 +1,6 @@
 ---
 ContentId: 8b3c9f5e-4d2a-6f9b-3e1c-7a8d5f2e9b0c
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Delegate tasks and create reusable subagents in {% data variables.product.prodname_vscode_shortname %}, then inspect their work and review results.
 Keywords:
 - subagents
@@ -193,7 +193,7 @@ See [Claude subagents](https://code.claude.com/docs/en/sub-agents) for native co
 
 <a id="codex"></a>
 
-Ask {% data variables.product.prodname_openai_codex_short %} to delegate independent tasks and collect their results. It uses provider-native subagents and configuration. See [Codex subagents](https://developers.openai.com/codex/multi-agent) and the [experimental direct integration](/docs/agents/run/agent-harnesses.md#codex) for availability and setup.
+Ask {% data variables.product.prodname_openai_codex_short %} to delegate independent tasks and collect their results. It uses provider-native subagents and configuration. See [Codex subagents](https://developers.openai.com/codex/multi-agent) and the [Codex harness setup guide](/docs/agents/run/agent-harnesses.md#codex) for availability and setup.
 
 {% /tab %}
 {% /tabs %}

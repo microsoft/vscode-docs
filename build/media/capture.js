@@ -130,10 +130,19 @@ async function selectBrowserCapture(application, driver, storyboard) {
   const browser = candidates[0];
   browser.setDefaultTimeout(15000);
   await browser.waitForFunction(() => document.readyState === 'complete' && document.fonts.status === 'loaded');
-  const readViewport = () => browser.evaluate(() => ({
-    cssWidth: innerWidth, cssHeight: innerHeight,
-    devicePixelRatio, visibility: document.visibilityState
-  }));
+  const readViewport = async () => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await browser.evaluate(() => ({
+          cssWidth: innerWidth, cssHeight: innerHeight,
+          devicePixelRatio, visibility: document.visibilityState
+        }));
+      } catch (error) {
+        if (attempt >= 2 || !/Execution context was destroyed/.test(error.message)) throw error;
+        await browser.waitForLoadState('domcontentloaded');
+      }
+    }
+  };
   const viewport = await readViewport();
   if (!Number.isFinite(viewport.cssWidth) || !Number.isFinite(viewport.cssHeight) ||
       viewport.cssWidth <= 0 || viewport.cssHeight <= 0 ||
@@ -315,8 +324,8 @@ async function captureEditor(options, dependencies = {}) {
     throw new Error('Rehearsal requires a Git demo, without recording or encoder options.');
   }
   if (liveAI) {
-    if (options.liveAI !== storyboardHash || !options.video || options.replay || !options.waitForReady) {
-      throw new Error('Live-AI recording requires --live-ai <approved-storyboard-sha256>, --video, and --wait-for-ready, and cannot run as replay.');
+    if (options.liveAI !== storyboardHash || !options.video || options.replay || (!options.waitForReady && !options.reuseReadiness)) {
+      throw new Error('Live-AI recording requires --live-ai <approved-storyboard-sha256>, --video, and --wait-for-ready (or --reuse-readiness on a prepared profile), and cannot run as replay.');
     }
   } else if (options.liveAI !== undefined) {
     throw new Error('Live-AI approval requires a live-AI storyboard.');
@@ -338,14 +347,28 @@ async function captureEditor(options, dependencies = {}) {
     throw new Error('This storyboard does not define video reset and recording steps.');
   }
   const needsPreparation = Boolean(storyboard.workspace || storyboard.fixture?.openFolder || gitDemo || options.replay);
-  if (needsPreparation && !options.waitForReady && !dependencies.confirmReady && (!process.stdin.isTTY || !process.stdout.isTTY)) {
+  if (options.reuseReadiness && (!storyboard.workspace || preparedSession || gitDemo)) {
+    throw new Error('Reusing profile readiness requires an existing-workspace capture (not prepared-session or git-demo).');
+  }
+  if (needsPreparation && !options.waitForReady && !options.reuseReadiness && !dependencies.confirmReady && (!process.stdin.isTTY || !process.stdout.isTTY)) {
     throw new Error('Folder capture requires an interactive terminal, or --wait-for-ready for an explicit chat readiness response.');
   }
-  if (storyboard.workspace && (typeof options.workspace !== 'string' || !path.isAbsolute(options.workspace) ||
-      typeof options.captureProfile !== 'string' || !path.isAbsolute(options.captureProfile))) {
-    throw new Error('Existing-workspace capture requires absolute --workspace and --capture-profile paths.');
+  if (options.workspace && options.workspaceRoot) {
+    throw new Error('Supply either --workspace or --workspace-root, not both.');
   }
-  if (!storyboard.workspace && (options.workspace || options.captureProfile)) {
+  if (storyboard.workspace && options.workspaceRoot !== undefined) {
+    if (!storyboard.workspace.name) {
+      throw new Error('Resolving --workspace-root requires workspace.name in the storyboard.');
+    }
+    if (typeof options.workspaceRoot !== 'string' || !path.isAbsolute(options.workspaceRoot)) {
+      throw new Error('Existing-workspace capture requires an absolute --workspace-root path.');
+    }
+  }
+  if (storyboard.workspace && (((!options.workspaceRoot && (typeof options.workspace !== 'string' || !path.isAbsolute(options.workspace))) ||
+      typeof options.captureProfile !== 'string' || !path.isAbsolute(options.captureProfile)))) {
+    throw new Error('Existing-workspace capture requires absolute --workspace (or --workspace-root with workspace.name) and --capture-profile paths.');
+  }
+  if (!storyboard.workspace && (options.workspace || options.workspaceRoot || options.captureProfile)) {
     throw new Error('Workspace and profile options require an existing-workspace storyboard.');
   }
   if (options.waitForReady && !needsPreparation) {
@@ -377,7 +400,25 @@ async function captureEditor(options, dependencies = {}) {
     throw new Error('Capture output must be an existing private directory outside the repository and its ancestors.');
   }
   const launch = dependencies.launch || (launchOptions => require('playwright-core')._electron.launch(launchOptions));
-  const existingWorkspace = storyboard.workspace ? fs.realpathSync(options.workspace) : undefined;
+  let existingWorkspace;
+  if (storyboard.workspace) {
+    if (options.workspaceRoot) {
+      const workspaceRoot = fs.realpathSync(options.workspaceRoot);
+      if (!fs.statSync(workspaceRoot).isDirectory()) {
+        throw new Error('Capture --workspace-root must be an existing directory.');
+      }
+      const candidate = path.join(workspaceRoot, storyboard.workspace.name);
+      const info = fs.lstatSync(candidate);
+      const resolved = fs.realpathSync(candidate);
+      if (info.isSymbolicLink() || !info.isDirectory() || !isWithinRoot(workspaceRoot, resolved) ||
+          path.dirname(resolved) !== workspaceRoot) {
+        throw new Error('Resolved workspace must be a direct non-link directory inside --workspace-root.');
+      }
+      existingWorkspace = resolved;
+    } else {
+      existingWorkspace = fs.realpathSync(options.workspace);
+    }
+  }
   if (existingWorkspace && (!fs.statSync(existingWorkspace).isDirectory() ||
       isWithinRoot(existingWorkspace, output) || isWithinRoot(output, existingWorkspace))) {
     throw new Error('Capture output must be separate from the existing workspace.');
@@ -385,8 +426,10 @@ async function captureEditor(options, dependencies = {}) {
   const runDirectory = fs.mkdtempSync(path.join(output, `${storyboard.id}-`));
   const runtime = path.join(runDirectory, 'runtime');
   const environment = launchEnvironment(runtime);
-  const workspace = existingWorkspace || path.join(runtime, gitDemo ? 'git-practice' : 'workspace');
-  const fixture = gitDemo ? undefined : path.join(workspace, storyboard.workspace?.entry || storyboard.fixture.file);
+  const workspace = existingWorkspace || path.join(runtime, gitDemo ? (storyboard.gitDemo.folderName || 'git-practice') : 'workspace');
+  const fixture = gitDemo
+    ? (storyboard.gitDemo.entry ? path.join(workspace, storyboard.gitDemo.entry) : undefined)
+    : path.join(workspace, storyboard.workspace?.entry || storyboard.fixture.file);
   const manifest = {
     schemaVersion: 1,
     storyboard: { id: storyboard.id, article: storyboard.article, file: 'storyboard.json',
@@ -454,7 +497,12 @@ async function captureEditor(options, dependencies = {}) {
     }
     const userDirectory = path.join(userData, 'User');
     fs.mkdirSync(userDirectory, {recursive: true});
-    if (gitDemo) prepareGitDemo(runtime, environment);
+    if (gitDemo) {
+      prepareGitDemo(runtime, environment);
+      for (const item of storyboard.gitDemo.seedFiles || []) {
+        fs.writeFileSync(path.join(workspace, item.file), item.content, 'utf8');
+      }
+    }
     const settings = {
       'workbench.colorTheme': storyboard.profile.theme,
       'window.zoomLevel': storyboard.profile.zoomLevel,
@@ -488,7 +536,7 @@ async function captureEditor(options, dependencies = {}) {
         '--force-device-scale-factor=1', '--locale=en',
         '--user-data-dir', userData,
         '--extensions-dir', extensions,
-        ...(preparedSession || singleRun ? [...(storyboard.capture.surface === 'agents' ? ['--agents'] : []), workspace] :
+        ...(preparedSession || singleRun ? [...(storyboard.capture.surface === 'agents' ? ['--agents'] : []), workspace, ...(singleRun && fixture && storyboard.capture.surface !== 'agents' && !storyboard.video?.browserUrl ? ['--goto', fixture] : [])] :
           [...(storyboard.workspace || storyboard.fixture?.openFolder ? [workspace, '--goto'] : []), fixture])
       ],
       env: environment,
@@ -523,18 +571,32 @@ async function captureEditor(options, dependencies = {}) {
     const window = await application.browserWindow(page);
     await window.evaluate((browserWindow, size) => browserWindow.setContentSize(size.width, size.height), storyboard.profile);
     if (needsPreparation) {
-      stage = 'readiness';
-      manifest.workspacePreparation = {status: 'awaiting-human'};
-      const ready = options.waitForReady ? await (dependencies.waitForReadiness || waitForReadiness)(runDirectory, workspace,
-        preparedSession || liveAI ? PREPARED_SESSION_READINESS_TIMEOUT : undefined) :
-        await (dependencies.confirmReady || confirmWorkspaceReady)(workspace);
-      if (ready !== true) {
-        manifest.workspacePreparation.status = 'cancelled';
-        throw new ProcedureFailure('prerequisite', 'readiness-denied', 'Workspace preparation was cancelled. No candidate was saved.');
+      if (options.reuseReadiness && captureProfile?.readinessConfirmedAt) {
+        stage = 'baseline';
+        manifest.workspacePreparation = {
+          status: 'confirmed',
+          confirmedAt: captureProfile.readinessConfirmedAt,
+          reusedFromProfile: true
+        };
+      } else {
+        if (options.reuseReadiness && !options.waitForReady && !dependencies.confirmReady && (!process.stdin.isTTY || !process.stdout.isTTY)) {
+          throw new ProcedureFailure('prerequisite', 'readiness-required', 'Capture profile has no prior confirmed readiness; confirm Workspace Trust with --wait-for-ready first.');
+        }
+        stage = 'readiness';
+        manifest.workspacePreparation = {status: 'awaiting-human'};
+        const ready = options.waitForReady ? await (dependencies.waitForReadiness || waitForReadiness)(runDirectory, workspace,
+          preparedSession || liveAI ? PREPARED_SESSION_READINESS_TIMEOUT : undefined) :
+          await (dependencies.confirmReady || confirmWorkspaceReady)(workspace);
+        if (ready !== true) {
+          manifest.workspacePreparation.status = 'cancelled';
+          throw new ProcedureFailure('prerequisite', 'readiness-denied', 'Workspace preparation was cancelled. No candidate was saved.');
+        }
+        stage = 'baseline';
+        const confirmedAt = new Date().toISOString();
+        captureProfile?.recordReadinessConfirmed?.(confirmedAt);
+        manifest.workspacePreparation = {status: 'confirmed', confirmedAt};
+        if (singleRun) checkCancellation = captureCancellationCheck(runDirectory);
       }
-      stage = 'baseline';
-      manifest.workspacePreparation = {status: 'confirmed', confirmedAt: new Date().toISOString()};
-      if (singleRun) checkCancellation = captureCancellationCheck(runDirectory);
     }
     const baseline = await verifyBaseline(window, page, storyboard.profile);
     manifest.window = baseline.window;
@@ -571,16 +633,21 @@ async function captureEditor(options, dependencies = {}) {
             await scanPage(observed);
             break;
           } catch (error) {
-            // A window reloading for a switch replaces its document mid-scan; scan the new document rather than skipping it.
-            if (!followsWindows || attempt >= 2 || !/Execution context was destroyed/.test(error.message)) throw error;
+            // A reloading window or browser page replaces its document mid-scan; scan the new document rather than skipping it.
+            if (!(followsWindows || browserCapture) || attempt >= 2 || !/Execution context was destroyed/.test(error.message)) throw error;
             await observed.waitForLoadState('domcontentloaded');
           }
         }
       }
     };
     stage = 'steps';
-    if (gitDemo && fs.readdirSync(workspace).length) {
-      throw new Error('Git demo must start with an empty generated workspace. No actions were recorded.');
+    if (gitDemo) {
+      const expectedInitial = (storyboard.gitDemo.seedFiles || []).map(item => item.file).sort();
+      if (JSON.stringify(fs.readdirSync(workspace).sort()) !== JSON.stringify(expectedInitial)) {
+        throw new Error(expectedInitial.length
+          ? 'Git demo must start with only its approved generated starter files. No actions were recorded.'
+          : 'Git demo must start with an empty generated workspace. No actions were recorded.');
+      }
     }
     manifest.steps = await runSteps(page, storyboard, storyboard.steps, checkPrivacy, 'steps', Date.now(), surfaces);
     await checkPrivacy();
@@ -598,9 +665,11 @@ async function captureEditor(options, dependencies = {}) {
       const bytes = browserImage ? browserImage.bytes : Buffer.from(encoded, 'base64');
       if (browserImage && (!Buffer.isBuffer(bytes) || bytes.length < 24)) throw new Error('Native browser capture did not produce image data.');
       const imageProfile = browserImage ? {...storyboard.profile, width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20)} : storyboard.profile;
-      if (browserImage && (imageProfile.width < 1280 || imageProfile.height < 720 ||
+      const minBrowserWidth = storyboard.video?.browserCamera === 'window' ? 640 : 1280;
+      const minBrowserHeight = storyboard.video?.browserCamera === 'window' ? 480 : 720;
+      if (browserImage && (imageProfile.width < minBrowserWidth || imageProfile.height < minBrowserHeight ||
           imageProfile.width > storyboard.profile.width || imageProfile.height > storyboard.profile.height)) {
-        throw new Error(`Native browser pixels must fit between 1280x720 and the capture window; received ${imageProfile.width}x${imageProfile.height}. No resizing was applied.`);
+        throw new Error(`Native browser pixels must fit between ${minBrowserWidth}x${minBrowserHeight} and the capture window; received ${imageProfile.width}x${imageProfile.height}. No resizing was applied.`);
       }
       validatePng(bytes, imageProfile.width, imageProfile.height);
       if (browserImage) Object.assign(manifest.browserCapture,
@@ -694,7 +763,7 @@ async function captureEditor(options, dependencies = {}) {
     }
     try {
       if (closed) {
-        fs.rmSync(runtime, {recursive: true, force: true});
+        fs.rmSync(runtime, {recursive: true, force: true, maxRetries: 10, retryDelay: 250});
       } else {
         manifest.runtimeRetained = true;
       }
@@ -770,7 +839,7 @@ async function captureEditor(options, dependencies = {}) {
 async function main(args = process.argv.slice(2)) {
   if (args.length === 1 && args[0] === '--help') {
     console.log('Usage: node build/media/capture.js --executable <Code.exe> --revision <build-commit> --output <private-directory> [--storyboard <file>] [--video --ffmpeg <encoder.exe>]');
-    console.log('Existing workspace: --workspace <folder> --capture-profile <dedicated-directory> [--wait-for-ready]');
+    console.log('Existing workspace: --workspace <folder> (or --workspace-root <root-folder> with workspace.name) --capture-profile <dedicated-directory> [--wait-for-ready]');
     console.log('Prepared-session screenshots: add --prepared-session for a reviewed observation-only sample storyboard.');
     console.log('Live-AI videos: --live-ai <approved-storyboard-sha256> --video --wait-for-ready. Approve AI use and the exact script separately before launch.');
     console.log('Git demo: --git-demo <approved-storyboard-sha256> --video --wait-for-ready. Approve one synthetic first commit; no AI, remotes, or personal profile.');
@@ -796,8 +865,8 @@ async function main(args = process.argv.slice(2)) {
   const options = new Map();
   for (let index = 0; index < args.length; index++) {
     const option = args.at(index);
-    const value = ['--video', '--rehearse', '--wait-for-ready', '--prepared-session'].includes(option) ? true : args.at(++index);
-    if (!['--executable', '--revision', '--output', '--storyboard', '--video', '--rehearse', '--ffmpeg', '--validation-ffmpeg', '--workspace', '--capture-profile', '--wait-for-ready', '--prepared-session', '--live-ai', '--git-demo'].includes(option) ||
+    const value = ['--video', '--rehearse', '--wait-for-ready', '--reuse-readiness', '--prepared-session'].includes(option) ? true : args.at(++index);
+    if (!['--executable', '--revision', '--output', '--storyboard', '--video', '--rehearse', '--ffmpeg', '--validation-ffmpeg', '--workspace', '--workspace-root', '--capture-profile', '--wait-for-ready', '--reuse-readiness', '--prepared-session', '--live-ai', '--git-demo'].includes(option) ||
         options.has(option) || !value || (typeof value === 'string' && value.startsWith('--'))) {
       throw new Error('Supply each capture option once with a value; use --help for usage.');
     }
@@ -818,8 +887,10 @@ async function main(args = process.argv.slice(2)) {
     ffmpeg: options.get('--ffmpeg'),
     validationFfmpeg: options.get('--validation-ffmpeg'),
     workspace: options.get('--workspace'),
+    workspaceRoot: options.get('--workspace-root'),
     captureProfile: options.get('--capture-profile'),
     waitForReady: options.has('--wait-for-ready'),
+    reuseReadiness: options.has('--reuse-readiness'),
     preparedSession: options.has('--prepared-session'),
     liveAI: options.get('--live-ai'),
     gitDemo: options.get('--git-demo'),

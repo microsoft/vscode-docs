@@ -115,7 +115,7 @@ Additionally, 32-bit OEM support has been dropped with Windows 10, version 2004.
 
 ### Can I run {% data variables.product.prodname_vscode_shortname %} on old macOS versions?
 
-{% data variables.product.prodname_vscode_shortname %} desktop version starting with 1.147 (November 2026) is deprecating support for macOS Ventura (version 13) and macOS Sonoma (version 14). Starting in December 2026, {% data variables.product.prodname_vscode_shortname %} will no longer provide product updates or security fixes on macOS Ventura and macOS Sonoma, and {% data variables.product.prodname_vscode_shortname %} version 1.149 will be the last available release for these macOS versions. You can learn more about upgrading your macOS version at [support.apple.com](https://support.apple.com/en-us/HT201260).
+{% data variables.product.prodname_vscode_shortname %} desktop version starting with 1.151 (December 2026) no longer supports macOS Ventura (version 13) and macOS Sonoma (version 14). {% data variables.product.prodname_vscode_shortname %} will no longer provide product updates or security fixes on macOS Ventura and macOS Sonoma, and {% data variables.product.prodname_vscode_shortname %} [version 1.150](https://code.visualstudio.com/updates/v1_150) is the last available release for these macOS versions. You can learn more about upgrading your macOS version at [support.apple.com](https://support.apple.com/en-us/HT201260).
 
 ### Can I run {% data variables.product.prodname_vscode_shortname %} on older Linux distributions?
 
@@ -125,7 +125,7 @@ If you are unable to upgrade your Linux distribution, the recommended alternativ
 
 ### Can I run {% data variables.product.prodname_vscode_shortname %} on 32-bit ARM Linux?
 
-{% data variables.product.prodname_vscode_shortname %} desktop version starting with 1.147 (November 2026) is deprecating support for 32-bit ARM Linux (armhf). Starting in December 2026, we will stop updating {% data variables.product.prodname_vscode_shortname %} on 32-bit ARM Linux. {% data variables.product.prodname_vscode_shortname %} version 1.149 will be the last available release for 32-bit ARM Linux, and it will no longer receive product updates or security fixes.
+{% data variables.product.prodname_vscode_shortname %} desktop version starting with 1.151 (December 2026) no longer supports 32-bit ARM Linux (armhf). {% data variables.product.prodname_vscode_shortname %} [version 1.150](https://code.visualstudio.com/updates/v1_150) is the last available release for 32-bit ARM Linux, and it no longer receives product updates or security fixes.
 
 To keep using the latest version of {% data variables.product.prodname_vscode_shortname %}, switch to a 64-bit operating system and install the 64-bit ARM (arm64) version of {% data variables.product.prodname_vscode_shortname %} from the [download page](https://code.visualstudio.com/download).
 
@@ -289,10 +289,6 @@ Linux x64 debian | https://update.code.visualstudio.com/{version}/linux-deb-x64/
 Linux x64 rpm | https://update.code.visualstudio.com/{version}/linux-rpm-x64/stable
 Linux x64 snap | https://update.code.visualstudio.com/{version}/linux-snap-x64/stable
 Linux x64 CLI | https://update.code.visualstudio.com/{version}/cli-linux-x64/stable
-Linux Arm32 | https://update.code.visualstudio.com/{version}/linux-armhf/stable
-Linux Arm32 debian | https://update.code.visualstudio.com/{version}/linux-deb-armhf/stable
-Linux Arm32 rpm | https://update.code.visualstudio.com/{version}/linux-rpm-armhf/stable
-Linux Arm32 CLI | https://update.code.visualstudio.com/{version}/cli-linux-armhf/stable
 Linux Arm64  | https://update.code.visualstudio.com/{version}/linux-arm64/stable
 Linux Arm64 debian | https://update.code.visualstudio.com/{version}/linux-deb-arm64/stable
 Linux Arm64 rpm | https://update.code.visualstudio.com/{version}/linux-rpm-arm64/stable
@@ -316,6 +312,17 @@ Windows x86 System installer | https://update.code.visualstudio.com/{version}/wi
 Windows x86 User installer | https://update.code.visualstudio.com/{version}/win32-user/stable
 Windows x86 zip | https://update.code.visualstudio.com/{version}/win32-archive/stable
 Windows x86 CLI | https://update.code.visualstudio.com/{version}/cli-win32-ia32/stable
+
+#### Linux 32-bit ARM versions
+
+Linux 32-bit ARM (armhf) versions are no longer actively supported after release 1.150 and could pose a security risk.
+
+Download type | URL
+--- | ---
+Linux Arm32 | https://update.code.visualstudio.com/{version}/linux-armhf/stable
+Linux Arm32 debian | https://update.code.visualstudio.com/{version}/linux-deb-armhf/stable
+Linux Arm32 rpm | https://update.code.visualstudio.com/{version}/linux-rpm-armhf/stable
+Linux Arm32 CLI | https://update.code.visualstudio.com/{version}/cli-linux-armhf/stable
 
 ### Prerelease versions
 

@@ -1,6 +1,6 @@
 ---
 ContentId: 3b7e6d52-0c41-4f8a-9d2e-1a5c7b9e4f60
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Choose approval controls for each agent harness and manage terminal command approvals in {% data variables.product.prodname_vscode_shortname %}.
 keywords:
 - copilot
@@ -236,7 +236,7 @@ Choose **Edit Automatically** if you want to skip prompts for file edits but sti
 
 In a {% data variables.product.prodname_openai_codex_short %} harness session, an approval preset determines both what the agent can access and who reviews requests for additional access. Changing the preset can therefore change the sandbox restrictions, not just whether you see approval prompts.
 
-Use the permissions picker in the chat input to choose a preset. The following options apply to the experimental [direct {% data variables.product.prodname_openai_codex_short %} integration](/docs/agents/run/agent-harnesses.md#codex). If you installed the OpenAI {% data variables.product.prodname_openai_codex_short %} extension instead, use that extension's permission controls.
+Use the permissions picker in the chat input to choose a preset. The following options apply to the built-in [{% data variables.product.prodname_openai_codex_short %} Agent Host integration](/docs/agents/run/agent-harnesses.md#codex). If you use the OpenAI {% data variables.product.prodname_openai_codex_short %} extension instead, use that extension's permission controls.
 
 | Preset | What the agent can access | Who reviews requests |
 |---|---|---|

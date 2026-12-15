@@ -1,6 +1,6 @@
 ---
 ContentId: d0e271da-0372-4ab9-a2ab-b7add855bd5a
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: The {% data variables.product.prodname_vscode %} editor includes browser debugging support. Set breakpoints, step-in, inspect variables and more.
 MetaSocialImage: ../debugtest/images/debugging/debugging-social.png
 ---
@@ -72,15 +72,20 @@ You can also debug a single file without running a server, for example:
 
 ### Attaching to browsers
 
-To attach to a running browser, it needs to be launched in a special debug mode. You can do this using the following command, replacing `edge.exe` with the path to your Edge or Chrome binary:
+To attach to an already running Edge or Chrome instance, enable remote debugging directly in the browser without restarting it with command-line flags:
+
+1. Open `edge://inspect` in Edge or `chrome://inspect` in Chrome.
+1. Turn on **Allow remote debugging for this browser instance**.
+
+Alternatively, you can launch a separate browser instance in debug mode from the command line, replacing `edge.exe` with the path to your Edge or Chrome binary:
 
 ```bash
 edge.exe --remote-debugging-port=9222 --user-data-dir=remote-debug-profile
 ```
 
-Setting the `--remote-debugging-port` tells the browser to listen on that port for a debug connection. Setting a separate `--user-data-dir` forces a new instance of the browser to be opened; if this flag isn't given, then the command will open a new window of any running browser and not enter debug mode.
+Setting `--remote-debugging-port` tells the browser to listen on that port for a debug connection. Setting a separate `--user-data-dir` forces a new instance of the browser to open. Without this flag, the command opens a new window in the running browser and doesn't enter debug mode.
 
-Next, add a new section to the `vscode/launch.json` file as below:
+Next, add a new configuration to your `.vscode/launch.json` file:
 
 ```json
 {

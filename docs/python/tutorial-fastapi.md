@@ -197,7 +197,7 @@ Now we need a place to store the grocery list items. For simplicity, let's start
         # get all item names
         items_ids = {item.item_name: item.item_id if item.item_id is not None else 0 for item in grocery_list.values()}
         if item_name in items_ids.keys():
-            # get index of item_name in item_ids, which is the item_id
+            # Look up the item ID by name in items_ids.
             item_id = items_ids[item_name]
             grocery_list[item_id].quantity += quantity
     # otherwise, create a new item
@@ -211,7 +211,7 @@ Now we need a place to store the grocery list items. For simplicity, let's start
         return {"item": grocery_list[item_id]}
     ```
 
-    If you have enabled type hints in the previous section, you might notice Pylance adds inlay hints with the function return type, as well as the types for `item_ids` and `item_id`. You can optionally double-click on each suggestion to insert them into the code:
+    If you have enabled type hints in the previous section, you might notice Pylance adds inlay hints with the function return type, as well as the types for `items_ids` and `item_id`. You can optionally double-click on each suggestion to insert them into the code:
 
     ![Screenshot showing Pylance inlay hints for function return types and variable types in the add_item function.](images/fastapi-tutorial/pylance_inlay_hints.png)
 
@@ -223,19 +223,19 @@ Now we need a place to store the grocery list items. For simplicity, let's start
 
 5. Start the debugger (`kb(workbench.action.debug.start)`), and then navigate to `http://127.0.0.1:8000/docs` in the browser.
 
-    There should be a Swagger interface with the two endpoints available in the app: `/items` and root (`/`).
+    Swagger UI lists the two endpoints available in the app, `GET /` and `POST /items/{item_name}/{quantity}`.
 
-    ![Screenshot showing the Swagger UI displaying the / and /items endpoints.](images/fastapi-tutorial/fastapi_first_swagger_page.png)
+    ![Screenshot of Swagger UI showing GET / and POST /items/{item_name}/{quantity}.](images/fastapi-tutorial/fastapi_first_swagger_page.png)
 
-6. Select the down arrow next to the `/items` route to expand it, and then the **Try it out** button that appears on the right side.
+6. Expand the **Add Item** operation and select **Try it out** on the right.
 
-    ![Screenshot showing the Try it out button highlighted for the /items route in the Swagger UI.](images/fastapi-tutorial/fastapi_tryitout_button.png)
+    ![Screenshot of Swagger UI with the Try it out button highlighted for the Add Item operation.](images/fastapi-tutorial/fastapi_tryitout_button.png)
 
 7. Add a grocery list item by passing a string to the `item_name` field and a number to `quantity`. For example, you could provide apple as the `item_name` and 2 as the `quantity`.
 
 8. Select **Execute**.
 
-    ![Screenshot showing the Execute button highlighted below the /items route in the Swagger UI.](images/fastapi-tutorial/fastapi_execute_button.png)
+    ![Screenshot of Swagger UI with the Execute button highlighted for the Add Item operation.](images/fastapi-tutorial/fastapi_execute_button.png)
 
 9. Open {% data variables.product.prodname_vscode_shortname %} again and notice the debugger has stopped at the breakpoint you set earlier.
 
@@ -282,7 +282,7 @@ Now we need a place to store the grocery list items. For simplicity, let's start
             for item in grocery_list.values()
         }
         if item_name in items_ids.keys():
-            # get index of item_name in item_ids, which is the item_id
+            # Look up the item ID by name in items_ids.
             item_id: int = items_ids[item_name]
             grocery_list[item_id].quantity += quantity
         # otherwise, create a new item
@@ -717,7 +717,7 @@ Note that this should be done with caution because it will delete all the keys i
 
 With GitHub Codespaces, you can host your application for testing purposes when using [GPT Actions](https://platform.openai.com/docs/actions/introduction). GPT Actions are tools that enable [ChatGPT](https://chatgpt.com/) to interact with existing APIs to enhance ChatGPT's abilities, allowing it to perform a wide range of actions. You can follow along the live stream recording below to create your own grocery list plugin for ChatGPT:
 
-[![Watch Build a GPT Action with {% data variables.product.prodname_vscode_shortname %} and Codespaces on YouTube (opens in new tab).](images/tutorial-fastapi/youtube-fPCjEbRpK1M.jpg)](https://www.youtube.com/watch?v=fPCjEbRpK1M)
+[![Watch Build a ChatGPT plugin with {% data variables.product.prodname_vscode_shortname %} and Codespaces on YouTube (opens in new tab).](images/tutorial-fastapi/youtube-fPCjEbRpK1M.jpg)](https://www.youtube.com/watch?v=fPCjEbRpK1M)
 
 >**Note**: All personal GitHub.com accounts have a monthly quota of free use of GitHub Codespaces included in the Free or Pro plan. For more information, go to [About billing for GitHub Codespaces](https://docs.github.com/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces).
 
