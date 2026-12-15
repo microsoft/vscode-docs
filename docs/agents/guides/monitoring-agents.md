@@ -559,6 +559,26 @@ For an end-to-end setup with a ready-made dashboard, see [Monitor AI coding agen
 
 Set the auth header with the `OTEL_EXPORTER_OTLP_HEADERS` environment variable. See the [Langfuse OTel docs](https://langfuse.com/docs/opentelemetry/introduction) for details.
 
+### cetra
+
+[cetra](https://cetra.sh/) is an open-source LLM observability and evaluation platform that runs as a single binary and stores OTLP traces. It does not store OTLP logs or metrics.
+
+{% data variables.product.prodname_vscode_shortname %} configuration:
+
+```json
+{
+  "github.copilot.chat.otel.enabled": true,
+  "github.copilot.chat.otel.exporterType": "otlp-http",
+  "github.copilot.chat.otel.otlpEndpoint": "https://<cetra-endpoint>"
+}
+```
+
+Set `setting(github.copilot.chat.otel.otlpEndpoint)` to the HTTPS endpoint for your cetra Cloud region (for example, `https://eu1.cetra.sh`) or self-hosted server. Enable `setting(github.copilot.chat.otel.captureContent)` only if you want to send prompt and tool content to cetra.
+
+Set the `OTEL_EXPORTER_OTLP_HEADERS` environment variable to `Authorization=Bearer <cetra-api-key>`, using a cetra API key with the `ingest` scope. Use a literal space after `Bearer`, not `%20`, because the Copilot Chat exporter does not percent-decode header values.
+
+The `cetra agents setup copilot` command prints `%20` in the header value and enables content capture by default. Replace `%20` with a space for {% data variables.product.prodname_vscode_shortname %}, and pass `--no-content` to omit prompt and tool text. The command is not supported on Windows, so configure the settings and environment variable manually on Windows. See the [cetra Copilot docs](https://cetra.sh/docs/integrations/copilot/) for details.
+
 ### Other backends
 
 Any OTLP-compatible backend works, including [Grafana Tempo](https://grafana.com/oss/tempo/), [Honeycomb](https://www.honeycomb.io/), and [Datadog](https://www.datadoghq.com/). Refer to each backend's documentation for OTLP ingestion setup.
