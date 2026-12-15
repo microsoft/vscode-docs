@@ -374,11 +374,13 @@ test('privacy failure stops subsequent actions and reports the failing phase and
 
 test('validates and executes drag steps with optional destination percentages and blocked-target checks', async () => {
   const story = structuredClone(find);
-  story.steps = [{kind: 'drag', target: 'tab', to: 'editor', toX: 85, toY: 50, steps: 20}, find.steps.at(-1)];
+  story.steps = [{kind: 'drag', target: 'tab', atX: 50, atY: 5, to: 'editor', toX: 85, toY: 50, steps: 20}, find.steps.at(-1)];
   validateStoryboard(story);
   for (const step of [
     {kind: 'drag', target: 'tab'},
     {kind: 'drag', target: 'tab', to: 'missing'},
+    {kind: 'drag', target: 'tab', atX: -1, to: 'editor'},
+    {kind: 'drag', target: 'tab', atY: 101, to: 'editor'},
     {kind: 'drag', target: 'tab', to: 'editor', toX: 101},
     {kind: 'drag', target: 'tab', to: 'editor', toY: -1},
     {kind: 'drag', target: 'tab', to: 'editor', steps: 0},
