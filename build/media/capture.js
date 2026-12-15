@@ -315,8 +315,8 @@ async function captureEditor(options, dependencies = {}) {
     throw new Error('Rehearsal requires a Git demo, without recording or encoder options.');
   }
   if (liveAI) {
-    if (options.liveAI !== storyboardHash || !options.video || options.replay || !options.waitForReady) {
-      throw new Error('Live-AI recording requires --live-ai <approved-storyboard-sha256>, --video, and --wait-for-ready, and cannot run as replay.');
+    if (options.liveAI !== storyboardHash || !options.video || options.replay || (!options.waitForReady && !options.reuseReadiness)) {
+      throw new Error('Live-AI recording requires --live-ai <approved-storyboard-sha256>, --video, and --wait-for-ready (or --reuse-readiness on a prepared profile), and cannot run as replay.');
     }
   } else if (options.liveAI !== undefined) {
     throw new Error('Live-AI approval requires a live-AI storyboard.');
@@ -338,7 +338,10 @@ async function captureEditor(options, dependencies = {}) {
     throw new Error('This storyboard does not define video reset and recording steps.');
   }
   const needsPreparation = Boolean(storyboard.workspace || storyboard.fixture?.openFolder || gitDemo || options.replay);
-  if (needsPreparation && !options.waitForReady && !dependencies.confirmReady && (!process.stdin.isTTY || !process.stdout.isTTY)) {
+  if (options.reuseReadiness && (!storyboard.workspace || preparedSession || gitDemo)) {
+    throw new Error('Reusing profile readiness requires an existing-workspace capture (not prepared-session or git-demo).');
+  }
+  if (needsPreparation && !options.waitForReady && !options.reuseReadiness && !dependencies.confirmReady && (!process.stdin.isTTY || !process.stdout.isTTY)) {
     throw new Error('Folder capture requires an interactive terminal, or --wait-for-ready for an explicit chat readiness response.');
   }
   if (options.workspace && options.workspaceRoot) {
@@ -524,7 +527,7 @@ async function captureEditor(options, dependencies = {}) {
         '--force-device-scale-factor=1', '--locale=en',
         '--user-data-dir', userData,
         '--extensions-dir', extensions,
-        ...(preparedSession || singleRun ? [...(storyboard.capture.surface === 'agents' ? ['--agents'] : []), workspace, ...(gitDemo && fixture ? ['--goto', fixture] : [])] :
+        ...(preparedSession || singleRun ? [...(storyboard.capture.surface === 'agents' ? ['--agents'] : []), workspace, ...(singleRun && fixture && storyboard.capture.surface !== 'agents' ? ['--goto', fixture] : [])] :
           [...(storyboard.workspace || storyboard.fixture?.openFolder ? [workspace, '--goto'] : []), fixture])
       ],
       env: environment,
@@ -559,18 +562,32 @@ async function captureEditor(options, dependencies = {}) {
     const window = await application.browserWindow(page);
     await window.evaluate((browserWindow, size) => browserWindow.setContentSize(size.width, size.height), storyboard.profile);
     if (needsPreparation) {
-      stage = 'readiness';
-      manifest.workspacePreparation = {status: 'awaiting-human'};
-      const ready = options.waitForReady ? await (dependencies.waitForReadiness || waitForReadiness)(runDirectory, workspace,
-        preparedSession || liveAI ? PREPARED_SESSION_READINESS_TIMEOUT : undefined) :
-        await (dependencies.confirmReady || confirmWorkspaceReady)(workspace);
-      if (ready !== true) {
-        manifest.workspacePreparation.status = 'cancelled';
-        throw new ProcedureFailure('prerequisite', 'readiness-denied', 'Workspace preparation was cancelled. No candidate was saved.');
+      if (options.reuseReadiness && captureProfile?.readinessConfirmedAt) {
+        stage = 'baseline';
+        manifest.workspacePreparation = {
+          status: 'confirmed',
+          confirmedAt: captureProfile.readinessConfirmedAt,
+          reusedFromProfile: true
+        };
+      } else {
+        if (options.reuseReadiness && !options.waitForReady && !dependencies.confirmReady && (!process.stdin.isTTY || !process.stdout.isTTY)) {
+          throw new ProcedureFailure('prerequisite', 'readiness-required', 'Capture profile has no prior confirmed readiness; confirm Workspace Trust with --wait-for-ready first.');
+        }
+        stage = 'readiness';
+        manifest.workspacePreparation = {status: 'awaiting-human'};
+        const ready = options.waitForReady ? await (dependencies.waitForReadiness || waitForReadiness)(runDirectory, workspace,
+          preparedSession || liveAI ? PREPARED_SESSION_READINESS_TIMEOUT : undefined) :
+          await (dependencies.confirmReady || confirmWorkspaceReady)(workspace);
+        if (ready !== true) {
+          manifest.workspacePreparation.status = 'cancelled';
+          throw new ProcedureFailure('prerequisite', 'readiness-denied', 'Workspace preparation was cancelled. No candidate was saved.');
+        }
+        stage = 'baseline';
+        const confirmedAt = new Date().toISOString();
+        captureProfile?.recordReadinessConfirmed?.(confirmedAt);
+        manifest.workspacePreparation = {status: 'confirmed', confirmedAt};
+        if (singleRun) checkCancellation = captureCancellationCheck(runDirectory);
       }
-      stage = 'baseline';
-      manifest.workspacePreparation = {status: 'confirmed', confirmedAt: new Date().toISOString()};
-      if (singleRun) checkCancellation = captureCancellationCheck(runDirectory);
     }
     const baseline = await verifyBaseline(window, page, storyboard.profile);
     manifest.window = baseline.window;
@@ -837,8 +854,8 @@ async function main(args = process.argv.slice(2)) {
   const options = new Map();
   for (let index = 0; index < args.length; index++) {
     const option = args.at(index);
-    const value = ['--video', '--rehearse', '--wait-for-ready', '--prepared-session'].includes(option) ? true : args.at(++index);
-    if (!['--executable', '--revision', '--output', '--storyboard', '--video', '--rehearse', '--ffmpeg', '--validation-ffmpeg', '--workspace', '--workspace-root', '--capture-profile', '--wait-for-ready', '--prepared-session', '--live-ai', '--git-demo'].includes(option) ||
+    const value = ['--video', '--rehearse', '--wait-for-ready', '--reuse-readiness', '--prepared-session'].includes(option) ? true : args.at(++index);
+    if (!['--executable', '--revision', '--output', '--storyboard', '--video', '--rehearse', '--ffmpeg', '--validation-ffmpeg', '--workspace', '--workspace-root', '--capture-profile', '--wait-for-ready', '--reuse-readiness', '--prepared-session', '--live-ai', '--git-demo'].includes(option) ||
         options.has(option) || !value || (typeof value === 'string' && value.startsWith('--'))) {
       throw new Error('Supply each capture option once with a value; use --help for usage.');
     }
@@ -862,6 +879,7 @@ async function main(args = process.argv.slice(2)) {
     workspaceRoot: options.get('--workspace-root'),
     captureProfile: options.get('--capture-profile'),
     waitForReady: options.has('--wait-for-ready'),
+    reuseReadiness: options.has('--reuse-readiness'),
     preparedSession: options.has('--prepared-session'),
     liveAI: options.get('--live-ai'),
     gitDemo: options.get('--git-demo'),
