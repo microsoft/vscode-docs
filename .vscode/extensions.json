@@ -1,0 +1,8 @@
+{
+    "recommendations": [
+        "ms-vscode.vscode-github-issue-notebooks",
+        "tyriar.luna-paint",
+        "davidanson.vscode-markdownlint",
+        "ms-python.vscode-pylance"
+    ]
+}
