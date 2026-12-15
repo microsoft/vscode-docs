@@ -1,12 +1,12 @@
 ---
 ContentId: f29747b9-0f4f-4f62-b0a7-037ffc49d972
 DateApproved: 12/15/2026
-MetaDescription: Watch short getting-started demo videos for {% data variables.product.prodname_vscode %} covering the workspace layout, Command Palette, fast editing, and core workflows.
+MetaDescription: Watch short {% data variables.product.prodname_vscode %} getting-started videos covering the UI, navigation, editing, terminal, debugging, Git, profiles, and AI.
 MetaSocialImage: ../introvideos/images/opengraph/introvideos-social.png
 ---
 # {% data variables.product.prodname_vscode_shortname %} introduction videos
 
-Get oriented in {% data variables.product.prodname_vscode %} with short, silent demo videos covering essential editor workflows. You don't need an account or extensions to follow these core editor basics.
+Get oriented in {% data variables.product.prodname_vscode %} with short, silent demo videos covering essential editor and AI workflows. You don't need an account or extensions to follow the core editor basics; the AI video uses {% data variables.product.prodname_copilot %}.
 
 ## Get oriented and navigate
 
@@ -42,6 +42,12 @@ Get oriented in {% data variables.product.prodname_vscode %} with short, silent 
 | <video src="images/introvideos/intro-settings-themes-extensions-2026121401.mp4" poster="images/introvideos/intro-settings-themes-extensions-poster-2026121401.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing opening Settings from the Manage gear icon, switching User and Workspace scopes, live-previewing Color Themes, searching Keyboard Shortcuts, and finding Prettier in the Extensions Marketplace." controls muted></video> | **Settings, themes, and extensions** (31s)<ul><li>Open Settings (`kb(workbench.action.openSettings)`) from the Manage gear icon to search User and Workspace settings</li><li>Live-preview Color Themes (`kb(workbench.action.selectTheme)`) and search Keyboard Shortcuts (`kb(workbench.action.openGlobalKeybindings)`)</li><li>Browse and preview extensions like Prettier in the Extensions view (`kb(workbench.view.extensions)`)</li></ul>**Read more:** [Settings](/docs/configure/settings.md), [Color themes](/docs/configure/themes.md), [Extension Marketplace](/docs/configure/extensions/extension-marketplace.md) |
 | <video src="images/introvideos/intro-custom-layout-2026121501.mp4" poster="images/introvideos/intro-custom-layout-poster-2026121501.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing Customize Layout, moving the Primary Side Bar, Activity Bar, and Panel, dragging Problems into the Side Bar, dragging the Command Palette, and arranging editors in a 2x2 grid." controls muted></video> | **Customize the layout** (34s)<ul><li>Use **Customize Layout** in the title bar to reposition the Primary Side Bar, Activity Bar, and Panel</li><li>Drag and drop views between regions, and drag the Command Palette by its top edge to reposition it</li><li>Arrange multiple files in a 2x2 editor grid with **View: Grid Editor Layout (2x2)**</li></ul>**Read more:** [Custom layout](/docs/configure/custom-layout.md) |
 | <video src="images/introvideos/intro-profiles-2026121501.mp4" poster="images/introvideos/intro-profiles-poster-2026121501.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing opening a Rust project, browsing built-in Profile Templates, creating and activating a Rust profile, installing rust-analyzer inside it, and switching profiles to isolate installed extensions." controls muted></video> | **Profiles for different stacks** (46s)<ul><li>Open **Profiles** from the Manage gear icon to start from built-in templates or copy your Default profile</li><li>Install stack-specific extensions (such as `rust-analyzer`) inside a dedicated profile</li><li>Switch profiles cleanly with **Profiles: Switch Profile...** so each stack keeps its own extensions and settings</li></ul>**Read more:** [Profiles](/docs/configure/profiles.md) |
+
+## Code with AI
+
+| Video | Details |
+|---|---|
+| <video src="../agents/images/agents-overview/build-with-ai-overview-2026112501.mp4" poster="images/introvideos/intro-build-with-ai-poster-2026121501.png" style="min-width: 240px; width: 100%; max-width: 320px;" preload="none" title="Video showing code suggestions, agent edits reviewed alongside code, parallel reviews, and a destination filter checked in the integrated browser." controls muted></video> | **Build with AI and agents** (56s)<ul><li>Accept inline code suggestions and delegate multi-file edits to AI agents</li><li>Review agent edits alongside your code and run parallel review sessions</li><li>Verify web app changes directly inside the integrated browser</li></ul>**Read more:** [AI overview](/docs/agents/overview.md), [Agents quickstart](/docs/agents/quickstart.md) |
 
 ## Next steps
 
