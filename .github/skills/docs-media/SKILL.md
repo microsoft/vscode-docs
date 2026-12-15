@@ -1,6 +1,7 @@
 ---
 name: docs-media
 description: 'Create or refresh documentation screenshot and video candidates with reviewed storyboards and the attended capture runner. Requires human visual approval of the exact asset before documentation use.'
+user-invocable: false
 argument-hint: 'An article, existing media asset, or storyboard path.'
 ---
 
