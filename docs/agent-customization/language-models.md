@@ -88,9 +88,6 @@ To configure model parameters:
 
 The model configuration is remembered per session, so revisiting an earlier session keeps the same effort level and context size it was using. New conversations start from the effort level and context size you last set for that model.
 
-> [!NOTE]
-> The `setting(github.copilot.chat.anthropic.thinking.effort)` and `setting(github.copilot.chat.responsesApiReasoningEffort)` settings are deprecated. Configure thinking effort directly from the language model picker.
-
 ## Automatic model selection and routing
 
 To let {% data variables.product.prodname_vscode_shortname %} choose models automatically instead of picking an individual model for each request, see [Automatic model selection and routing](/docs/agent-customization/automatic-model-selection.md):

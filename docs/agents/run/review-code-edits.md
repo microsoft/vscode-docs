@@ -182,7 +182,7 @@ When a language shares a brace-grouped default key, disabling that key turns it 
 
 You can ask the agent to revise its work from any review workflow. Send a follow-up prompt, edit the files directly, or provide inline feedback in the {% data variables.copilot.agents_window %}.
 
-To act on existing review feedback or failing checks without switching conversations, use [Fix Checks and Address Comments in the sessions list](/docs/agents/run/sessions/organize-sessions.md#fix-checks-and-address-comments-from-the-sessions-list).
+To act on existing review feedback or failing checks, see [Address review comments and failing CI checks](/docs/agents/guides/review-pull-request.md#4-address-review-comments-and-failing-ci-checks).
 
 ### Provide inline feedback to the agent
 

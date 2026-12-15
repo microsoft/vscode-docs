@@ -56,13 +56,11 @@ For details about orchestration, effort levels, availability, and AI credit usag
 
 To use Copilot Fusion:
 
-1. Verify that `setting(chat.copilot.dynamicAutoTiers.enabled)` is enabled in the Settings editor. Changing it restarts the {% data variables.product.prodname_copilot_short %} runtime after active requests finish.
-
 1. Start a new chat with the [Copilot harness](/docs/agents/run/agent-harnesses.md#copilot).
 
 1. In the model picker, select **Copilot Fusion**, then choose an available tier: **Standard**, **High**, or **Max**.
 
-Enabling the setting doesn't grant access to Fusion tiers. If the service doesn't offer a Fusion tier that your account can run, the picker continues to show **Auto** instead.
+If the service doesn't offer a Fusion tier that your account can run, the picker shows **Auto** instead.
 
 ## Use model routers
 

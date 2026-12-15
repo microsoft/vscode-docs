@@ -525,7 +525,7 @@ These legacy settings don't configure the default {% data variables.product.prod
 
 * `setting(chat.agent.sandbox.fileSystem.mac)` and `setting(chat.agent.sandbox.fileSystem.linux)` are deprecated platform-specific path settings.
 * `setting(chat.agent.sandbox.retryWithAllowNetworkRequests)` is a deprecated Local terminal setting for requesting a network-enabled retry.
-* The former `setting(chat.agent.sandbox.allowNetwork)` setting migrates to `setting(chat.agent.sandbox.network.allowNetwork)`.
+* If `setting(chat.agent.sandbox.network.allowNetwork)` isn't already configured, {% data variables.product.prodname_vscode_shortname %} migrates the value from `chat.agent.sandbox.allowNetwork`.
 
 See [Move to {% data variables.product.prodname_copilot_short %}](/docs/agents/run/move-to-copilot.md) when migrating an existing workflow.
 
