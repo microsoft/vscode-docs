@@ -26,6 +26,14 @@ AI in {% data variables.product.prodname_vscode_shortname %} offers several inte
 | [Plan](/docs/agents/run/planning.md) | Structured planning before implementation | Designing an architecture or migration strategy |
 | [Smart actions](/docs/editing/copilot-smart-actions.md) | Built-in, specialized one-step tasks | Generating commit messages, fixing errors, renaming symbols |
 
+### Know when to edit manually
+
+An agent isn't always the fastest or safest choice. Switch to direct editing or inline tools when:
+
+* **You already know the exact change in familiar code:** For a small edit in one file, typing the change yourself or using [inline chat](/docs/chat/inline-chat.md) is faster than running an agent loop and reviewing a diff.
+* **You lack a reliable way to verify the change:** Avoid delegating high-risk edits, such as authentication, billing, or irreversible migrations, when you don't have tests or checks to confirm the behavior.
+* **Two or three corrections haven't converged:** If steering the agent still misses your intent, stop prompting. [Restore a checkpoint](/docs/agents/guides/get-agent-back-on-track.md#recover-unwanted-changes) if needed, make the core edit yourself, or narrow the task in a fresh chat.
+
 ## Apply the workflow to your project
 
 When you're ready to use an agent in your own project, start with one bounded task in a project you know:
@@ -147,6 +155,16 @@ AI-generated code can contain bugs, security issues, or subtle logic errors. Alw
 * **Recover from unresponsive turns.** If an agent stops responding, select **Stop** to cancel the turn, check whether a terminal command or approval prompt is waiting for input, and verify your sign-in if an authorization error appears.
 
 * **Check for security issues.** Review AI-generated code for common vulnerabilities such as injection flaws, hardcoded secrets, or missing input validation. Avoid pasting credentials or sensitive data into prompts.
+
+### Watch for almost-right changes
+
+Generated code often compiles and looks plausible while hiding subtle defects. Before you commit, check the diff for these recurring issues:
+
+* **Weakened or skipped tests:** Confirm that the agent didn't delete assertions, relax expectations, or add overly broad mocks just to make tests pass.
+* **Unrequested scope changes:** Look for unrelated refactoring, renamed symbols, formatting churn, or edits outside the files you asked to change.
+* **Outdated or invented APIs:** Verify newly introduced library calls, configuration keys, and package imports against the versions installed in your project.
+* **Missing edge cases and error paths:** Check how the code handles empty inputs, timeouts, failed network calls, and unexpected states.
+* **Logic you can't explain:** If a change looks right but you can't trace why it works, switch to **Ask** and have the agent walk through the control flow and assumptions before you commit.
 
 For more information, see [GitHub Copilot security](/docs/agents/run/security.md) and the [GitHub Copilot Trust Center](https://copilot.github.trust.page/faq).
 

@@ -160,6 +160,34 @@ Agents handle complete coding tasks autonomously. They plan multi-step implement
 
 Yes. {% data variables.product.prodname_vscode_shortname %} automatically indexes your workspace using semantic search, language intelligence (LSP), and GitHub's code search to provide deep understanding across your repository. For large repositories, [remote indexing](/docs/agents/reference/workspace-context.md#semantic-index-sources) uses GitHub's index for fast, comprehensive results across related repositories. Use [multi-root workspaces](/docs/editing/workspaces/multi-root-workspaces.md) to scope context in monorepos, and [custom instructions](/docs/agent-customization/custom-instructions.md) to describe your project's architecture. See [best practices for large codebases](/docs/agents/best-practices.md#work-with-large-codebases).
 
+### Why did the agent ignore my custom instructions?
+
+Custom instructions can be missed during discovery, excluded by activation rules, or overlooked by the model. Check these three areas in order:
+
+* **Verify discovery for the active session:** Open the [Agent Customizations editor](/docs/agent-customization/overview.md#agent-customizations-editor) (**Chat: Open Customizations**) with the affected session selected, then select **Instructions**. Confirm that your file is listed without errors for that harness and workspace folder (or worktree).
+
+* **Verify activation and loaded context:** Project-wide files such as `AGENTS.md` or `.github/copilot-instructions.md` load automatically for supported harnesses, whereas targeted `.instructions.md` files apply only when the active files match `applyTo` (or `paths` for Claude rules). Check the response's **References** section, or follow [customization diagnostics](/docs/agents/agent-troubleshooting/troubleshooting.md#check-customization-diagnostics) and [Agent Debug Logs](/docs/agents/agent-troubleshooting/chat-debug-view.md#instructions-or-a-prompt-file-are-not-applied) to confirm what reached the model.
+
+* **Keep guidance concise and enforce hard rules deterministically:** Long or contradictory instruction files reduce compliance, and instructions are [model-driven guidance rather than enforcement](/docs/agents/concepts/customization.md#model-driven-vs-deterministic-behavior). Shorten vague rules and test them in a fresh chat. For requirements that must run every time, such as formatting or lint checks, use [agent hooks](/docs/agent-customization/hooks.md), linters, or CI checks instead.
+
+### Should I use instructions, skills, custom agents, hooks, or MCP?
+
+Choose the smallest option that solves a recurring need. For a one-time requirement, put it directly in your current prompt instead of creating a customization.
+
+* **Custom instructions:** Standing project conventions, architecture boundaries, and build or test commands that apply broadly or to matching files.
+
+* **Agent skills:** Reusable, multi-step workflows with instructions and optional scripts that load when relevant or run explicitly as slash commands.
+
+* **Custom agents:** Specialized roles with focused guidance and tool restrictions, such as a read-only reviewer or planner.
+
+* **Hooks:** Deterministic commands or scripts that the harness runs automatically at configured workflow events, such as formatting files after an edit.
+
+* **MCP servers or {% data variables.product.prodname_copilot_short %} connectors `feature(copilot-connectors)`:** Integrations that connect agents to external tools, APIs, and services.
+
+* **Agent plugins:** Packaged bundles that install and share related skills, custom agents, hooks, and MCP servers together.
+
+To compare options side by side, see [Understand agent customization](/docs/agents/concepts/customization.md#customization-building-blocks) and [Choose how to customize](/docs/agent-customization/overview.md#choose-how-to-customize).
+
 ### Can my organization control AI features and agent access?
 
 Yes. Organization administrators can manage Copilot through [enterprise AI settings](/docs/enterprise/manage-ai-settings.md) and [policies](/docs/enterprise/policies.md), including enabling or disabling agents, controlling model access, configuring content exclusions, and enforcing trust boundaries. See the [GitHub Copilot Trust Center](https://resources.github.com/copilot-trust-center/) for compliance details.
