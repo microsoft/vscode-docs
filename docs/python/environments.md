@@ -371,7 +371,7 @@ Install and uninstall Python packages directly from {% data variables.product.pr
 ### Install packages
 
 1. In the **Environment Managers** view, find an environment
-2. Right-click and select **Manage Packages**
+2. Select the environment and select **Manage Packages** (box icon)
 3. Search for packages and select the ones you want to install
 
 Or run **Python: Manage Packages** from the Command Palette.
