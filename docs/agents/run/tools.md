@@ -208,7 +208,7 @@ Learn more in [Programmatic tool calling for {% data variables.product.prodname_
 
 Use {% data variables.copilot.computer_use %} when a task needs a desktop application that the agent's other tools can't reach. For web applications, use [browser tools](#interact-with-the-browser) instead.
 
-{% data variables.copilot.computer_use_caps %} is available for local [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot) on macOS and Windows. It isn't available for the Local, Claude, or Codex harnesses, Linux, or remote or cloud hosts.
+Local {% data variables.copilot.computer_use %} is available for local [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot) on macOS and Windows. It isn't available for the Local, Claude, or Codex harnesses, Linux, or remote hosts on your own machines. To let {% data variables.product.prodname_copilot_short %} interact with desktop apps and a browser inside a managed cloud sandbox without accessing applications or files on your computer, see [{% data variables.copilot.computer_use %} in cloud sessions (Preview)](/docs/agents/run/cloud-sandbox-sessions.md#use-computer-use-and-preview-the-desktop-preview).
 
 For shared capabilities, permission controls, and limitations, see [{% data variables.product.prodname_github %}'s {% data variables.copilot.computer_use %} guide](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use).
 

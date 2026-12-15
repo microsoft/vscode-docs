@@ -2,11 +2,13 @@
 ContentId: 9b18cd39-21c1-4f77-a0ab-c54f221998b7
 DateApproved: 12/15/2026
 FeatureStatus: cloud-sessions
-MetaDescription: Run and continue cloud sessions from {% data variables.product.prodname_vscode_shortname %} without keeping your development machine online.
+MetaDescription: Run cloud sessions in {% data variables.product.prodname_vscode_shortname %}, watch {% data variables.copilot.computer_use %} on the sandbox desktop, and forward ports privately.
 Keywords:
 - cloud sessions
 - continuity
 - remote execution
+- computer use
+- port forwarding
 ---
 # Run agent sessions in the cloud
 
@@ -35,15 +37,15 @@ A cloud session currently supports the {% data variables.product.prodname_copilo
 
 ## Prerequisites
 
-* Sign in with the {% data variables.product.prodname_github %} account that has access to the cloud service and the repository you want to use. Availability depends on your account and organization.
-* Turn on the `setting(chat.agentHost.cloudSandbox.enabled)` setting to create and discover cloud sessions. In the {% data variables.copilot.agents_window %}, this replaces the {% data variables.copilot.copilot_cloud_agent %} workflow on {% data variables.product.prodname_github %} Actions for new **Cloud** sessions.
+* Sign in with a {% data variables.product.prodname_github %} account that has access to the cloud service and the repository you want to use. Availability depends on your account and organization.
+* Keep `setting(chat.remoteAgentHostsEnabled)` enabled (on by default) so {% data variables.product.prodname_vscode_shortname %} can connect to remote and cloud agent hosts.
 * For the repository workflow below, choose a repository hosted on GitHub.com that your account can access.
 
-To prevent this client from connecting to remote agent hosts, including those for cloud sessions, turn off `setting(chat.remoteAgentHostsEnabled)`.
+In the {% data variables.copilot.agents_window %}, new **Cloud** sessions use this managed cloud environment instead of the {% data variables.copilot.copilot_cloud_agent %} workflow on {% data variables.product.prodname_github %} Actions.
 
 ## Start a cloud session
 
-You can start a cloud session from either the {% data variables.copilot.agents_window %} or the {% data variables.copilot.chat_view %}, with cloud session support enabled.
+You can start a cloud session from either the {% data variables.copilot.agents_window %} or the {% data variables.copilot.chat_view %}.
 
 {% tabs id="chat-surface" %}
 {% tab label="{% data variables.copilot.agents_window %}" %}
@@ -86,8 +88,58 @@ In the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md):
 
 The selected repository is prepared in the cloud environment. Files, dependencies, terminal state, and uncommitted changes on your local machine aren't automatically copied there. Give the agent the context it needs in the prompt, and use the capabilities available in the cloud session rather than assuming local extension tools are present.
 
+## Use computer use and preview the desktop (Preview)
+
+{% data variables.product.prodname_copilot_short %} can interact with desktop applications and a browser inside a cloud session to run, test, and debug your app. Because {% data variables.copilot.computer_use %} runs inside the cloud sandbox, it doesn't access applications or files on your computer.
+
+For example, ask {% data variables.product.prodname_copilot_short %} to exercise an app in the sandbox:
+
+```prompt
+Open the to-do app, add a task, and mark it complete.
+```
+
+You can follow along or interact with the sandbox desktop directly from the desktop {% data variables.product.prodname_vscode_shortname %} app:
+
+* **In the {% data variables.copilot.agents_window %}:** Select **Desktop** in the session activity bar. You can also right-click forwarded port `6080` in the **Ports** panel and select **View Desktop**.
+* **In the editor window:** Select the **Desktop** button above the chat input in an active cloud session.
+
+<video src="../images/cloud-sandbox-sessions/cloud-session-computer-use-2026121501.mp4" title="Video showing where to open Desktop in the {% data variables.copilot.agents_window %}, the prompt to test a to-do app, and the recorded result confirming that the task was completed." autoplay loop controls muted></video>
+
+The **Desktop** tab opens in view-only mode. If the stream doesn't connect automatically, select **Connect to Desktop**.
+
+When the cloud environment supports desktop control, you can also send your own input:
+
+* Select **Interact with Desktop** to send keyboard and mouse input to the sandbox desktop. While the desktop has focus, keys including `kbstyle(Tab)` go to the sandbox desktop. The agent can still use the desktop at the same time.
+* Press `kbstyle(Shift+Escape)` or select **Return to View Only** to stop sending input.
+
 > [!NOTE]
-> The `setting(chat.agentHost.cloudSandbox.earlyPreparation)` setting can prepare cloud compute while you compose a prompt, before you send it. It is off by default.
+> The **Desktop** viewer requires the desktop {% data variables.product.prodname_vscode_shortname %} app (it isn't available in the browser) and a cloud environment that supports desktop preview. If the **Desktop** control doesn't appear automatically for a connected cloud session, turn on `setting(sessions.sessionDesktop.enabled)` and `setting(chat.agentHost.cloudSandbox.portForwarding.enabled)` in Settings. You don't need to enable `setting(chat.agentHost.computerUse.enabled)`, which configures [local {% data variables.copilot.computer_use %}](/docs/agents/run/tools.md#control-desktop-applications) on macOS and Windows.
+
+## Forward ports from a cloud session (Preview)
+
+Forward a port to try a web app or API running in a cloud session without checking out the code locally or deploying it to a staging environment.
+
+You can ask {% data variables.product.prodname_copilot_short %} to start your app and forward its port, or forward the port yourself:
+
+1. Open the **Ports** panel from the session activity bar in the {% data variables.copilot.agents_window %}, or open the **Agent Ports** panel in the editor window.
+
+    In the editor window, **Agent Ports** is separate from the core **Ports** panel, which lists ports for the machine the editor window is connected to.
+
+1. Select **Forward a Port**, or run **Sessions: Forward a Port** from the Command Palette (`kb(workbench.action.showCommands)`).
+
+1. Enter the port number (`1` to `65535`) of the server running in the cloud session, such as `3000`.
+
+<video src="../images/cloud-sandbox-sessions/cloud-session-port-forwarding-2026121501.mp4" title="Video showing how to forward port 3000 from the Agent Ports panel in the editor window." autoplay loop controls muted></video>
+
+Use the row actions in the **Ports** or **Agent Ports** panel to manage forwarded ports:
+
+* **Open in Browser:** Open the forwarded address in your browser to test the app.
+* **Copy Forwarded Address:** Copy the forwarded URL to your clipboard.
+* **Stop Forwarding Port:** Stop forwarding the port without stopping the server listening in the cloud session.
+* **Refresh:** Reload the list from the panel title. Forwarded ports are read when the session opens, so select **Refresh** to display ports that the agent forwarded after you opened the session.
+
+> [!NOTE]
+> Forwarded addresses are private and accessible only to you when you're signed in with your {% data variables.product.prodname_github %} account. Port forwarding requires account availability. If the **Ports** or **Agent Ports** panel doesn't appear automatically for a connected cloud session, turn on `setting(chat.agentHost.cloudSandbox.portForwarding.enabled)` in Settings.
 
 ## Continue an existing cloud session
 
@@ -137,6 +189,8 @@ The service manages cloud resources separately from the session list. Preserve w
 | An existing session is missing | Use the owning account and check repository grouping and session filters. A deleted task isn't an existing session to resume. |
 | A transcript opens but can't accept messages | Check the environment's availability and connection state. History alone doesn't provide a live host. |
 | Local tools or files are missing | Cloud execution uses its own workspace and tools. Local editor state and installed extensions aren't automatically available there. |
+| **Ports**, **Agent Ports**, or **Desktop** isn't shown | Confirm the cloud session is connected and your account has access. Check `setting(chat.agentHost.cloudSandbox.portForwarding.enabled)` and, for **Desktop**, confirm you're using the desktop {% data variables.product.prodname_vscode_shortname %} app with `setting(sessions.sessionDesktop.enabled)` enabled. |
+| A port forwarded by the agent doesn't appear | Select **Refresh** in the **Ports** or **Agent Ports** panel title. Ports are read when the session opens and aren't refreshed automatically after the agent forwards a port. |
 
 ## Related resources
 
