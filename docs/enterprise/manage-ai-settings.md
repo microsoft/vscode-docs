@@ -220,7 +220,9 @@ By default, the {% data variables.product.prodname_anthropic_claude_short %} and
 
 Without a `vscode.allowedHarnesses` exception, the presence of any managed setting triggers this restriction, even if a rule list is empty or a feature is off (for example, `permissions.disableBypassPermissionsMode`, `permissions.allow`, `permissions.ask`, or `permissions.deny` including `[]`, `sandbox.enabled: false`, or managed plugin and telemetry settings). User settings (`setting(chat.agentHost.claudeAgent.enabled)`, `setting(chat.agentHost.codexAgent.enabled)`), device policies (`Claude3PIntegration: true`, `Codex3PIntegration: true`), and separate provider credentials (a {% data variables.product.prodname_anthropic_claude_short %} API key or ChatGPT account) do not bypass it.
 
-Starting with {% data variables.product.prodname_vscode_shortname %} 1.147, you can permit one or both harnesses by listing the lowercase IDs `claude` and `codex` in `vscode.allowedHarnesses` through file-based or native MDM-managed settings (server-managed settings do not yet support this key):
+Starting with {% data variables.product.prodname_vscode_shortname %} 1.147, you can permit one or both harnesses by listing the lowercase IDs `claude` and `codex` in `vscode.allowedHarnesses`. You can distribute the list through file-based or native MDM-managed settings.
+
+For server-managed delivery, add the following entry to `copilot/managed-settings.json` in your enterprise's `.github-private` repository.
 
 ```json
 {
