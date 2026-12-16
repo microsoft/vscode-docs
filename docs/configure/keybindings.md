@@ -1,6 +1,6 @@
 ---
 ContentId: 045980C1-62C7-4E8E-8CE4-BAD722FFE31E
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Customize keyboard shortcuts in {% data variables.product.prodname_vscode %}, including keybinding rules, command arguments, chords, and system-wide shortcuts.
 MetaSocialImage: images/keybinding/customization-keybindings-social.png
 ---
@@ -370,7 +370,7 @@ There is also a UI control that helps input the keyboard shortcut rule when edit
 ![keyboard shortcut widget](images/keybinding/key-binding-widget.png)
 
 > [!NOTE]
-> On Linux, {% data variables.product.prodname_vscode_shortname %} detects your current keyboard layout on startup, and then caches this information. We recommend that you restart {% data variables.product.prodname_vscode_shortname %} when you change your keyboard layout.
+> On Linux in a Wayland session, {% data variables.product.prodname_vscode_shortname %} reads your keyboard layout from the Wayland compositor when your keymap has a single layout, and follows layout changes without a restart. On GNOME, which adds your system language's layout to the keymap, this applies when your layout matches your system language. Keymaps with multiple layouts (such as `us,ru`) and X11 sessions read the layout from the X server on startup and cache it, so restart {% data variables.product.prodname_vscode_shortname %} after changing your layout. To read the layout from XWayland instead of the Wayland compositor, set `setting(keyboard.waylandKeymap)` to `false` and restart {% data variables.product.prodname_vscode_shortname %}.
 
 ## Keyboard layout-independent bindings
 

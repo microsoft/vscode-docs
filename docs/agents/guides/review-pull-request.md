@@ -1,6 +1,6 @@
 ---
 ContentId: 9e4d2f7a-6b8c-4a1e-9d3f-2c5b8a4e7f12
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Review a pull request, address reviewer comments, and fix failing CI checks with an agent in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: ../images/agents-window/agents-window-changes.png
 Keywords:
@@ -113,7 +113,7 @@ If the pull request already has reviewer feedback or failing checks, address the
 
 When managing multiple active pull requests in the {% data variables.copilot.agents_window %}, you can also use these built-in workflows:
 
-* **One-click session-list actions** `feature(sessions-list-inline-actions)`: Enable `setting(sessions.list.inlineActions)` to run **Fix Checks**, **Address Comments**, or **Fix Checks & Address Comments** directly from a session row without switching conversations. See [Fix checks and address comments from the sessions list](/docs/agents/run/sessions/organize-sessions.md#fix-checks-and-address-comments-from-the-sessions-list).
+* **Pull request banners**: Open the relevant session. When a banner above the chat input shows failing checks or unreviewed comments, select **Fix Checks** or **Address Comments**. If the pull request has both, use the primary action to address both, or select an individual action from **More Actions**.
 * **Automated blocker monitoring** `feature(agent-merge)`: Enable [{% data variables.copilot.agent_merge %}](/docs/agents/run/agents-window.md#finish-a-pull-request-with-agent-merge) to monitor a pull request for review comments, CI failures, or merge conflicts. Review its safeguards carefully because enabling {% data variables.copilot.agent_merge %} switches the session to Autopilot with {% data variables.copilot.assisted_permissions %} and pushes updates to the pull request branch.
 
 ## 5. Verify, commit, and sync the pull request
@@ -135,4 +135,4 @@ Before pushing updates to the pull request branch, verify the final state yourse
 
 * [Review and revert agent changes](/docs/agents/run/review-code-edits.md) for inline diff feedback, checkpoints, and undo controls.
 * [Work with pull requests in the {% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md#work-with-pull-requests) for creating pull requests and configuring {% data variables.copilot.agent_merge %}.
-* [Delegate two tasks without mixing their changes](/docs/agents/guides/delegate-two-tasks.md) to run parallel worktrees and integrate the combined result.
+* [Work on tasks in parallel with agents](/docs/agents/guides/parallel-agent-tasks.md) to run parallel worktrees or coordinate sessions across projects.

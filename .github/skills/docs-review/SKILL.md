@@ -1,6 +1,7 @@
 ---
 name: docs-review
 description: Review article text and media without editing, either interactively in chat or through an owned findings-inbox request.
+user-invocable: false
 ---
 
 # Review documentation

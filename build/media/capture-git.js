@@ -29,31 +29,37 @@ function prepareGitDemo(runtime, environment) {
 function gitDemoEvidence(demo, commit) {
   if (!/^[a-f0-9]{40}$/.test(commit || '')) throw new Error('Git demo requires a verified commit hash.');
   return {
-    commit, commitCount: 1, file: 'README.md',
+    commit, commitCount: demo.commitCount || 1, file: demo.expectedFile || 'README.md',
     contentSha256: crypto.createHash('sha256').update(demo.content).digest('hex'),
     message: demo.commitMessage, author: IDENTITY, committer: IDENTITY, clean: true, remotes: []
   };
 }
 
 function verifyGitDemo(workspace, demo, environment, execute = execFileSync) {
+  const expectedFile = demo.expectedFile || 'README.md';
+  const expectedCommitCount = demo.commitCount || 1;
+  const expectedTracked = Array.from(new Set([...(demo.seedFiles || []).map(item => item.file), expectedFile])).sort();
   const names = fs.readdirSync(workspace).sort();
-  if (JSON.stringify(names) !== JSON.stringify(['.git', 'README.md']) ||
+  if (JSON.stringify(names) !== JSON.stringify(['.git', ...expectedTracked].sort()) ||
       !fs.lstatSync(path.join(workspace, '.git')).isDirectory() ||
-      !fs.lstatSync(path.join(workspace, 'README.md')).isFile() ||
-      fs.readFileSync(path.join(workspace, 'README.md'), 'utf8') !== demo.content) {
-    throw new Error('Git demo must contain only its local repository and the exact approved README.md.');
+      expectedTracked.some(file => !fs.lstatSync(path.join(workspace, file)).isFile()) ||
+      fs.readFileSync(path.join(workspace, expectedFile), 'utf8') !== demo.content) {
+    throw new Error(`Git demo must contain only its local repository and the exact approved ${expectedFile}.`);
   }
   const git = args => execute('git', args, {
     cwd: workspace, env: environment, encoding: 'utf8', windowsHide: true, timeout: 10000, maxBuffer: 1024 * 1024
   });
   const root = git(['rev-parse', '--show-toplevel']).trim();
   const history = git(['log', '-1', '--format=%H%x00%B%x00%an <%ae>%x00%cn <%ce>']).trimEnd().split('\0');
+  const allAuthorsClean = expectedCommitCount === 1 || git(['log', '--format=%an <%ae>%x00%cn <%ce>'])
+    .trim().split(/\r?\n/).every(line => line === `${IDENTITY}\0${IDENTITY}`);
   if (path.resolve(root) !== path.resolve(workspace) ||
       git(['status', '--porcelain=v1', '--untracked-files=all']) !== '' ||
-      git(['remote']) !== '' || git(['rev-list', '--all', '--count']).trim() !== '1' ||
-      git(['ls-tree', '--name-only', '-rz', 'HEAD']) !== 'README.md\0' ||
-      git(['show', 'HEAD:README.md']) !== demo.content || history.length !== 4 ||
-      history[1].trimEnd() !== demo.commitMessage || history[2] !== IDENTITY || history[3] !== IDENTITY) {
+      git(['remote']) !== '' || git(['rev-list', '--all', '--count']).trim() !== String(expectedCommitCount) ||
+      git(['ls-tree', '--name-only', '-rz', 'HEAD']) !== `${expectedTracked.join('\0')}\0` ||
+      git(['show', `HEAD:${expectedFile}`]) !== demo.content || history.length !== 4 ||
+      history[1].trimEnd() !== demo.commitMessage || history[2] !== IDENTITY || history[3] !== IDENTITY ||
+      !allAuthorsClean) {
     throw new Error('Git demo did not produce exactly the approved first local commit, clean worktree, and no remotes.');
   }
   return gitDemoEvidence(demo, history[0]);

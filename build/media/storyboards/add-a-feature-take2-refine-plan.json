@@ -1,0 +1,203 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "add-a-feature-take2-refine-plan",
+  "article": "docs/agents/guides/add-a-feature.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Copilot Fusion Max",
+    "requests": "Open the plan review feedback box on the existing Review Plan card, submit feedback asking to add an empty state with a Clear filters button when no posts match and sort author options alphabetically, and wait for the revised Review Plan card. No workspace files edited.",
+    "tools": "Read-only workspace inspection and Copilot Plan mode to revise plan.md and present the updated Review Plan card."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "demo-travel-blog-capture",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "agentRole": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-mode-picker-item"
+    },
+    "permissionsPicker": {
+      "scope": ".interactive-input-part",
+      "selector": ".agent-host-permissions-button"
+    },
+    "modelPicker": {
+      "scope": ".interactive-input-part",
+      "selector": ".model-picker-split"
+    },
+    "activePlanReviewCard": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-plan-review-container:not(.chat-plan-review-used)"
+    },
+    "openFullPlanButton": {
+      "scope": ".chat-plan-review-container:not(.chat-plan-review-used)",
+      "selector": ".chat-plan-review-review-button"
+    },
+    "feedbackTextarea": {
+      "scope": ".chat-plan-review-container:not(.chat-plan-review-used)",
+      "selector": "textarea.chat-plan-review-feedback-textarea"
+    },
+    "primaryPlanFooterButton": {
+      "scope": ".chat-plan-review-container:not(.chat-plan-review-used) .chat-plan-review-footer .chat-buttons",
+      "selector": ".monaco-button",
+      "first": true
+    },
+    "cancelRequest": {
+      "scope": ".interactive-input-part",
+      "selector": "a.action-label.codicon-stop-circle"
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "confirmationWidget2Buttons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-confirmation-widget-buttons"
+    },
+    "questionCarousel": {
+      "selector": ".chat-question-carousel-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "assert",
+      "target": "agentRole",
+      "text": "Agent",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "permissionsPicker",
+      "text": "Manual permissions",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "modelPicker",
+      "text": "Fusion",
+      "match": "contains"
+    },
+    {
+      "kind": "wait-for",
+      "target": "activePlanReviewCard",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "primaryPlanFooterButton",
+      "text": "Implement",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "file": "add-a-feature-take2-refine-plan.png",
+    "alt": "Screenshot showing the initial Review Plan card ready for plan feedback in VS Code.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "add-a-feature-take2-refine-plan.webm",
+    "title": "Video showing refining an implementation plan with feedback on the Review Plan card in VS Code.",
+    "maxDurationSeconds": 120,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "confirmationWidget2Buttons",
+      "questionCarousel",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 400
+      },
+      {
+        "kind": "click",
+        "target": "openFullPlanButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "feedbackTextarea",
+        "state": "visible"
+      },
+      {
+        "kind": "click",
+        "target": "feedbackTextarea"
+      },
+      {
+        "kind": "type",
+        "target": "feedbackTextarea",
+        "text": "Also add an empty state with a Clear filters button when no posts match, sort author options alphabetically, and skip terminal commands.",
+        "delayMs": 45
+      },
+      {
+        "kind": "assert",
+        "target": "primaryPlanFooterButton",
+        "text": "Submit Feedback",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 600
+      },
+      {
+        "kind": "click",
+        "target": "primaryPlanFooterButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "activePlanReviewCard",
+        "state": "hidden"
+      },
+      {
+        "kind": "wait-for",
+        "target": "activePlanReviewCard",
+        "state": "visible"
+      },
+      {
+        "kind": "assert",
+        "target": "primaryPlanFooterButton",
+        "text": "Implement",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 1400
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

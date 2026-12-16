@@ -1,6 +1,7 @@
 ---
 name: docs-feature-plan
 description: Produce a source-bound feature-documentation plan with media proposals, stopping for human approval before drafting or capture.
+user-invocable: false
 ---
 
 # Plan feature documentation

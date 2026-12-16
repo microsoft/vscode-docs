@@ -1,6 +1,6 @@
 ---
 ContentId: 413A7FA3-94F8-4FCB-A4A3-F4C1E77EF716
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: How to change the display language (locale) of {% data variables.product.prodname_vscode %}.
 ---
 # Display Language
@@ -35,6 +35,8 @@ The display language can also be changed by editing the `argv.json` file directl
 
 ## Available locales
 
+The following table lists the locales maintained by Microsoft.
+
 Display Language | Locale
 -----------------|-------
 English (US) | `en`
@@ -51,11 +53,12 @@ Portuguese (Brazil) | `pt-br`
 Turkish | `tr`
 Polish | `pl`
 Czech | `cs`
-Hungarian | `hu`
 
 ## Marketplace Language Packs
 
 As described above, {% data variables.product.prodname_vscode_shortname %} ships with English as the default display language, but other languages are available through [Marketplace Language Packs](https://marketplace.visualstudio.com/search?target=VSCode&category=Language%20Packs&sortBy=Installs).
+
+**Note**: The Hungarian and Bulgarian Language Packs are deprecated and no longer maintained.
 
 You can also search for Language Packs in the Extensions view (`kb(workbench.view.extensions)`) by typing the language you are looking for along with `category:"Language Packs"`.
 

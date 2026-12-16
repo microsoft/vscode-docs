@@ -1,6 +1,6 @@
 ---
 ContentId: 9a4e6c1b-7d2f-4e8a-b3c5-1f90d4a2e6b8
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Configure Auto model selection, Copilot Fusion, and model routers to choose language models automatically in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: images/language-models/chat-response-selected-model.png
 Keywords:
@@ -56,13 +56,11 @@ For details about orchestration, effort levels, availability, and AI credit usag
 
 To use Copilot Fusion:
 
-1. Verify that `setting(chat.copilot.dynamicAutoTiers.enabled)` is enabled in the Settings editor. Changing it restarts the {% data variables.product.prodname_copilot_short %} runtime after active requests finish.
-
 1. Start a new chat with the [Copilot harness](/docs/agents/run/agent-harnesses.md#copilot).
 
 1. In the model picker, select **Copilot Fusion**, then choose an available tier: **Standard**, **High**, or **Max**.
 
-Enabling the setting doesn't grant access to Fusion tiers. If the service doesn't offer a Fusion tier that your account can run, the picker continues to show **Auto** instead.
+If the service doesn't offer a Fusion tier that your account can run, the picker shows **Auto** instead.
 
 ## Use model routers
 
@@ -71,7 +69,7 @@ Enabling the setting doesn't grant access to Fusion tiers. If the service doesn'
 Unlike Auto or Copilot Fusion, which choose models for you, a model router applies routing rules that you define. Define routes for recurring work, such as a faster model for small edits and a reasoning model for multi-file changes, and select the router from the model picker like any other model.
 
 > [!NOTE]
-> Model routers are available in {% data variables.product.prodname_vscode_shortname %} Insiders for [Copilot harness sessions](/docs/agents/run/agent-harnesses.md#copilot) on desktop and are off by default.
+> Model routers are available for [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot) on desktop and are off by default.
 
 ### Create and select a router
 
@@ -102,10 +100,22 @@ Use the **Model Routers** editor to create a router without writing YAML by hand
 
 1. Open the model picker, go to the **Routers** tab, and select your router.
 
-Send a task. The routing line above the response identifies the selected route, model, and effort, and the response footer identifies the answering model. You can also open a router's **Details** in the model picker to inspect its routes, switching mode, and file link.
+Send a task. The routing line above the response identifies the selected route, model, and effort, and the response footer identifies the answering model. Select the routing line to inspect the router's decisions beside the chat. You can also open a router's **Details** in the model picker to inspect its routes, switching mode, and file link.
+
+To start every new chat on a router, set `setting(chat.defaultModel)` to `model-router:<name>`, using the router's file name without `.model-router.yaml` (for example, `model-router:daily-driver`).
+
+### Use model routers on remote agent hosts
+
+{% data variables.product.prodname_vscode_shortname %} shares the routers on your computer with [remote agent hosts](/docs/agents/run/remote-agent-sessions.md) that it connects to directly, such as hosts over SSH, dev tunnels, WSL, or Dev Containers. Your routers appear on the model picker's **Routers** tab in sessions on those hosts, where you can select **New Router** or open a router's **Details** and select **Edit Router** without leaving the remote session.
+
+Keep these constraints in mind when using routers remotely:
+
+* **Model availability:** Routing runs on the remote host, so a route can use only the models available on that host.
+* **Shared visibility:** Anyone connected to that remote host can read the router configuration you share with it.
+* **{% data variables.copilot.github_environments_caps %}:** Computers shared as [{% data variables.copilot.github_environments %}](/docs/agents/run/remote-agent-sessions.md#github-environments) don't receive your local routers and instead offer the routers stored on that computer.
 
 > [!NOTE]
-> In a remote window, router files live on the remote machine. Selecting **Add Router** starts a chat with the `/model-router` skill instead of opening the local form.
+> In a remote editor window, router files live on the remote machine. Selecting **Add Router** starts a chat with the `/model-router` skill instead of opening the local form.
 
 ### Manage routers in the Model Routers editor
 

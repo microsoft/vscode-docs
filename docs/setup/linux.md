@@ -1,6 +1,6 @@
 ---
 ContentId: 7FDF94DB-3527-4296-BE1C-493495B89408
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Install {% data variables.product.prodname_vscode %} on Linux with Debian, RPM, Snap, Arch, or Nix package options.
 MetaSocialImage: images/quicksetup/quick-setup-social.png
 ---
@@ -56,7 +56,7 @@ To manually install the apt repository:
     URIs: https://packages.microsoft.com/repos/code
     Suites: stable
     Components: main
-    Architectures: amd64,arm64,armhf
+    Architectures: amd64,arm64
     Signed-By: /usr/share/keyrings/microsoft.gpg
     ```
 

@@ -1,6 +1,6 @@
 ---
 ContentId: 8688bb6d-793e-4a37-aed2-5af4cfe89940
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Learn about using PowerShell in {% data variables.product.prodname_vscode %}
 ---
 # PowerShell in {% data variables.product.prodname_vscode %}
@@ -123,6 +123,8 @@ with the **Format Document** command or the (`kb(editor.action.formatDocument)`)
 [Pester][33] is a framework for running unit tests to execute and Windows PowerShell 5.1 comes with
 **Pester** 3.40 preinstalled. To update **Pester** or to install the latest version on other
 platforms, follow the [Pester installation instructions][34].
+
+For optional AI assistance, [add and review tests with an agent](/docs/agents/guides/test-code-with-ai.md) using your project's existing Pester `Describe` and `It` conventions, mocking boundaries, and test runner.
 
 ## PowerShell extension settings
 

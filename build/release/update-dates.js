@@ -77,30 +77,28 @@ function formatReleaseDateSentence(isoDate) {
 	return `${monthNames[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
 }
 
+function getFrontmatter(content) {
+	const opening = /^---\r?\n/.exec(content);
+	if (!opening) {
+		return undefined;
+	}
+	const closing = /^---(?:\r?\n|$)/m.exec(content.slice(opening[0].length));
+	return closing ? content.slice(0, opening[0].length + closing.index + closing[0].length) : undefined;
+}
+
 /**
  * @param {string} content
  * @param {string} newDate
  * @returns {{ content: string, changed: boolean }}
  */
 function updateDateApproved(content, newDate) {
-	if (!content.startsWith('---\n')) {
-		return { content, changed: false };
-	}
-
-	const endIndex = content.indexOf('\n---\n', 4);
-	if (endIndex === -1) {
-		return { content, changed: false };
-	}
-
-	const frontmatter = content.substring(0, endIndex + 5);
-	const body = content.substring(endIndex + 5);
-
-	if (!/^DateApproved:\s*/m.test(frontmatter)) {
+	const frontmatter = getFrontmatter(content);
+	if (!frontmatter) {
 		return { content, changed: false };
 	}
 
 	const newFrontmatter = frontmatter.replace(
-		/^(DateApproved:\s*).*$/m,
+		/^(DateApproved:[ \t]*).*$/m,
 		`$1${newDate}`
 	);
 
@@ -109,7 +107,7 @@ function updateDateApproved(content, newDate) {
 	}
 
 	return {
-		content: newFrontmatter + body,
+		content: newFrontmatter + content.slice(frontmatter.length),
 		changed: true
 	};
 }
@@ -120,45 +118,16 @@ function updateDateApproved(content, newDate) {
  * @returns {{ content: string, changed: boolean }}
  */
 function updateReleaseNoteDate(content, newDate) {
-	let changed = false;
-
-	if (!content.startsWith('---\n')) {
+	const frontmatter = getFrontmatter(content);
+	if (!frontmatter) {
 		return { content, changed: false };
 	}
 
-	const endIndex = content.indexOf('\n---\n', 4);
-	if (endIndex === -1) {
-		return { content, changed: false };
-	}
-
-	const frontmatter = content.substring(0, endIndex + 5);
-	const body = content.substring(endIndex + 5);
-
-	const newFrontmatter = frontmatter.replace(
-		/^(Date:\s*).*$/m,
-		(match, prefix) => {
-			changed = true;
-			return `${prefix}${newDate}`;
-		}
-	);
-
+	const newFrontmatter = frontmatter.replace(/^(Date:[ \t]*).*$/m, `$1${newDate}`);
 	const formattedDate = formatReleaseDateSentence(newDate);
-	const newBody = body.replace(
-		/^_Release date:.*_$/m,
-		(match) => {
-			changed = true;
-			return `_Release date: ${formattedDate}_`;
-		}
-	);
-
-	if (!changed) {
-		return { content, changed: false };
-	}
-
-	return {
-		content: newFrontmatter + newBody,
-		changed: true
-	};
+	const newBody = content.slice(frontmatter.length).replace(/^_Release date:.*_$/m, `_Release date: ${formattedDate}_`);
+	const updated = newFrontmatter + newBody;
+	return { content: updated, changed: updated !== content };
 }
 
 function printHelp() {

@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: d9038699-4ffe-485b-b40a-b1260a9973ad
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Tutorial that walks you through creating a VS Code extension that uses the Language Model API to generate AI-powered code annotations.
@@ -82,13 +82,13 @@ Open the `src/extension.ts` file and change the `registerCommand` method so that
 const disposable = vscode.commands.registerCommand('code-tutor.annotate', () => {
 ```
 
-Run the extension by pressing `kbstyle(F5)`. This will open a new VS Code instance with the extension installed. Open the Command Palette by pressing `kb(workbench.action.showCommands)`, and search for "tutor". You should see the "Tutor Annotations" command.
+Run the extension by pressing `kbstyle(F5)`. This will open a new VS Code instance with the extension installed. Open the Command Palette by pressing `kb(workbench.action.showCommands)`, and search for "tutor". You should see the "Toggle Tutor Annotations" command.
 
 ![The "Toggle Tutor Annotations" command in the VS Code Command Palette](../images/ai/lm-api/tutor-command-command-palette.png)
 
-If you select the "Tutor Annotations" command, you'll see a "Hello World" notification message.
+If you select the "Toggle Tutor Annotations" command, you'll see a "Hello World" notification message.
 
-![The message 'Hello World from Code Tutor' displayed in a notification](../images/ai/lm-api/code-tutor-hello-world.png)
+![The message 'Hello World from Code Tutor!' displayed in a notification](../images/ai/lm-api/code-tutor-hello-world.png)
 
 ## Implement the "annotate" command
 

@@ -633,6 +633,44 @@ test('existing workspace capture preserves source files and retains only its ded
   }
 });
 
+test('existing workspace capture resolves --workspace-root against portable workspace.name', async function () {
+  await withOutput(async options => {
+    const workspaceRoot = path.join(options.output, 'samples');
+    const workspace = path.join(workspaceRoot, 'demo-sample');
+    const output = path.join(options.output, 'captures');
+    const profile = path.join(options.output, 'profile');
+    fs.mkdirSync(workspace, {recursive: true});
+    fs.mkdirSync(output);
+    const storyboard = JSON.parse(fs.readFileSync(STORYBOARD, 'utf8'));
+    fs.writeFileSync(path.join(workspace, 'example.js'), storyboard.fixture.content);
+    delete storyboard.fixture;
+    storyboard.workspace = {name: 'demo-sample', entry: 'example.js'};
+    const namedFile = path.join(options.output, 'named-storyboard.json');
+    fs.writeFileSync(namedFile, JSON.stringify(storyboard));
+    const unnamedFile = path.join(options.output, 'unnamed-storyboard.json');
+    fs.writeFileSync(unnamedFile, JSON.stringify({...storyboard, workspace: {entry: 'example.js'}}));
+
+    await assert.rejects(
+      () => captureEditor({...options, output, workspace, workspaceRoot, captureProfile: profile, storyboard: namedFile, waitForReady: true}, fakeApplication()),
+      /either --workspace or --workspace-root/
+    );
+    await assert.rejects(
+      () => captureEditor({...options, output, workspaceRoot, captureProfile: profile, storyboard: unnamedFile, waitForReady: true}, fakeApplication()),
+      /requires workspace\.name/
+    );
+
+    const fake = fakeApplication();
+    fake.confirmReady = async selected => {
+      assert.equal(selected, fs.realpathSync(workspace));
+      return true;
+    };
+    const result = await captureEditor({...options, output, workspaceRoot, captureProfile: profile, storyboard: namedFile}, fake);
+    assert.equal(result.manifest.status, 'candidate');
+    assert.equal(result.manifest.workspace.path, fs.realpathSync(workspace));
+    assert.equal(result.manifest.captureProfile.lockRetained, false);
+  });
+});
+
 test('highlights preserve the raw image, record provenance, and reject failures without a derived asset', async function () {
   for (const failure of [undefined, 'render', 'moved']) {
     await withOutput(async options => {
@@ -1339,5 +1377,48 @@ test('live-AI window switches scan the followed window, rescan a reloaded docume
     assert.deepEqual(scanned, ['load:domcontentloaded', 'agents']);
     assert.deepEqual(result.manifest.windowSwitches, [{surface: 'agents', file: 'agents.webm', sameWindow: false}]);
     assert.equal(result.manifest.video.segments[0].file, 'agents.webm');
+  });
+});
+
+test('reuses confirmed profile readiness on subsequent runs without reprompting while rejecting unconfirmed profiles', async () => {
+  await withOutput(async options => {
+    const workspace = path.join(options.output, 'workspace');
+    const output = path.join(options.output, 'captures');
+    const captureProfile = path.join(options.output, 'profile');
+    fs.mkdirSync(workspace);
+    fs.mkdirSync(output);
+    const storyboard = JSON.parse(fs.readFileSync(STORYBOARD, 'utf8'));
+    fs.writeFileSync(path.join(workspace, 'example.js'), storyboard.fixture.content);
+    delete storyboard.fixture;
+    storyboard.workspace = {entry: 'example.js'};
+    const file = path.join(options.output, 'existing.json');
+    fs.writeFileSync(file, JSON.stringify(storyboard));
+
+    // Unconfirmed profile with reuseReadiness and no readiness fallback fails cleanly.
+    const unconfirmed = fakeApplication();
+    await assert.rejects(() => captureEditor({
+      ...options, storyboard: file, workspace, captureProfile, output, reuseReadiness: true
+    }, unconfirmed), /no prior confirmed readiness/);
+
+    // First run confirms readiness and persists readinessConfirmedAt on the profile.
+    let prompts = 0;
+    const first = fakeApplication();
+    first.confirmReady = async () => { prompts++; return true; };
+    const run1 = await captureEditor({...options, storyboard: file, workspace, captureProfile, output}, first);
+    assert.equal(prompts, 1);
+    assert.equal(run1.manifest.workspacePreparation.status, 'confirmed');
+    const marker = JSON.parse(fs.readFileSync(path.join(captureProfile, 'capture-profile.json'), 'utf8'));
+    assert.equal(marker.readinessConfirmedAt, run1.manifest.workspacePreparation.confirmedAt);
+
+    // Second run with reuseReadiness succeeds without prompting again.
+    const second = fakeApplication();
+    second.confirmReady = async () => { prompts++; return true; };
+    const run2 = await captureEditor({
+      ...options, storyboard: file, workspace, captureProfile, output, reuseReadiness: true
+    }, second);
+    assert.equal(prompts, 1);
+    assert.equal(run2.manifest.workspacePreparation.status, 'confirmed');
+    assert.equal(run2.manifest.workspacePreparation.reusedFromProfile, true);
+    assert.equal(run2.manifest.workspacePreparation.confirmedAt, marker.readinessConfirmedAt);
   });
 });

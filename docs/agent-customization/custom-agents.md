@@ -1,6 +1,6 @@
 ---
 ContentId: 276ecd8f-2a76-467e-bf82-846d49c13ab5
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Reuse, create, and manage custom agents in {% data variables.product.prodname_vscode_shortname %} for specialized development roles and workflows.
 Keywords:
 - custom agents
@@ -153,10 +153,7 @@ Editing this property changes the agent definition, not a personal visibility pr
 
 ## Handoffs
 
-> [!NOTE]
-> Custom-agent `handoffs` are supported only in the **Local** harness `feature(local-harness)`. A Local handoff can still offer **Continue in** options for other supported session targets.
-
-Handoffs connect agents into a workflow with suggested next steps. After a chat response completes, handoff buttons let you switch to another agent with the conversation context and a pre-filled prompt.
+Handoffs connect agents into a workflow with suggested next steps. When an agent finishes its part of a task, it can offer choices that switch to another agent and optionally a different model with a follow-up prompt in the same chat, keeping conversation history intact.
 
 Use handoffs to review one stage of a task before starting the next. For example:
 
@@ -164,9 +161,16 @@ Use handoffs to review one stage of a task before starting the next. For example
 * **Implementation to review**: Complete implementation, then switch to a code review agent.
 * **Failing tests to passing tests**: Review generated tests, then hand off to an agent that implements the changes needed to pass them.
 
-For an optional planning-to-implementation workflow:
+### Offer handoffs in Agent Host sessions
 
-1. Select **Local** `feature(local-harness)` as the harness in the {% data variables.copilot.chat_view %}.
+`feature(agent-host-handoffs)`
+
+In [Agent Host](/docs/agents/concepts/agent-host.md) sessions (**{% data variables.product.prodname_copilot_short %}**, **{% data variables.product.prodname_anthropic_claude_short %}**, and [**{% data variables.product.prodname_openai_codex_short %}**](/docs/agents/run/agent-harnesses.md#codex)), custom-agent handoffs use the `request_agent_handoff` tool. Enable `setting(chat.agentHost.handoffs.enabled)` in User settings (off by default) to use them.
+
+The following example uses the **{% data variables.product.prodname_copilot_short %}** harness. To use handoffs in **{% data variables.product.prodname_anthropic_claude_short %}** or **{% data variables.product.prodname_openai_codex_short %}** sessions, add the same `request_agent_handoff` instructions to a custom agent in that harness's [supported format and location](/docs/agents/reference/custom-agent-file-reference.md#custom-agent-file-locations).
+
+1. Open Settings (`kb(workbench.action.openSettings)`) and enable `setting(chat.agentHost.handoffs.enabled)`.
+1. Select the **{% data variables.product.prodname_copilot_short %}** harness in the {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}.
 1. Open the Agent Customizations editor, select **Agents**, and select **New Agent** (plus icon) next to **Workspace**.
 1. Choose the workspace location, enter `planner` as the file name, and replace the generated content with the following example.
 
@@ -174,12 +178,7 @@ For an optional planning-to-implementation workflow:
 ---
 name: Planner
 description: Generate an implementation plan without changing code
-tools: ['read', 'search']
-handoffs:
-  - label: Implement Plan
-    agent: agent
-    prompt: Implement the plan outlined above.
-    send: false
+tools: ['read', 'search', 'request_agent_handoff']
 ---
 Research the requested feature or refactoring task.
 Do not edit files. Return a Markdown plan with these sections:
@@ -187,15 +186,49 @@ Do not edit files. Return a Markdown plan with these sections:
 * Requirements
 * Implementation steps
 * Tests to add or update
+
+When the plan is complete, call the `request_agent_handoff` tool with the question
+'The plan is ready. How do you want to continue?' and these choices:
+
+* Label: Start Implementation. Agent: agent. Prompt: Implement the plan outlined above and run the relevant tests.
+* Label: Review Plan. Agent: Reviewer. Prompt: Review the plan outlined above for gaps and missing edge cases.
 ```
+
+If your custom agent specifies a restricted `tools` list, make sure it can access `request_agent_handoff` (in {% data variables.product.prodname_copilot_short %}, include `request_agent_handoff` in `tools`). Agents without a `tools` restriction have access to `request_agent_handoff` automatically when `setting(chat.agentHost.handoffs.enabled)` is enabled.
 
 Save the file, then try the handoff. If you prefer to create the file directly, save the example as `.github/agents/planner.agent.md`.
 
-1. In a Local harness `feature(local-harness)` session, select **Planner** and ask it to plan a change.
-1. Review the completed plan, then select **Implement Plan**.
-1. Review the pre-filled implementation prompt and send it when you're ready for code changes.
+1. Start a new chat in the selected harness, select **Planner**, and ask it to plan a change.
+1. Review the plan and the **Hand Off** card, which displays each choice's target agent, optional model, and full prompt.
+1. Select a choice to switch to that agent and send the follow-up prompt as the next turn in the same chat, or decline the card to keep the current agent and model unchanged.
 
-Set `send: true` to submit the handoff prompt automatically. For all properties, including selecting a model for the next step, see the [handoff field reference](/docs/agents/reference/custom-agent-file-reference.md#handoff-fields).
+Keep these rules in mind when authoring `request_agent_handoff` instructions:
+
+* **Choices and target agents:** Each call offers one to five choices. Target agent names match user-invocable custom agents available in the current session case-insensitively, or use `agent` to switch to the default agent.
+* **Model switching:** Include an optional model ID or exact display name from the current chat's model picker. Omitting the model keeps the current model. If a specified model is unavailable, ambiguous, or disabled by policy, the choices aren't offered.
+* **Interactive top-level chats only:** Handoffs aren't offered inside subagent tasks or when the chat cannot prompt you for confirmation (such as Autopilot or automatic replies).
+* **Immediate send after confirmation:** Accepting a choice always updates the chat's agent and optional model and queues the prompt to run when the current turn ends. Draft-only handoffs aren't supported.
+* **New sessions after changing the setting:** Start a new chat after enabling `setting(chat.agentHost.handoffs.enabled)` so the harness registers `request_agent_handoff` for the session.
+
+For full tool arguments and schema details, see [Handoff fields](/docs/agents/reference/custom-agent-file-reference.md#handoff-fields).
+
+### Compatibility with existing handoffs frontmatter
+
+In **{% data variables.product.prodname_copilot_short %}** sessions, existing custom agents that define `handoffs` in YAML frontmatter continue to work when `setting(chat.agentHost.handoffs.enabled)` is enabled. When a {% data variables.product.prodname_copilot_short %} session starts or resumes, {% data variables.product.prodname_vscode_shortname %} translates valid frontmatter entries into `request_agent_handoff` instructions and adds `request_agent_handoff` to restricted `tools` lists without modifying the `.agent.md` file. This automatic translation applies only to the {% data variables.product.prodname_copilot_short %} harness.
+
+Review these behavioral differences when reusing Local `handoffs` frontmatter in {% data variables.product.prodname_copilot_short %} sessions:
+
+* Every choice asks for confirmation and sends the selected prompt on approval. Setting `send: false` doesn't create a draft-only handoff.
+* `showContinueOn` has no effect.
+* `model` values must match a model ID or exact display name available in the current chat, rather than Local's `<model name> (<vendor>)` format.
+* Changing `setting(chat.agentHost.handoffs.enabled)` updates tool availability for running {% data variables.product.prodname_copilot_short %} sessions, but translating `handoffs` frontmatter requires starting or resuming a session.
+* The editor's {% data variables.product.prodname_copilot_short %} schema still flags `handoffs` as unsupported in frontmatter. For new custom agents or other Agent Host harnesses, instruct the agent to call `request_agent_handoff` in the Markdown body instead.
+
+### Local harness handoffs
+
+`feature(local-harness)`
+
+In **Local** harness sessions, custom agents define `handoffs` in YAML frontmatter to show post-response handoff buttons. Unlike Agent Host handoffs, Local handoffs support pre-filling an unsent draft (`send: false`) and **Continue in** options for other supported session targets. See [Handoff fields](/docs/agents/reference/custom-agent-file-reference.md#handoff-fields) for the frontmatter properties.
 
 Handoffs switch the active agent in your conversation. To delegate work without switching the main agent, [request a subagent](/docs/agents/run/subagents.md#delegate-a-task).
 

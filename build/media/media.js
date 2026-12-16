@@ -137,8 +137,10 @@ function captureEvidence(file, expectedHash, source) {
       const browser = m.browserCapture;
       const windowCamera = storyboard.video.browserCamera === 'window';
       const expectedVideo = windowCamera ? storyboard.profile : browser;
+      const minBrowserWidth = windowCamera ? 640 : 1280;
+      const minBrowserHeight = windowCamera ? 480 : 720;
       if (browser?.url !== storyboard.video.browserUrl || browser.sharedWithAgent !== true || browser.visibility !== 'visible' ||
-          !Number.isInteger(browser.width) || !Number.isInteger(browser.height) || browser.width < 1280 || browser.height < 720 ||
+          !Number.isInteger(browser.width) || !Number.isInteger(browser.height) || browser.width < minBrowserWidth || browser.height < minBrowserHeight ||
           browser.width > storyboard.profile.width || browser.height > storyboard.profile.height ||
           m.asset?.method !== 'electron-browser-content' ||
           m.video.source !== (windowCamera ? 'integrated-browser-window' : 'integrated-browser') ||
