@@ -168,7 +168,17 @@ function acquireCaptureProfile(directory, workspace, channel, captureDirectory, 
     }
     throw error;
   }
-  return {root, userData: path.join(root, 'user-data'), release: () => fs.unlinkSync(lock)};
+  return {
+    root,
+    userData: path.join(root, 'user-data'),
+    readinessConfirmedAt: typeof identity.readinessConfirmedAt === 'string' ? identity.readinessConfirmedAt : null,
+    recordReadinessConfirmed: (confirmedAt = new Date().toISOString()) => {
+      const updated = {...identity, readinessConfirmedAt: confirmedAt};
+      fs.writeFileSync(marker, JSON.stringify(updated, null, 2));
+      return confirmedAt;
+    },
+    release: () => fs.unlinkSync(lock)
+  };
 }
 
 function readReadinessRequest(directory) {

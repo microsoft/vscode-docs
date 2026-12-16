@@ -1,7 +1,7 @@
 ---
 ContentId: 7ec8a02b-2eb7-45c1-bb16-ddeaac694ff6
 MetaDescription: Developing inside a Container using {% data variables.product.prodname_vscode %} Remote Development
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 ---
 # Developing inside a Container
 
@@ -391,7 +391,7 @@ You can also inspect your volumes in the Remote Explorer. Make sure you have Con
 
 ![Right-click dev volumes in Remote Explorer](images/containers/dev-volumes.png)
 
-If you have the [Container Tools extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers) installed, you can right-click on a volume in the **Volumes** section of the **Container Explorer** and select **Explore in a Development Container**.
+If you have the [Container Tools extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers) installed, you can right-click on a volume in the **Volumes** section of the **Container Explorer** and select **Explore in a Dev Container**.
 
 ![Explore in dev container in Container Tools context menu](images/containers/docker-explore-dev-container.png)
 

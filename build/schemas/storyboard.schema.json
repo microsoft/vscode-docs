@@ -38,9 +38,23 @@
       "required": ["content", "commitMessage"],
       "properties": {
         "content": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "\\S"},
-        "commitMessage": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[^\\r\\n]+$"}
+        "commitMessage": {"type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[^\\r\\n]+$"},
+        "folderName": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9._-]{0,62}[a-zA-Z0-9_-])?$"},
+        "entry": {"$ref": "#/$defs/fileName"},
+        "expectedFile": {"$ref": "#/$defs/fileName"},
+        "commitCount": {"type": "integer", "minimum": 1, "maximum": 5},
+        "seedFiles": {
+          "type": "array", "minItems": 1, "maxItems": 10,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["file", "content"],
+            "properties": {
+              "file": {"$ref": "#/$defs/fileName"},
+              "content": {"type": "string", "minLength": 1, "maxLength": 4096}
+            }
+          }
+        }
       },
-      "description": "An initially empty generated git-practice folder. The one-pass video must create only README.md and one local commit with this content and message. Uses the isolated synthetic Git Demo identity; no remotes."
+      "description": "A generated isolated Git demo folder (empty git-practice by default, or seeded with approved starter files). Uses the isolated synthetic Git Demo identity; no remotes."
     },
     "targets": {
       "type": "object",
@@ -163,6 +177,13 @@
       "additionalProperties": false,
       "required": ["entry"],
       "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9](?:[a-zA-Z0-9._-]{0,62}[a-zA-Z0-9_-])?$",
+          "description": "Portable folder name of the sample workspace, without parent directories or path separators. Resolve against --workspace-root or pass --workspace explicitly at capture time."
+        },
         "entry": {"$ref": "#/$defs/fileName"},
         "allowedChanges": {
           "type": "array", "minItems": 0, "maxItems": 10, "uniqueItems": true,
@@ -244,6 +265,7 @@
       "items": {
         "oneOf": [
           {"$ref": "#/$defs/clickStep"},
+          {"$ref": "#/$defs/dragStep"},
           {"$ref": "#/$defs/hoverStep"},
           {"$ref": "#/$defs/keyStep"},
           {"$ref": "#/$defs/fillStep"},
@@ -270,12 +292,31 @@
       "type": "object", "additionalProperties": false, "required": ["kind", "target"],
       "properties": {
         "kind": {"const": "click"}, "target": {"$ref": "#/$defs/targetName"},
+        "atX": {"type": "integer", "minimum": 0, "maximum": 100},
+        "atY": {"type": "integer", "minimum": 0, "maximum": 100},
         "expectTextCycle": {"$ref": "#/$defs/textCycle"}
+      }
+    },
+    "dragStep": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "target", "to"],
+      "properties": {
+        "kind": {"const": "drag"},
+        "target": {"$ref": "#/$defs/targetName"},
+        "atX": {"type": "integer", "minimum": 0, "maximum": 100},
+        "atY": {"type": "integer", "minimum": 0, "maximum": 100},
+        "to": {"$ref": "#/$defs/targetName"},
+        "toX": {"type": "integer", "minimum": 0, "maximum": 100},
+        "toY": {"type": "integer", "minimum": 0, "maximum": 100},
+        "steps": {"type": "integer", "minimum": 1, "maximum": 40}
       }
     },
     "hoverStep": {
       "type": "object", "additionalProperties": false, "required": ["kind", "target"],
-      "properties": {"kind": {"const": "hover"}, "target": {"$ref": "#/$defs/targetName"}}
+      "properties": {
+        "kind": {"const": "hover"}, "target": {"$ref": "#/$defs/targetName"},
+        "atX": {"type": "integer", "minimum": 0, "maximum": 100},
+        "atY": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
     },
     "keyStep": {
       "type": "object", "additionalProperties": false, "required": ["kind", "key"],

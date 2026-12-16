@@ -1,6 +1,6 @@
 ---
 ContentId: 319916C4-93F2-471F-B448-FD416736C40C
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Find, install, update, and manage {% data variables.product.prodname_vscode %} extensions from the Extension Marketplace.
 ---
 # Extension Marketplace
@@ -171,6 +171,14 @@ Select the **Update** button for the outdated extension. The update installs, an
 
 If you also have automatic checking for updates disabled, you can use the **Check for Extension Updates** command to check which of your extensions can be updated.
 
+### Deprecated extensions
+
+Extension publishers can mark an extension as deprecated in the {% data variables.product.prodname_vs_marketplace %} when it is no longer maintained, has a replacement extension, or is superseded by built-in {% data variables.product.prodname_vscode_shortname %} features.
+
+Deprecated extensions appear with dimmed strikethrough text and a yellow warning icon in the Extensions view. Hover over the extension tile or open its details page to read the deprecation notice, any guidance from the publisher, and a link to a replacement extension if one is provided.
+
+To find installed deprecated extensions, enter `@deprecated` in the Extensions view search box. {% data variables.product.prodname_vscode_shortname %} does not automatically uninstall or migrate installed deprecated extensions. If a replacement extension is available, select **Migrate** to switch to it. Installing a deprecated extension displays a confirmation prompt, and deprecation alone does not block automatic updates.
+
 ## Extensions view filters
 
 The Extensions view search box supports filters to help you find and manage extensions. You might have seen filters such as `@installed` and `@recommended` if you used the **Show Installed Extensions** and **Show Recommended Extensions** commands. Filters also let you sort by popularity or rating, and search by category (for example 'Linters') and tag (for example 'node'). Type `@` in the extensions search box and follow the suggestions to see a complete listing of all filters and sort commands.
@@ -184,7 +192,7 @@ You can also open the filter list from the **Filter Extensions** context menu.
 Here are some of the Extensions view filters:
 
 * `@builtin` - Show extensions that come with {% data variables.product.prodname_vscode_shortname %}. Grouped by type (Programming Languages, Themes, and so on).
-* `@deprecated` - Show deprecated extensions.
+* `@deprecated` - Show installed [deprecated extensions](#deprecated-extensions).
 * `@disabled` - Show disabled installed extensions.
 * `@enabled` - Show enabled installed extensions. Extensions can be individually enabled or disabled.
 * `@featured` - Show featured extensions.

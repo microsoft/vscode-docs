@@ -1,6 +1,6 @@
 ---
 ContentId: 58ea6755-9bfa-42c2-a4c8-ff0510f9c031
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Use AI effectively in {% data variables.product.prodname_vscode_shortname %} by choosing the right workflow, writing focused prompts, and reviewing results.
 ---
 # Best practices for using AI in {% data variables.product.prodname_vscode_shortname %}
@@ -25,6 +25,14 @@ AI in {% data variables.product.prodname_vscode_shortname %} offers several inte
 | [Agents](/docs/agents/overview.md) | Single-file or multi-file tasks that benefit from tool calls, workspace search, terminal checks, or iteration | Implementing a feature, fixing a failing test, updating project configuration |
 | [Plan](/docs/agents/run/planning.md) | Structured planning before implementation | Designing an architecture or migration strategy |
 | [Smart actions](/docs/editing/copilot-smart-actions.md) | Built-in, specialized one-step tasks | Generating commit messages, fixing errors, renaming symbols |
+
+### Know when to edit manually
+
+An agent isn't always the fastest or safest choice. Switch to direct editing or inline tools when:
+
+* **You already know the exact change in familiar code:** For a small edit in one file, typing the change yourself or using [inline chat](/docs/chat/inline-chat.md) is faster than running an agent loop and reviewing a diff.
+* **You lack a reliable way to verify the change:** Avoid delegating high-risk edits, such as authentication, billing, or irreversible migrations, when you don't have tests or checks to confirm the behavior.
+* **Two or three corrections haven't converged:** If steering the agent still misses your intent, stop prompting. [Restore a checkpoint](/docs/agents/guides/get-agent-back-on-track.md#recover-unwanted-changes) if needed, make the core edit yourself, or narrow the task in a fresh chat.
 
 ## Apply the workflow to your project
 
@@ -148,6 +156,16 @@ AI-generated code can contain bugs, security issues, or subtle logic errors. Alw
 
 * **Check for security issues.** Review AI-generated code for common vulnerabilities such as injection flaws, hardcoded secrets, or missing input validation. Avoid pasting credentials or sensitive data into prompts.
 
+### Watch for almost-right changes
+
+Generated code often compiles and looks plausible while hiding subtle defects. Before you commit, check the diff for these recurring issues:
+
+* **Weakened or skipped tests:** Confirm that the agent didn't delete assertions, relax expectations, or add overly broad mocks just to make tests pass.
+* **Unrequested scope changes:** Look for unrelated refactoring, renamed symbols, formatting churn, or edits outside the files you asked to change.
+* **Outdated or invented APIs:** Verify newly introduced library calls, configuration keys, and package imports against the versions installed in your project.
+* **Missing edge cases and error paths:** Check how the code handles empty inputs, timeouts, failed network calls, and unexpected states.
+* **Logic you can't explain:** If a change looks right but you can't trace why it works, switch to **Ask** and have the agent walk through the control flow and assumptions before you commit.
+
 For more information, see [GitHub Copilot security](/docs/agents/run/security.md) and the [GitHub Copilot Trust Center](https://copilot.github.trust.page/faq).
 
 ## Go further when you need to
@@ -159,7 +177,7 @@ You don't need these options to complete a first task. Use them when a specific 
 | Balance quality, speed, and cost across models | Start with **Auto**, or follow [Compare and choose models](/docs/agents/guides/choose-a-model.md) and [Compare model results](/docs/agents/run/compare-models.md). Adjust [thinking effort](/docs/agent-customization/language-models.md#configure-thinking-effort-and-context-size) only when a task needs deeper analysis. |
 | Switch agent harnesses or execution environments | Keep the {% data variables.product.prodname_copilot_short %} harness by default, or compare [agent harnesses](/docs/agents/run/agent-harnesses.md#requirements-and-setup). Use [remote sessions](/docs/agents/run/remote-agent-sessions.md) or [cloud sessions](/docs/agents/run/cloud-sandbox-sessions.md) `feature(cloud-sessions)` when tools shouldn't run locally. |
 | Stop repeating project rules or team workflows | Open the [Agent Customizations editor](/docs/agent-customization/overview.md#agent-customizations-editor) (**Chat: Open Customizations**) and create one starter item, such as a workspace instruction for your test command or coding convention, or an agent skill for a repeatable task. Follow [Adapt agents to your project](/docs/agents/guides/customize-copilot-guide.md) to verify one change at a time. |
-| Keep long or parallel conversations organized | Start a fresh chat when you switch tasks or when repeated corrections create conflicting context. [Compact context](/docs/agents/run/sessions/manage-sessions.md#compact-conversation-context) with `/compact` when you want to stay on the same task with a shorter history, [fork a session](/docs/agents/run/sessions/manage-sessions.md#fork-a-chat-session) to explore alternatives, delegate investigations to [subagents](/docs/agents/run/subagents.md#subagents-by-harness), or [run parallel tasks in separate worktrees](/docs/agents/guides/delegate-two-tasks.md). |
+| Keep long or parallel conversations organized | Start a fresh chat when you switch tasks or when repeated corrections create conflicting context. [Compact context](/docs/agents/run/sessions/manage-sessions.md#compact-conversation-context) with `/compact` when you want to stay on the same task with a shorter history, [fork a session](/docs/agents/run/sessions/manage-sessions.md#fork-a-chat-session) to explore alternatives, delegate investigations to [subagents](/docs/agents/run/subagents.md#subagents-by-harness), or [work on tasks in parallel](/docs/agents/guides/parallel-agent-tasks.md). |
 | Reduce unexpected AI credit consumption | Both {% data variables.copilot.copilot_free_short %} and paid individual plans ({% data variables.copilot.copilot_pro_short %}, {% data variables.copilot.copilot_pro_plus_short %}, and {% data variables.copilot.copilot_max_short %}) have monthly allowances. Keep **Auto** selected and follow [Optimize AI credit usage](/docs/agents/guides/optimize-usage.md) to scope tasks, trim context, and compare model costs. Use the [Cache Explorer](/docs/agents/agent-troubleshooting/cache-explorer.md) if session metrics show low prompt-cache reuse. |
 
 ### Work with large codebases

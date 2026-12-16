@@ -274,6 +274,18 @@ test('validates screenshot highlights without allowing unknown targets, colors, 
   }
 });
 
+test('validates optional portable workspace.name without path separators, traversal, or reserved names', () => {
+  const story = structuredClone(find);
+  delete story.fixture;
+  story.workspace = {name: 'test-code-sample', entry: 'example.js'};
+  validateStoryboard(story);
+  for (const name of ['', 'a/b', 'a\\b', '..', 'foo..bar', 'sample.', 'CON', 'nul.txt', 'C:sample']) {
+    const invalid = structuredClone(story);
+    invalid.workspace.name = name;
+    assert.throws(() => validateStoryboard(invalid), /Invalid storyboard/);
+  }
+});
+
 function fakePage() {
   const state = {text: 'Beta', clicks: 0, events: []};
   const observed = {
@@ -358,4 +370,116 @@ test('privacy failure stops subsequent actions and reports the failing phase and
     if (++scans === 2) throw new Error('Privacy check failed');
   }, 'video.steps'), /video.steps\[0\].*Privacy check failed/);
   assert.equal(fake.state.clicks, 1);
+});
+
+test('validates and executes drag steps with optional destination percentages and blocked-target checks', async () => {
+  const story = structuredClone(find);
+  story.steps = [{kind: 'drag', target: 'tab', atX: 50, atY: 5, to: 'editor', toX: 85, toY: 50, steps: 20}, find.steps.at(-1)];
+  validateStoryboard(story);
+  for (const step of [
+    {kind: 'drag', target: 'tab'},
+    {kind: 'drag', target: 'tab', to: 'missing'},
+    {kind: 'drag', target: 'tab', atX: -1, to: 'editor'},
+    {kind: 'drag', target: 'tab', atY: 101, to: 'editor'},
+    {kind: 'drag', target: 'tab', to: 'editor', toX: 101},
+    {kind: 'drag', target: 'tab', to: 'editor', toY: -1},
+    {kind: 'drag', target: 'tab', to: 'editor', steps: 0},
+    {kind: 'drag', target: 'tab', to: 'editor', steps: 41}
+  ]) {
+    assert.throws(() => validateStoryboard({...story, steps: [step, find.steps.at(-1)]}), /Invalid storyboard/);
+  }
+  const live = structuredClone(find);
+  delete live.fixture;
+  delete live.video.reset;
+  live.ai = 'live-approved';
+  live.liveAI = {provider: 'Test', model: 'Test', requests: 'Test', tools: 'None'};
+  live.workspace = {entry: 'example.js', environment: 'sample', allowedChanges: []};
+  Object.assign(live.capture, {mode: 'live-ai', surface: 'editor'});
+  live.steps = [find.steps.at(-1)];
+  live.targets.approval = {selector: '.approval'};
+  live.video.maxDurationSeconds = 20;
+  live.video.blockedTargets = ['approval'];
+  live.video.steps = [{kind: 'drag', target: 'tab', to: 'approval'}, find.steps.at(-1)];
+  assert.throws(() => validateStoryboard(live), /blocked prompts/);
+
+  const calls = [];
+  const dest = {boundingBox: async () => ({x: 100, y: 50, width: 1000, height: 600})};
+  const src = {dragTo: async (to, options) => calls.push({to, options})};
+  const page = {
+    locator: selector => (selector === '.dest' ? dest : src)
+  };
+  const dragTargets = {src: {selector: '.src'}, dest: {selector: '.dest'}};
+  await runSteps(page, {targets: dragTargets}, [
+    {kind: 'drag', target: 'src', to: 'dest'},
+    {kind: 'drag', target: 'src', to: 'dest', toX: 85, toY: 50, steps: 15}
+  ], async () => {});
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].to, dest);
+  assert.deepEqual(calls[0].options, {});
+  assert.deepEqual(calls[1].options, {steps: 15, targetPosition: {x: 850, y: 300}});
+});
+
+test('validates and executes optional atX/atY percentages on click and hover steps', async () => {
+  const story = structuredClone(find);
+  story.steps = [
+    {kind: 'hover', target: 'editor', atX: 15, atY: 50},
+    {kind: 'click', target: 'editor', atX: 15, atY: 50},
+    find.steps.at(-1)
+  ];
+  validateStoryboard(story);
+  for (const step of [
+    {kind: 'hover', target: 'editor', atX: -1},
+    {kind: 'hover', target: 'editor', atY: 101},
+    {kind: 'click', target: 'editor', atX: 150},
+    {kind: 'click', target: 'editor', atY: -5}
+  ]) {
+    assert.throws(() => validateStoryboard({...story, steps: [step, find.steps.at(-1)]}), /Invalid storyboard/);
+  }
+  const calls = [];
+  const box = {
+    boundingBox: async () => ({x: 10, y: 20, width: 100, height: 40}),
+    hover: async options => calls.push(['hover', options]),
+    click: async options => calls.push(['click', options])
+  };
+  await runSteps({locator: () => box}, {targets: {margin: {selector: '.margin'}}}, [
+    {kind: 'hover', target: 'margin', atX: 18, atY: 50},
+    {kind: 'click', target: 'margin', atX: 18, atY: 25}
+  ], async () => {});
+  assert.deepEqual(calls, [
+    ['hover', {position: {x: 18, y: 20}}],
+    ['click', {position: {x: 18, y: 10}}]
+  ]);
+});
+
+test('validates optional gitDemo seedFiles, folderName, entry, expectedFile, and commitCount', () => {
+  const story = structuredClone(find);
+  delete story.fixture;
+  delete story.video.reset;
+  story.gitDemo = {
+    folderName: 'vscode101',
+    entry: 'calc.js',
+    expectedFile: 'calc.js',
+    commitCount: 2,
+    seedFiles: [
+      {file: 'app.js', content: 'console.log("app");\n'},
+      {file: 'calc.js', content: 'const total = price + quantity;\n'}
+    ],
+    content: 'const total = price * quantity;\n',
+    commitMessage: 'Fix total calculation'
+  };
+  story.capture = {...story.capture, mode: 'git-demo', surface: 'editor'};
+  story.steps = [find.steps.at(-1)];
+  story.targets.approval = {selector: '.test-approval'};
+  Object.assign(story.video, {steps: story.steps, maxDurationSeconds: 50, blockedTargets: ['approval']});
+  validateStoryboard(story);
+  for (const mutate of [
+    value => { value.gitDemo.entry = 'missing.js'; },
+    value => { value.gitDemo.seedFiles.push({file: 'app.js', content: 'dup\n'}); },
+    value => { value.gitDemo.commitCount = 6; },
+    value => { value.gitDemo.folderName = 'CON'; }
+  ]) {
+    const invalid = structuredClone(story);
+    mutate(invalid);
+    assert.throws(() => validateStoryboard(invalid), /Invalid storyboard/);
+  }
 });

@@ -1,6 +1,6 @@
 ---
 ContentId: 9bbbe55d-cf81-428f-8a9f-4f60280cb874
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Improve productivity in {% data variables.product.prodname_vscode %} with editing, navigation, source control, debugging, and keyboard shortcut tips.
 ---
 # {% data variables.product.prodname_vscode %} tips and tricks
@@ -1074,7 +1074,7 @@ For example, to bind `kbstyle(Ctrl+H)` to the `Run tests` task, add the followin
 
 From the Explorer view you can open a script in the editor, run it as a task, and launch it with the node debugger (when the script defines a debug option like `--inspect-brk`). The default action on click is to open the script. To run a script on a single click, set `setting(npm.scriptExplorerAction)` to `run`. Use the setting `setting(npm.exclude)` to exclude scripts in `package.json` files contained in particular folders.
 
-![Filter problems](../images/tips-and-tricks/script_explorer.png)
+![Run highlighted in the context menu for the watch script in the NPM Scripts view.](../images/tips-and-tricks/script_explorer.png)
 
 With the setting `setting(npm.enableRunFromFolder)`, you can enable to run npm scripts from the Explorer view context menu for a folder. The setting enables the command **Run NPM Script in Folder...** when a folder is selected. The command shows a Quick Pick list of the npm scripts contained in this folder and you can select the script to be executed as a task.
 

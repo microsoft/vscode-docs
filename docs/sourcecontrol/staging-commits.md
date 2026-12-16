@@ -1,6 +1,6 @@
 ---
 ContentId: 344271ac-56df-4cea-b0a9-2c135f7f3dec
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Review, stage, and commit changes in {% data variables.product.prodname_vscode_shortname %}, and choose safe ways to undo or discard work.
 Keywords:
 - source control
@@ -285,6 +285,8 @@ To perform an AI-powered code review of your uncommitted changes:
 1. Review the generated comments and suggestions, which appear as overlay comments in the editor.
 
     ![Screenshot showing code review results as overlay comments in the editor.](images/staging-commits/copilot-code-review-results.png)
+
+If your uncommitted changes modify behavior without matching test updates, you can also [ask an agent to propose and run tests for your diff](/docs/agents/guides/test-code-with-ai.md#1-scope-what-to-test-and-agree-on-cases) before committing.
 
 ### Generate commit messages with AI
 

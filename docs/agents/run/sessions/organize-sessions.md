@@ -1,6 +1,6 @@
 ---
 ContentId: 7379b898-2d55-4a46-8694-f2dd894389cc
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Organize agent sessions and triage work that needs attention in the {% data variables.copilot.agents_window %} without archiving it.
 MetaSocialImage: ../../images/agents-window/agents-window-ui-annotated.png
 ---
@@ -137,21 +137,9 @@ Inbox evaluates up to 10 priorities and ignores HTML comments and a single top-l
 > [!NOTE]
 > Automatic prioritization requires a signed-in {% data variables.product.prodname_copilot_short %} account and applies across the application. It sends each eligible session's title and last agent message, plus your `inbox.md` priorities when enabled, to a {% data variables.product.prodname_copilot_short %} decision model. Each check evaluates the 30 most recently updated visible, unarchived sessions without changing their Inbox categories. Administrators can disable both capabilities with the `ChatSessionsDecisionModels` device policy.
 
-## Fix checks and address comments from the sessions list
+## Fix checks and address comments in a session
 
-`feature(sessions-list-inline-actions)`
-
-Ask an agent to resolve failing checks or existing review feedback without leaving your current conversation. These actions work across grouping modes and don't require Inbox mode.
-
-1. Enable `setting(sessions.list.inlineActions)` in Settings (`kb(workbench.action.openSettings)`). It is off by default.
-
-1. Select **Fix Checks**, **Address Comments**, or **Fix Checks & Address Comments** beneath the relevant session or nested chat. The combined action addresses checks and comments for the same pull request.
-
-The request runs in that row's chat without opening it or changing your active draft. A top-level session row targets its main chat. Selecting multiple rows doesn't apply the action to all of them.
-
-Actions appear for chats that have finished responding and can accept requests, with failed required checks or supported review feedback already available. Remote sessions must be connected.
-
-Turning on this setting doesn't start work automatically, enable [{% data variables.copilot.agent_merge %}](/docs/agents/run/agents-window.md#finish-a-pull-request-with-agent-merge), or change permissions. A corresponding pull request action is hidden when {% data variables.copilot.agent_merge %} is handling that blocker.
+Open the session or nested session associated with the pull request. If a banner above the chat input shows failing checks or unreviewed comments, use its actions to ask the agent to address them. For the available actions and other ways to resolve feedback, see [Address review comments and failing CI checks](/docs/agents/guides/review-pull-request.md#4-address-review-comments-and-failing-ci-checks).
 
 ## Move chats between sessions (Experimental)
 

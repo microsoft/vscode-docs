@@ -1,6 +1,6 @@
 ---
 ContentId: 2dd2eeff-2eb3-4a0c-a59d-ea9a0b10c468
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: React JavaScript tutorial showing IntelliSense, debugging, and code navigation support in the {% data variables.product.prodname_vscode %} editor.
 ---
 # Using React in {% data variables.product.prodname_vscode %}
@@ -258,6 +258,6 @@ See the details at [Adding TypeScript](https://create-react-app.dev/docs/adding-
 
 ### Can I get IntelliSense within declarative JSX?
 
-Yes. For example, if you open the `create-react-app` project's `App.js` file, you can see IntelliSense within the React JSX in the `render()` method.
+Yes. In `App.js`, try IntelliSense inside the JSX returned by the `App` function, for example in the `src` expression shown below.
 
 ![JSX IntelliSense](images/reactjs/jsx-intellisense.png)

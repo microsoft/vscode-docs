@@ -1,6 +1,6 @@
 ---
 ContentId: 8fbfb21b-d9ec-439a-8f3e-e96d5ab7ffad
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Add a feature to an existing project with an agent in {% data variables.product.prodname_vscode_shortname %}, from planning with /plan to reviewing and testing changes.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:
@@ -122,4 +122,4 @@ You now have a reviewed, tested feature whose plan, code edits, and verification
 ## Next steps
 
 * [Adapt agents to your project with instructions and skills](/docs/agents/guides/customize-copilot-guide.md).
-* [Run independent tasks in separate worktrees](/docs/agents/guides/delegate-two-tasks.md).
+* [Run independent tasks in parallel](/docs/agents/guides/parallel-agent-tasks.md).

@@ -1,6 +1,6 @@
 ---
 ContentId: 8c5d9e2a-4f1b-4b7e-9a3c-6d2f8e1a4b90
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Add BYOK model providers, custom API endpoints, and on-device or local models in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: images/language-models/language-models-editor.png
 Keywords:
@@ -30,6 +30,8 @@ Some features still require a GitHub account: semantic search, inline suggestion
 How BYOK models work depends on the agent harness you use:
 
 * **[{% data variables.product.prodname_copilot_short %} harness](/docs/agents/run/agent-harnesses.md#copilot):** Enable `setting(chat.agentHost.byokModels.enabled)` `feature(agent-host-byok-models)` to use supported BYOK models in the {% data variables.copilot.chat_view %} or [{% data variables.copilot.agents_window %}](/docs/agents/run/agents-window.md). For sign-in requirements, see [{% data variables.copilot.agents_window %} accounts and provider credentials](/docs/agents/run/agents-window-configuration.md#manage-ai-providers-and-accounts).
+
+    To use your BYOK models in [remote agent host sessions](/docs/agents/run/remote-agent-sessions.md) (such as over SSH, a dev tunnel, or WSL), also enable `setting(chat.agentHost.byokModels.directEndpoints.enabled)` (Experimental). {% data variables.product.prodname_vscode_shortname %} shares your BYOK provider groups with local and remote agent hosts, which call each provider's endpoint directly with the group's API key (or your Microsoft account for Azure providers without an API key). Agent hosts keep keys in memory only. Remote hosts receive only models with public HTTPS endpoints they can reach, so models on your machine or local network (such as Ollama on `localhost`) remain available only in local sessions.
 
 * **{% data variables.product.prodname_anthropic_claude_short %} or {% data variables.product.prodname_openai_codex_short %} harness:** Follow that [harness's setup requirements](/docs/agents/run/agent-harnesses.md#requirements-and-setup). Adding a model in the Language Models editor does not configure authentication for every harness.
 
@@ -160,7 +162,7 @@ To add a model with the Custom Endpoint provider:
 1. After configuring the model, select it from the model picker in chat. Restart {% data variables.product.prodname_vscode_shortname %} if the model does not appear immediately.
 
 > [!NOTE]
-> The Custom Endpoint provider replaces the deprecated OpenAI Compatible provider and supports additional API types. The `setting(github.copilot.chat.customOAIModels)` setting is deprecated.
+> Use the Custom Endpoint provider for new configurations. It replaces the OpenAI Compatible provider and supports additional API types. Existing models from `github.copilot.chat.customOAIModels` migrate to an OpenAI Compatible provider group.
 
 ### Verify your BYOK setup
 

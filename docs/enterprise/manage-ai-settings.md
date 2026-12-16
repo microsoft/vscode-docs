@@ -1,6 +1,6 @@
 ---
 ContentId: f8a9c3d2-4e7b-5f1a-b6c8-9d0e2f3a7b4c
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 MetaDescription: Manage enterprise AI controls that affect {% data variables.product.prodname_vscode_shortname %} and {% data variables.product.prodname_copilot_short %}.
 ---
 
@@ -195,15 +195,20 @@ Whether developers can use {% data variables.copilot.copilot_cli_short %} is con
 
 ### Control {% data variables.copilot.github_environments %}
 
-`feature(github-environments)`
-
-**Configured with:** [{% data variables.product.prodname_vscode_shortname %} device policies](#vs-code-device-policies), [{% data variables.product.prodname_github %} organization and enterprise settings](#github-organization-and-enterprise-settings)
+**Configured with:** [{% data variables.product.prodname_vscode_shortname %} device policies](#vs-code-device-policies), [{% data variables.product.prodname_copilot_short %} enterprise-managed settings](#copilot-enterprise-managed-settings)
 
 Registering a development machine as a [{% data variables.copilot.github_environment %}](/docs/agents/run/remote-agent-sessions.md#github-environments) lets developers access its agent sessions from supported {% data variables.product.prodname_copilot_short %} clients. Administrators can control this registration and connection path to meet remote-access and data-handling requirements while allowing approved cross-device work.
 
-Set the `ChatAgentHostGitHubEnvironments` device policy to `false` to prevent sharing a machine as a {% data variables.copilot.github_environment %} and discovering or connecting to other registered machines through this feature. The policy controls `setting(chat.agentHost.githubEnvironments.enabled)` and requires {% data variables.product.prodname_vscode_shortname %} 1.144 or later. Turning off {% data variables.product.prodname_copilot_short %} preview features through organization policy also forces this setting off.
+Set the `ChatAgentHostGitHubEnvironments` device policy to `false` to prevent sharing a machine as a {% data variables.copilot.github_environment %} and discovering or connecting to other registered machines through this feature. The policy controls `setting(chat.agentHost.githubEnvironments.enabled)` and requires {% data variables.product.prodname_vscode_shortname %} 1.144 or later.
 
-This control doesn't govern all remote connectivity. It isn't a blanket restriction on SSH or dev tunnels, and it doesn't configure other clients' policies. Review those access paths separately before treating it as an organization-wide remote-access boundary.
+Use the `remoteControl.mode` managed setting to control access:
+
+* `disabled` blocks host registration and withdraws any existing registration.
+* `requireSSO` blocks host registration and withdraws any existing registration when the registering account doesn't match an approved GitHub.com organization or GitHub Enterprise Cloud host.
+
+If either policy blocks access, {% data variables.product.prodname_vscode_shortname %} also prevents sharing, discovery, and connections through {% data variables.copilot.github_environments %}. Neither `enabled` nor `requireSSO` starts sharing or forces the feature on.
+
+These controls don't govern all remote connectivity. Review SSH, dev tunnels, and other clients' policies separately before treating them as an organization-wide remote-access boundary.
 
 ## Control agent harnesses
 
@@ -238,7 +243,7 @@ The list permits only the harnesses it names, and other entries are ignored. Set
 
 If you do not use {% data variables.product.prodname_copilot_short %} enterprise-managed settings, or want an explicit device-level restriction, use these {% data variables.product.prodname_vscode_shortname %} device policies:
 
-* **`Claude3PIntegration`** (`setting(chat.agentHost.claudeAgent.enabled)` and `setting(github.copilot.chat.claudeAgent.enabled)`): Set to `false` to disable {% data variables.product.prodname_anthropic_claude_short %} agent sessions.
+* **`Claude3PIntegration`** (`setting(chat.agentHost.claudeAgent.enabled)`): Set to `false` to disable {% data variables.product.prodname_anthropic_claude_short %} agent sessions.
 
 * **`Codex3PIntegration`** (`setting(chat.agentHost.codexAgent.enabled)`): Set to `false` to disable {% data variables.product.prodname_openai_codex_short %} agent sessions.
 

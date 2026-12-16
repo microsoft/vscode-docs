@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 891072bb-c46d-4392-800a-84d747072ce3
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Use Continuous Integration for testing Visual Studio Code extensions (plug-ins).
@@ -50,9 +50,9 @@ pool:
 
 steps:
 
-- task: NodeTool@0
+- task: UseNode@1
   inputs:
-    versionSpec: '22.x'
+    version: '22.x'
   displayName: 'Install Node.js'
 
 - bash: |
@@ -63,7 +63,7 @@ steps:
 
 - bash: |
     echo ">>> Compile extension"
-    npm install && npm run compile
+    npm ci && npm run compile
     echo ">>> Compiled extension"
     echo ">>> Run sample integration test"
     npm test
@@ -142,7 +142,7 @@ jobs:
     runs-on: $\{{ matrix.os }}
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
     - name: Install Node.js
       uses: actions/setup-node@v4
       with:

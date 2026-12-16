@@ -1,6 +1,6 @@
 ---
 ContentId: 5e55509e-3fe2-4475-b85c-2b20fdd6c24d
-DateApproved: 12/9/2026
+DateApproved: 12/15/2026
 FeatureStatus: user-customization-migration
 MetaDescription: Migrate agent customizations and resolve harness compatibility gaps in {% data variables.product.prodname_vscode_shortname %}.
 Keywords:
@@ -231,6 +231,8 @@ To move user customizations:
 The migrated files are not included in [Settings Sync](/docs/configure/settings-sync.md).
 
 After migration, start a Copilot harness session and verify that the agents and instructions are available. See [custom agent locations](/docs/agents/reference/custom-agent-file-reference.md#custom-agent-file-locations) and [instruction file locations](/docs/agents/reference/custom-instructions-reference.md#user-instructions) for the supported destinations.
+
+If moved custom agents define legacy `handoffs` frontmatter, enable `setting(chat.agentHost.handoffs.enabled)` `feature(agent-host-handoffs)` to keep them working in {% data variables.product.prodname_copilot_short %} sessions while transitioning to `request_agent_handoff` instructions. Review the [handoff compatibility differences](/docs/agent-customization/custom-agents.md#compatibility-with-existing-handoffs-frontmatter), including model naming and send behavior.
 
 ## Move customizations from configured locations
 

@@ -17,6 +17,10 @@
       "label": "BYOK models in Agent Host",
       "state": "experimental"
     },
+    "agent-host-handoffs": {
+      "label": "Agent Host custom-agent handoffs",
+      "state": "experimental"
+    },
     "agent-host-shell-initialization": {
       "label": "Shell initialization for Copilot Agent Host sessions",
       "state": "experimental"
@@ -109,14 +113,6 @@
       "label": "Forked skill context",
       "state": "experimental"
     },
-    "github-environments": {
-      "label": "GitHub environments",
-      "state": "preview"
-    },
-    "image-generation": {
-      "label": "Image generation",
-      "state": "experimental"
-    },
     "integrated-browser-full-page-screenshot": {
       "label": "Integrated browser full page screenshots",
       "state": "experimental"
@@ -169,10 +165,6 @@
     },
     "rubber-duck": {
       "label": "Rubber Duck",
-      "state": "experimental"
-    },
-    "sandbox-profiles": {
-      "label": "Sandbox profiles",
       "state": "experimental"
     },
     "session-sync": {
