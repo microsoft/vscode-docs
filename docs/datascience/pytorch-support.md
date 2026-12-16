@@ -32,9 +32,9 @@ Along with slicing, you can search for values of interest such as "inf's" or "Na
 
 ![TensorBoard integration with {% data variables.product.prodname_vscode_shortname %}](images/pytorch-support/tensorboard-integration.png)
 
-To start a TensorBoard session, open the **Command Palette** (`kb(workbench.action.showCommands)`) and search for the command **Python: Launch TensorBoard**. Afterwards, you'll be prompted to select the folder where your TensorBoard log files are located. By default, {% data variables.product.prodname_vscode_shortname %} uses your current working directory and automatically detects your TensorBoard log files within any subdirectories. However, you can also specify your own directory. {% data variables.product.prodname_vscode_shortname %} will then open a new tab with TensorBoard and manage its lifecycle as you work.
+To use TensorBoard in {% data variables.product.prodname_vscode_shortname %}, install the [Tensorboard extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.tensorboard). To start a TensorBoard session, open the **Command Palette** (`kb(workbench.action.showCommands)`) and search for the command **Python: Launch TensorBoard**. Afterwards, you'll be prompted to select the folder where your TensorBoard log files are located. By default, {% data variables.product.prodname_vscode_shortname %} uses your current working directory and automatically detects your TensorBoard log files within any subdirectories. However, you can also specify your own directory. {% data variables.product.prodname_vscode_shortname %} will then open a new tab with TensorBoard and manage its lifecycle as you work.
 
-You can also use the setting `tensorBoard.logDirectory` to set a default TensorBoard log directory for your folder/workspace.
+You can also configure the `tensorBoard.logDirectory` setting to set a default TensorBoard log directory and skip the folder prompt when starting TensorBoard. This setting applies to single-folder workspaces. In multi-root workspaces, {% data variables.product.prodname_vscode_shortname %} always prompts for a log directory.
 
 ## PyTorch Profiler integration
 
