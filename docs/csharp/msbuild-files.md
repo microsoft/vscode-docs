@@ -54,7 +54,7 @@ For other ways to add, update, and remove packages, see [NuGet in {% data variab
 The MSBuild language service is enabled by default. To turn it off, disable the `setting(dotnet.msbuild.languageService.enabled)` setting, and then reload the window.
 
 > [!NOTE]
-> If you have the **MSBuild Project Tools** extension installed, it might conflict with the MSBuild language features in C# Dev Kit. Consider disabling one of them.
+> If you also have the **MSBuild Project Tools** extension installed, its features might conflict with the MSBuild language features in C# Dev Kit. To resolve the conflict, disable the MSBuild Project Tools extension, or turn off the C# Dev Kit MSBuild language features with the `setting(dotnet.msbuild.languageService.enabled)` setting.
 
 ## Next steps
 
