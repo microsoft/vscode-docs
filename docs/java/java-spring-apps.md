@@ -109,13 +109,13 @@ If you don't have an Azure subscription, you can sign up for a [free Azure accou
 
 To sign in to Azure, run **Azure: Sign In** from the **Command Palette** (`kb(workbench.action.showCommands)`). Or you can sign in to your Azure Account by clicking **Sign in to Azure...** in **SPRING APPS** Explorer.
 
-![Azure sign in code](images/java-spring-cloud/signinasa.png)
+![Screenshot of the Azure: Spring Apps view showing the Sign in to Azure link.](images/java-spring-cloud/signinasa.png)
 
 ### Create an app on Azure Spring Apps
 
 Once you are signed in to your Azure account and you have your app open in {% data variables.product.prodname_vscode %}, select the Azure icon in the Activity Bar to open the Azure Explorer and you will see the Azure Spring Apps panel.
 
-1. Right-click on your subscription and select **Create Service in Portal**. Finish the following steps on the Azure Portal to create an Azure Spring Apps service instance.
+1. Right-click your subscription and select **Create Azure Spring Apps in Portal**. Finish the following steps on the Azure Portal to create an Azure Spring Apps service instance.
 
     ![Create Azure Spring Apps Service instance](images/java-spring-cloud/create-service.png)
 
