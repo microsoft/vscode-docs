@@ -85,7 +85,7 @@ If you have a workspace folder with multiple .NET project files and you want to 
 1. Follow the steps in [.NET SDK Container Build](#net-sdk-container-build-debug-without-dockerfile) and keep the debug session live.
 1. Click on the `gear` icon in your debugger view.
 
-   ![dockerSharedFolders](images/debug/debugger-scaffolding.png)
+   ![Screenshot of the Run and Debug view with the gear icon for opening launch.json highlighted.](images/debug/debugger-scaffolding.png)
 
 1. Select **Containers: Debug in Container**
 1. Choose the project file associated with the project you want to debug
