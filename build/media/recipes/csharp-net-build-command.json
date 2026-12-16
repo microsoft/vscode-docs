@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-net-build-command",
+  "storyboard": "build/media/storyboards/csharp-net-build-command.json",
+  "outputs": [
+    {
+      "id": "net-build-command",
+      "base": "docs/csharp/images/build-tools/net-build-command",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {"x": 520, "y": 0, "width": 885, "height": 245}
+      },
+      "assets": ["docs/csharp/images/build-tools/net-build-command-2026121601.png"]
+    }
+  ]
+}

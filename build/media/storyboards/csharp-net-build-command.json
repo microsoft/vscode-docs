@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "csharp-net-build-command",
+  "article": "docs/csharp/build-tools.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "global.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "quickInput": {
+      "selector": ".quick-input-widget"
+    },
+    "buildCommand": {
+      "selector": ".quick-input-widget .monaco-list-row.focused",
+      "first": true
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "quickInput",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "buildCommand",
+      "text": ".NET: Build",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "net-build-command.png",
+    "alt": "Screenshot showing the Command Palette filtered to .NET: Build, with the .NET: Build command highlighted.",
+    "highlights": {
+      "strokeWidth": 2,
+      "targets": [
+        {
+          "target": "buildCommand",
+          "padding": 0
+        }
+      ]
+    }
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

@@ -20,7 +20,7 @@ With the C# Dev Kit extension installed and no debug configurations available to
 
 You can also start a debugging session from the **Run and Debug** view from the side bar of {% data variables.product.prodname_vscode_shortname %}. See more at [Debugging in {% data variables.product.prodname_vscode_shortname %}](/docs/debugtest/debugging.md).
 
-![Debugging using Run and Debug](images/debugging/run-and-debug.gif)
+![Screenshot showing the Run and Debug view with the debugger paused at a breakpoint in Program.cs, with the Debug toolbar and the Variables section highlighted.](images/debugging/run-and-debug-2026121601.png)
 
 ### Debug from the Explorer or C# Project Details
 
@@ -40,7 +40,7 @@ With the C# Dev Kit extension installed, you can also start debugging from the C
 
 Note: This adds a launch configuration entry to your debug dropdown list.
 
-![Debugging using Command Palette](images/debugging/select-and-start-debugging.gif)
+![Screenshot showing the Debug: Select and Start Debugging picker listing the C# launch target for the Bank project, with Bank highlighted.](images/debugging/select-and-start-debugging-2026121601.png)
 
 ### Debug with dynamic (in-memory) launch configurations
 
@@ -50,7 +50,7 @@ With the C# Dev Kit extension installed, you can create dynamic launch configura
 
 If you have an existing `launch.json`, you can go to the Debug view, select the dropdown, and select the `C#` option. This should give you a selection of launch targets that you can add to your dropdown list. After selecting, you can hit `kb(workbench.action.debug.start)` or **Start Debugging** with the newly generated configuration.
 
-![Add Dynamic C# Configuration](images/debugging/add-dynamic-configuration.gif)
+![Screenshot showing the Run and Debug configuration dropdown with the C# option highlighted.](images/debugging/add-dynamic-configuration-2026121601.png)
 
 #### No launch.json
 
@@ -64,7 +64,7 @@ You can remove the generated configurations with Command Palette `kb(workbench.a
 
 In the dropdown, it lists all your existing debug configurations. If you hover over the dynamic configurations, a clickable trashcan icon appears on the right. You can select that icon to remove the dynamic configuration.
 
-![Remove dynamic configuration](images/debugging/delete-dynamic-config.gif)
+![Screenshot showing the Debug: Select and Start Debugging picker with the Remove Launch Configuration trash can icon highlighted on a saved C# dynamic configuration.](images/debugging/delete-dynamic-config-2026121601.png)
 
 ### Debug with editor debug/run buttons
 
@@ -94,7 +94,7 @@ There are many options and settings available to configure the debugger. You can
 
 If you have `launchSettings.json` from Visual Studio, you should see your profiles listed using [Run from F5](#debug-with-f5) or [Run from Command Palette](#debug-with-command-palette).
 
-![Debugging using launchSettings.json](images/debugging/launch-profiles-debug.gif)
+![Screenshot showing the launch target picker listing the Bank and Bank (Verbose) profiles from launchSettings.json.](images/debugging/launch-profiles-debug-2026121601.png)
 
 Refer to [Configuring C# debugging](/docs/csharp/debugger-settings.md) for more details.
 
@@ -255,7 +255,7 @@ Once a Hot Reload session starts and new changes are made, you can apply these c
 | Save File <br> `kb(workbench.action.files.save)`        | Start applying code changes if `csharp.debug.hotReloadOnSave` is set to true. See [User settings](#user-settings) for more information. |
 | Continue / Step Over / Step Into / Step Out <br> `kb(workbench.action.debug.continue)` / `kb(workbench.action.debug.stepOver)` / `kb(workbench.action.debug.stepInto)` / `kb(workbench.action.debug.stepOut)`        | When changes were made while on a break state (for example, while stopped at a breakpoint), these commands will automatically apply them. |
 
-![Hot Reload demonstrated on ASP.NET](images/debugging/hotreload-demo.gif)
+![Screenshot showing an edited method in Account.cs during a debug session, with the Hot Reload button highlighted on the Debug toolbar and the Debug Console showing the updated output.](images/debugging/hotreload-demo-2026121601.png)
 
 ## Next steps
 

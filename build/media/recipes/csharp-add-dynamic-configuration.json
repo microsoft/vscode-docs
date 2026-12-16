@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-add-dynamic-configuration",
+  "storyboard": "build/media/storyboards/csharp-add-dynamic-configuration.json",
+  "outputs": [
+    {
+      "id": "add-dynamic-configuration",
+      "base": "docs/csharp/images/debugging/add-dynamic-configuration",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {"x": 0, "y": 44, "width": 560, "height": 350}
+      },
+      "assets": ["docs/csharp/images/debugging/add-dynamic-configuration-2026121601.png"]
+    }
+  ]
+}

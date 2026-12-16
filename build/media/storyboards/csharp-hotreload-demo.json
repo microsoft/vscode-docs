@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "csharp-hotreload-demo",
+  "article": "docs/csharp/debugging.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "global.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "editor": {
+      "selector": ".part.editor"
+    },
+    "panel": {
+      "selector": ".part.panel"
+    },
+    "hotReload": {
+      "role": "button",
+      "name": "Hot Reload",
+      "exact": false,
+      "scope": ".debug-toolbar"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "hotReload",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "editor",
+      "text": "Account.cs",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "panel",
+      "text": "balance is",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "hotreload-demo.png",
+    "alt": "Screenshot showing an edited method in Account.cs during a debug session, with the Hot Reload button highlighted on the Debug toolbar and the Debug Console showing the updated output.",
+    "highlights": {
+      "strokeWidth": 2,
+      "targets": [
+        {
+          "target": "hotReload",
+          "padding": 2
+        }
+      ]
+    }
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

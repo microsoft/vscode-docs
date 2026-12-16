@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "csharp-delete-dynamic-config",
+  "article": "docs/csharp/debugging.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "global.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "quickInput": {
+      "selector": ".quick-input-widget"
+    },
+    "row": {
+      "selector": ".quick-input-widget .monaco-list-row.focused",
+      "first": true
+    },
+    "remove": {
+      "role": "button",
+      "name": "Remove Launch Configuration",
+      "scope": ".quick-input-widget .monaco-list-row.focused"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "quickInput",
+      "state": "visible"
+    },
+    {
+      "kind": "wait-for",
+      "target": "remove",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "row",
+      "text": "Bank",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "delete-dynamic-config.png",
+    "alt": "Screenshot showing the Debug: Select and Start Debugging picker with the Remove Launch Configuration trash can icon highlighted on a saved C# dynamic configuration.",
+    "highlights": {
+      "strokeWidth": 2,
+      "targets": [
+        {
+          "target": "remove",
+          "padding": 2
+        }
+      ]
+    }
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

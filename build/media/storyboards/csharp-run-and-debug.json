@@ -1,0 +1,91 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "csharp-run-and-debug",
+  "article": "docs/csharp/debugging.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "global.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "sidebar": {
+      "selector": ".part.sidebar"
+    },
+    "editor": {
+      "selector": ".part.editor"
+    },
+    "toolbar": {
+      "selector": ".debug-toolbar",
+      "first": true
+    },
+    "variables": {
+      "selector": ".debug-variables",
+      "first": true
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "toolbar",
+      "state": "visible"
+    },
+    {
+      "kind": "wait-for",
+      "target": "variables",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "editor",
+      "text": "Program.cs",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "variables",
+      "text": "account",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "run-and-debug.png",
+    "alt": "Screenshot showing the Run and Debug view with the debugger paused at a breakpoint in Program.cs, with the Debug toolbar and the Variables section highlighted.",
+    "highlights": {
+      "strokeWidth": 2,
+      "targets": [
+        {
+          "target": "toolbar",
+          "padding": 2
+        },
+        {
+          "target": "variables",
+          "padding": 2
+        }
+      ]
+    }
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}
