@@ -61,6 +61,8 @@ RUN apt-get update \
     && apt-get install -y docker-ce-cli docker-compose-plugin
 ```
 
+The Docker Compose plugin provides the `docker compose` command (with a space), which replaces the standalone `docker-compose` command from Compose v1.
+
 If you install the Docker CLI yourself, also ensure that the Docker socket is mapped into the development container (in `.devcontainer/devcontainer.json`):
 
 ```json
@@ -109,7 +111,7 @@ Alternatively, you can install just the Docker CLI inside your development envir
 
 ## Debugging in a container
 
-The Container Tools extension supports debugging .NET and Node.js-based services running inside a container. Other programming languages are not supported at this time.
+The Container Tools extension supports debugging .NET-, Node.js-, and Python-based services running inside a container.
 
 Debugging in a container may be harder to set up than regular debugging because a container is a stronger isolation mechanism than a process. In particular:
 
