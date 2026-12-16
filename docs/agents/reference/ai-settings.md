@@ -168,6 +168,7 @@ Use the following links to jump to the settings for a specific area:
 | `setting(chat.agent.thinkingStyle)` _(Experimental)_<br/>Configure how thinking is rendered in chat: `collapsed` collapses thinking by default and can separate reasoning from grouped tool calls, `collapsedPreview` starts expanded and collapses after non-thinking content appears, and `fixedScrolling` shows thinking in a fixed-height auto-scrolling panel that you can expand. | `fixedScrolling` |
 | `setting(chat.tools.eligibleForAutoApproval)`<br/>Configure which tools require manual approval before they can be used by agents. | `[]` |
 | `setting(chat.tools.terminal.blockDetectedFileWrites)` `feature(terminal-block-detected-file-writes)`<br/>Configure approval for detected file writes in the integrated terminal tool. It doesn't configure the default or Agent Host custom Copilot shell tool. | `outsideWorkspace` |
+| `setting(github.copilot.chat.additionalReadAccessPaths)`<br/>Grant read-only access to additional folders outside the current workspace for built-in agent tools. | `[]` |
 
 ### Sandboxing and network access
 
