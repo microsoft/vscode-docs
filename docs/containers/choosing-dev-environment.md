@@ -66,9 +66,9 @@ The Docker Compose plugin provides the `docker compose` command (with a space), 
 If you install the Docker CLI yourself, also ensure that the Docker socket is mapped into the development container (in `.devcontainer/devcontainer.json`):
 
 ```json
-    ...
+
     "runArgs": [ "-v", "/var/run/docker.sock:/var/run/docker.sock"]
-    ...
+    
 ```
 
 After updating your configuration, run **Dev Containers: Rebuild Container** from the Command Palette (`kb(workbench.action.showCommands)`) to apply the changes.
