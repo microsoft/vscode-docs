@@ -32,9 +32,10 @@ The way to enable Docker CLI inside a remote development environment varies depe
 
 ### Development container
 
-For a development container, you should redirect the Docker CLI inside the container to the Docker daemon running on the local machine.
+To use the Docker CLI inside a development container, install the CLI in the container and connect it to the Docker daemon running on the host machine.
 
-First, make sure Docker CLI is installed into your development container, and that the Docker socket of your local machine is available inside it.
+> [!CAUTION]
+> Access to the host's Docker socket allows processes inside the development container to control the host's Docker daemon. Only use this configuration with trusted containers and workspaces.
 
 The simplest way is to add the [Docker outside of Docker](https://github.com/devcontainers/features/tree/main/src/docker-outside-of-docker) dev container Feature to `.devcontainer/devcontainer.json`. It installs the Docker CLI and forwards the Docker socket into the container:
 
@@ -46,7 +47,7 @@ The simplest way is to add the [Docker outside of Docker](https://github.com/dev
 }
 ```
 
-Alternatively, you can install the Docker CLI yourself. The exact steps [depend on the Linux distribution the container is using](https://docs.docker.com/engine/install/). Here is an example for Debian- and Ubuntu-based distros (from a `.devcontainer/Dockerfile`), which installs the Docker CLI and the Docker Compose plugin from Docker's apt repository:
+Alternatively, you can install the Docker CLI manually. The exact steps [depend on your Linux distribution](https://docs.docker.com/engine/install/). The following `.devcontainer/Dockerfile` example installs the Docker CLI and Docker Compose plugin from Docker's APT repository on supported Debian and Ubuntu releases:
 
 ```docker
 RUN apt-get update \
@@ -67,6 +68,8 @@ If you install the Docker CLI yourself, also ensure that the Docker socket is ma
     "runArgs": [ "-v", "/var/run/docker.sock:/var/run/docker.sock"]
     ...
 ```
+
+After updating your configuration, run **Dev Containers: Rebuild Container** from the Command Palette (`kb(workbench.action.showCommands)`) to apply the changes.
 
 ### Windows Subsystem for Linux
 
