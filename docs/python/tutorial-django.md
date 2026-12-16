@@ -49,11 +49,13 @@ The [Python Environments extension](/docs/python/environments.md) supports multi
     > [!TIP]
     > You can also create environments by using the **Python** sidebar. Expand **Environment Managers** and select the **+** button for Quick Create, which uses sensible defaults.
 
-    ![Screenshot showing the Command Palette with Python: Select Interpreter highlighted.](images/shared/command-palette.png)
-
 1. The selected environment appears on the right side of the {% data variables.product.prodname_vscode_shortname %} status bar, with the **('.venv': venv)** indicator showing that you're using a virtual environment:
 
     ![Screenshot showing the selected Python virtual environment in the Status Bar.](images/shared/environment-in-status-bar.png)
+
+    If the status bar shows a different interpreter, run **Python: Select Interpreter** from the Command Palette and select the interpreter in your project's `.venv` folder.
+
+    ![Screenshot showing the Command Palette with Python: Select Interpreter highlighted.](images/shared/command-palette.png)
 
 1. Install Django in the virtual environment using one of these methods:
 
@@ -187,7 +189,7 @@ You're probably already wondering if there's an easier way to run the server and
 
 1. Select the link and {% data variables.product.prodname_vscode_shortname %} will prompt for a debug configuration. Select **Django** from the dropdown and {% data variables.product.prodname_vscode_shortname %} will populate a new `launch.json` file with a Django run configuration. The `launch.json` file contains a number of debugging configurations, each of which is a separate JSON object within the `configuration` array.
 
-1. Scroll down to and examine the configuration with the name "Python: Django":
+1. Find the **Python Debugger: Django** configuration in `launch.json`. The `name` property sets the label in the **Run and Debug** dropdown. The screenshots in this tutorial show the shorter label **Python: Django**.
 
     ```json
     {
@@ -295,9 +297,15 @@ Debugging gives you the opportunity to pause a running program on a particular l
 
 1. Use Step Over to run the `now = datetime.now()` statement.
 
-1. On the left side of the {% data variables.product.prodname_vscode_shortname %} window, you see a **Variables** pane that shows local variables, such as `now`, as well as arguments, such as `name`. Below that are panes for **Watch**, **Call Stack**, and **Breakpoints** (see [{% data variables.product.prodname_vscode_shortname %} debugging](/docs/debugtest/debugging.md) for details). In the **Locals** section, try expanding different values. You can also double-click values (or use `kb(debug.setVariable)`) to modify them. Changing variables such as `now`, however, can break the program. Developers typically make changes only to correct values when the code didn't produce the right value to begin with.
+1. In the **Variables** pane, expand **Locals**. Before you edit any values, check that `request` shows `GET /hello/VSCode` and `name` is `'VSCode'`. Django passes the last part of the URL to `hello_there` as the `name` argument.
 
-    ![Screenshot showing local variables and arguments in the Run and Debug view.](images/django-tutorial/debug-local-variables.png)
+    To try a different value, double-click `name` or use `kb(debug.setVariable)`. Changing `name` affects the greeting but leaves the original request path unchanged.
+
+    For example, the following screenshot shows a request to `/hello/luabud` with `name` changed to `'VSCode'`.
+
+    ![Screenshot showing the name variable set to VSCode and the original request path /hello/luabud in Locals.](images/django-tutorial/debug-local-variables.png)
+
+    Below **Variables**, you can also explore **Watch**, **Call Stack**, and **Breakpoints**. For more information, see [Debugging](/docs/debugtest/debugging.md).
 
 1. When a program is paused, the **Debug Console** panel (which is different from the "Python Debug Console" in the Terminal panel) lets you experiment with expressions and try out bits of code using the current state of the program. For example, once you've stepped over the line `now = datetime.now()`, you might experiment with different date/time formats. In the editor, select the code that reads `now.strftime("%A, %d %B, %Y at %X")`, then right-click and select **Debug: Evaluate** to send that code to the debug console, where it runs:
 
