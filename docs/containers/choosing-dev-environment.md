@@ -34,23 +34,33 @@ The way to enable Docker CLI inside a remote development environment varies depe
 
 For a development container, you should redirect the Docker CLI inside the container to the Docker daemon running on the local machine.
 
-First, make sure Docker CLI is installed into your development container. The exact steps [depend on the Linux distribution the container is using](https://docs.docker.com/install/).
+First, make sure Docker CLI is installed into your development container, and that the Docker socket of your local machine is available inside it.
 
-Here is an example for Ubuntu-based distros (from a `.devcontainer/Dockerfile`):
+The simplest way is to add the [Docker outside of Docker](https://github.com/devcontainers/features/tree/main/src/docker-outside-of-docker) dev container Feature to `.devcontainer/devcontainer.json`. It installs the Docker CLI and forwards the Docker socket into the container:
 
-```sh
-    ...
-    && apt-get -y install software-properties-common \
-    && curl -fsSL https://download.docker.com/linux/ubuntu/gpg | apt-key add - 2>/dev/null \
-    && add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu bionic stable" \
-    && apt-get update -y \
-    && apt-get install -y docker-ce-cli \
-    && apt-get install -y python python-pip \
-    && pip install docker-compose \
-    ...
+```json
+{
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  }
+}
 ```
 
-Next, ensure that Docker socket is mapped into the development container (in `.devcontainer/devcontainer.json`):
+Alternatively, you can install the Docker CLI yourself. The exact steps [depend on the Linux distribution the container is using](https://docs.docker.com/engine/install/). Here is an example for Debian- and Ubuntu-based distros (from a `.devcontainer/Dockerfile`), which installs the Docker CLI and the Docker Compose plugin from Docker's apt repository:
+
+```docker
+RUN apt-get update \
+    && apt-get install -y ca-certificates curl \
+    && install -m 0755 -d /etc/apt/keyrings \
+    && . /etc/os-release \
+    && curl -fsSL https://download.docker.com/linux/${ID}/gpg -o /etc/apt/keyrings/docker.asc \
+    && chmod a+r /etc/apt/keyrings/docker.asc \
+    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/${ID} ${VERSION_CODENAME} stable" > /etc/apt/sources.list.d/docker.list \
+    && apt-get update \
+    && apt-get install -y docker-ce-cli docker-compose-plugin
+```
+
+If you install the Docker CLI yourself, also ensure that the Docker socket is mapped into the development container (in `.devcontainer/devcontainer.json`):
 
 ```json
     ...
