@@ -14,17 +14,22 @@ C# Dev Kit loads your projects in one of two ways:
 * **Solution mode**: C# Dev Kit loads the projects in a solution file (`.sln`, `.slnx`, or `.slnf`). The status bar shows the name of the open solution.
 * **Workspace development mode**: C# Dev Kit discovers and loads the C# projects in your workspace without a solution file. The status bar shows **C# Workspace Dev Mode**.
 
-When you open a folder, C# Dev Kit chooses the mode as follows:
+When you open a folder, C# Dev Kit chooses what to load as follows:
 
-* If the `setting(dotnet.defaultSolution)` setting points to a solution file that exists, C# Dev Kit opens that solution.
-* If the folder contains no solution file, C# Dev Kit uses workspace development mode.
-* If the folder contains one solution file, C# Dev Kit opens that solution.
-* If the folder contains more than one solution file, C# Dev Kit prompts you to choose the solution to open. C# Dev Kit remembers your choice and opens the same solution the next time you open the folder.
-* If you open a [multi-root workspace](/docs/editing/workspaces/multi-root-workspaces.md), C# Dev Kit uses workspace development mode unless `setting(dotnet.defaultSolution)` specifies a solution.
+1. If you previously opened a solution in this folder, C# Dev Kit opens the same solution again.
+1. Otherwise, if the `setting(dotnet.defaultSolution)` setting points to a solution file that exists, C# Dev Kit opens that solution.
+1. Otherwise, C# Dev Kit looks for solution files (`.sln`, `.slnx`, or `.slnf`) in the root of the folder. Solution files in subfolders aren't opened automatically.
+    * If the root contains no solution file, C# Dev Kit uses workspace development mode.
+    * If the root contains one solution file, C# Dev Kit opens that solution.
+    * If the root contains more than one solution file, C# Dev Kit doesn't load any projects yet. When you open a C# file, C# Dev Kit asks you to open a solution. If you dismiss the prompt, select **No Solution** in the Status Bar to choose a solution later.
+
+If you open a [multi-root workspace](/docs/editing/workspaces/multi-root-workspaces.md), C# Dev Kit uses workspace development mode unless you previously opened a solution or `setting(dotnet.defaultSolution)` specifies one.
+
+To open a solution file that's in a subfolder, run **.NET: Switch Solution** from the Command Palette. The solution picker searches the whole folder, excluding `bin`, `obj`, and `node_modules` folders.
 
 ![Screenshot showing the C# Workspace Dev Mode status bar item, a Projects: 1 count, and the Bank project in the C# Project Details view.](images/project-management/workspace-development-mode.png)
 
-Workspace development mode is useful for folders that don't have a solution file, such as repositories that contain several independent projects. If your workspace contains more than 500 C# projects, C# Dev Kit asks you to open or create a solution that contains the projects you need, or to load all projects with reduced performance.
+Workspace development mode is useful for folders that don't have a solution file, such as repositories that contain several independent projects. If your workspace contains more than 500 C# projects, C# Dev Kit asks you to open or create a solution that contains the projects you need, to load all projects with reduced performance, or to continue without loading the projects, with reduced editing features.
 
 ### Switch to a different solution
 
