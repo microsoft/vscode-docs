@@ -51,7 +51,7 @@ Discovery runs automatically when the extension activates. The extension uses th
 To manually trigger a refresh:
 
 1. Open the Command Palette (`Cmd+Shift+P` or `Ctrl+Shift+P`)
-2. Run **Python Environments: Refresh All Environment Managers**
+2. Run **Python: Refresh All Environment Managers**
 
 You can also click the refresh icon in the **Environment Managers** view header.
 
@@ -100,7 +100,7 @@ To discover environments in custom locations, update the `python-envs.workspaceS
 To quickly open search path settings:
 
 1. Open the Command Palette
-2. Run **Python Environments: Configure Search Settings**
+2. Run **Python: Configure Search Settings**
 
 ![Screenshot showing the {% data variables.product.prodname_vscode_shortname %} Settings editor filtered to the Python Environments extension, displaying the python-envs Workspace Search Paths setting with a glob pattern entry.](images/environments/workspaceSearchPathsConfiguration.png)
 
@@ -157,7 +157,7 @@ To override this priority order, set `python-envs.defaultEnvManager` to prefer a
 For advanced troubleshooting, run the Python Environment Tool (PET) directly to see raw discovery output:
 
 1. Open the Command Palette
-2. Run **Python Environments: Run Python Environment Tool (PET) in Terminal...**
+2. Run **Python: Run Python Environment Tool (PET) in Terminal...**
 3. Choose an option:
    * **Find All Environments**: runs `pet find --verbose` to list all discovered environments with detailed output
    * **Resolve Environment...**: enter a path to a Python executable to debug why a specific environment isn't being detected
