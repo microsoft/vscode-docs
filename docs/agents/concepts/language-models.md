@@ -34,6 +34,8 @@ Some key characteristics of language models include:
 
 Review explanations against their sources and validate generated code. A convincing response or a detailed reasoning summary is not a substitute for checking the result.
 
+Many language models accept images alongside text as input. In {% data variables.product.prodname_copilot_short %} sessions, generating or editing images uses a separate dedicated image-generation model with its own configuration and AI credit usage. Learn how to [generate and edit images](/docs/chat/chat-overview.md#generate-and-edit-images).
+
 ## Tokens
 
 Models process text in units called **tokens**. A token can represent a word, part of a word, punctuation, or another piece of text. Token counts are not the same as word or character counts and vary by model.
@@ -48,9 +50,15 @@ The context window is the amount of information a model can process in a single 
 
 A larger window can accommodate more information, but doesn't automatically include your whole repository or guarantee that the model uses every detail correctly. Focused, relevant context still matters.
 
-As a conversation approaches its limit, supported harnesses compact older content into a summary to make room. Details can be compressed or omitted, so a long conversation is not a perfect record of everything the model can still use.
+As a conversation approaches its limit, supported harnesses compact older content into a summary to make room. Learn more about [how {% data variables.product.prodname_vscode_shortname %} assembles and compacts context](/docs/agents/concepts/context.md#context-window-and-compaction).
 
-Learn more about [how {% data variables.product.prodname_vscode_shortname %} assembles context](/docs/agents/concepts/context.md) and [context compaction](/docs/agents/run/sessions/manage-sessions.md#compact-conversation-context).
+## Prompt caching
+
+Some model providers can reuse an unchanged prefix from an earlier request in the same session instead of processing all those input tokens again. Prompt caching is provider and model dependent, and when it hits it can reduce both latency and input token cost.
+
+Because caching matches from the beginning of the assembled prompt, changes to earlier components reduce how much of the prefix stays reusable. Switching models, editing shared instructions, or adding and removing MCP tools mid-session can trigger a cache miss on the next turn. Choose session options and required tools up front when practical, while still prioritizing response quality and task correctness over cache hit rate.
+
+To inspect cache reuse, token counts, and request duration, use the [Cache Explorer](/docs/agents/agent-troubleshooting/cache-explorer.md), [Agent Debug Logs](/docs/agents/agent-troubleshooting/chat-debug-view.md), or [OpenTelemetry monitoring](/docs/agents/guides/monitoring-agents.md).
 
 ## Thinking and reasoning
 
@@ -117,7 +125,7 @@ A model router selects from routes you define for recurring work. Each route des
 
 Use a router when you already have model preferences for different tasks and want to reuse them. For example, choose a reasoning model for multi-file changes and a faster model for small edits. Routing and guidance are model-driven, not guarantees about the result or its cost.
 
-Model routers are available in {% data variables.product.prodname_vscode_shortname %} Insiders for Copilot harness sessions. Learn how to [create and use a model router](/docs/agent-customization/automatic-model-selection.md#use-model-routers).
+Model routers are available for {% data variables.product.prodname_copilot_short %} harness sessions on desktop and are off by default. Learn how to [create and use a model router](/docs/agent-customization/automatic-model-selection.md#use-model-routers).
 
 ### AI credits and model costs
 

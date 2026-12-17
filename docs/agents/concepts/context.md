@@ -43,6 +43,15 @@ Adding context is not the same as training a model. Correcting an answer can gui
 
 For example, put a required project test command in [custom instructions](/docs/agent-customization/custom-instructions.md) rather than relying on an earlier chat. Use [memory](/docs/agents/run/memory.md) for supported preferences and reusable facts, and review saved information for accuracy.
 
+### How memory differs from custom instructions
+
+[{% data variables.copilot.copilot_memory %}](/docs/agents/run/memory.md#copilot-memory) stores facts in two scopes with different audiences:
+
+* **User memory**: personal coding and workflow preferences that follow your account across repositories.
+* **Repository memory**: codebase conventions backed by code citations and shared with collaborators who have access to the repository.
+
+Saved memories are validated against the codebase over time, and unused memories are deleted automatically after 28 days. Keep personal preferences and emerging observations in memory, and promote stable, team-reviewed standards into source-controlled [custom instructions](/docs/agent-customization/custom-instructions.md) so they stay versioned with the code.
+
 ## How {% data variables.product.prodname_vscode_shortname %} assembles context
 
 Each time the agent sends a request to the language model, {% data variables.product.prodname_vscode_shortname %} assembles a prompt from multiple sources:
@@ -61,6 +70,8 @@ The context changes as the agent works. For example, the output of a code search
 
 The agent can also retrieve context from external services through [{% data variables.product.prodname_copilot_short %} connectors](/docs/agent-customization/copilot-connectors.md) `feature(copilot-connectors)` or other MCP tools. Connecting a service doesn't automatically load its data into the context. Results become tool output when an agent retrieves them.
 
+The order of these layers also affects [prompt caching](/docs/agents/concepts/language-models.md#prompt-caching). Stable early layers, such as system instructions, customizations, and enabled tool definitions, form a reusable prefix across turns in a session, whereas changing them mid-conversation can force the model provider to reprocess more input tokens.
+
 ## Workspace indexing
 
 {% data variables.product.prodname_vscode_shortname %} uses a semantic index to find code by meaning rather than only by exact keywords. The index helps the agent locate relevant snippets quickly, especially in a large codebase. It doesn't add your entire workspace to every model request.
@@ -74,11 +85,11 @@ Learn more about [workspace indexing](/docs/agents/reference/workspace-context.m
 {% data variables.product.prodname_vscode_shortname %} can use your editor activity to provide context to a request or suggest an attachment. This behavior depends on the interface, harness, and context settings:
 
 * In the {% data variables.copilot.chat_view %}, the active file, notebook, or selected text can provide editor context.
-* With the Local harness `feature(local-harness)` and the default context settings, **Ask** includes active editor context. **Agent** suggests the active file as an attachment, while selected text is included.
-* Agent Host sessions, such as {% data variables.product.prodname_copilot_short %}, can also receive active editor context automatically. The Local harness `feature(local-harness)` behavior doesn't apply to every agent.
+* Agent Host sessions, such as {% data variables.product.prodname_copilot_short %}, can receive active editor context automatically in the {% data variables.copilot.chat_view %}.
 * In the {% data variables.copilot.agents_window %}, implicit editor context is off by default. Add the files or project context that the request needs.
+* In deprecated Local harness sessions `feature(local-harness)` with default context settings, **Ask** includes active editor context, while **Agent** suggests the active file as an attachment and includes selected text.
 
-A suggested attachment isn't the same as an explicitly attached file. When a source is important, [add it to the request](/docs/chat/copilot-chat-context.md#add-files-as-context) instead of assuming that an open editor supplies the full file. The agent can also gather more context through its tools.
+A suggested attachment isn't the same as an explicitly attached file. When a source is important, [add it to the request](/docs/chat/copilot-chat-context.md#add-files-and-folders-as-context) instead of assuming that an open editor supplies the full file. The agent can also gather more context through its tools.
 
 ## Explicit context
 

@@ -26,12 +26,11 @@ You choose the goal, control which actions require approval, and review the resu
 
 For an overview of AI workflows in {% data variables.product.prodname_vscode_shortname %} and where to work with agents, see [Build with AI in {% data variables.product.prodname_vscode_shortname %}](/docs/agents/overview.md).
 
-<div class="docs-action" data-show-in-doc="false" data-show-in-sidebar="true" title="Get started with agents">
+{% action-card title="Get started with agents" display="sidebar" %}
 Complete a short quickstart to create and validate an app with an agent in {% data variables.product.prodname_vscode_shortname %}.
 
 * [Start the agents quickstart](/docs/agents/quickstart.md)
-
-</div>
+{% /action-card %}
 
 ## Start with the essentials
 
@@ -44,7 +43,13 @@ You don't need to configure every agent option before your first task. Read this
 1. [Sessions and chats](/docs/agents/concepts/sessions.md): how to organize conversations and keep code changes separate.
 1. [Trust and safety](/docs/agents/concepts/trust-and-safety.md): how to control actions, review results, and understand data handling.
 
-When you have recurring team workflows, explore [agent customization](/docs/agents/concepts/customization.md). For deeper runtime internals, see [Agent Host architecture](/docs/agents/concepts/agent-host.md). These are optional next steps, not prerequisites for the [agents quickstart](/docs/agents/quickstart.md).
+When you have recurring team workflows, explore [agent customization](/docs/agents/concepts/customization.md) and [agent automations](/docs/agents/concepts/automations.md). For deeper runtime internals, see [Agent Host architecture](/docs/agents/concepts/agent-host.md). These are optional next steps, not prerequisites for the [agents quickstart](/docs/agents/quickstart.md).
+
+## Beyond inline suggestions
+
+Not every AI feature in {% data variables.product.prodname_vscode_shortname %} runs an agent loop. Editor assistance features such as [inline suggestions](/docs/editing/ai-powered-suggestions.md), {% data variables.copilot.next_edit_suggestions_caps %}, and [Smart Actions](/docs/editing/copilot-smart-actions.md) make fast, single-pass predictions around your cursor or recent edits without calling tools or running commands. Inline suggestions also continue to use the {% data variables.product.prodname_copilot %} service even when you configure your own API key (BYOK) for chat.
+
+Use an agent when a task benefits from gathering workspace context, editing multiple files, running tests, and iterating on the results. See [Choose how you work](/docs/agents/overview.md#choose-how-you-work) to compare editor and agent interfaces.
 
 ## How the concepts fit together
 
@@ -106,21 +111,15 @@ Sessions can run in parallel. Both the [{% data variables.copilot.chat_view %}](
 
 ## Agent harnesses and execution environments
 
-An agent harness is the runtime that coordinates the agent loop. It manages the session and connects the language model to tools. Different harnesses offer different tools and workflows, even when they use the same model. See [choose an agent harness](/docs/agents/run/agent-harnesses.md) for available options and organization restrictions.
+An agent harness is the runtime that coordinates the agent loop, connecting the language model to tools and managing session state. Different harnesses offer different tools, permissions, and workflows even when they use the same model. See [choose an agent harness](/docs/agents/run/agent-harnesses.md) for available options and organization restrictions.
 
-Where you interact with an agent and where its work happens are separate:
+Where you interact with an agent (**client**), where workspace tools edit files and run commands (**execution environment**), and where the language model processes prompts (**model hosting**) are separate choices. For example, an agent can edit files on your machine or on a remote host while sending model requests to a hosted provider.
 
-* **Client**: the interface where you send requests, approve actions, and review results, such as the editor, {% data variables.copilot.agents_window %}, or a supported browser interface. The client can be on the same machine as the workspace or connect from another device.
-* **Execution environment**: where workspace tools run and code changes are made. It can be on your machine, a connected host, inside a Dev Container, or in cloud infrastructure, depending on harness support.
-* **Model hosting**: where the language model processes requests. This is independent of the client and execution environment. An agent can edit local files while sending model requests to a hosted provider.
-
-For example, you can use a browser on your laptop to control a supported session on a remote development machine. The browser displays the session, while workspace files and commands stay on the remote machine.
-
-The diagram shows how these parts connect in Agent Host-backed sessions, with local, Dev Container, remote, and managed cloud examples.
+The diagram shows how these parts connect in Agent Host-backed sessions across local, Dev Container, remote, and managed cloud environments.
 
 ![Diagram of a client connected to an Agent Host, with a harness coordinating context, model requests, permissions, and workspace tools. Deployment examples distinguish execution on your machine, in a Dev Container, on another machine, and in managed cloud compute.](../images/concepts/agent-execution-2026112601.svg)
 
-Learn more about [agent harnesses and execution environments](/docs/agents/concepts/agent-harnesses.md#relate-execution-environments-and-code-isolation).
+Learn more about [agent harnesses and execution environments](/docs/agents/concepts/agent-harnesses.md#relate-execution-environments-and-code-isolation) and [continuing sessions across devices](/docs/agents/concepts/sessions.md#remote-and-synced-sessions).
 
 ## Capabilities that extend agent work
 
@@ -137,6 +136,16 @@ A main agent can delegate bounded subtasks, such as independent code research or
 ### Memory
 
 Memory retains selected preferences and codebase knowledge separately from conversation history so an agent can reuse project facts across conversations. Saved facts are not a full transcript and must still be retrieved to inform a response. Compare [context, instructions, and memory](/docs/agents/concepts/context.md#context-knowledge-and-memory) or learn how to [use agent memory](/docs/agents/run/memory.md).
+
+### Automations
+
+Automations run a saved prompt and session configuration on demand, on a recurring schedule, or on supported repository events. Run them locally when a task needs your development environment, or in {% data variables.product.prodname_github %}'s cloud `feature(cloud-automations)` for unattended repository work. Learn about [agent automation concepts](/docs/agents/concepts/automations.md).
+
+### Canvases
+
+`feature(canvases)`
+
+Canvases are interactive visual surfaces, such as boards or diagrams, that you and an agent update together alongside chat. Each canvas is contributed by a canvas extension in supported {% data variables.product.prodname_copilot_short %} sessions. Learn how to [use canvases with agents](/docs/agents/run/canvases.md).
 
 ### Customization
 
