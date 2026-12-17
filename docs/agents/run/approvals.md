@@ -172,9 +172,9 @@ Sandboxing limits which files a terminal command can read or change and which ne
 
 Your permission level determines when {% data variables.product.prodname_copilot_short %} asks to run a command. Approving the command doesn't change its sandbox limits. For example, even with **Allow all**, a command can't write to a folder the sandbox marks read-only. With **Manual permissions**, a sandboxed command can run without a prompt and still face the same restriction.
 
-If a command needs more file access, prefer [allowing access to the specific path](/docs/agents/run/agent-sandboxing.md#choose-the-scope-of-a-path-approval) when offered. The command retries inside the sandbox. **Allow Outside Sandbox** is a different approval: it lets the command run without the sandbox's file and network restrictions.
+If a command needs more file access, prefer [allowing access to the specific path](/docs/agents/run/agent-sandboxing.md#choose-the-scope-of-a-path-approval) when offered. The command retries inside the sandbox. Approving a **Run in terminal outside the sandbox?** prompt is a separate one-time approval that lets that single command run without the sandbox's file and network restrictions.
 
-To turn sandboxing on or off for the current session, select **Sandboxing for terminal** in the permissions picker. Your organization can require sandboxing. See [agent sandboxing](/docs/agents/run/agent-sandboxing.md) for platform support and configuration.
+To turn sandboxing on or off for the current session, select **Sandbox** (or **Sandboxing in Dev Container** in a Dev Container) in the permissions picker. Your organization can require sandboxing. See [agent sandboxing](/docs/agents/run/agent-sandboxing.md) for platform support and configuration.
 
 ### Advanced approval options
 
