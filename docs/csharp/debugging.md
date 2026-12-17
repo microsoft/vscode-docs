@@ -40,7 +40,7 @@ With the C# Dev Kit extension installed, you can also start debugging from the C
 
 Note: This adds a launch configuration entry to your debug dropdown list.
 
-![Screenshot showing the Debug: Select and Start Debugging picker listing the C# launch target for the Bank project, with Bank highlighted.](images/debugging/select-and-start-debugging-2026121601.png)
+![Screenshot showing the Debug: Select and Start Debugging picker listing the C# launch target for the Bank project, with Bank highlighted.](images/debugging/select-and-start-debugging-2026121701.png)
 
 ### Debug with dynamic (in-memory) launch configurations
 
@@ -92,7 +92,7 @@ There are many options and settings available to configure the debugger. You can
 
 If you have `launchSettings.json` from Visual Studio, you should see your profiles listed using [Run from F5](#debug-with-f5) or [Run from Command Palette](#debug-with-command-palette). Each profile appears as `C#: <project> [<profile>]`, for example `C#: Bank [Bank (Verbose)]`.
 
-![Screenshot showing the launch target picker listing the Bank and Bank (Verbose) profiles from launchSettings.json.](images/debugging/launch-profiles-debug-2026121601.png)
+![Screenshot showing the launch target picker with the Default Configuration, Bank, and Bank (Verbose) launch profiles for the Bank project highlighted.](images/debugging/launch-profiles-debug-2026121701.png)
 
 Refer to [Configuring C# debugging](/docs/csharp/debugger-settings.md) for more details.
 
@@ -252,8 +252,6 @@ Once a Hot Reload session starts and new changes are made, you can apply these c
 | Hot Reload <br> `kbstyle(Ctrl+Shift+Enter)` | Apply code changes, available from the **Debug Toolbar**. |
 | Save File <br> `kb(workbench.action.files.save)`        | Start applying code changes if `csharp.debug.hotReloadOnSave` is set to true. See [User settings](#user-settings) for more information. |
 | Continue / Step Over / Step Into / Step Out <br> `kb(workbench.action.debug.continue)` / `kb(workbench.action.debug.stepOver)` / `kb(workbench.action.debug.stepInto)` / `kb(workbench.action.debug.stepOut)`        | When changes were made while on a break state (for example, while stopped at a breakpoint), these commands will automatically apply them. |
-
-![Screenshot showing an edited method in Account.cs during a debug session, with the Hot Reload button highlighted on the Debug toolbar and the Debug Console showing the updated output.](images/debugging/hotreload-demo-2026121601.png)
 
 ## Next steps
 
