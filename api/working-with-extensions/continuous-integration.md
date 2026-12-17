@@ -144,7 +144,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v6
     - name: Install Node.js
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v6
       with:
         node-version: 22.x
     - run: npm install
