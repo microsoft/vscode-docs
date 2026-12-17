@@ -209,10 +209,11 @@
                 "topics": [
                     ["Agents", "/docs/agents/concepts/agents"],
                     ["Agent Harnesses", "/docs/agents/concepts/agent-harnesses"],
-                    ["How Models Work", "/docs/agents/concepts/language-models"],
+                    ["Language Models", "/docs/agents/concepts/language-models"],
                     ["Context", "/docs/agents/concepts/context"],
                     ["Tools", "/docs/agents/concepts/tools"],
                     ["Sessions and Chats", "/docs/agents/concepts/sessions"],
+                    ["Automations", "/docs/agents/concepts/automations"],
                     ["Trust and Safety", "/docs/agents/concepts/trust-and-safety"],
                     ["Agent Customization", "/docs/agents/concepts/customization"],
                     ["Agent Host Architecture", "/docs/agents/concepts/agent-host"]

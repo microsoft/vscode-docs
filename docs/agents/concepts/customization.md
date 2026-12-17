@@ -24,12 +24,11 @@ Focused customizations reduce repeated prompting and corrective work, which can 
 
 This article explains how customization types differ, when they apply, and what they can and can't control. Use it to choose the right building blocks for your workflow. To install, create, and verify a customization, see [Customize agents for your workflow](/docs/agent-customization/overview.md).
 
-<div class="docs-action" data-show-in-doc="false" data-show-in-sidebar="true" title="Get started with customizations">
+{% action-card title="Get started with customizations" display="sidebar" %}
 Follow a hands-on tutorial to discover the customization options and configure them for your project.
 
 * [Customize AI for your project](/docs/agents/guides/customize-copilot-guide.md)
-
-</div>
+{% /action-card %}
 
 ## Customization building blocks
 
@@ -42,7 +41,8 @@ Each customization type contributes something different to the agent's work:
 | [Custom agents](/docs/agent-customization/custom-agents.md) | Specialized roles with their own instructions and tool configuration. An agent can use skills as part of its work. |
 | [Tools and integrations](/docs/agents/run/tools.md) | Capabilities to query systems or take actions. Connect external services through [MCP servers](/docs/agent-customization/mcp-servers.md) or managed [{% data variables.product.prodname_copilot_short %} connectors](/docs/agent-customization/copilot-connectors.md) `feature(copilot-connectors)`. |
 | [Hooks](/docs/agent-customization/hooks.md) | Code that the harness runs at configured events, without relying on the model to request it. |
-| [Plugins](/docs/agent-customization/agent-plugins.md) | Bundles of related customizations for installation and sharing. [Marketplaces](#marketplaces-and-reusable-customizations) help you discover them. |
+| [Canvases](/docs/agents/run/canvases.md) `feature(canvases)` | Interactive visual surfaces provided by canvas extensions that let you and an agent inspect and edit structured views alongside chat. |
+| [Plugins](/docs/agent-customization/agent-plugins.md) | Bundles of related customizations, including skills, agents, hooks, MCP servers, or canvas extensions, for installation and sharing. [Marketplaces](#marketplaces-and-reusable-customizations) help you discover them. |
 
 Skills can come from project or personal files, marketplaces and plugins, extensions, or MCP servers `feature(mcp-skills)`. Their source doesn't change their role as task-specific guidance. See [Where skills come from](/docs/agent-customization/agent-skills.md#where-skills-come-from) for source and harness requirements.
 
@@ -62,6 +62,8 @@ The instructions guide the implementation within the skill's workflow. The hook 
 
 Instructions, skills, and custom agents can all contain guidance. Keep shared project conventions in instructions, task-specific steps in skills, and role-specific guidance in custom agents. Avoid repeating the same rules across them, which makes updates harder and can introduce contradictions.
 
+Use custom instructions for reviewed, source-controlled requirements that every contributor should follow, rather than relying on [agent memory](/docs/agents/concepts/context.md#how-memory-differs-from-custom-instructions) for team standards.
+
 ## Model-driven vs. deterministic behavior
 
 **Model-driven behavior** depends on the model interpreting and following guidance. Even when guidance is loaded into context, the model can misunderstand, partially follow, or ignore it. Instructions are not enforcement.
@@ -80,7 +82,7 @@ For example, an instruction to 'run the formatter after editing' can be ignored.
 
 Deterministic triggering doesn't guarantee success or identical results. Hook execution still depends on discovery, enablement, trust, filters, timeouts, and error handling. Review actual tool and hook activity rather than relying only on the model's response.
 
-Neither instructions nor hooks alone establish a security boundary.
+Neither instructions nor hooks alone establish a security boundary. Hooks also differ from [agent automations](/docs/agents/concepts/automations.md): a hook runs deterministic code at a lifecycle event inside an active turn, whereas an automation starts a new agent run on demand, on a schedule, or on a repository event.
 
 ## Customization scope
 
