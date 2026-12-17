@@ -48,15 +48,13 @@ With the C# Dev Kit extension installed, you can create dynamic launch configura
 
 #### Existing launch.json
 
-If you have an existing `launch.json`, you can go to the Debug view, select the dropdown, and select the `C#` option. This should give you a selection of launch targets that you can add to your dropdown list. After selecting, you can hit `kb(workbench.action.debug.start)` or **Start Debugging** with the newly generated configuration.
+If you have an existing `launch.json`, you can go to the Debug view, select the dropdown, and select the **C#...** option. This should give you a selection of launch targets that you can add to your dropdown list. After selecting, you can hit `kb(workbench.action.debug.start)` or **Start Debugging** with the newly generated configuration.
 
 ![Screenshot showing the Run and Debug configuration dropdown with the C# option highlighted.](images/debugging/add-dynamic-configuration-2026121601.png)
 
 #### No launch.json
 
-If you do not have a `launch.json` in your project, you can add and access these dynamic configurations in the **Show all automatic debug configurations** in the Debug view.
-
-![Debug with Show all automatic debug configurations](images/debugging/show-all-automatic-debug-config.gif)
+If you do not have a `launch.json` in your project, you can add and access these dynamic configurations with the **Debug: Select and Start Debugging** command, as described in [Debug with Command Palette](#debug-with-command-palette).
 
 #### Removing dynamic (in-memory) launch configurations
 
@@ -92,7 +90,7 @@ There are many options and settings available to configure the debugger. You can
 
 ### launchSettings.json
 
-If you have `launchSettings.json` from Visual Studio, you should see your profiles listed using [Run from F5](#debug-with-f5) or [Run from Command Palette](#debug-with-command-palette).
+If you have `launchSettings.json` from Visual Studio, you should see your profiles listed using [Run from F5](#debug-with-f5) or [Run from Command Palette](#debug-with-command-palette). Each profile appears as `C#: <project> [<profile>]`, for example `C#: Bank [Bank (Verbose)]`.
 
 ![Screenshot showing the launch target picker listing the Bank and Bank (Verbose) profiles from launchSettings.json.](images/debugging/launch-profiles-debug-2026121601.png)
 
