@@ -127,9 +127,12 @@ For more information, see [adding context to chat prompts](/docs/chat/copilot-ch
 
 Reusing one long session across unrelated tasks fills the context window with stale files and earlier decisions, which degrades response quality and increases token usage.
 
+Check the [context window control](/docs/agents/run/sessions/manage-sessions.md#keep-long-conversations-focused) in the chat input to see how much context the current conversation uses. Compaction summarizes older details, so verify that key constraints and decisions remain available.
+
 * **Stay in the current session** while iterating on the same task, refining an implementation, or fixing follow-up test failures.
 * **Run `/compact`** when you want to stay on the same task after long exploration, repeated command output, or superseded approaches. You can tell the agent what to retain, for example `/compact keep the API contract and test commands`.
 * **Start a fresh chat** when switching to an unrelated task or after completing a milestone. Select **New Chat**, or enter `/clear` in the {% data variables.copilot.chat_view %} to archive the current chat and open a new one in a single step. In the {% data variables.copilot.agents_window %}, select **New Session** and mark finished sessions as **Done**.
+* **Separate side investigations.** Use a [side chat](/docs/agents/run/sessions/manage-sessions.md#ask-side-questions) for a related question or [delegate a bounded investigation](/docs/agents/run/subagents.md#delegate-a-task) to a subagent. [Fork the conversation](/docs/agents/run/sessions/manage-sessions.md#fork-a-chat-session) to explore an alternative while preserving the original. A fork inherits history rather than clearing it.
 
 None of these actions revert saved file edits. For detailed options including forks, side chats, and nested sessions, see [Manage agent sessions](/docs/agents/run/sessions/manage-sessions.md#start-a-new-or-related-conversation).
 

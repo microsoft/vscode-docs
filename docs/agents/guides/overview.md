@@ -1,7 +1,7 @@
 ---
 ContentId: a73cc399-b974-4639-9965-497749172539
 DateApproved: 12/15/2026
-MetaDescription: Find agent tutorials, guides, and answers to common AI workflow questions for {% data variables.product.prodname_vscode_shortname %}, from a first app to testing and project tasks.
+MetaDescription: Find agent tutorials, guides, and answers to common AI workflow questions in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: ../images/agents-overview/chat-view-expanded.png
 ---
 # Agent tutorials and guides
@@ -95,10 +95,13 @@ Use this table to jump straight to answers for common AI workflow questions and 
 | **I'm not sure whether to use instructions, skills, custom agents, hooks, or MCP.** | Use the [customization decision table](/docs/agent-customization/overview.md#choose-how-to-customize) or compare [customization building blocks](/docs/agents/concepts/customization.md#customization-building-blocks) to pick the smallest option that fits. |
 | **The agent produced almost-right code or edited too many files.** | [Watch for almost-right changes](/docs/agents/best-practices.md#watch-for-almost-right-changes), [review and revert agent changes](/docs/agents/run/review-code-edits.md#choose-your-review-approach), or [choose a recovery action](/docs/agents/guides/get-agent-back-on-track.md#choose-a-recovery-action) to steer a running turn or restore a checkpoint. |
 | **I'm working in a large repository or monorepo.** | Start with a bounded component, exclude noisy folders, and scope the workspace using [large-codebase best practices](/docs/agents/best-practices.md#work-with-large-codebases) and [search exclusion settings](/docs/agents/reference/workspace-context.md#improve-agent-search-with-exclusion-settings). |
-| **Responses get worse in long chats, or context feels stale.** | Follow [keep sessions focused](/docs/agents/best-practices.md#keep-sessions-focused) to decide when to compact context with `/compact` or start a fresh chat. |
+| **Responses get worse in long chats, or context feels stale.** | [Keep sessions focused](/docs/agents/best-practices.md#keep-sessions-focused) to manage context pressure, or [reset conversation context](/docs/agents/guides/get-agent-back-on-track.md#reset-conversation-context) when earlier decisions or corrections conflict. |
 | **I'm running low on AI credits or hitting rate limits.** | Follow [Reduce AI credit usage](/docs/agents/guides/optimize-usage.md) to trim context and compare model costs. Check [rate-limit guidance](/docs/agents/agent-troubleshooting/faq.md#my-request-is-rate-limited) if requests are blocked while monthly credits remain. |
 | **I need safe defaults before running agents on a sensitive repository.** | Review the [recommended security baseline](/docs/agents/run/security.md#recommended-security-baseline) and confirm Workspace Trust, permissions, and sandboxing before running commands. |
 | **I'm not sure whether to use an agent, inline chat, or inline suggestions.** | Compare interaction modes in [pick the right tool for the task](/docs/agents/best-practices.md#pick-the-right-tool-for-the-task) or the [AI features cheat sheet](/docs/agents/reference/ai-features-cheat-sheet.md#choose-a-feature). |
+| **Which model should I choose, and how do I compare results?** | Follow [Compare and choose models](/docs/agents/guides/choose-a-model.md#choose-your-path) to balance quality, time, and cost and evaluate alternatives on your own code. |
+| **Should I use the {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}, and where should the agent run?** | Use the [parallel-workflow decision table](/docs/agents/guides/parallel-agent-tasks.md#choose-your-parallel-workflow) to choose an interface and file isolation, and compare [execution environments](/docs/agents/concepts/agent-harnesses.md#relate-execution-environments-and-code-isolation) to decide where tools run. |
+| **My MCP server or tool isn't available, or the agent doesn't call it.** | [Troubleshoot MCP servers](/docs/agents/agent-troubleshooting/troubleshooting.md#troubleshoot-mcp-servers) to check status and logs. If the tool is available, [check why it isn't being invoked](/docs/agents/agent-troubleshooting/chat-debug-view.md#an-mcp-tool-is-not-being-invoked). |
 
 ## Experienced-agent fast track
 
