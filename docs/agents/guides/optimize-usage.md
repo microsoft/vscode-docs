@@ -84,6 +84,8 @@ Relevant context helps an agent avoid failed searches, unnecessary tool calls, a
 
 Grounding should narrow the search space, not preload every available source. Include the smallest set of authoritative context that lets the agent complete the task.
 
+For a large repository, follow [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md) to focus discovery without losing relevant dependencies.
+
 ## Exclude files from chat context
 
 Large generated files, build outputs, or irrelevant directories can increase token usage without adding value. Exclude these files to keep agent context focused:

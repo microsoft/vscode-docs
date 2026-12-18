@@ -284,7 +284,7 @@ A successful context engineering setup should result in:
 
 **For teams**: Share context engineering setups through version control and establish team conventions for maintaining shared context.
 
-**For large projects**: Consider creating context hierarchies with project-wide, module-specific, and feature-specific context layers using [instructions files](/docs/agent-customization/custom-instructions.md).
+**For large projects**: Consider creating context hierarchies with project-wide, module-specific, and feature-specific context layers using [instructions files](/docs/agent-customization/custom-instructions.md). Follow [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md) for a concrete example of project-wide guidance, targeted instructions, and a reusable testing skill.
 
 **For long-term projects**: Establish regular context review cycles to keep documentation current and remove outdated information.
 

@@ -1,7 +1,7 @@
 ---
 ContentId: 87225324-0ae8-4dd8-bce1-bb38ec4f29b1
 DateApproved: 12/15/2026
-MetaDescription: Explore a codebase with an agent in {% data variables.product.prodname_vscode_shortname %}, inspect how a feature works, and evaluate trade-offs before editing code.
+MetaDescription: Explore a codebase with an agent in {% data variables.product.prodname_vscode_shortname %}, trace a feature, and evaluate trade-offs before editing code.
 MetaSocialImage: ../images/agents-overview/hero-vscode-dev-agents-dark.png
 Keywords:
 - agents
@@ -30,6 +30,8 @@ Review the [security guidance for working with agents](/docs/agents/run/security
 ## 1. Map the overall architecture
 
 Start with a broad view of the project so you know where application code, shared modules, configuration, and tests live.
+
+For a large repository or monorepo, start with one component rather than requesting a repository-wide map. Follow [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md) for a bounded investigation that follows relevant dependencies.
 
 1. Open the [{% data variables.copilot.chat_view %}](/docs/agents/run/chat-view.md) and start a new chat.
 1. Keep **{% data variables.product.prodname_copilot_short %}** selected as the **Session Target**, **Agent** as the role, and **Manual permissions** enabled.

@@ -721,6 +721,11 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://code.visualstudio.com/docs/agents/guides/work-with-large-codebases</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://code.visualstudio.com/docs/agents/guides/add-a-feature</loc>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>

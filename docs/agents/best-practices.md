@@ -189,6 +189,8 @@ Start with a bounded behavior or component instead of asking the agent to unders
 
 For monorepos or projects with multiple services, use [multi-root workspaces](/docs/editing/workspaces/multi-root-workspaces.md) to scope the workspace, and record non-obvious module boundaries in [project instructions](/docs/agent-customization/custom-instructions.md). [Exclude generated and noisy files from search](/docs/agents/reference/workspace-context.md#improve-agent-search-with-exclusion-settings) to keep searches focused.
 
+To prepare your project and follow a bounded task workflow, see [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md), illustrated with the {% data variables.product.prodname_vscode_shortname %} repository.
+
 ## Next steps
 
 * [Find a guide for your next project task](/docs/agents/guides/overview.md#work-on-a-project).
