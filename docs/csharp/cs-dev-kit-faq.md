@@ -68,67 +68,31 @@ This project has adopted the code of conduct defined by the [Contributor Covenan
 
 ## .NET SDK
 
+### How do I check that C# Dev Kit found everything it needs?
+
+Run **C#: Check health with C# Doctor** from the Command Palette (`kb(workbench.action.showCommands)`). The **Requirements** tab shows whether C# Dev Kit found a supported .NET SDK, and checks NuGet restore, your project configuration, and the .NET runtimes your projects need. When something needs attention, C# Doctor explains the problem and offers a fix. It installs software only when you select that fix.
+
 ### Which .NET SDK should I use with C# Dev Kit?
 
-Download the .NET SDK from the [Download .NET](https://aka.ms/dotnet/download) page. We recommend the latest version. C# Doctor in C# Dev Kit tells you when the installed SDK is too old to use.
+We recommend the latest .NET SDK. If C# Dev Kit can't find an SDK that it supports, C# Doctor offers to install one for you. To install an SDK yourself, use [dotnetup](https://learn.microsoft.com/dotnet/core/tools/dotnetup/getting-started) or download it from the [Download .NET](https://aka.ms/dotnet/download) page.
 
-If your workspace has a `global.json` file that requests an earlier SDK, C# Dev Kit reports that the SDK isn't supported. Update `global.json` to request a newer SDK version.
+If your workspace has a `global.json` file that requests an SDK that isn't installed or isn't supported, C# Doctor offers to install the required SDK or to update `global.json`. It asks before it changes the file and keeps a backup.
 
-### Install script timed out
+### The C# extension fails to download the .NET runtime
 
-Note that, depending on your network speed, installing the .NET Core runtime might take some time. By default, the installation terminates unsuccessfully if it takes longer than 4.5 minutes to finish. If you believe this is too little (or too much) time to allow for the download, you can change the timeout value by setting `dotnetAcquisitionExtension.installTimeoutValue` to a custom value.
+The C# extension needs a .NET runtime for its language server. If it doesn't find a suitable runtime on your machine, it uses the [.NET Install Tool](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.vscode-dotnet-runtime) to download one. This download is separate from the .NET SDK. If the download fails or times out:
 
-[Learn more about configuring {% data variables.product.prodname_vscode_shortname %} settings](/docs/configure/settings.md) and see below for an example of a custom timeout in a `settings.json` file. In this example, the custom timeout value is 180 seconds, or 3 minutes:
+* To allow more time, set `dotnetAcquisitionExtension.installTimeoutValue` (in seconds).
+* If you use a proxy that can't be detected automatically, set `dotnetAcquisitionExtension.proxyUrl`.
+* To use a .NET installation that's already on your machine, set `dotnetAcquisitionExtension.existingDotnetPath`:
 
-```json
-{
-    "dotnetAcquisitionExtension.installTimeoutValue": 180
-}
-```
-
-### Error acquiring .NET SDK
-
-![Error acquiring .NET SDK](images/faq/error-acquiring-dotnet-7.png)
-
-Note: If you are located in China, your .NET SDK download may be blocked and cause a timeout.
-
-You will need to make sure you have .NET SDK installed. As a workaround, you can point the .NET runtime acquisition extension to an existing .NET install:
-
-![Point the .NET runtime acquisition extension to an existing .NET SDK install](images/faq/point-dotnet-runtime-to-existing-dotnet-install.png)
-
-### How do I manually install .NET?
-
-If .NET installation is failing or you want to reuse an existing installation of .NET, you can use the `dotnetAcquisitionExtension.existingDotnetPath` setting. .NET can be manually installed from the **C# Dev Kit Walkthrough** or the [.NET website](https://dotnet.microsoft.com/download). To direct the extension to that installation, update your settings with the extension ID and the path as illustrated below:
-
-#### Windows
-
-```json
-{
-    "dotnetAcquisitionExtension.existingDotnetPath": [
-        { "extensionId": "msazuretools.azurerm-vscode-tools", "path": "C:\\Program Files\\dotnet\\dotnet.exe" }
-    ]
-}
-```
-
-#### macOS
-
-```json
-{
-    "dotnetAcquisitionExtension.existingDotnetPath": [
-        { "extensionId": "msazuretools.azurerm-vscode-tools", "path": "/usr/local/share/dotnet/dotnet" }
-    ]
-}
-```
-
-### The extension thinks I am offline with error response of 400 or 407, and I have a proxy
-
-If your system uses a proxy and has registry access disabled, you need to explicitly set the proxy URL in the extension settings. Proxies are automatically detected when set via environment variables and the registry, but if your proxy is only managed via registry keys and registry access is disabled, the extension cannot find it. To set the proxy URL, add the extension setting below:
-
-```json
-{
-    "dotnetAcquisitionExtension.proxyUrl": "https://your_proxy_url:port"
-}
-```
+    ```json
+    {
+        "dotnetAcquisitionExtension.existingDotnetPath": [
+            { "extensionId": "ms-dotnettools.csharp", "path": "C:\\Program Files\\dotnet\\dotnet.exe" }
+        ]
+    }
+    ```
 
 ## Project System
 
@@ -158,20 +122,6 @@ Select the **Open log** button to open a view showing a stack trace of where the
 
 Select **Show error**. This opens the Output panel for NuGet. Read through the error to determine why the package restore was unable to complete. If you are unable to resolve the problem, report the issue through {% data variables.product.prodname_vscode_shortname %}.
 
-### C# Dev Kit reports "A compatible .NET SDK was not found"
-
-The most likely cause of this error is a `global.json` file that specifies a different SDK than what is installed on the system.
-
-Open the Output window and switch to the **Projects** pane to look for more information. You should see something like this:
-
-![Output Window Projects Pane](images/faq/output-window-projects.png)
-
-To fix the issue, either update the `global.json` to specify an installed SDK or install the specified SDK from the [Download .NET](https://aka.ms/dotnet/download) page.
-
-Next, close and reopen the workspace.
-
-It is also possible that the SDK is not installed in a location known to C# Dev Kit. This can happen, for example, if the SDK was installed by a package manager rather than through the Microsoft-provided installers. To fix this, uninstall the SDK via the package manager, and then install it via [Download .NET](https://aka.ms/dotnet/download).
-
 ## Test Explorer
 
 ### Why don't my tests appear in the Test Explorer panel?
@@ -183,8 +133,6 @@ C# Dev Kit also requires that it has built your project successfully before test
 Once you have validated that C# Dev Kit loaded your test project, build it by right-clicking the solution or project file in the Explorer view and selecting **Build**, or use `kb(workbench.action.tasks.build)`. Once the build has been completed, your tests will appear in the Test Explorer panel.
 
 If your tests are still not appearing, consider the following additional checks:
-- **Supported .NET Core SDK**: Ensure you are using a supported .NET Core SDK for your platform and machine. Some SDKs do not work on specific operating systems or architectures. For more information, check the official .NET download page: [https://dotnet.microsoft.com/en-us/download](https://dotnet.microsoft.com/en-us/download).
-- **Valid SDK installation**: Verify that a valid SDK installation is detected. You can [enable diagnostic logging](#how-do-i-collect-logs-for-troubleshooting-issues-with-test-explorer) to check which SDK is detected for your .NET project. Note that .NET SDKs installed via unsupported tools like ASDF or [Mise](https://mise.jdx.dev/) may not be detected, as they deviate from Microsoft’s official installation methods. We recommend following the [official instructions](https://dotnet.microsoft.com/en-us/download).
 - **Build output**: Confirm that the build is complete and has generated the corresponding output binaries, such as `.dll` or `.exe` files.
 - **Project loading**: Ensure all projects have finished loading, and that your test projects appear in the C# Project Details view.
 
@@ -251,19 +199,7 @@ Once you've made this change, reload the window by opening the Command Palette (
 
 ### C# extension fails to launch the server
 
-As a workaround, you can point the .NET runtime acquisition extension to an existing .NET 7 install with the `dotnetAcquisitionExtension.existingDotnetPath` setting:
-
-```json
-{
-    "dotnetAcquisitionExtension.existingDotnetPath": [
-        {
-            "extensionId": "msazuretools.azurerm-vscode-tools",
-            "path": "C\\Program Files\\dotnet\\dotnet.exe"
-        }
-    ]
-}
-
-```
+The C# extension's language server needs a .NET runtime. If the extension can't find or download one, see [The C# extension fails to download the .NET runtime](#the-chash-extension-fails-to-download-the-net-runtime).
 
 ### I have too many diagnostics or I don't have enough diagnostics
 

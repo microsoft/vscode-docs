@@ -19,7 +19,7 @@ Keep in mind, that this guide won't teach you C#. Instead, it teaches you how to
 
 - [{% data variables.product.prodname_vscode %}](https://code.visualstudio.com)
 - [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension
-- For .NET Development, the [.NET SDK](https://dotnet.microsoft.com/download). We recommend the latest version. C# Doctor in C# Dev Kit tells you when the installed SDK is too old to use.
+- For .NET development, the .NET SDK. We recommend the latest version. Install it with [dotnetup](https://learn.microsoft.com/dotnet/core/tools/dotnetup/getting-started), or download it from the [Download .NET](https://dotnet.microsoft.com/download) page. If C# Dev Kit can't find a supported SDK, C# Doctor offers to install one for you.
 
 ## Install
 
