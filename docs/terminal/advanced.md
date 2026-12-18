@@ -183,7 +183,7 @@ When launching multiple {% data variables.product.prodname_vscode_shortname %} i
 * The first {% data variables.product.prodname_vscode_shortname %} instance inherits environment variables from the parent process (for example, the shell or application that launched {% data variables.product.prodname_vscode_shortname %}).
 * Subsequent {% data variables.product.prodname_vscode_shortname %} instances inherit environment variables from the first running {% data variables.product.prodname_vscode_shortname %} instance, not from the parent process.
 
-To isolate environment variables between {% data variables.product.prodname_vscode_shortname %} instances, use the [`--user-data-dir` command-line option](/docs/configure/command-line.md#isolating-vs-code-instances) to run each instance with a separate user data directory. This ensures that each instance maintains its own environment, settings, and extensions.
+To isolate environment variables between {% data variables.product.prodname_vscode_shortname %} instances, use the [`--user-data-dir` command-line option](/docs/configure/command-line.md#isolating-vs-code-instances) to run each instance with a separate user data directory. To store installed extensions separately, also specify a different `--extensions-dir` for each instance.
 
 ### Interaction with `$LANG`
 

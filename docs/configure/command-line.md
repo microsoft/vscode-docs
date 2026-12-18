@@ -128,7 +128,7 @@ There are several CLI options that help with reproducing errors and advanced set
 Argument|Description
 ------------------|-----------
 `--extensions-dir <dir>` | Set the root path for extensions.<br>Overridden in [Portable Mode](/docs/setup/portable.md) by the `data` folder.
-`--user-data-dir <dir>` | Specifies the directory that user data is kept in. Can be used to run multiple isolated instances of {% data variables.product.prodname_vscode_shortname %} with separate environments, settings, and extensions. Also useful when running as root.<br>Overridden in [Portable Mode](/docs/setup/portable.md) by the `data` folder.
+`--user-data-dir <dir>` | Specifies the directory that user data is kept in. Can be used to run multiple isolated instances of {% data variables.product.prodname_vscode_shortname %} with separate environments and settings. Also useful when running as root.<br>Overridden in [Portable Mode](/docs/setup/portable.md) by the `data` folder.
 `-s, --status` | Print process usage and diagnostics information.
 `-p, --performance` | Start with the **Developer: Startup Performance** command enabled.
 `--disable-gpu` | Disable GPU hardware acceleration.
@@ -163,11 +163,10 @@ Each instance with a different `--user-data-dir` will maintain its own:
 
 * Environment variables
 * Settings and preferences
-* Installed extensions
 * UI state and layout
 
 > [!NOTE]
-> When using `--user-data-dir`, you'll need to reinstall extensions for each user data directory, as extensions are stored separately.
+> By default, instances share the directory for installed extensions. To use separate directories, add `--extensions-dir ~/vscode-extensions-project1` to the first command and `--extensions-dir ~/vscode-extensions-project2` to the second.
 
 ## Create remote tunnel
 
