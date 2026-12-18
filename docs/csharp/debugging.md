@@ -1,6 +1,6 @@
 ---
 ContentId: f4507411-1780-4b80-8816-657c09585c19
-DateApproved: 6/6/2023
+DateApproved: 12/18/2026
 MetaDescription: See how you can run and debug your C# source code
 MetaSocialImage:
 ---
@@ -20,11 +20,11 @@ With the C# Dev Kit extension installed and no debug configurations available to
 
 You can also start a debugging session from the **Run and Debug** view from the side bar of {% data variables.product.prodname_vscode_shortname %}. See more at [Debugging in {% data variables.product.prodname_vscode_shortname %}](/docs/debugtest/debugging.md).
 
-![Debugging using Run and Debug](images/debugging/run-and-debug.gif)
+![Screenshot showing the Run and Debug view with the debugger paused at a breakpoint in Program.cs, with the Debug toolbar and the Variables section highlighted.](images/debugging/run-and-debug-2026121601.png)
 
-### Debug with Solution Explorer
+### Debug from the Explorer or C# Project Details
 
-With the C# Dev Kit extension installed, there is a **Debug** context menu when you right-click on your project in the Solution Explorer.
+With the C# Dev Kit extension installed, there is a **Debug** context menu when you right-click a project file (`.csproj`) or a folder that contains a project in the Explorer view. The same menu is available when you right-click a project in the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view).
 
 There are three options:
 
@@ -32,7 +32,7 @@ There are three options:
 * **Start without Debugging** - This runs your project without a debugger attached.
 * **Step into New Instance** - This starts your project with a debugger attached but stops at the entrypoint of your code.
 
-![Debugging using Solution Explorer](images/debugging/solution-explorer-debug.gif)
+![Screenshot showing the Explorer context menu for Bank.csproj with C# Dev Kit build, debug, and package management actions.](images/project-management/explorer-project-actions.png)
 
 ### Debug with Command Palette
 
@@ -40,7 +40,7 @@ With the C# Dev Kit extension installed, you can also start debugging from the C
 
 Note: This adds a launch configuration entry to your debug dropdown list.
 
-![Debugging using Command Palette](images/debugging/select-and-start-debugging.gif)
+![Screenshot showing the Debug: Select and Start Debugging picker listing the C# launch target for the Bank project, with Bank highlighted.](images/debugging/select-and-start-debugging-2026121701.png)
 
 ### Debug with dynamic (in-memory) launch configurations
 
@@ -48,15 +48,13 @@ With the C# Dev Kit extension installed, you can create dynamic launch configura
 
 #### Existing launch.json
 
-If you have an existing `launch.json`, you can go to the Debug view, select the dropdown, and select the `C#` option. This should give you a selection of launch targets that you can add to your dropdown list. After selecting, you can hit `kb(workbench.action.debug.start)` or **Start Debugging** with the newly generated configuration.
+If you have an existing `launch.json`, you can go to the Debug view, select the dropdown, and select the **C#...** option. This should give you a selection of launch targets that you can add to your dropdown list. After selecting, you can hit `kb(workbench.action.debug.start)` or **Start Debugging** with the newly generated configuration.
 
-![Add Dynamic C# Configuration](images/debugging/add-dynamic-configuration.gif)
+![Screenshot showing the Run and Debug configuration dropdown with the C# option highlighted.](images/debugging/add-dynamic-configuration-2026121601.png)
 
 #### No launch.json
 
-If you do not have a `launch.json` in your project, you can add and access these dynamic configurations in the **Show all automatic debug configurations** in the Debug view.
-
-![Debug with Show all automatic debug configurations](images/debugging/show-all-automatic-debug-config.gif)
+If you do not have a `launch.json` in your project, you can add and access these dynamic configurations with the **Debug: Select and Start Debugging** command, as described in [Debug with Command Palette](#debug-with-command-palette).
 
 #### Removing dynamic (in-memory) launch configurations
 
@@ -64,7 +62,7 @@ You can remove the generated configurations with Command Palette `kb(workbench.a
 
 In the dropdown, it lists all your existing debug configurations. If you hover over the dynamic configurations, a clickable trashcan icon appears on the right. You can select that icon to remove the dynamic configuration.
 
-![Remove dynamic configuration](images/debugging/delete-dynamic-config.gif)
+![Screenshot showing the Debug: Select and Start Debugging picker with the Remove Launch Configuration trash can icon highlighted on a saved C# dynamic configuration.](images/debugging/delete-dynamic-config-2026121601.png)
 
 ### Debug with editor debug/run buttons
 
@@ -92,9 +90,9 @@ There are many options and settings available to configure the debugger. You can
 
 ### launchSettings.json
 
-If you have `launchSettings.json` from Visual Studio, you should see your profiles listed using [Run from F5](#debug-with-f5) or [Run from Command Palette](#debug-with-command-palette).
+If you have `launchSettings.json` from Visual Studio, you should see your profiles listed using [Run from F5](#debug-with-f5) or [Run from Command Palette](#debug-with-command-palette). Each profile appears as `C#: <project> [<profile>]`, for example `C#: Bank [Bank (Verbose)]`.
 
-![Debugging using launchSettings.json](images/debugging/launch-profiles-debug.gif)
+![Screenshot showing the launch target picker with the Default Configuration, Bank, and Bank (Verbose) launch profiles for the Bank project highlighted.](images/debugging/launch-profiles-debug-2026121701.png)
 
 Refer to [Configuring C# debugging](/docs/csharp/debugger-settings.md) for more details.
 
@@ -134,7 +132,7 @@ This property is ignored unless `mode` is set to `loadOnlyIncluded`
 * `csharp.debug.allowFastEvaluate` - When true (the default state), the debugger will attempt faster evaluation by simulating execution of simple properties and methods.
 * `csharp.experimental.debug.hotReload` - When true, the debugger will enable applying changes while debugging if the target application supports hot reload.
 * `csharp.debug.hotReloadOnSave` - When true (the default state), the debugger will automatically apply code changes when the file is saved.
-* `csharp.debug.hotReloadVerbosity` - Controls the logging verbosity for the **C# Hot Reload** Output window. It can be set from `minimal` (default), `detailed` or `diagnostic`. It is recommended to increase the verbosity level if hot reload starts behaving unexpectedly.
+* `csharp.debug.hotReloadVerbosity` - Controls the logging verbosity for the **.NET Hot Reload** Output window. It can be set from `minimal` (default), `detailed` or `diagnostic`. It is recommended to increase the verbosity level if hot reload starts behaving unexpectedly.
 * `csharp.debug.terminateChildProcesses` - When the debug session ends, if this is set to `true`, the debugger will terminate the debuggee and all child processes it spawned. If set to `false`, only the debuggee itself is terminated and child processes are left running. This option defaults to `false`.
   - On Windows, child processes are tracked using a Job Object. Processes that need to outlive the debug session can opt out by passing the `CREATE_BREAKAWAY_FROM_JOB` flag when calling `CreateProcess`.,
 
@@ -254,8 +252,6 @@ Once a Hot Reload session starts and new changes are made, you can apply these c
 | Hot Reload <br> `kbstyle(Ctrl+Shift+Enter)` | Apply code changes, available from the **Debug Toolbar**. |
 | Save File <br> `kb(workbench.action.files.save)`        | Start applying code changes if `csharp.debug.hotReloadOnSave` is set to true. See [User settings](#user-settings) for more information. |
 | Continue / Step Over / Step Into / Step Out <br> `kb(workbench.action.debug.continue)` / `kb(workbench.action.debug.stepOver)` / `kb(workbench.action.debug.stepInto)` / `kb(workbench.action.debug.stepOut)`        | When changes were made while on a break state (for example, while stopped at a breakpoint), these commands will automatically apply them. |
-
-![Hot Reload demonstrated on ASP.NET](images/debugging/hotreload-demo.gif)
 
 ## Next steps
 

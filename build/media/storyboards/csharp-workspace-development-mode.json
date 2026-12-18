@@ -1,0 +1,77 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "csharp-workspace-development-mode",
+  "article": "docs/csharp/project-management.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "global.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "statusbar": {
+      "selector": ".part.statusbar"
+    },
+    "sidebar": {
+      "selector": ".part.sidebar"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "statusbar",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "statusbar",
+      "text": "C# Workspace Dev Mode",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "statusbar",
+      "text": "Projects: 1",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "sidebar",
+      "text": "C# Project Details",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "sidebar",
+      "text": "Bank",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "workspace-development-mode.png",
+    "alt": "Screenshot showing the C# Workspace Dev Mode status bar item, a Projects: 1 count, and the Bank project in the C# Project Details view."
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

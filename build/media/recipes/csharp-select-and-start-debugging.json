@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-select-and-start-debugging",
+  "storyboard": "build/media/storyboards/csharp-select-and-start-debugging.json",
+  "outputs": [
+    {
+      "id": "select-and-start-debugging",
+      "base": "docs/csharp/images/debugging/select-and-start-debugging",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {"x": 520, "y": 0, "width": 885, "height": 340}
+      },
+      "assets": ["docs/csharp/images/debugging/select-and-start-debugging-2026121701.png"]
+    }
+  ]
+}
