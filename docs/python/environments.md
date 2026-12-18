@@ -48,12 +48,7 @@ The following environment managers are discovered automatically:
 
 Discovery runs automatically when the extension activates. The extension uses the Python Environment Tool (PET) Rust binary that scans your system for Python environments. PET finds environment managers by checking your PATH (for example, by looking for `conda`, `pyenv`, and `poetry` executables) and known installation locations, and then searches for environments managed by each of these environment managers.
 
-To manually trigger a refresh:
-
-1. Open the Command Palette (`Cmd+Shift+P` or `Ctrl+Shift+P`)
-2. Run **Python: Refresh All Environment Managers**
-
-You can also click the refresh icon in the **Environment Managers** view header.
+To manually trigger a refresh, select the refresh icon in the **Environment Managers** view header.
 
 ![Screenshot showing the Environment Managers panel in the Python sidebar with the refresh button highlighted in the view header.](images/environments/environmentRefresh.png)
 
@@ -157,10 +152,10 @@ To override this priority order, set `python-envs.defaultEnvManager` to prefer a
 For advanced troubleshooting, run the Python Environment Tool (PET) directly to see raw discovery output:
 
 1. Open the Command Palette
-2. Run **Python: Run Python Environment Tool (PET) in Terminal...**
+2. Run **Python: Run Python Environment Tool (PET) in Terminal**
 3. Choose an option:
    * **Find All Environments**: runs `pet find --verbose` to list all discovered environments with detailed output
-   * **Resolve Environment...**: enter a path to a Python executable to debug why a specific environment isn't being detected
+   * **Resolve Environment**: enter a path to a Python executable to debug why a specific environment isn't being detected
 
 ![Screenshot showing the {% data variables.product.prodname_vscode_shortname %} terminal with verbose output from the Python Environment Tool, displaying a breakdown of search times by locator, environment counts by type, and discovered managers.](images/environments/PETVerbose.png)
 
