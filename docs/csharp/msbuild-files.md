@@ -36,7 +36,7 @@ When you open an MSBuild file, C# Dev Kit provides the following features:
 C# Dev Kit shows CodeLens information above the project element and above each NuGet package declaration, such as `<PackageReference>` and `<PackageVersion>`. This information lets you review and update your packages without leaving the file.
 
 * **Project summary**: The project element shows the number of package references and project references in the file.
-* **Current version**: Each package shows its current version with a status indicator: green when the package is on the latest stable version, yellow when a newer version is available, and red when the version has a known vulnerability. Select the version to pick a different version from the configured package sources.
+* **Current version**: Each package shows its current version with a status indicator: 🟢 when the package is on the latest stable version, ⬆️ when a newer version is available, and ⚠️ when the version has a known vulnerability. Select the version to pick a different version from the configured package sources.
 * **Latest version**: When a newer stable version is available, select **latest** to update the package to that version.
 * **Vulnerabilities**: When the current version has a known vulnerability, the CodeLens shows its severity. Vulnerability information is shown for saved files.
 * **Package source**: The CodeLens shows which configured NuGet source provides the package information. For packages from nuget.org, select **nuget.org** to open the package page in your browser.
@@ -45,7 +45,7 @@ If your solution uses [central package management](https://learn.microsoft.com/n
 
 To include prerelease versions when you change a package version, enable the `setting(nuget.includePrereleasePackageVersions)` setting.
 
-![Screenshot showing NuGet package CodeLens in Bank.csproj with the installed Serilog version, the latest available version, and the package source.](images/msbuild-files/nuget-package-codelens.png)
+![Screenshot showing NuGet package CodeLens in Bank.csproj with an update-available icon next to the installed Serilog version, the latest available version, and the package source.](images/msbuild-files/nuget-package-codelens-2026121701.png)
 
 For other ways to add, update, and remove packages, see [NuGet in {% data variables.product.prodname_vscode_shortname %}](/docs/csharp/package-management.md).
 
