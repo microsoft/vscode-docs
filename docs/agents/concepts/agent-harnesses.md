@@ -52,9 +52,9 @@ Several choices determine how an agent works. They work together, but they are n
 
 ### Model access
 
-You can access models through {% data variables.product.prodname_copilot %}, another account supported by the selected harness, or a configured model provider that uses your API key. Access might require a subscription or usage-based billing. The service that provides access is not necessarily the model developer. For example, {% data variables.product.prodname_copilot_short %} can provide access to Claude-family models developed by Anthropic.
+Model access and harness choice are separate. Each harness determines which models and credential options it supports, and signing in to one service doesn't enable every harness. For example, selecting a Claude-family model through {% data variables.product.prodname_copilot_short %} doesn't switch to the Claude harness. Your account and organization policies also affect availability.
 
-Model access and harness choice are separate. A {% data variables.product.prodname_copilot_short %} subscription can provide access to models in multiple supported harnesses, but signing in does not make every harness available. Each harness determines which models and access options it supports. Selecting a Claude model in the {% data variables.product.prodname_copilot_short %} harness does not switch to the Claude harness. Your account and organization policies also affect availability. Learn how to [configure model access and choose a model](/docs/agent-customization/language-models.md).
+Learn about subscriptions, BYOK, and local model hosting in [model access, hosting, and BYOK](/docs/agents/concepts/language-models.md#model-access-hosting-and-byok), or [configure model access](/docs/agent-customization/language-models.md).
 
 ### Harness and host
 

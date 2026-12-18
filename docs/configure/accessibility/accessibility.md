@@ -64,7 +64,7 @@ The default Color Theme for {% data variables.product.prodname_vscode_shortname 
 
 To customize the error and warning squiggles, go to **File** > **Preferences** > **Settings** for user settings. Search for "color customizations" to find the **Workbench: Color Customizations** setting, and open your user `settings.json` file by selecting **Edit in settings.json**.
 
-![JSON file settings icon](images/accessibility/accessibility-settings-json-file.png)
+![The Edit in settings.json link under Workbench: Color Customizations in Settings](images/accessibility/accessibility-settings-json-file.png)
 
 In your `settings.json` file, nest the following code inside the outermost curly braces. You can assign a color to each object by entering a hex code.
 
@@ -75,7 +75,7 @@ In your `settings.json` file, nest the following code inside the outermost curly
 }
 ```
 
-In the following example, the warning color is applied when a comma is missing after a JSON item.
+In the following example, a missing comma causes a yellow error squiggle under the next property name.
 
 ![JSON code to alter error/warning squiggle colors](images/accessibility/accessibility-extension-squiggles.png)
 
@@ -84,7 +84,7 @@ In the following example, the warning color is applied when a comma is missing a
 * `editorError.background` - Overrides the highlight color of an error.
 * `editorWarning.background` - Overrides the highlight color of a warning.
 
-Assigning a color to the background of `editorError` and `editorWarning` also helps to identify potential issues. The color that you choose will highlight the respective error or warning. The colors shown in the preceding example, `#ffef0f` (yellow) and `#37777ff` (blue), are more accessible to individuals with common forms of color vision deficiencies.
+Assigning a color to the background of `editorError` and `editorWarning` also helps to identify potential issues. The color that you choose will highlight the respective error or warning. The colors shown in the preceding example, `#ffef0f` (yellow) and `#3777ff` (blue), are more accessible to individuals with common forms of color vision deficiencies.
 
 ### Selecting accessible colors
 

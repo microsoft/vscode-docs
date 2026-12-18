@@ -74,7 +74,7 @@ The following table lists additional commands and keyboard shortcuts supported w
 
 The **Python Interactive** window, mentioned in the previous section, can be used as a standalone console with arbitrary code (with or without code cells). To use the window as a console, open it with the **Jupyter: Create Interactive Window** command from the Command Palette. You can then type in code, using `kbstyle(Enter)` to go to a new line and `kbstyle(Shift+Enter)` to run the code.
 
-To use the window with a file, use the **Jupyter: Run Current File in Python Interactive Window** command from the Command Palette.
+To use the window with a file, use the **Jupyter: Run Current File in Interactive Window** command from the Command Palette.
 
 ### IntelliSense
 
@@ -170,7 +170,7 @@ The {% data variables.product.prodname_vscode %} debugger lets you step through 
 
 1. To start the debugger, use one of the following options:
 
-    - For the whole notebook, open the Command Palette (`kb(workbench.action.showCommands)`) and run the **Jupyter: Debug Current File in Python Interactive Window** command.
+    - For the whole notebook, open the Command Palette (`kb(workbench.action.showCommands)`) and run the **Jupyter: Debug Current File in Interactive Window** command.
     - For an individual cell, use the **Debug Cell** adornment that appears above the cell. The debugger specifically starts on the code in that cell. By default, **Debug Cell** just steps into user code. If you want to step into non-user code, you need to uncheck **Debug Just My Code** in the Jupyter extension settings (`kb(workbench.action.openSettings)`).
 
 1. To familiarize yourself with the general debugging features of {% data variables.product.prodname_vscode_shortname %}, such as inspecting variables, setting breakpoints, and other activities, review [{% data variables.product.prodname_vscode_shortname %} debugging](/docs/debugtest/debugging.md).
@@ -184,7 +184,6 @@ The {% data variables.product.prodname_vscode %} debugger lets you step through 
 In addition to opening a Jupyter notebook, you can also use one of the following commands from the Command Palette (`kb(workbench.action.showCommands)`) to export content from a Python file in {% data variables.product.prodname_vscode_shortname %} to a Jupyter notebook (with the `.ipynb` extension).
 
 - **Jupyter: Export Current Python File as Jupyter Notebook**: creates a Jupyter notebook from the contents of the current file, using the `# %%` and `# %% [markdown]` delimiters to specify their respective cell types.
-- **Jupyter: Export Current Python File and Output as Jupyter Notebook**: creates a Jupyter notebook from the contents of the current file and includes output from code cells.
-- **Jupyter: Export Interactive Window as Jupyter Notebook**: creates a Jupyter notebook from the contents of the Python Interactive window.
+- **Jupyter: Export to Jupyter Notebook**: creates a Jupyter notebook from the contents of the Python Interactive window.
 
 After exporting the contents, {% data variables.product.prodname_vscode_shortname %} displays a prompt through which you can open the notebook in a browser.

@@ -193,14 +193,14 @@ Below are all the supported commands for testing with the Python extension in {%
 |  **Test: Peek Output** | Opens the error peek view for a test method that has failed. |
 |  **Test: Refresh Tests** | Perform test discovery and updates the Test Explorer to reflect any test changes, addition, or deletion. Similar to **Python: Discover Tests** on versions prior to 2021.9. |
 |  **Test: Rerun Failed Tests** | Run tests that failed in the most recent test run. Similar to **Python: Run Failed Tests** on versions prior to 2021.9.  |
-|  **Test: Rerun Last Run** | Debug tests that were executed in the most recent test run.  |
+|  **Test: Rerun Last Run** | Run tests that were executed in the most recent test run.  |
 |  **Test: Run All Tests** |  Run all discovered tests. Equivalent to **Python: Run All Tests** on versions prior to 2021.9.  |
 |  **Test: Run All Tests with Coverage** |  Run all discovered tests and calculate how much of your code is covered by your tests.  |
 |  **Test: Run Test at Cursor** |  Run the test method where you have your cursor focused on the editor.  Similar to **Python: Run Test Method...** on versions prior to 2021.9. |
-|  **Test: Run Test in Current File** | Run tests in the file that is currently in focus on the editor. Equivalent to **Python: Run Current Test File** on versions prior to 2021.9. |
+|  **Test: Run Tests in Current File** | Run tests in the file that is currently in focus on the editor. Equivalent to **Python: Run Current Test File** on versions prior to 2021.9. |
 |  **Test: Show Output** | Open the output with details of all the test runs. Similar to **Python: Show Test Output** on versions prior to 2021.9. |
 |  **Testing: Focus on Test Explorer View** | Open the Test Explorer view. Similar to **Testing: Focus on Python View** on versions prior to 2021.9. |
-|  **Test: Stop Refreshing Tests** | Cancel test discovery. |
+|  **Test: Cancel Test Refresh** | Cancel test discovery. |
 
 ## Test configuration settings
 

@@ -258,6 +258,6 @@ See the details at [Adding TypeScript](https://create-react-app.dev/docs/adding-
 
 ### Can I get IntelliSense within declarative JSX?
 
-Yes. For example, if you open the `create-react-app` project's `App.js` file, you can see IntelliSense within the React JSX in the `render()` method.
+Yes. In `App.js`, try IntelliSense inside the JSX returned by the `App` function, for example in the `src` expression shown below.
 
 ![JSX IntelliSense](images/reactjs/jsx-intellisense.png)

@@ -23,12 +23,11 @@ Agents can change files and act on external systems, so using them requires more
 
 This article explains AI limitations, where information goes, and how approvals, trust, and isolation work together. Use it to understand the protections you need before following the [security setup guidance](/docs/agents/run/security.md).
 
-<div class="docs-action" data-show-in-doc="false" data-show-in-sidebar="true" title="Learn more about AI safety">
+{% action-card title="Learn more about AI safety" display="sidebar" %}
 Understand the control mechanisms and safety considerations for using AI in {% data variables.product.prodname_vscode_shortname %}.
 
 * [Learn about AI safety](/docs/agents/run/security.md)
-
-</div>
+{% /action-card %}
 
 ## AI limitations to watch for
 
@@ -42,17 +41,57 @@ Treat AI-generated output as a draft that requires your judgment. For nondetermi
 
 ## Stay in control
 
-Agents can read files, edit code, run terminal commands, and call external services. {% data variables.product.prodname_vscode_shortname %}'s trust model layers several control mechanisms so you remain in charge of what reaches your codebase:
+Agents can read files, edit code, run terminal commands, and call external services. {% data variables.product.prodname_vscode_shortname %}'s trust model layers five independent controls so you remain in charge of what reaches your codebase:
 
-* **Review before integrating.** Agents can save edits directly in the session folder or worktree. Inspect the changes in a diff before you commit, merge, or create a pull request. For supported sessions, [checkpoints](/docs/agents/run/review-code-edits.md#restore-a-checkpoint) restore affected workspace files and chat to an earlier point.
-* **Review actions that need confirmation.** With [Manual permissions](/docs/agents/run/approvals.md#permission-levels) in {% data variables.product.prodname_copilot_short %} sessions, runtime decisions, rules, and saved approvals can permit actions automatically. Other actions require confirmation. [Sensitive-file approval](/docs/agents/run/review-code-edits.md#require-approval-before-sensitive-edits) adds review for supported edits, but isn't a filesystem restriction or a guarantee of prompts in every permission mode.
-* **Constrain autonomy.** Choose the [available tools](/docs/agents/run/tools.md#manage-available-tools) and the [permission level](/docs/agents/run/approvals.md#permission-levels) appropriate for the task. Making a tool available and approving a specific use of that tool are separate decisions.
-* **Restrict process access.** [Agent sandboxing](#agent-sandboxing) limits the file system and network resources that covered processes can access. It complements approval checks rather than replacing them.
-* **Trust boundaries.** {% data variables.product.prodname_vscode_shortname %} uses trust decisions for workspaces, extensions, MCP servers, and network domains. Workspace MCP servers inherit Workspace Trust.
+1. **Organization policies** set outer limits on harnesses, models, tools, permission levels, and sandboxing on managed devices.
+1. **Trust boundaries** require explicit trust for workspaces, extension publishers, MCP servers, and network destinations before code or services run.
+1. **Permissions and approvals** determine which tool calls require confirmation before execution.
+1. **Agent sandboxing** restricts which file paths and network destinations covered shell and server processes can access at the operating-system level.
+1. **Review before integrating** lets you inspect saved diffs and validation results before committing, merging, or creating a pull request.
 
 For approval rules, sensitive-file protection, sandboxing setup, and organization policies, see [AI security in {% data variables.product.prodname_vscode_shortname %}](/docs/agents/run/security.md).
 
-Always review AI-generated code before committing. Verify that it handles edge cases, follows your project's conventions, and doesn't introduce security issues. Stopping a request or restoring workspace files doesn't reverse completed terminal commands, network requests, deployments, or changes to external services.
+Always review AI-generated code before committing. Verify that it handles edge cases, follows your project's conventions, and doesn't introduce security issues. Stopping a request or restoring [checkpoints](/docs/agents/run/review-code-edits.md#restore-a-checkpoint) doesn't reverse completed terminal commands, network requests, deployments, or changes to external services.
+
+## Permissions, approvals, and autonomy
+
+Making a tool available, letting it run without asking, and letting an agent continue across turns are separate decisions.
+
+### Permission levels and Autopilot mode
+
+In {% data variables.product.prodname_copilot_short %} sessions, the permission level controls when tool calls pause for your confirmation:
+
+| Permission level | How actions are reviewed |
+|------------------|--------------------------|
+| **Manual permissions** (default) | You review actions that aren't already permitted by runtime decisions, terminal rules, or saved approvals. Manual doesn't mean every action prompts. |
+| **{% data variables.copilot.assisted_permissions_caps %}** | A model evaluates proposed actions against safety guidance and any custom approval instructions you provide, asking you about actions that need review. The reviewer can make mistakes. |
+| **Allow all** | Skips ordinary tool confirmations, including for destructive actions. Doesn't override organization policy or expand sandbox restrictions. |
+
+**Autopilot** is a continuation mode, not a permission level. It lets the agent keep working across multiple turns until it determines the task is complete, while still following the session's selected permission level and sandbox restrictions.
+
+Other harnesses have their own approval models rather than sharing {% data variables.product.prodname_copilot_short %} permission levels. {% data variables.product.prodname_anthropic_claude_short %} provides permission modes (from **Ask Before Edits** to **Auto Mode** and **Bypass Permissions**), and {% data variables.product.prodname_openai_codex_short %} provides approval presets (**Default Permissions**, **Auto-Review**, **Full Access**) that combine review behavior with sandbox access. See [approval behavior by harness](/docs/agents/run/approvals.md#how-approvals-work).
+
+### Approval scopes
+
+When you approve a tool call in a {% data variables.product.prodname_copilot_short %} session, you choose how broadly that approval persists:
+
+* **Allow Once** permits only the current call without saving a rule.
+* **In this Session** applies to matching requests while you continue or resume the current session.
+* **Always Allow** saves the approval for future sessions on the same Agent Host, including after a restart.
+
+[Sensitive-file approval](/docs/agents/run/review-code-edits.md#require-approval-before-sensitive-edits) adds review for supported edits to sensitive files, though it isn't a filesystem restriction and auto-approval modes can bypass it.
+
+### Organization policies
+
+On enterprise-managed devices and plans, administrators can restrict available harnesses, models, tools, permission levels, session sync, and sandboxing through [enterprise AI policies](/docs/enterprise/manage-ai-settings.md). User settings, saved approvals, and customizations can't override organization policies.
+
+### Unattended and external actions
+
+Some capabilities run unattended or reach beyond your project folder and need extra care:
+
+* **[Agent automations](/docs/agents/concepts/automations.md)** run saved prompts on a schedule or repository event without interactive prompting. Validate a manual run first, grant only required tools, and note that local approval and sandbox settings don't configure cloud automations `feature(cloud-automations)`.
+* **Desktop {% data variables.copilot.computer_use %}** `feature(computer-use)` can inspect and interact with applications outside your workspace. Review application-access requests and avoid exposing sensitive windows.
+* **Shared browser tabs** give an agent access to the tab's existing cookies and sign-in state, unlike isolated agent-opened tabs. Revoke sharing when the task finishes.
 
 ## Trust boundaries
 

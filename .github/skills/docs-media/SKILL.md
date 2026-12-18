@@ -1,6 +1,7 @@
 ---
 name: docs-media
 description: 'Create or refresh documentation screenshot and video candidates with reviewed storyboards and the attended capture runner. Requires human visual approval of the exact asset before documentation use.'
+user-invocable: false
 argument-hint: 'An article, existing media asset, or storyboard path.'
 ---
 
@@ -28,8 +29,8 @@ Four separate human approvals are required in sequence:
 
 | Gate | What the human approves | Never conflate with |
 |---|---|---|
-| 1. Capture proposal | Purpose, placement, action sequence, product channel/workspace, and (for live AI) exact storyboard SHA-256, model/charges, tools, and `allowedChanges`. | Readiness or visual approval |
-| 2. Attended readiness | Signing in, Workspace Trust, native dialogs, browser sharing, and explicit `--confirm-ready` / `--cancel-ready` response. | Asset approval |
+| 1. Capture proposal | Purpose, placement, action sequence, product channel/workspace, and (for live AI) model/charges, tools, and `allowedChanges`. Ask again only when the scenario or scope changes, not for internal selector/timing fixes on an approved scenario. | Readiness or visual approval |
+| 2. Attended readiness | Signing in, Workspace Trust, native dialogs, browser sharing, or prepared-session setup. Once confirmed for a dedicated `--capture-profile`, reuse readiness (`--reuse-readiness`) on subsequent runs for that same trusted workspace/channel/environment and handle all UI prep in the storyboard. | Asset approval |
 | 3. Exact-asset visual review | Full image or full video playback bound to exact bytes (`media.js review` + `verify` returning `"approval": "approved"`). | Repo writes |
 | 4. Repository write | Copying exact approved bytes under a new `yyyymmddseq` filename, updating Markdown references, and updating `build/media/recipes/` (if single-capture registered). | Commit / push / PR |
 
@@ -66,13 +67,13 @@ Load the sibling reference files only when needed:
 
    Fix all validation errors before asking for launch approval. For video, confirm the matching Playwright FFmpeg revision from `node_modules/playwright-core/browsers.json` (and full `ffmpeg`/`ffprobe` paths when takes exceed 30s or converting/composing MP4). If a tool is missing, ask for an approved installation route.
 
-5. **Run attended capture after approval.** Use `build/media/capture.js` (never an inline replacement script) with `--wait-for-ready` and an existing private `--output` directory:
+5. **Run attended capture after approval.** Use `build/media/capture.js` (never an inline replacement script) with an existing private `--output` directory:
 
    ```powershell
    node .\build\media\capture.js --storyboard '<storyboard.json>' --executable '<Code.exe>' --revision '<full-commit>' --output '<private-dir>' --wait-for-ready
    ```
 
-   Add the mode-specific flags from the table above. Read `readiness-request.json`, ask the human to handle sign-in/trust/native prompts and confirm readiness in chat, then relay `--confirm-ready '<run-dir>' --token '<token>'` or `--cancel-ready` (or `--cancel-capture` to stop an in-flight recording). Keep the process attached and bounded. Once the human has signed in and trusted the workspace in the dedicated profile, you may prepare non-security UI state in that capture window before readiness (marking the window while driving it, then unmarking and disconnecting before asking for readiness).
+   Add the mode-specific flags from the table above. When a dedicated `--capture-profile` has already had Workspace Trust (and any needed sign-in) confirmed for the same workspace, channel, and environment, pass `--reuse-readiness` (paired with `--wait-for-ready` as fallback if unconfirmed) so the human is not prompted again for repeated prep work, and perform all non-security UI prep inside the storyboard. Only pause for human readiness confirmation (`readiness-request.json` -> `--confirm-ready` / `--cancel-ready`) when Workspace Trust, sign-in, native dialogs, or prepared-session setup is actually needed. Keep the process attached and bounded.
 
 6. **Inspect raw results.** Read `capture.json`, check status, file hashes, privacy scan, workspace diff scope, and cleanup (`lockRetained: false`), and inspect actual pixels/frames (including `-highlighted.png` when configured). Keep failed partial recordings private and report the failure explicitly without auto-retrying.
 

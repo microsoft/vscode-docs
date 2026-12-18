@@ -302,6 +302,8 @@
       "properties": {
         "kind": {"const": "drag"},
         "target": {"$ref": "#/$defs/targetName"},
+        "atX": {"type": "integer", "minimum": 0, "maximum": 100},
+        "atY": {"type": "integer", "minimum": 0, "maximum": 100},
         "to": {"$ref": "#/$defs/targetName"},
         "toX": {"type": "integer", "minimum": 0, "maximum": 100},
         "toY": {"type": "integer", "minimum": 0, "maximum": 100},

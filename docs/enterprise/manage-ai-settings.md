@@ -243,7 +243,7 @@ The list permits only the harnesses it names, and other entries are ignored. Set
 
 If you do not use {% data variables.product.prodname_copilot_short %} enterprise-managed settings, or want an explicit device-level restriction, use these {% data variables.product.prodname_vscode_shortname %} device policies:
 
-* **`Claude3PIntegration`** (`setting(chat.agentHost.claudeAgent.enabled)` and `setting(github.copilot.chat.claudeAgent.enabled)`): Set to `false` to disable {% data variables.product.prodname_anthropic_claude_short %} agent sessions.
+* **`Claude3PIntegration`** (`setting(chat.agentHost.claudeAgent.enabled)`): Set to `false` to disable {% data variables.product.prodname_anthropic_claude_short %} agent sessions.
 
 * **`Codex3PIntegration`** (`setting(chat.agentHost.codexAgent.enabled)`): Set to `false` to disable {% data variables.product.prodname_openai_codex_short %} agent sessions.
 

@@ -10,7 +10,7 @@ Automations run agent tasks from a saved prompt and session configuration. Use t
 
 Run an automation locally when the task needs your development environment. Run it in GitHub's cloud `feature(cloud-automations)` when you want recurring repository work to continue while {% data variables.product.prodname_vscode_shortname %} and your computer are off.
 
-This article explains how to choose between local and cloud automations, and how to create, monitor, and safely manage them.
+This article explains how to choose between local and cloud automations, and how to create, monitor, and safely manage them. To understand how automations differ from interactive sessions, Autopilot mode, and hooks, see [Understand agent automations](/docs/agents/concepts/automations.md).
 
 For a one-time request in a new session or an existing conversation, use [Send Later](#send-a-request-later) `feature(agents-window-send-later)`.
 

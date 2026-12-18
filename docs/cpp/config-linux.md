@@ -213,7 +213,7 @@ The play button has two modes: **Run C/C++ File** and **Debug C/C++ File**. It w
 
 Before you start stepping through the code, let's take a moment to notice several changes in the user interface:
 
-- The Integrated Terminal appears at the bottom of the source code editor. In the **Debug Output** tab, you see output that indicates the debugger is up and running.
+- Open the **Debug Console** tab in the bottom panel to see the debugger startup messages.
 - The editor highlights line 12, which is a breakpoint that you set before starting the debugger:
 
    ![Initial breakpoint](images/playbutton/breakpoint-debug.png)
@@ -251,6 +251,8 @@ Now you're ready to start stepping through the code.
    Then press `kb(workbench.action.debug.start)` to start execution from the current line in the standard library header. Execution will break on `cout`. If you like, you can press `kb(editor.debug.action.toggleBreakpoint)` again to toggle off the breakpoint.
 
    When the loop has completed, you can see the output in the **Debug Console** tab of the integrated terminal, along with some other diagnostic information that is output by GDB.
+
+   The following screenshot uses a shorter greeting. The greeting in the sample code ends with `and the C++ extension!`.
 
    ![Debug console display](images/wsl/debug-console-output-wsl.png)
 

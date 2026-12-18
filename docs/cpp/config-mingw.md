@@ -45,7 +45,7 @@ To install the MinGW-w64 toolchain, check out this video or follow the steps bel
 
 1. Accept the default number of packages in the `toolchain` group by pressing `kbstyle(Enter)`.
 
-    ![MYSS2 Installer](images/cpp/cpp-install-MSYS2-toolchain.png)
+    ![MSYS2 terminal showing the pacman package selection prompt with all MinGW-w64 toolchain packages selected by default](images/cpp/cpp-install-MSYS2-toolchain.png)
 
 1. Enter `Y` when prompted whether to proceed with the installation.
 
@@ -248,7 +248,7 @@ To debug your code,
    ![screenshot of breakpoint in helloworld.cpp](images/playbutton/cpp-breakpoint.png)
 3. From the drop-down next to the play button, select **Debug C/C++ File**.
    ![Screenshot of play button drop-down](images/playbutton/debug-cpp-file-play-button.png)
-4. Choose **C/C++: g++ build and debug active file** from the list of detected compilers on your system (you'll only be asked to choose a compiler the first time you run or debug `helloworld.cpp`).
+4. Choose **C/C++: g++.exe build and debug active file** from the list of detected compilers on your system (you'll only be asked to choose a compiler the first time you run or debug `helloworld.cpp`).
    ![C++ debug configuration dropdown](images/playbutton/select-gcc-compiler.png)
 
 The play button has two modes: **Run C/C++ File** and **Debug C/C++ File**. It will default to the last-used mode. If you see the debug icon in the play button, you can just select the play button to debug, instead of using the drop-down.
@@ -380,7 +380,7 @@ This opens the **C/C++ Configurations** page. When you make changes here, {% dat
 
 Here, we've changed the **Configuration name** to **GCC**, set the **Compiler  path** dropdown to the g++ compiler, and the **IntelliSense mode** to match the compiler (**gcc-x64**).
 
-![Command Palette](images/mingw/intellisense-configurations-mingw.png)
+![IntelliSense Configurations editor showing the GCC configuration and the compiler path to g++.exe](images/mingw/intellisense-configurations-mingw.png)
 
 {% data variables.product.prodname_vscode %} places these settings in `.vscode\c_cpp_properties.json`. If you open that file directly, it should look something like this:
 

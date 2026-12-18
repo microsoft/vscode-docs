@@ -1,6 +1,7 @@
 ---
 name: docs-feature-draft
 description: Draft an explicitly approved documentation plan in a confirmed existing checkout, then run the trusted completion checks.
+user-invocable: false
 ---
 
 # Draft an approved documentation plan

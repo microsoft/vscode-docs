@@ -137,7 +137,7 @@ To control how pane sizes adjust automatically as panes open, move, or close, co
 
 `feature(agents-window-chat-windows)`
 
-To keep a conversation and its files on another display, enable `setting(sessions.chatWindows.enabled)`, then right-click a session or chat in the sessions list and select **Open in** > **New Window**. The setting is on by default in Insiders.
+To keep a conversation and its files on another display, right-click a session or chat in the sessions list and select **Open in** > **New Window**.
 
 You can also drag a chat tab or session title out of the window to open it separately, or into another chat window to move it there.
 

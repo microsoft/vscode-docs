@@ -433,57 +433,69 @@ async function runSteps(page, storyboard, steps, checkPrivacy, phase = 'steps', 
             const dstBox = await destination.boundingBox();
             if (!srcBox) throw new Error(`Cannot drag hidden or unpositioned target "${step.target}".`);
             if (!dstBox) throw new Error(`Cannot drag to hidden or unpositioned target "${step.to}".`);
-            const srcX = srcBox.x + srcBox.width / 2;
-            const srcY = srcBox.y + srcBox.height / 2;
+            const srcX = srcBox.x + srcBox.width * ((step.atX ?? 50) / 100);
+            const srcY = srcBox.y + srcBox.height * ((step.atY ?? 50) / 100);
             const dstX = dstBox.x + dstBox.width * ((step.toX ?? 50) / 100);
             const dstY = dstBox.y + dstBox.height * ((step.toY ?? 50) / 100);
             const handle = await target.elementHandle();
             try {
+              const usesHtml5 = await targetPage.evaluate(el => Boolean(el?.draggable || el?.closest?.('[draggable="true"]')), handle);
               await targetPage.mouse.move(srcX, srcY);
-              await targetPage.evaluate(({el, sx, sy}) => {
-                const dt = new DataTransfer();
-                globalThis.__docsStoryboardDrag = {dt, el, over: null};
-                el.dispatchEvent(new DragEvent('dragstart', {bubbles: true, cancelable: true, clientX: sx, clientY: sy, dataTransfer: dt}));
-              }, {el: handle, sx: srcX, sy: srcY});
-              for (let i = 1; i <= stepsCount; i++) {
-                const t = i / stepsCount;
-                const x = Math.round(srcX + (dstX - srcX) * t);
-                const y = Math.round(srcY + (dstY - srcY) * t);
-                await targetPage.mouse.move(x, y);
-                await targetPage.evaluate(({px, py}) => {
-                  const state = globalThis.__docsStoryboardDrag;
-                  const over = document.elementFromPoint(px, py);
-                  if (!state || !over) return;
-                  if (over !== state.over) {
-                    const prev = state.over;
-                    state.over = over;
-                    // HTML5 DnD order: dragenter fires on the new element before dragleave on the previous element.
-                    over.dispatchEvent(new DragEvent('dragenter', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
-                    prev?.dispatchEvent(new DragEvent('dragleave', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
-                  }
-                  over.dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
-                }, {px: x, py: y});
-                await targetPage.waitForTimeout(20);
-              }
-              for (let hold = 0; hold < 4; hold++) {
-                await targetPage.waitForTimeout(55);
-                await targetPage.evaluate(({px, py}) => {
-                  const state = globalThis.__docsStoryboardDrag;
-                  const over = document.elementFromPoint(px, py) || state?.over;
-                  if (state && over) {
+              if (!usesHtml5) {
+                await targetPage.mouse.down();
+                for (let i = 1; i <= stepsCount; i++) {
+                  const t = i / stepsCount;
+                  await targetPage.mouse.move(Math.round(srcX + (dstX - srcX) * t), Math.round(srcY + (dstY - srcY) * t));
+                  await targetPage.waitForTimeout(20);
+                }
+                await targetPage.mouse.up();
+              } else {
+                await targetPage.evaluate(({el, sx, sy}) => {
+                  const dragEl = el.draggable ? el : (el.closest('[draggable="true"]') || el);
+                  const dt = new DataTransfer();
+                  globalThis.__docsStoryboardDrag = {dt, el: dragEl, over: null};
+                  dragEl.dispatchEvent(new DragEvent('dragstart', {bubbles: true, cancelable: true, clientX: sx, clientY: sy, dataTransfer: dt}));
+                }, {el: handle, sx: srcX, sy: srcY});
+                for (let i = 1; i <= stepsCount; i++) {
+                  const t = i / stepsCount;
+                  const x = Math.round(srcX + (dstX - srcX) * t);
+                  const y = Math.round(srcY + (dstY - srcY) * t);
+                  await targetPage.mouse.move(x, y);
+                  await targetPage.evaluate(({px, py}) => {
+                    const state = globalThis.__docsStoryboardDrag;
+                    const over = document.elementFromPoint(px, py);
+                    if (!state || !over) return;
+                    if (over !== state.over) {
+                      const prev = state.over;
+                      state.over = over;
+                      // HTML5 DnD order: dragenter fires on the new element before dragleave on the previous element.
+                      over.dispatchEvent(new DragEvent('dragenter', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                      prev?.dispatchEvent(new DragEvent('dragleave', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                    }
                     over.dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
-                  }
+                  }, {px: x, py: y});
+                  await targetPage.waitForTimeout(20);
+                }
+                for (let hold = 0; hold < 4; hold++) {
+                  await targetPage.waitForTimeout(55);
+                  await targetPage.evaluate(({px, py}) => {
+                    const state = globalThis.__docsStoryboardDrag;
+                    const over = document.elementFromPoint(px, py) || state?.over;
+                    if (state && over) {
+                      over.dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                    }
+                  }, {px: Math.round(dstX), py: Math.round(dstY)});
+                }
+                await targetPage.evaluate(({px, py}) => {
+                  const state = globalThis.__docsStoryboardDrag;
+                  delete globalThis.__docsStoryboardDrag;
+                  if (!state) return;
+                  const over = document.elementFromPoint(px, py) || state.over;
+                  over?.dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                  over?.dispatchEvent(new DragEvent('drop', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
+                  state.el.dispatchEvent(new DragEvent('dragend', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
                 }, {px: Math.round(dstX), py: Math.round(dstY)});
               }
-              await targetPage.evaluate(({px, py}) => {
-                const state = globalThis.__docsStoryboardDrag;
-                delete globalThis.__docsStoryboardDrag;
-                if (!state) return;
-                const over = document.elementFromPoint(px, py) || state.over;
-                over?.dispatchEvent(new DragEvent('dragover', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
-                over?.dispatchEvent(new DragEvent('drop', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
-                state.el.dispatchEvent(new DragEvent('dragend', {bubbles: true, cancelable: true, clientX: px, clientY: py, dataTransfer: state.dt}));
-              }, {px: Math.round(dstX), py: Math.round(dstY)});
             } finally {
               await handle?.dispose();
             }

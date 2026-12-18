@@ -188,6 +188,19 @@ Group the changes by behavior and flag anything that needs further review.
 ```
 
 ```prompt-ask
+Critically review my uncommitted changes before I commit. Do not edit files.
+Look specifically for subtle logic bugs, unhandled error paths, weakened or
+deleted test assertions, unrequested refactoring outside the task scope,
+and deprecated or unverified API calls. Cite exact files and line numbers.
+```
+
+```prompt-ask
+Walk me through my uncommitted changes in #checkout-service.ts before I commit.
+Explain why each non-obvious branch or state update is needed, what assumptions
+it relies on, and what would break if it were removed. Do not edit files.
+```
+
+```prompt-ask
 Draft release notes from the commits on this branch compared to main.
 Focus on user-visible changes and flag claims that need verification. Do not edit files.
 ```
@@ -202,6 +215,24 @@ Do not run commands or change the repository.
 ```
 
 Review the [Git undo and discard options](/docs/sourcecontrol/staging-commits.md#undo-or-discard-changes) before taking action.
+
+## Update documentation from verified code
+
+Use **Ask** or **Agent** to keep project documentation aligned with actual code changes without introducing unverified claims.
+
+```prompt
+Review the changes on this branch compared to main and update #README.md
+only where behavior, configuration, or CLI options changed.
+Do not invent examples or claims that aren't verified in the diff or source files.
+List any sections you left unchanged and flag anything that needs manual review.
+```
+
+```prompt-ask
+Draft a short architecture decision note summarizing why #cache-manager.ts
+uses an in-memory LRU cache instead of Redis.
+Cite the exact source and configuration files that support each statement,
+and list any trade-offs or open questions separately. Do not edit files.
+```
 
 ## Validate a web app with browser tools
 
