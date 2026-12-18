@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="820" viewBox="0 0 1000 820" role="img" aria-labelledby="title description">
+  <title id="title">How the harness runs a turn</title>
+  <desc id="description">A request enters the harness, which prepares context and tool definitions for the language model. The model can respond directly or request a tool. For a tool request such as Read test file, the harness checks permissions, asks for approval if required, and invokes an allowed file-read tool. File contents return to the harness and become context for the next model request. A response returns through the harness to the user without requiring a tool call. Conversation history and tool results are updated throughout the turn. The blue cards represent responsibilities of the same harness, not separate harnesses or deployment boundaries.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#60738c"/>
+    </marker>
+    <style>text { font-family: "Segoe UI", Arial, sans-serif; }</style>
+  </defs>
+  <rect width="1000" height="820" fill="#fff"/>
+  <text id="diagram-heading" x="24" y="44" font-size="28" font-weight="600" fill="#243247" text-anchor="start">How the harness runs a turn</text>
+  <text id="subtitle" x="24" y="77" font-size="17" font-weight="400" fill="#607089" text-anchor="start">The blue cards show different responsibilities of the same harness.</text>
+  <rect id="request" x="24" y="145" width="190" height="120" rx="7" fill="#ffffff" stroke="#c7d2e1" stroke-width="1.5"/>
+  <text id="request-heading" data-container="request" x="44" y="176" font-size="20" font-weight="500" fill="#243247" text-anchor="start">Your request</text>
+  <text id="request-detail-0" data-container="request" x="44" y="209" font-size="17" font-weight="400" fill="#607089" text-anchor="start">Find the cause of</text>
+  <text id="request-detail-1" data-container="request" x="44" y="237" font-size="17" font-weight="400" fill="#607089" text-anchor="start">this failing test.</text>
+  <rect id="prepare" x="280" y="145" width="250" height="120" rx="7" fill="#f0f6ff" stroke="#9bb7d8" stroke-width="1.5"/>
+  <text id="prepare-heading" data-container="prepare" x="300" y="176" font-size="20" font-weight="500" fill="#2268b5" text-anchor="start">Agent harness</text>
+  <text id="prepare-detail-0" data-container="prepare" x="300" y="209" font-size="18" font-weight="400" fill="#243247" text-anchor="start">Prepare context</text>
+  <text id="prepare-detail-1" data-container="prepare" x="300" y="237" font-size="15" font-weight="400" fill="#607089" text-anchor="start">Instructions, history, tools</text>
+  <rect id="model" x="640" y="145" width="250" height="120" rx="7" fill="#f5f0fb" stroke="#d6cae8" stroke-width="1.5"/>
+  <path id="model-accent" d="M641 146 L641 264" fill="none" stroke="#7347b3" stroke-width="3" stroke-linejoin="round"/>
+  <text id="model-heading" data-container="model" x="660" y="176" font-size="20" font-weight="500" fill="#7347b3" text-anchor="start">Language model</text>
+  <text id="model-detail-0" data-container="model" x="660" y="209" font-size="17" font-weight="400" fill="#607089" text-anchor="start">Reasons over context</text>
+  <text id="model-detail-1" data-container="model" x="660" y="237" font-size="15" font-weight="400" fill="#607089" text-anchor="start">Replies or requests a tool</text>
+  <rect id="permissions" x="640" y="365" width="250" height="100" rx="7" fill="#f0f6ff" stroke="#9bb7d8" stroke-width="1.5"/>
+  <text id="permissions-heading" data-container="permissions" x="660" y="396" font-size="20" font-weight="500" fill="#2268b5" text-anchor="start">Agent harness</text>
+  <text id="permissions-detail-0" data-container="permissions" x="660" y="423" font-size="18" font-weight="400" fill="#243247" text-anchor="start">Check permissions</text>
+  <text id="permissions-detail-1" data-container="permissions" x="660" y="447" font-size="15" font-weight="400" fill="#607089" text-anchor="start">Ask for approval if required</text>
+  <rect id="tool" x="640" y="545" width="250" height="90" rx="7" fill="#eef9f7" stroke="#c2ded9" stroke-width="1.5"/>
+  <path id="tool-accent" d="M641 546 L641 634" fill="none" stroke="#087f76" stroke-width="3" stroke-linejoin="round"/>
+  <text id="tool-heading" data-container="tool" x="660" y="576" font-size="20" font-weight="500" fill="#087f76" text-anchor="start">File-read tool</text>
+  <text id="tool-detail-0" data-container="tool" x="660" y="605" font-size="17" font-weight="400" fill="#607089" text-anchor="start">Returns file contents</text>
+  <rect id="response" x="280" y="640" width="250" height="80" rx="7" fill="#f0f6ff" stroke="#9bb7d8" stroke-width="1.5"/>
+  <text id="response-heading" data-container="response" x="300" y="671" font-size="20" font-weight="500" fill="#2268b5" text-anchor="start">Agent harness</text>
+  <text id="response-detail-0" data-container="response" x="300" y="697" font-size="17" font-weight="400" fill="#243247" text-anchor="start">Present the response</text>
+  <rect id="answer" x="24" y="640" width="190" height="80" rx="7" fill="#ffffff" stroke="#c7d2e1" stroke-width="1.5"/>
+  <text id="answer-heading" data-container="answer" x="44" y="671" font-size="20" font-weight="500" fill="#243247" text-anchor="start">Your answer</text>
+  <text id="answer-detail-0" data-container="answer" x="44" y="697" font-size="17" font-weight="400" fill="#607089" text-anchor="start">Review the result</text>
+  <path id="request-to-harness" d="M214 205 L280 205" fill="none" stroke="#60738c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path id="context-to-model" d="M530 205 L640 205" fill="none" stroke="#60738c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text id="context-label-1" x="585" y="174" font-size="15" font-weight="400" fill="#607089" text-anchor="middle">Context +</text>
+  <text id="context-label-2" x="585" y="195" font-size="15" font-weight="400" fill="#607089" text-anchor="middle">tool definitions</text>
+  <path id="tool-request-to-harness" d="M765 265 L765 365" fill="none" stroke="#60738c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text id="tool-request-label" x="785" y="305" font-size="15" font-weight="400" fill="#607089" text-anchor="start">Tool request:</text>
+  <text id="file-read-label" x="785" y="327" font-size="15" font-weight="400" fill="#607089" text-anchor="start">Read test file</text>
+  <path id="allowed-tool-call" d="M765 465 L765 545" fill="none" stroke="#60738c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text id="allowed-tool-label" x="785" y="508" font-size="15" font-weight="400" fill="#607089" text-anchor="start">Allowed tool call</text>
+  <path id="result-to-context" d="M640 590 L405 590 L405 265" fill="none" stroke="#60738c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text id="file-contents-label" x="522" y="574" font-size="15" font-weight="400" fill="#607089" text-anchor="middle">File contents</text>
+  <text id="repeat-label-1" x="425" y="374" font-size="15" font-weight="400" fill="#607089" text-anchor="start">Add results to context</text>
+  <text id="repeat-label-2" x="425" y="396" font-size="15" font-weight="400" fill="#607089" text-anchor="start">and repeat</text>
+  <path id="model-response-to-harness" d="M890 205 L976 205 L976 680 L530 680" fill="none" stroke="#60738c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text id="response-label" x="933" y="190" font-size="15" font-weight="400" fill="#607089" text-anchor="middle">Response</text>
+  <path id="response-to-user" d="M280 680 L214 680" fill="none" stroke="#60738c" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text id="answer-label" x="247" y="665" font-size="15" font-weight="400" fill="#607089" text-anchor="middle">Answer</text>
+  <text id="direct-response-note-1" x="24" y="312" font-size="17" font-weight="400" fill="#607089" text-anchor="start">A direct response</text>
+  <text id="direct-response-note-2" x="24" y="336" font-size="17" font-weight="400" fill="#607089" text-anchor="start">skips the tool loop.</text>
+  <rect id="state-strip" x="24" y="752" width="952" height="48" rx="7" fill="#f8fafc" stroke="#c7d2e1" stroke-width="1.5"/>
+  <text id="state-heading" data-container="state-strip" x="44" y="782" font-size="17" font-weight="500" fill="#2268b5" text-anchor="start">Harness state</text>
+  <text id="state-content" data-container="state-strip" x="190" y="782" font-size="17" font-weight="400" fill="#243247" text-anchor="start">Conversation history and tool results</text>
+  <text id="state-continuity" data-container="state-strip" x="956" y="782" font-size="15" font-weight="400" fill="#607089" text-anchor="end">Updated throughout the turn</text>
+</svg>
