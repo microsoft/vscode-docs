@@ -14,7 +14,7 @@ If you are an existing {% data variables.product.prodname_vscode_shortname %} us
 * The [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp), which provides the base language services support and continues to be worked on and maintained independent of this effort.
 * [C# Dev Kit extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit), which builds on the same base foundation as Visual Studio and provides solution management, templates, test discovery/debugging.
 
-![C# Dev Kit extension](images/csharp/csharp-devkit.png)
+![C# Dev Kit extension](images/csharp/csharp-devkit-2026121801.png)
 
 If your projects require F# support, you can also download the [.NET Extension Pack](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.vscode-dotnet-pack), which includes these extensions:
 
