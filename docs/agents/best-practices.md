@@ -127,9 +127,12 @@ For more information, see [adding context to chat prompts](/docs/chat/copilot-ch
 
 Reusing one long session across unrelated tasks fills the context window with stale files and earlier decisions, which degrades response quality and increases token usage.
 
+Check the [context window control](/docs/agents/run/sessions/manage-sessions.md#keep-long-conversations-focused) in the chat input to see how much context the current conversation uses. Compaction summarizes older details, so verify that key constraints and decisions remain available.
+
 * **Stay in the current session** while iterating on the same task, refining an implementation, or fixing follow-up test failures.
 * **Run `/compact`** when you want to stay on the same task after long exploration, repeated command output, or superseded approaches. You can tell the agent what to retain, for example `/compact keep the API contract and test commands`.
 * **Start a fresh chat** when switching to an unrelated task or after completing a milestone. Select **New Chat**, or enter `/clear` in the {% data variables.copilot.chat_view %} to archive the current chat and open a new one in a single step. In the {% data variables.copilot.agents_window %}, select **New Session** and mark finished sessions as **Done**.
+* **Separate side investigations.** Use a [side chat](/docs/agents/run/sessions/manage-sessions.md#ask-side-questions) for a related question or [delegate a bounded investigation](/docs/agents/run/subagents.md#delegate-a-task) to a subagent. [Fork the conversation](/docs/agents/run/sessions/manage-sessions.md#fork-a-chat-session) to explore an alternative while preserving the original. A fork inherits history rather than clearing it.
 
 None of these actions revert saved file edits. For detailed options including forks, side chats, and nested sessions, see [Manage agent sessions](/docs/agents/run/sessions/manage-sessions.md#start-a-new-or-related-conversation).
 
@@ -174,17 +177,19 @@ You don't need these options to complete a first task. Use them when a specific 
 
 | When you need to | Where to go |
 |------------------|-------------|
-| Balance quality, speed, and cost across models | Start with **Auto**, or follow [Compare and choose models](/docs/agents/guides/choose-a-model.md) and [Compare model results](/docs/agents/run/compare-models.md). Adjust [thinking effort](/docs/agent-customization/language-models.md#configure-thinking-effort-and-context-size) only when a task needs deeper analysis. |
+| Balance quality, speed, and cost across models | Start with **Fusion Standard** when offered, or **Auto** if that's what your picker shows. Follow [Choose a model for your task](/docs/agents/guides/choose-a-model.md) for recommendations and guidance on when to compare alternatives. Adjust [thinking effort](/docs/agent-customization/language-models.md#configure-thinking-effort-and-context-size) only when a task needs deeper analysis. |
 | Switch agent harnesses or execution environments | Keep the {% data variables.product.prodname_copilot_short %} harness by default, or compare [agent harnesses](/docs/agents/run/agent-harnesses.md#requirements-and-setup). Use [remote sessions](/docs/agents/run/remote-agent-sessions.md) or [cloud sessions](/docs/agents/run/cloud-sandbox-sessions.md) `feature(cloud-sessions)` when tools shouldn't run locally. |
 | Stop repeating project rules or team workflows | Open the [Agent Customizations editor](/docs/agent-customization/overview.md#agent-customizations-editor) (**Chat: Open Customizations**) and create one starter item, such as a workspace instruction for your test command or coding convention, or an agent skill for a repeatable task. Follow [Adapt agents to your project](/docs/agents/guides/customize-copilot-guide.md) to verify one change at a time. |
 | Keep long or parallel conversations organized | Start a fresh chat when you switch tasks or when repeated corrections create conflicting context. [Compact context](/docs/agents/run/sessions/manage-sessions.md#compact-conversation-context) with `/compact` when you want to stay on the same task with a shorter history, [fork a session](/docs/agents/run/sessions/manage-sessions.md#fork-a-chat-session) to explore alternatives, delegate investigations to [subagents](/docs/agents/run/subagents.md#subagents-by-harness), or [work on tasks in parallel](/docs/agents/guides/parallel-agent-tasks.md). |
-| Reduce unexpected AI credit consumption | Both {% data variables.copilot.copilot_free_short %} and paid individual plans ({% data variables.copilot.copilot_pro_short %}, {% data variables.copilot.copilot_pro_plus_short %}, and {% data variables.copilot.copilot_max_short %}) have monthly allowances. Keep **Auto** selected and follow [Optimize AI credit usage](/docs/agents/guides/optimize-usage.md) to scope tasks, trim context, and compare model costs. Use the [Cache Explorer](/docs/agents/agent-troubleshooting/cache-explorer.md) if session metrics show low prompt-cache reuse. |
+| Reduce unexpected AI credit consumption | Both {% data variables.copilot.copilot_free_short %} and paid individual plans ({% data variables.copilot.copilot_pro_short %}, {% data variables.copilot.copilot_pro_plus_short %}, and {% data variables.copilot.copilot_max_short %}) have monthly allowances. Use **Fusion Standard** when offered, or **Auto**, and follow [Optimize AI credit usage](/docs/agents/guides/optimize-usage.md) to scope tasks, trim context, and compare model costs. Use the [Cache Explorer](/docs/agents/agent-troubleshooting/cache-explorer.md) if session metrics show low prompt-cache reuse. |
 
 ### Work with large codebases
 
 Start with a bounded behavior or component instead of asking the agent to understand the entire repository. [Workspace context](/docs/agents/reference/workspace-context.md) explains how search and indexing help locate relevant code.
 
 For monorepos or projects with multiple services, use [multi-root workspaces](/docs/editing/workspaces/multi-root-workspaces.md) to scope the workspace, and record non-obvious module boundaries in [project instructions](/docs/agent-customization/custom-instructions.md). [Exclude generated and noisy files from search](/docs/agents/reference/workspace-context.md#improve-agent-search-with-exclusion-settings) to keep searches focused.
+
+To prepare your project and follow a bounded task workflow, see [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md), illustrated with the {% data variables.product.prodname_vscode_shortname %} repository.
 
 ## Next steps
 

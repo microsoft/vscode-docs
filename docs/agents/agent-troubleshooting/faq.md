@@ -160,6 +160,8 @@ Agents handle complete coding tasks autonomously. They plan multi-step implement
 
 Yes. {% data variables.product.prodname_vscode_shortname %} automatically indexes your workspace using semantic search, language intelligence (LSP), and GitHub's code search to provide deep understanding across your repository. For large repositories, [remote indexing](/docs/agents/reference/workspace-context.md#semantic-index-sources) uses GitHub's index for fast, comprehensive results across related repositories. Use [multi-root workspaces](/docs/editing/workspaces/multi-root-workspaces.md) to scope context in monorepos, and [custom instructions](/docs/agent-customization/custom-instructions.md) to describe your project's architecture. See [best practices for large codebases](/docs/agents/best-practices.md#work-with-large-codebases).
 
+For a practical workflow, follow [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md) to focus discovery, trace shared dependencies, and choose validation for a bounded change.
+
 ### Why did the agent ignore my custom instructions?
 
 Custom instructions can be missed during discovery, excluded by activation rules, or overlooked by the model. Check these three areas in order:

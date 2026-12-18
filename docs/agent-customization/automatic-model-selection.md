@@ -14,19 +14,17 @@ Keywords:
 ---
 # Automatic model selection and routing in {% data variables.product.prodname_vscode_shortname %}
 
-Instead of picking an individual model for every chat request, you can let {% data variables.product.prodname_vscode %} choose models automatically. Use Auto or Copilot Fusion when you want {% data variables.product.prodname_copilot_short %} to decide for you, or define a model router when you want requests routed across models and workflows that you specify.
+Instead of picking an individual model for every chat request, you can let {% data variables.product.prodname_vscode %} choose models automatically. This article covers setting up Copilot Fusion, Auto, and your own model routers. For a starting recommendation and effort level based on your task, see [Choose a model for your task](/docs/agents/guides/choose-a-model.md).
 
-For background on how these options work and how they affect [AI credit usage](/docs/agents/concepts/language-models.md#ai-credits-and-model-costs), see [Understand language models](/docs/agents/concepts/language-models.md#choose-the-right-model). To pick individual models, configure thinking effort, or manage model visibility, see [Choose and configure language models](/docs/agent-customization/language-models.md).
+For background on how these options work and how they affect [AI credit usage](/docs/agents/concepts/language-models.md#ai-credits-and-model-costs), see [Understand language models](/docs/agents/concepts/language-models.md#choose-the-right-model). To pick individual models, configure thinking effort, or manage model visibility, see [Change and configure models](/docs/agent-customization/language-models.md).
 
 ## Choose an automatic selection option
 
-| Option | Who chooses | How it works | When to use it |
-|--------|-------------|--------------|----------------|
-| **[Auto](#use-auto-model-selection)** | {% data variables.product.prodname_copilot_short %} | Selects a single model per request based on task complexity and availability. | Everyday coding when you want good defaults without hand-picking models. |
-| **[Copilot Fusion](#use-copilot-fusion)** | {% data variables.product.prodname_copilot_short %} | Chooses one model or orchestrates multiple models (for example, drafting, reviewing, and revising) for a task. | Substantial, well-scoped coding tasks where multi-step review is worth extra time and AI credits. |
-| **[Model routers](#use-model-routers)** `feature(model-routers)` | Your rules | Routes requests automatically using rules, models, and optional guidance that you define. | Recurring workflows where you already know which models you prefer for different kinds of work. |
+* **[Copilot Fusion](#use-copilot-fusion):** select Standard for single-model selection, or High or Max for workflows that can include additional model review.
 
-For a hands-on workflow to evaluate options on your own codebase, see [Compare and choose models for your coding tasks](/docs/agents/guides/choose-a-model.md).
+* **[Auto](#use-auto-model-selection):** select Auto if your picker offers it instead of Fusion.
+
+* **[Model routers](#use-model-routers)** `feature(model-routers)`: define your own routes after you have model preferences for recurring tasks.
 
 ## Use auto model selection
 
@@ -34,7 +32,7 @@ With auto model selection, {% data variables.product.prodname_vscode_shortname %
 
 To use auto model selection, select **Auto** from the model picker in chat.
 
-In [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot), **Copilot Fusion** replaces **Auto** when dynamic Auto tiers are enabled and the service offers a Fusion tier your account can run. If the picker shows **Copilot Fusion**, follow the [Copilot Fusion instructions](#use-copilot-fusion) instead.
+In [{% data variables.product.prodname_copilot_short %} harness sessions](/docs/agents/run/agent-harnesses.md#copilot), **Copilot Fusion** replaces **Auto** when the service offers a Fusion tier your account can run. If the picker shows **Copilot Fusion**, follow the [Copilot Fusion instructions](#use-copilot-fusion) instead.
 
 Use **Optimize for**, when available, to choose a tier that matches your priorities. The offered tiers depend on the service and can include:
 
@@ -50,7 +48,7 @@ You can see which model is used for generating a response by hovering over the c
 
 ## Use Copilot Fusion
 
-Copilot Fusion chooses models and a workflow to complete your task, so you don't need to select a model for each step. For background on how Fusion differs from Auto and when to use it, see [Copilot Fusion concepts](/docs/agents/concepts/language-models.md#copilot-fusion).
+Copilot Fusion chooses models and a workflow to complete your task, so you don't need to select a model for each step. Standard selects one model for everyday work. High and Max can add model calls for review and revision. For background on how Fusion works, see [Copilot Fusion concepts](/docs/agents/concepts/language-models.md#copilot-fusion).
 
 For details about orchestration, effort levels, availability, and AI credit usage, see [GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) in the GitHub documentation.
 
@@ -195,4 +193,4 @@ A fallback isn't necessarily the best match for your task.
 
 * [Choose and configure language models](/docs/agent-customization/language-models.md)
 * [Understand language models](/docs/agents/concepts/language-models.md)
-* [Compare and choose models for your coding tasks](/docs/agents/guides/choose-a-model.md)
+* [Compare models side by side](/docs/agents/run/compare-models.md)

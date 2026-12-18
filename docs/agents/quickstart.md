@@ -57,7 +57,7 @@ If you prefer a dedicated window for agent tasks across projects, follow the **{
     |---------|-------|-------------------|
     | **Session Target** | **Copilot** | Selects the {% data variables.product.prodname_copilot_short %} harness and its tools and workflow for the session. |
     | **Agent** | **Agent** | Uses tools to plan, edit files, run commands, and validate the result. |
-    | **Language model** | **Auto** | Automatically selects a model based on task complexity and availability. |
+    | **Language model** | **Copilot Fusion**, **Standard** | Automatically selects a model. If the picker shows **Auto** instead, use **Auto**. |
     | **Permissions** | **Manual permissions** | Requests your approval for running tools or accessing resources. The agent can make file edits in your project folder. |
 
     ![Screenshot of selecting the Copilot agent harness and the Agent role with Manual permissions.](images/agents-quickstart/agent-session-editor-select-harness-role-2.png)
@@ -108,7 +108,7 @@ The {% data variables.copilot.agents_window %} is a dedicated window for interac
     |---------|-------|-------------------|
     | **Session Target** | **Copilot** | Selects the {% data variables.product.prodname_copilot_short %} harness and its tools and workflow for the session. |
     | **Agent** | **Agent** | Uses tools to plan, edit files, run commands, and validate the result. |
-    | **Language model** | **Auto** | Automatically selects a model based on task complexity and availability. |
+    | **Language model** | **Copilot Fusion**, **Standard** | Automatically selects a model. If the picker shows **Auto** instead, use **Auto**. |
     | **Permissions** | **Manual permissions** | Requests your approval for running tools or accessing resources. The agent can make file edits in your project folder. |
 
     ![Screenshot of selecting the Copilot agent harness, Agent role, and Manual permissions in the redesigned new-session input.](images/agents-quickstart/agent-session-select-harness-role-2.png)

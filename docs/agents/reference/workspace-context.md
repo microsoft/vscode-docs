@@ -135,6 +135,8 @@ The way you phrase your prompt influences which tools the agent uses and the qua
 * **Scope your request**: responses can draw from multiple references, such as "find exceptions without a catch block". But don't expect a full codebase analysis, such as "how many times is this function invoked?".
 * **Use external tools for non-code questions**: for information like "who contributed to this file?", configure the relevant [tools or MCP servers](/docs/agents/run/tools.md).
 
+To apply these techniques to a bounded investigation and follow its dependencies, see [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md).
+
 ## Private repositories
 
 To use semantic search for private repositories, Copilot may need additional permission. If these permissions are not already granted, {% data variables.product.prodname_vscode_shortname %} asks for them at startup. Once granted, the session is securely stored for the future.

@@ -65,10 +65,10 @@ At narrower widths, the sessions list appears when no conversation is open and s
     |---------|---------------|-----------------|
     | **Session Target** | **Copilot** | The [agent harness](/docs/agents/run/agent-harnesses.md#compare-agent-harnesses) (the runtime, tools, and workflow around the model). |
     | **Agent** | **Agent** | The built-in or custom agent role that determines how requests are handled. |
-    | **Language model** | **Auto** or **Copilot Fusion** | The AI model used for responses. **Auto** picks a model for you. |
+    | **Language model** | **Copilot Fusion**, **Standard** | Automatically selects a model. If the picker shows **Auto** instead, use **Auto**. |
     | **Permissions** | **Manual permissions** | Whether tool actions and terminal commands ask for your approval before running. |
 
-    For a first coding task, follow the [agents quickstart](/docs/agents/quickstart.md) with **Copilot**, **Agent**, **Auto**, and **Manual permissions**.
+    For a first coding task, follow the [agents quickstart](/docs/agents/quickstart.md) with **Copilot**, **Agent**, **Copilot Fusion** at **Standard** (or **Auto** if shown), and **Manual permissions**. For other tasks, see [Choose a model for your task](/docs/agents/guides/choose-a-model.md).
 
 1. Enter a question or describe the task, and press `kb(workbench.action.chat.submit)`. For example, start with a read-only question about your workspace:
 

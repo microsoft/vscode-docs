@@ -13,9 +13,9 @@ Each GitHub Copilot plan includes a monthly allowance of [AI credits](https://do
 
 The lowest-cost model does not always produce the lowest-cost result. A model that needs retries or creates rework can cost more than a capable model that completes the task reliably. The inverse is also true: not every task requires a complex, reasoning model, and routing simple or repetitive tasks to a lighter model avoids paying for capability you don't need.
 
-Follow the [Compare and choose models guide](/docs/agents/guides/choose-a-model.md) to evaluate Fusion, Auto, or explicit models on representative tasks. Compare correctness, reliability, time, and credit consumption, including retries and corrections. For current model capabilities, see the [AI model comparison table](https://docs.github.com/en/copilot/reference/ai-models/model-comparison).
+Follow [Choose a model for your task](/docs/agents/guides/choose-a-model.md) for a starting recommendation. Evaluate alternatives when a recurring task or unsatisfactory result justifies the effort, and include retries and corrections in the total cost. For current model capabilities, see the [AI model comparison table](https://docs.github.com/en/copilot/reference/ai-models/model-comparison).
 
-For a low-maintenance default, use [**auto model selection**](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection) to let {% data variables.product.prodname_vscode_shortname %} route each request to an efficient model based on task complexity, model health, and availability. If you already know which models fit different recurring tasks, configure a [model router](/docs/agent-customization/automatic-model-selection.md#use-model-routers) `feature(model-routers)` to route simpler work to lower-cost models automatically. For repeatable workflows, you can also configure a preferred model in a [custom agent](/docs/agent-customization/custom-agents.md).
+For a low-maintenance starting point, use [**Copilot Fusion** at **Standard**](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion), or [**Auto**](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection) if that's what your picker shows. Fusion High and Max can add model calls and increase usage, so reserve them for tasks that justify the additional work. If you already know which models fit different recurring tasks, configure a [model router](/docs/agent-customization/automatic-model-selection.md#use-model-routers) `feature(model-routers)` to route simpler work to lower-cost models automatically. For repeatable workflows, you can also configure a preferred model in a [custom agent](/docs/agent-customization/custom-agents.md).
 
 The model picker in chat shows cost details in the hover menu, including cost per token type and a generic cost tier label (Low, Medium, High). Use the [Agent Debug Logs](/docs/agents/agent-troubleshooting/chat-debug-view.md) to compare token usage, tool calls, errors, and duration across test runs.
 
@@ -83,6 +83,8 @@ Relevant context helps an agent avoid failed searches, unnecessary tool calls, a
 * Add stable project conventions to [custom instructions](/docs/agent-customization/custom-instructions.md) so the agent does not rediscover them in every session.
 
 Grounding should narrow the search space, not preload every available source. Include the smallest set of authoritative context that lets the agent complete the task.
+
+For a large repository, follow [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md) to focus discovery without losing relevant dependencies.
 
 ## Exclude files from chat context
 

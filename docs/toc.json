@@ -38,6 +38,7 @@
                         "area": "agents/guides/project",
                         "topics": [
                             ["Explore a Codebase", "/docs/agents/guides/explore-a-codebase"],
+                            ["Work with AI in a Large Codebase", "/docs/agents/guides/work-with-large-codebases"],
                             ["Debug and Fix a Bug", "/docs/agents/guides/fix-a-bug-with-agents"],
                             ["Add a Feature", "/docs/agents/guides/add-a-feature"],
                             ["Refactor Safely", "/docs/agents/guides/refactor-safely"],
@@ -68,7 +69,7 @@
                         "name": "Improve Results and Recover",
                         "area": "agents/guides/results",
                         "topics": [
-                            ["Compare and Choose Models", "/docs/agents/guides/choose-a-model"],
+                            ["Choose a Model for Your Task", "/docs/agents/guides/choose-a-model", { "secondary": true }],
                             ["Get Back on Track", "/docs/agents/guides/get-agent-back-on-track"],
                             ["Reduce Credit Usage", "/docs/agents/guides/optimize-usage"]
                         ]
@@ -146,11 +147,11 @@
                 "name": "Choose Models and Agents",
                 "area": "agents/model-and-agent-choice",
                 "topics": [
-                    ["Choose and Configure Models", "/docs/agent-customization/language-models"],
-                    ["Auto Model Selection and Routing", "/docs/agent-customization/automatic-model-selection"],
-                    ["Add Model Providers and Local Models", "/docs/agent-customization/model-providers"],
+                    ["Choose a Model for Your Task", "/docs/agents/guides/choose-a-model"],
+                    ["Change and Configure Models", "/docs/agent-customization/language-models"],
+                    ["Automatic Model Selection and Routing", "/docs/agent-customization/automatic-model-selection"],
                     ["Compare Models Side by Side", "/docs/agents/run/compare-models"],
-                    ["Guide: Choose the Right Model", "/docs/agents/guides/choose-a-model", { "secondary": true }],
+                    ["Add Model Providers and Local Models", "/docs/agent-customization/model-providers"],
                     ["Choose an Agent Harness", "/docs/agents/run/agent-harnesses"],
                     ["Migration: Move from Local to Copilot", "/docs/agents/run/move-to-copilot"]
                 ]

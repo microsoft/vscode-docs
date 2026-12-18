@@ -1,7 +1,7 @@
 ---
 ContentId: a73cc399-b974-4639-9965-497749172539
 DateApproved: 12/15/2026
-MetaDescription: Find agent tutorials, guides, and answers to common AI workflow questions for {% data variables.product.prodname_vscode_shortname %}, from a first app to testing and project tasks.
+MetaDescription: Find agent tutorials, guides, and answers to common AI workflow questions in {% data variables.product.prodname_vscode_shortname %}.
 MetaSocialImage: ../images/agents-overview/chat-view-expanded.png
 ---
 # Agent tutorials and guides
@@ -50,6 +50,7 @@ Each guide below lists the project, agent harness, and interface it uses. Follow
 | Guide | What you'll do | Setup |
 |---|---|---|
 | [Explore a codebase](/docs/agents/guides/explore-a-codebase.md) | Trace a behavior without editing files and verify explanations against source references. | Your repository, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
+| [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md) | Prepare project context, verify the setup, then scope, implement, and validate a focused change. | Your repository, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
 | [Debug and fix a bug](/docs/agents/guides/fix-a-bug-with-agents.md) | Capture runtime evidence, inspect live state with the debugger or runtime tools, add a failing regression test, and verify a minimal fix. | Your repository with a reproducible bug or failure, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
 | [Add a feature](/docs/agents/guides/add-a-feature.md) | Plan a feature with `/plan`, implement and approve tool calls, and review diffs and tests in your own project. | Your repository with working tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
 | [Refactor safely](/docs/agents/guides/refactor-safely.md) | Plan a multi-file refactor with `/plan`, close regression test gaps, and verify callers, checks, and diffs while preserving behavior. | Your repository with working tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %}. |
@@ -81,7 +82,7 @@ To reproduce a defect with a regression test, see [Debug and fix a bug](/docs/ag
 
 | Guide | What you'll do | Setup |
 |---|---|---|
-| [Compare and choose models](/docs/agents/guides/choose-a-model.md) | Start with Fusion, Auto, or an individual model, then compare results side by side when you need more evidence. | Your repository with working tests, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}. |
+| [Choose a model for your task](/docs/agents/guides/choose-a-model.md) | Get a starting recommendation for coding, debugging, or planning, then decide when an individual model or a comparison is worthwhile. | {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}. |
 | [Get an agent back on track](/docs/agents/guides/get-agent-back-on-track.md) | Decide whether to steer a request, recover unwanted changes, or reset conversation context. | Any workspace, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}. |
 | [Reduce AI credit usage](/docs/agents/guides/optimize-usage.md) | Compare model costs and results, focus context, and scope tools to reduce unnecessary usage. | Any workspace, {% data variables.product.prodname_copilot_short %} in the {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}. |
 
@@ -94,11 +95,15 @@ Use this table to jump straight to answers for common AI workflow questions and 
 | **The agent keeps ignoring my custom instructions.** | [Check customization diagnostics](/docs/agents/agent-troubleshooting/troubleshooting.md#check-customization-diagnostics) to verify discovery and activation, and review [model-driven versus deterministic behavior](/docs/agents/concepts/customization.md#model-driven-vs-deterministic-behavior) to move hard requirements to hooks or linters. |
 | **I'm not sure whether to use instructions, skills, custom agents, hooks, or MCP.** | Use the [customization decision table](/docs/agent-customization/overview.md#choose-how-to-customize) or compare [customization building blocks](/docs/agents/concepts/customization.md#customization-building-blocks) to pick the smallest option that fits. |
 | **The agent produced almost-right code or edited too many files.** | [Watch for almost-right changes](/docs/agents/best-practices.md#watch-for-almost-right-changes), [review and revert agent changes](/docs/agents/run/review-code-edits.md#choose-your-review-approach), or [choose a recovery action](/docs/agents/guides/get-agent-back-on-track.md#choose-a-recovery-action) to steer a running turn or restore a checkpoint. |
-| **I'm working in a large repository or monorepo.** | Start with a bounded component, exclude noisy folders, and scope the workspace using [large-codebase best practices](/docs/agents/best-practices.md#work-with-large-codebases) and [search exclusion settings](/docs/agents/reference/workspace-context.md#improve-agent-search-with-exclusion-settings). |
-| **Responses get worse in long chats, or context feels stale.** | Follow [keep sessions focused](/docs/agents/best-practices.md#keep-sessions-focused) to decide when to compact context with `/compact` or start a fresh chat. |
+| **I'm working in a large repository or monorepo.** | Follow [Work with AI in a large codebase](/docs/agents/guides/work-with-large-codebases.md) to trace a bounded behavior, preserve useful project guidance, and validate changes across dependencies. |
+| **Responses get worse in long chats, or context feels stale.** | [Keep sessions focused](/docs/agents/best-practices.md#keep-sessions-focused) to manage context pressure, or [reset conversation context](/docs/agents/guides/get-agent-back-on-track.md#reset-conversation-context) when earlier decisions or corrections conflict. |
 | **I'm running low on AI credits or hitting rate limits.** | Follow [Reduce AI credit usage](/docs/agents/guides/optimize-usage.md) to trim context and compare model costs. Check [rate-limit guidance](/docs/agents/agent-troubleshooting/faq.md#my-request-is-rate-limited) if requests are blocked while monthly credits remain. |
 | **I need safe defaults before running agents on a sensitive repository.** | Review the [recommended security baseline](/docs/agents/run/security.md#recommended-security-baseline) and confirm Workspace Trust, permissions, and sandboxing before running commands. |
 | **I'm not sure whether to use an agent, inline chat, or inline suggestions.** | Compare interaction modes in [pick the right tool for the task](/docs/agents/best-practices.md#pick-the-right-tool-for-the-task) or the [AI features cheat sheet](/docs/agents/reference/ai-features-cheat-sheet.md#choose-a-feature). |
+| **Which model should I choose for my task?** | Start with **Fusion Standard** when offered, or **Auto** if that's what your picker shows. Follow [Choose a model for your task](/docs/agents/guides/choose-a-model.md#choose-for-your-task-and-priorities) for task-specific recommendations. |
+| **How do I compare models on the same task?** | Use [Compare models side by side](/docs/agents/run/compare-models.md) in the {% data variables.copilot.agents_window %} to run the same prompt with multiple candidates and review their results. |
+| **Should I use the {% data variables.copilot.chat_view %} or {% data variables.copilot.agents_window %}, and where should the agent run?** | Use the [parallel-workflow decision table](/docs/agents/guides/parallel-agent-tasks.md#choose-your-parallel-workflow) to choose an interface and file isolation, and compare [execution environments](/docs/agents/concepts/agent-harnesses.md#relate-execution-environments-and-code-isolation) to decide where tools run. |
+| **My MCP server or tool isn't available, or the agent doesn't call it.** | [Troubleshoot MCP servers](/docs/agents/agent-troubleshooting/troubleshooting.md#troubleshoot-mcp-servers) to check status and logs. If the tool is available, [check why it isn't being invoked](/docs/agents/agent-troubleshooting/chat-debug-view.md#an-mcp-tool-is-not-being-invoked). |
 
 ## Experienced-agent fast track
 
