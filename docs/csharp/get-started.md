@@ -30,7 +30,7 @@ Keep in mind, that this guide won't teach you C#. Instead, it teaches you how to
 
 >**Note**: C# Dev Kit supports cloud native development. To do cross-platform mobile and desktop development, you can use C# Dev Kit with the [.NET MAUI extension](https://aka.ms/mauidevkit-marketplace). Learn [how to get set up](https://aka.ms/mauidevkit-docs) with .NET MAUI in {% data variables.product.prodname_vscode_shortname %}.
 
-If C# Dev Kit doesn't find a supported .NET SDK when you open a C# project, it opens C# Doctor, which offers to install one for you. You can also run **C#: Check health with C# Doctor** from the Command Palette (`kb(workbench.action.showCommands)`) at any time to check your setup.
+If C# Dev Kit doesn't find a supported .NET SDK when you run a .NET action, such as creating a project, building, or debugging, C# Doctor opens automatically and offers to install one for you. To open C# Doctor yourself at any time, run **C#: Check health with C# Doctor** from the Command Palette (`kb(workbench.action.showCommands)`).
 
 >**Note**: You are required to sign in to a Visual Studio subscription to use C# Dev Kit. Check out the [Signing in to C# Dev Kit](/docs/csharp/signing-in.md) documentation to learn more.
 
