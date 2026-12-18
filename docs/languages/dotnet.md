@@ -1,6 +1,6 @@
 ---
 ContentId: AFFD7BDB-925E-4D02-828D-4E14360C70DA
-DateApproved: 12/15/2026
+DateApproved: 12/18/2026
 MetaDescription: Get started writing and debugging .NET apps with {% data variables.product.prodname_vscode %}.
 ---
 # Using .NET in {% data variables.product.prodname_vscode %}
@@ -9,11 +9,10 @@ MetaDescription: Get started writing and debugging .NET apps with {% data variab
 
 ## Setting up {% data variables.product.prodname_vscode_shortname %} for .NET development
 
-If you are an existing {% data variables.product.prodname_vscode_shortname %} user, you can add .NET support by installing the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension. C# Dev Kit brings a productive and reliable C# experience into {% data variables.product.prodname_vscode_shortname %}, facilitating C# or multi-language development in {% data variables.product.prodname_vscode_shortname %}. This extension pack consists of a set of {% data variables.product.prodname_vscode_shortname %} extensions that work together to provide a rich C# editing experience, AI-powered development, solution management, and integrated testing experiences. As shown in the graphic below, C# Dev Kit consists of:
+If you are an existing {% data variables.product.prodname_vscode_shortname %} user, you can add .NET support by installing the [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit) extension. C# Dev Kit brings a productive and reliable C# experience into {% data variables.product.prodname_vscode_shortname %}, facilitating C# or multi-language development in {% data variables.product.prodname_vscode_shortname %}. This extension pack consists of a set of {% data variables.product.prodname_vscode_shortname %} extensions that work together to provide a rich C# editing experience, solution management, and integrated testing experiences. As shown in the graphic below, C# Dev Kit consists of:
 
 * The [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp), which provides the base language services support and continues to be worked on and maintained independent of this effort.
 * [C# Dev Kit extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit), which builds on the same base foundation as Visual Studio and provides solution management, templates, test discovery/debugging.
-* The IntelliCode for C# Dev Kit extension(optional), which provides the AI-powered development experience to the editor.
 
 ![C# Dev Kit extension](images/csharp/csharp-devkit.png)
 
@@ -29,7 +28,7 @@ You can also install extensions separately.
 
 If you download the extensions separately, ensure that you also have the .NET SDK on your local environment. The .NET SDK is a software development environment used for developing .NET applications.
 
-<a class="install-extension-btn" href="https://aka.ms/vscDocs/dotnet/download">Install the .NET SDK</a>
+We recommend the latest version of the .NET SDK. Install it with [dotnetup](https://learn.microsoft.com/dotnet/core/tools/dotnetup/getting-started), or download it from the [Download .NET](https://dotnet.microsoft.com/download) page. If C# Dev Kit can't find a supported SDK, C# Doctor offers to install one for you.
 
 ## Create a C# "Hello World" app
 
@@ -42,10 +41,11 @@ If you download the extensions separately, ensure that you also have the .NET SD
      dotnet new console
    ```
 
-2. When the project folder is first opened in {% data variables.product.prodname_vscode_shortname %}:
+2. Once it completes, open the project in {% data variables.product.prodname_vscode %}:
 
-   * A "Required assets to build and debug are missing. Add them?" notification appears at the bottom right of the window.
-   * Select **Yes**.
+   ```bat
+   code .
+   ```
 
 3. Run the app by entering the following command in the command shell:
 

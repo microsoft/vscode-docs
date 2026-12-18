@@ -1,6 +1,6 @@
 ---
 ContentId: 0e62b3c9-6c13-4a71-a942-63d37c8f47d1
-DateApproved: 3/12/2025
+DateApproved: 12/18/2026
 MetaDescription: Testing C# with C# Dev Kit in {% data variables.product.prodname_vscode %}
 ---
 # Testing with C# Dev Kit
@@ -23,8 +23,7 @@ The C# Dev Kit extension provides the following features:
 
 ## Requirements
 
-- [.NET 6.0 SDK or later](https://dotnet.microsoft.com/download)
-- {% data variables.product.prodname_vscode %} (version 1.58.0 or later)
+- The .NET SDK. We recommend the latest version. Install it with [dotnetup](https://learn.microsoft.com/dotnet/core/tools/dotnetup/getting-started), or download it from the [Download .NET](https://dotnet.microsoft.com/download) page. If C# Dev Kit can't find a supported SDK, C# Doctor offers to install one for you.
 - [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)
 
 ## Project setup

@@ -136,5 +136,6 @@
     { "from": "/docs/editing/getting-started", "to": "/docs/editing/getting-started/editor-tutorial", "status": 301 },
     { "from": "/docs/editing/userinterface", "to": "/docs/editing/getting-started/userinterface", "status": 301 },
     { "from": "/docs/editing/tips-and-tricks", "to": "/docs/editing/getting-started/tips-and-tricks", "status": 301 },
-    { "from": "/docs/agents/guides/delegate-two-tasks", "to": "/docs/agents/guides/parallel-agent-tasks", "status": 301 }
+    { "from": "/docs/agents/guides/delegate-two-tasks", "to": "/docs/agents/guides/parallel-agent-tasks", "status": 301 },
+    { "from": "/docs/csharp/intellicode", "to": "/docs/agents/overview", "status": 301 }
 ]

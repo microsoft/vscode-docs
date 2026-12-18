@@ -1,6 +1,6 @@
 ---
 ContentId: edd2c270-152c-419d-b5d9-06f2f95979cd
-DateApproved: 5/3/2024
+DateApproved: 12/18/2026
 MetaDescription: C# Dev Kit extension Frequently Asked Questions (FAQ)
 ---
 # C# Dev Kit FAQ
@@ -22,7 +22,6 @@ C# Dev Kit supports building web apps, console apps, class library projects, and
 Today the extensions included in the C# Dev Kit family are:
 
 * [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)
-* [IntelliCode for C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.vscodeintellicode-csharp)
 * [.NET MAUI](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.dotnet-maui)
 * [Unity](https://aka.ms/vscode-unity)
 
@@ -34,7 +33,7 @@ These extensions also have dependencies that carry their own licensing – for e
 
 There are a few reasons why C# Dev Kit doesn't activate when you attempt to edit a C# file.
 
-1. **version 2.0+ of the C# extension is not installed**. C# Dev Kit requires version 2.0 or higher of the C# extension. Check to make sure you have the C# extension installed and that you have a version 2.0 or higher.
+1. **the C# extension is missing or too old**. C# Dev Kit requires a compatible version of the C# extension, and its project features don't start until that requirement is met. Run **C#: Check health with C# Doctor** from the Command Palette (`kb(workbench.action.showCommands)`). If C# Doctor reports that a compatible C# extension is required, select **Upgrade C# extension** (or **Install C# extension**). C# Doctor installs the required version, including a pre-release version when one is needed, and reloads the window.
 1. **workspace prefers C# extension**. C# Dev Kit does not support .NET Framework projects and if you have set the `dotnet.preferCSharpExtension` setting to true, C# Dev Kit will be disabled for that workspace. If the project is not a .NET Framework project, make sure to disable this setting.
 1. **using a readonly OS**. C# Dev Kit requires write access to its own extension folder and to the {% data variables.product.prodname_vscode_shortname %}-provided folder for extensions to write arbitrary state within the operating system, so if you are using an OS that is completely readonly, C# Dev Kit will not work.
 
@@ -108,7 +107,7 @@ Alternatively, you can delegate project and solution load to the [C# extension](
 
 ### I clicked on the "Create .NET Project" button and nothing happened
 
-This usually occurs when there is an extension version mismatch. C# Dev Kit requires version 2.0 or greater of the [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp). If you are on v1 of the C# extension, C# Dev Kit, and the C# Dev Kit related commands will not work properly. To fix this, upgrade the C# extension to the latest version.
+This usually occurs when the installed [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) is too old for C# Dev Kit. In that case, C# Dev Kit commands don't work properly. To fix this, run **C#: Check health with C# Doctor** from the Command Palette and select **Upgrade C# extension**. C# Doctor installs the required version and reloads the window.
 
 ### The Project System reports that it ran into a problem
 
@@ -148,16 +147,16 @@ Build your project by right-clicking the solution or project file in the Explore
 
 ### How do I collect logs for troubleshooting issues with Test Explorer?
 
-If you are encountering issues with Test Explorer, you can enable diagnostic logging to gather more information for troubleshooting:
+If you are encountering issues with Test Explorer, collect logs to gather more information for troubleshooting:
 
-1. Increase Test Explorer verbosity:
-    Navigate to the C# Dev Kit settings and increase the Test Explorer Verbosity setting from `minimal` to `diagnostic`. This will generate more detailed logs.
-2. Check the Output Window:
-    Open the Output window in {% data variables.product.prodname_vscode %}, and select **C# Dev Kit - Test Explorer** from the dropdown. Diagnostic messages will appear with a `[dev]` prefix.
-3. Collect the following information:
-   When reporting an issue, ensure you include:
-   - The diagnostic logs from the Output window.
-   - Your operating system and version (for example, Windows 10, macOS 13).
+1. Increase the log level:
+    Open the Output panel, select **C# Dev Kit - Test Explorer** from the dropdown, and use the log level control in the Output panel to select **Trace** or **Debug**. You can also run **Developer: Set Log Level** from the Command Palette (`kb(workbench.action.showCommands)`).
+2. Reproduce the issue.
+3. Collect the logs:
+    Run **.NET: Collect C# Dev Kit Logs** from the Command Palette. This command packages the C# Dev Kit, .NET Install Tool, C#, and Razor logs, together with a snapshot of the related settings, into a ZIP file.
+4. When reporting an issue, include:
+   - The ZIP file with the collected logs.
+   - Your operating system and version (for example, Windows 11, macOS 15).
    - The version of the C# Dev Kit extension you are using. Go to the Extensions view, and hover over the extension to view the version information.
 
 This information will help in diagnosing and resolving the issue more efficiently.
@@ -229,8 +228,6 @@ The Razor language server generally does not have a concept of a "solution", but
 
 To resolve this issue, clear out old folders from within the `obj` folder or clear all of them. Then, reload the {% data variables.product.prodname_vscode_shortname %} window and open a `.razor` file. This should ensure that new JSON files are generated, and the old ones are removed.
 
-## IntelliCode
-
 ## Hot Reload
 
 ### Hot Reload icon not appearing after I started debugging
@@ -239,7 +236,7 @@ The debugger only starts a Hot Reload session if the option for Hot Reload is en
 
 ![Hot Reload icon in the bottom bar](images/debugging/hotreload-statusbar.png)
 
-You can either click on the Hot Reload icon or can see diagnostic information by opening the **C# Hot Reload** Output window. If you don't see either of those, the project may not be supported by C# Dev Kit extension, see [Hot Reload supported projects](/docs/csharp/debugging.md#supported-projects-and-scenarios).
+You can either click on the Hot Reload icon or can see diagnostic information by opening the **.NET Hot Reload** Output window. If you don't see either of those, the project may not be supported by C# Dev Kit extension, see [Hot Reload supported projects](/docs/csharp/debugging.md#supported-projects-and-scenarios).
 
 ### What types of edits are supported with Hot Reload?
 

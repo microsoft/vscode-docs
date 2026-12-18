@@ -1,6 +1,6 @@
 ---
 ContentId: f4507411-1780-4b80-8816-657c09585c19
-DateApproved: 6/6/2023
+DateApproved: 12/18/2026
 MetaDescription: See how you can run and debug your C# source code
 MetaSocialImage:
 ---
@@ -132,7 +132,7 @@ This property is ignored unless `mode` is set to `loadOnlyIncluded`
 * `csharp.debug.allowFastEvaluate` - When true (the default state), the debugger will attempt faster evaluation by simulating execution of simple properties and methods.
 * `csharp.experimental.debug.hotReload` - When true, the debugger will enable applying changes while debugging if the target application supports hot reload.
 * `csharp.debug.hotReloadOnSave` - When true (the default state), the debugger will automatically apply code changes when the file is saved.
-* `csharp.debug.hotReloadVerbosity` - Controls the logging verbosity for the **C# Hot Reload** Output window. It can be set from `minimal` (default), `detailed` or `diagnostic`. It is recommended to increase the verbosity level if hot reload starts behaving unexpectedly.
+* `csharp.debug.hotReloadVerbosity` - Controls the logging verbosity for the **.NET Hot Reload** Output window. It can be set from `minimal` (default), `detailed` or `diagnostic`. It is recommended to increase the verbosity level if hot reload starts behaving unexpectedly.
 * `csharp.debug.terminateChildProcesses` - When the debug session ends, if this is set to `true`, the debugger will terminate the debuggee and all child processes it spawned. If set to `false`, only the debuggee itself is terminated and child processes are left running. This option defaults to `false`.
   - On Windows, child processes are tracked using a Job Object. Processes that need to outlive the debug session can opt out by passing the `CREATE_BREAKAWAY_FROM_JOB` flag when calling `CreateProcess`.,
 

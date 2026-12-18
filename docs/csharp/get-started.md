@@ -1,6 +1,6 @@
 ---
 ContentId: cdf9809e-0569-4aaf-937e-e247507d9609
-DateApproved: 5/3/2024
+DateApproved: 12/18/2026
 MetaDescription: Getting Started with C# and .NET Development in {% data variables.product.prodname_vscode %}
 ---
 # Getting Started with C# in {% data variables.product.prodname_vscode_shortname %}
@@ -30,15 +30,9 @@ Keep in mind, that this guide won't teach you C#. Instead, it teaches you how to
 
 >**Note**: C# Dev Kit supports cloud native development. To do cross-platform mobile and desktop development, you can use C# Dev Kit with the [.NET MAUI extension](https://aka.ms/mauidevkit-marketplace). Learn [how to get set up](https://aka.ms/mauidevkit-docs) with .NET MAUI in {% data variables.product.prodname_vscode_shortname %}.
 
-Upon installation, C# Dev Kit launches an extension walkthrough. You can follow the steps of this walkthrough to learn more about the features of the C# extension. You can also use this walkthrough to install the latest .NET SDK. Reopen the walkthrough at any time by opening the Command Palette (`kb(workbench.action.showCommands)`) and selecting **Welcome: Open Walkthrough**. Here, select **Get Started with C# Dev Kit**.
-
-![C# Dev Kit introductory walkthrough](images/get-started/open-walkthrough.gif)
+If C# Dev Kit doesn't find a supported .NET SDK, it prompts you to open C# Doctor, which offers to install one for you. You can also run **C#: Check health with C# Doctor** from the Command Palette (`kb(workbench.action.showCommands)`) at any time to check your setup.
 
 >**Note**: You are required to sign in to a Visual Studio subscription to use C# Dev Kit. Check out the [Signing in to C# Dev Kit](/docs/csharp/signing-in.md) documentation to learn more.
-
-In the walkthrough, select **Set up your environment** and select **Install .NET SDK**. This will open a window next to the walkthrough with a button to install the latest version of the .NET SDK. Select the **Install** button, which will trigger a download and an install of the .NET SDK. Follow the on-screen instructions to complete this process.
-
-![Install .NET SDK](images/get-started/InstallSDK.png)
 
 ## Create a Hello World app
 
