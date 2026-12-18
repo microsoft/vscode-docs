@@ -33,7 +33,7 @@ These extensions also have dependencies that carry their own licensing – for e
 
 There are a few reasons why C# Dev Kit doesn't activate when you attempt to edit a C# file.
 
-1. **the C# extension is missing or too old**. C# Dev Kit requires a compatible version of the C# extension, and its project features don't start until that requirement is met. Run **C#: Check health with C# Doctor** from the Command Palette (`kb(workbench.action.showCommands)`). If C# Doctor reports that a compatible C# extension is required, select **Upgrade C# extension** (or **Install C# extension**). C# Doctor installs the required version, including a pre-release version when one is needed, and reloads the window.
+1. **the C# extension is missing or too old**. C# Dev Kit requires a compatible version of the C# extension, and its project features don't start until that requirement is met. When you open a C# project, C# Dev Kit opens C# Doctor, which reports that a compatible C# extension is required. If C# Doctor isn't open, run **C#: Check health with C# Doctor** from the Command Palette (`kb(workbench.action.showCommands)`). Select **Upgrade C# extension** (or **Install C# extension**). C# Doctor installs the required version, including a pre-release version when one is needed, and reloads the window.
 1. **workspace prefers C# extension**. C# Dev Kit does not support .NET Framework projects and if you have set the `dotnet.preferCSharpExtension` setting to true, C# Dev Kit will be disabled for that workspace. If the project is not a .NET Framework project, make sure to disable this setting.
 1. **using a readonly OS**. C# Dev Kit requires write access to its own extension folder and to the {% data variables.product.prodname_vscode_shortname %}-provided folder for extensions to write arbitrary state within the operating system, so if you are using an OS that is completely readonly, C# Dev Kit will not work.
 
@@ -107,7 +107,7 @@ Alternatively, you can delegate project and solution load to the [C# extension](
 
 ### I clicked on the "Create .NET Project" button and nothing happened
 
-This usually occurs when the installed [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) is too old for C# Dev Kit. In that case, C# Dev Kit commands don't work properly. To fix this, run **C#: Check health with C# Doctor** from the Command Palette and select **Upgrade C# extension**. C# Doctor installs the required version and reloads the window.
+This usually occurs when the installed [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) is too old for C# Dev Kit. In that case, C# Dev Kit commands don't work properly. To fix this, select **Upgrade C# extension** in C# Doctor. If C# Doctor isn't open, run **C#: Check health with C# Doctor** from the Command Palette. C# Doctor installs the required version and reloads the window.
 
 ### The Project System reports that it ran into a problem
 
