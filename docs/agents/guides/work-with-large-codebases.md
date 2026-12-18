@@ -142,7 +142,7 @@ If the agent still misses dependencies on a recurring task or costs more than yo
 
 If you're still testing uncommitted instructions, repeat the same prompt in fresh chats in the {% data variables.copilot.chat_view %} instead. Keep the same folder open and [select a different model](/docs/agent-customization/language-models.md#change-the-model-for-chat) for each chat.
 
-For detailed steps, see [Compare and choose models](/docs/agents/guides/choose-a-model.md).
+For detailed comparison setup, see [Compare models side by side](/docs/agents/run/compare-models.md).
 
 ## Work on one bounded task
 

@@ -1,7 +1,7 @@
 ---
 ContentId: 33e63aa1-1d8f-4d23-9733-1475f8c9f502
 DateApproved: 12/15/2026
-MetaDescription: Choose and configure language models for chat, inline editing, and utility tasks in {% data variables.product.prodname_vscode_shortname %}.
+MetaDescription: Configure language models for chat, inline editing, and utility tasks in {% data variables.product.prodname_vscode_shortname %}.
 Keywords:
 - language models
 - BYOK
@@ -11,11 +11,11 @@ Keywords:
 - local models
 - customize
 ---
-# AI language models in {% data variables.product.prodname_vscode_shortname %}
+# Change and configure models in {% data variables.product.prodname_vscode_shortname %}
 
 {% data variables.product.prodname_vscode %} gives you access to multiple built-in language models, each optimized for different tasks. You can switch models for chat, inline suggestions, and utility tasks, and you can add more models by bringing your own API key.
 
-For background on how language models work, their characteristics, and how to choose the right model, see [Language models concepts](/docs/agents/concepts/language-models.md).
+For a starting recommendation based on your task, see [Choose a model for your task](/docs/agents/guides/choose-a-model.md). This article covers changing models, configuring their settings, and managing model access. For background on tokens, context, and reasoning, see [Language model concepts](/docs/agents/concepts/language-models.md).
 
 ## Choose how to access models
 
@@ -30,20 +30,19 @@ The model provides reasoning, the harness coordinates tools and workflow, and th
 
 ## Options for choosing a model
 
-{% data variables.product.prodname_vscode_shortname %} offers four ways to choose models for chat and agent tasks:
+Use the model picker to select an individual model or an automatic selection option:
 
-| Option | How it works | When to use it |
-|--------|--------------|----------------|
-| **[Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion)** | Chooses one model or orchestrates multiple models (for example, drafting, reviewing, and revising) for a task. | Substantial, well-scoped coding tasks where multi-step review is worth extra time and AI credits. |
-| **[Auto](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection)** | Automatically selects a single model per request based on task complexity and availability. | Everyday work when you want good defaults without hand-picking models. |
-| **[Model routers](/docs/agent-customization/automatic-model-selection.md#use-model-routers)** `feature(model-routers)` | Routes requests automatically using rules and preferred models that you define. | Recurring workflows where you already know which models you prefer for different task types. |
-| **[Individual model](#change-the-model-for-chat)** | Uses a specific model you pick from the model picker, with optional [thinking effort and context size](#configure-thinking-effort-and-context-size). | Tasks that need a specific capability (fast edits, deep reasoning, vision, or a large context window) or direct control. |
+* **Automatic selection:** Configure [Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion), or [Auto](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection) if that's what your picker offers.
 
-For help deciding between these options and evaluating results on your own code, see [Compare and choose models for your coding tasks](/docs/agents/guides/choose-a-model.md). To run the same prompt across multiple models in parallel, use [Compare model results](/docs/agents/run/compare-models.md) in the {% data variables.copilot.agents_window %}.
+* **Individual model:** [Select a model](#change-the-model-for-chat), then optionally configure its [thinking effort and context size](#configure-thinking-effort-and-context-size).
+
+* **Your routing rules:** [Create a model router](/docs/agent-customization/automatic-model-selection.md#use-model-routers) `feature(model-routers)` to reuse model choices for recurring task types.
+
+To run the same prompt across multiple models in parallel, use [Compare models side by side](/docs/agents/run/compare-models.md) in the {% data variables.copilot.agents_window %}.
 
 ## Change the model for chat
 
-Different models have different strengths. Use a fast model for quick edits and simple questions, and a reasoning model for complex refactoring, architectural decisions, or multi-step tasks. Depending on the [harness](/docs/agents/concepts/agent-harnesses.md) you are using, the list of available models might differ.
+Depending on the [harness](/docs/agents/concepts/agent-harnesses.md) you are using, the list of available models might differ. For task-based recommendations, follow the [model selection guide](/docs/agents/guides/choose-a-model.md#choose-for-your-task-and-priorities).
 
 Use the language model picker in the chat input field to change the model for chat conversations and code editing.
 
@@ -93,7 +92,7 @@ The model configuration is remembered per session, so revisiting an earlier sess
 To let {% data variables.product.prodname_vscode_shortname %} choose models automatically instead of picking an individual model for each request, see [Automatic model selection and routing](/docs/agent-customization/automatic-model-selection.md):
 
 * [Use auto model selection](/docs/agent-customization/automatic-model-selection.md#use-auto-model-selection) for single-model selection based on task complexity and availability.
-* [Use Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) for multi-pass model orchestration on complex tasks.
+* [Use Copilot Fusion](/docs/agent-customization/automatic-model-selection.md#use-copilot-fusion) for automatic model selection at Standard effort, or additional model orchestration at High and Max.
 * [Use model routers](/docs/agent-customization/automatic-model-selection.md#use-model-routers) `feature(model-routers)` to define your own routing rules, models, and agent guidance in the **Model Routers** editor or YAML.
 
 ## Manage language models
