@@ -58,7 +58,7 @@ Implement [`FileSystemProvider`](/api/references/vscode-api#FileSystemProvider) 
 | Save a file | In `writeFile`, respect the `create` and `overwrite` options. Store the bytes and update the modification time and size that `stat` returns. |
 | Organize files | Implement `createDirectory`, `rename`, and `delete`. Respect the caller's overwrite and recursive deletion options. |
 
-Use [`FileSystemError`](/api/references/vscode-api#FileSystemError) to report failures. For example, if the file is missing and `create` is false, throw `vscode.FileSystemError.FileNotFound(uri)`. If the file exists and `overwrite` is false, throw `vscode.FileSystemError.FileExists(uri)`.
+Use [`FileSystemError`](/api/references/vscode-api#FileSystemError) to report failures. For example, if the file is missing and `create` is false, throw `vscode.FileSystemError.FileNotFound(uri)`. If the file exists, `create` is true, and `overwrite` is false, throw `vscode.FileSystemError.FileExists(uri)`.
 
 ## Keep open editors in sync
 
