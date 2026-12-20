@@ -283,29 +283,33 @@ Select **Convert to `foreach`**.
 
 ## Convert between if and switch statements
 
-**What:** Convert an `if` statement to a [switch statement](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/switch) or to the C# 8.0 [switch expression](https://learn.microsoft.com/dotnet/csharp/whats-new/csharp-8#switch-expressions).
-
-**When:** You want to convert an `if` statement to a `switch` statement or a `switch` expression and vice versa.
-
-**Why:** If you are using an `if` statement, this refactoring enables an easy transition to switch statements or switch expressions.
-
-**How-to:**
+When several branches of an `if` statement test the same value, you can convert them to a [switch statement](https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/switch). In C# 8.0 or later, you can also use a [switch expression](https://learn.microsoft.com/dotnet/csharp/language-reference/operators/switch-expression) when each branch produces a value.
 
 1. Place your cursor in the `if` keyword.
-2. Press `kb(editor.action.quickFix)`to trigger the **Quick Actions and Refactorings** menu.
-3. Select from the following options:
+2. Press `kb(editor.action.quickFix)` to open the **Quick Actions and Refactorings** menu.
+3. Select **Convert to switch statement** or **Convert to switch expression**.
 
-Select **Convert to `switch` statement**.
+![Preview of an if statement converted to a switch statement.](images/refactoring/convert-to-switch-statement.png)
 
-![Convert to `switch` statement example](images/refactoring/convert-to-switch-statement.png)
+![Preview of an if statement converted to a switch expression.](images/refactoring/convert-to-switch-expression.png)
 
-Select **Convert to `switch` expression**.
+If you already have a `switch` statement, place your cursor on the `switch` keyword, press `kb(editor.action.quickFix)`, and select **Convert switch statement to expression**.
 
-![Convert to `switch` expression example](images/refactoring/convert-to-switch-expression.png)
+![Quick Fix preview showing switch (i) converted to a return expression that starts with return i switch.](images/refactoring/convert-to-if-statement.png)
 
-Select **Convert to `if` statement**.
+To rewrite the same example manually with `if` statements, test each case in order. The final `return` handles the `default` case.
 
-![Convert to `if` statement example](images/refactoring/convert-to-if-statement.png)
+```csharp
+if (i == 0)
+{
+    return 0;
+}
+if (i == 5)
+{
+    return 5;
+}
+return 10;
+```
 
 ## Convert between regular string and verbatim string
 
