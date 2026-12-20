@@ -48,9 +48,7 @@ The following installations are required for the completion of this tutorial. Ma
 
    ![Selecting a Jupyter Notebook Kernel](images/data-science-tutorial/select-kernel.png)
 
-8. Choose the Python environment you created above in which to run your kernel.
-
-   ![Choose a kernel from created environment](images/data-science-tutorial/choose-myenv.png)
+8. Search for `myenv` in the kernel picker. Select the Conda environment with the Python version you specified when you created it (Python 3.10 in this tutorial).
 
 9. To manage your environment from {% data variables.product.prodname_vscode_shortname %}'s integrated terminal, open it up with (`kb(workbench.action.terminal.toggleTerminal)`). If your environment is not activated, you can do so as you would in your terminal (`conda activate myenv`).
 
@@ -68,9 +66,7 @@ This tutorial uses the [Titanic dataset](https://hbiostat.org/data/repo/titanic.
    data = pd.read_csv('titanic3.csv')
    ```
 
-1. Now, run the cell using the Run cell icon or the `kbstyle(Shift+Enter)` shortcut.
-
-   ![Running a Jupyter notebook cell](images/data-science-tutorial/jupyter-cell-01.png)
+1. Select **Run Cell** to the left of the cell or press `kbstyle(Shift+Enter)`. If you get a `FileNotFoundError`, check that the Explorer shows `titanic3.csv` in the same folder as your notebook and that the filename matches the one in `pd.read_csv`.
 
 1. After the cell finishes running, you can view the data that was loaded using the Variables Explorer and Data Viewer. First select the **Variables** icon in the notebook's upper toolbar.
 
@@ -125,34 +121,30 @@ This tutorial uses the [Titanic dataset](https://hbiostat.org/data/repo/titanic.
 
       ![Plot Viewer Buttons](images/data-science-tutorial/plot-viewer-buttons.png)
 
-1. These graphs are helpful in seeing some of the relationships between survival and the input variables of the data, but it's also possible to use **pandas** to calculate correlations. To do so, all the variables used need to be numeric for the correlation calculation and currently gender is stored as a string. To convert those string values to integers, add and run the following code.
+1. To include the `sex` column in the correlation calculation, convert its text values to numbers.
 
    ```python
-   data.replace({'male': 1, 'female': 0}, inplace=True)
+   data['sex'] = data['sex'].map({'male': 1, 'female': 0})
    ```
 
-1. Now, you can analyze the correlation between all the input variables to identify the features that would be the best inputs to a machine learning model. The closer a value is to 1, the higher the correlation between the value and the result. Use the following code to correlate the relationship between all variables and survival.
+1. Calculate the absolute correlation of each numeric column with `survived`. Use `numeric_only=True` in both correlation cells to exclude text columns such as `name`. The closer the absolute value is to 1, the stronger the linear relationship.
 
    ```python
    data.corr(numeric_only=True).abs()[["survived"]]
    ```
 
-   ![Determining the correlation between input variables and survival](images/data-science-tutorial/jupyter-cell-03.png)
+   In the output, `sex` has an absolute correlation of about 0.53 with survival. The counts of siblings and spouses (`sibsp`) and parents and children (`parch`) have much smaller values of about 0.03 and 0.08.
 
-1. Looking at the correlation results, you'll notice that some variables like gender have a fairly high correlation to survival, while others like relatives (sibsp = siblings or spouse, parch = parents or children) seem to have little correlation.
-
-   Let's hypothesize that **sibsp** and **parch** are related in how they affect survivability, and group them into a new column called "relatives" to see whether the combination of them has a higher correlation to survivability. To do this, you will check if for a given passenger, the number of **sibsp** and **parch** is greater than 0 and, if so, you can then say that they had a relative on board.
-
-   Use the following code to create a new variable and column in the dataset called `relatives` and check the correlation again.
+1. Check whether having any relatives on board has a stronger relationship with survival than either count alone. Create a `relatives` column that contains 1 if either count is positive and 0 otherwise, and calculate the correlations again.
 
    ```python
    data['relatives'] = data.apply (lambda row: int((row['sibsp'] + row['parch']) > 0), axis=1)
    data.corr(numeric_only=True).abs()[["survived"]]
    ```
 
-      ![Determining the correlation between having relatives and survival](images/data-science-tutorial/jupyter-cell-04.png)
+   The new `relatives` row has an absolute correlation of about 0.20, higher than either `sibsp` or `parch`.
 
-1. You'll notice that in fact when looked at from the standpoint of whether a person had relatives, versus how many relatives, there is a higher correlation with survival. With this information in hand, you can now drop from the dataset the low value **sibsp** and **parch** columns, as well as any rows that had **NaN** values, to end up with a dataset that can be used for training a model.
+1. Keep `relatives` in place of the two counts and drop rows with missing values in the selected columns.
 
    ```python
    data = data[['sex', 'pclass','age','relatives','fare','survived']].dropna()
@@ -237,7 +229,7 @@ A neural network is a model that uses weights and activation functions, modeling
 
    ![Viewing a summary of the sequential neural network](images/data-science-tutorial/jupyter-cell-06.png)
 
-1. Once the model is created, it needs to be compiled. As part of this, you need to define what type of optimizer will be used, how loss will be calculated, and what metric should be optimized for. Add the following code to build and train the model. You'll notice that after training, the accuracy is ~61%.
+1. Compile and train the model. In the output from `model.fit`, look for `accuracy` in the final epoch (50/50). This value measures accuracy on the training data and can vary between runs.
 
    > **Note**: This step may take anywhere from a few seconds to a few minutes to run depending on your machine.
 
@@ -257,7 +249,7 @@ A neural network is a model that uses weights and activation functions, modeling
 
    ![Evaluate the neural network](images/data-science-tutorial/jupyter-cell-08.png)
 
-   Similar to the training, you'll notice that you now have 79% accuracy in predicting survival of passengers. Using this simple neural network, the result is better than the 75% accuracy from the Naive Bayes Classifier tried previously.
+   Compare this test accuracy with the score you obtained for the Naive Bayes classifier on the same test data. Your scores can differ from the examples.
 
 ## Next steps
 
