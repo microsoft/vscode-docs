@@ -331,7 +331,7 @@ You can customize {% data variables.product.prodname_vscode_shortname %} in the 
     > [!TIP]
     > To stage all files, hover over **Changes** and select **Stage All Changes**.
 
-1. Enter `Add recipe list app` as the commit message, and then select **Commit**.
+1. Enter a commit message, such as `Add first draft`, and then select **Commit**.
 
     ![Screenshot showing a commit message in the Source Control view.](../images/getting-started/source-control-commit.png)
 
