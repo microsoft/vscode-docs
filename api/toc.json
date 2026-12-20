@@ -48,6 +48,7 @@
       ["Notebook", "/api/extension-guides/notebook"],
       ["Custom Editors", "/api/extension-guides/custom-editors"],
       ["Virtual Documents", "/api/extension-guides/virtual-documents"],
+      ["File System Provider", "/api/extension-guides/file-system-provider"],
       ["Virtual Workspaces", "/api/extension-guides/virtual-workspaces"],
       ["Web Extensions", "/api/extension-guides/web-extensions"],
       ["Workspace Trust", "/api/extension-guides/workspace-trust"],

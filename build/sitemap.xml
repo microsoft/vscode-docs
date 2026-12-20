@@ -1906,6 +1906,11 @@
         <priority>0.8</priority>
     </url>
     <url>
+        <loc>https://code.visualstudio.com/api/extension-guides/file-system-provider</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://code.visualstudio.com/api/extension-guides/virtual-workspaces</loc>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
