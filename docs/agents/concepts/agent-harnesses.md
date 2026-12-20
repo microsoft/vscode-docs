@@ -1,7 +1,8 @@
 ---
 ContentId: 7f1d9a52-3c84-4e17-9a2b-6d5c8e4f0b19
-DateApproved: 12/15/2026
-MetaDescription: Understand agent harnesses, model access, execution environments, and code isolation in {% data variables.product.prodname_vscode_shortname %}.
+DateApproved: 12/19/2026
+MetaDescription: Understand how agent harnesses connect models, tools, and permissions in {% data variables.product.prodname_vscode_shortname %}.
+MetaSocialImage: ../images/agent-harnesses/agents-window-session-target-2.png
 Keywords:
 - copilot
 - ai
@@ -15,94 +16,96 @@ Keywords:
 
 # Understand agent harnesses
 
-An agent harness is the software layer that runs an agent session. It turns a language model into an agent by connecting the model to context and tools, coordinating the [agent loop](/docs/agents/concepts/agents.md#agent-loop), and maintaining session state as the work progresses.
+An agent harness is the software layer that runs an agent session. The **model** decides what to say or which tool to request. The **harness** prepares context, coordinates tool calls and approvals, and maintains the conversation as work progresses.
 
-{% data variables.product.prodname_vscode_shortname %} supports multiple agent harnesses, including {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude %}, and {% data variables.product.prodname_openai_codex %}. The {% data variables.product.prodname_copilot_short %} harness uses a shared runtime for core capabilities and more consistent behavior across {% data variables.product.prodname_vscode_shortname %}, {% data variables.copilot.copilot_cli %}, and the {% data variables.copilot.github_copilot_app %}.
+Two agents using the same model can behave differently because their harnesses provide different tools, instructions, approval handling, and workflows. Choosing a harness is therefore different from choosing a model.
 
-The model provides the reasoning and decides what to say or which tool to request. The harness makes those decisions operate as a stateful workflow by preparing model requests, coordinating tool calls and approvals, returning results to the model, and tracking the conversation and changes.
-
-This article explains what a harness does and why changing a harness is different from changing a model, an agent role, or an execution environment. To compare available harnesses and review their setup requirements, see [Choose an agent harness](/docs/agents/run/agent-harnesses.md).
-
-![Diagram showing an agent harness coordinating the user interface, language model, tools, and conversation state. The model requests actions, while the harness prepares context, applies permissions, coordinates tools, and tracks state.](../images/concepts/agent-harness-relationships.svg)
-
-The diagram shows responsibilities, not process or deployment boundaries. The model requests actions, and the harness applies the relevant permission rules and coordinates tool execution. The model and tools can run in different locations from the harness.
-
-## Follow a turn through an agent harness
-
-When you submit a prompt, the harness coordinates each step of the turn:
-
-1. The harness receives your request and the current session state. It prepares the instructions, context, and available tool definitions for the language model.
-1. The language model reasons over that information and returns either a response or a request to call a tool.
-1. For a tool request, the harness applies the configured permission and approval rules, routes the call to the environment where the tool runs, and captures the result.
-1. The harness returns the tool result to the model. The model decides whether to call another tool, ask for input, or finish the task.
-1. The harness associates the messages, tool calls, results, and code changes with the session, and presents the current status in {% data variables.product.prodname_vscode_shortname %}.
-
-The model chooses the actions, while the harness coordinates the system that carries them out.
-
-## How a harness differs from other agent concepts
-
-Several choices determine how an agent works. They work together, but they are not interchangeable:
-
-| Concept | What it determines | Relationship to the harness |
-|---------|--------------------|-----------------------------|
-| **Model access** | Which account, subscription, or credentials provide access to a model and how usage is billed. | Each harness supports particular models and access options. Changing the access source does not switch harnesses. |
-| **Language model** | How the agent reasons and generates responses. | A harness can offer multiple models, and the same model might be available through more than one harness. The model can run in a different location from the harness. |
-| **Agent role** | Which instructions, tools, and behavior apply to a task. Examples include Agent, Plan, Ask, and custom agents, where supported. | A role shapes the task behavior within a harness. Changing the role does not replace the harness. |
-| **Execution environment** | Where workspace tools run and code changes are made, such as your machine, a connected host, a Dev Container, or cloud infrastructure. | The harness coordinates work in the selected environment. The environment is not the harness. |
-
-### Model access
-
-Model access and harness choice are separate. Each harness determines which models and credential options it supports, and signing in to one service doesn't enable every harness. For example, selecting a Claude-family model through {% data variables.product.prodname_copilot_short %} doesn't switch to the Claude harness. Your account and organization policies also affect availability.
-
-Learn about subscriptions, BYOK, and local model hosting in [model access, hosting, and BYOK](/docs/agents/concepts/language-models.md#model-access-hosting-and-byok), or [configure model access](/docs/agent-customization/language-models.md).
-
-### Harness and host
-
-The harness determines agent behavior. A host runs the harness and manages its sessions. The {% data variables.copilot.chat_view %} and {% data variables.copilot.agents_window %} are interfaces that display and control supported sessions, not harnesses themselves.
-
-You don't need to understand host processes to choose a harness. For process boundaries, session lifetime, and client-dependent tools, see the optional [Agent Host architecture reference](/docs/agents/concepts/agent-host.md#process-architecture).
+This article explains those differences and follows a request through a harness. To choose and start using one in {% data variables.product.prodname_vscode_shortname %}, see [Choose an agent harness](/docs/agents/run/agent-harnesses.md).
 
 ## Understand what the harness choice changes
 
-The selected harness defines the agent implementation. Depending on the harness and your configuration, this choice affects:
+{% data variables.product.prodname_vscode_shortname %} supports the {% data variables.product.prodname_copilot_short %}, {% data variables.product.prodname_anthropic_claude %}, and {% data variables.product.prodname_openai_codex %} harnesses. Each provides its own agent implementation, including:
 
-* **Tools and capabilities**: which built-in, extension-provided, [MCP](/docs/agent-customization/mcp-servers.md), or provider-specific tool integrations the agent supports, and how the harness routes tool calls.
-* **Model options**: which language models the harness offers and how it configures requests to them.
-* **Agent workflows**: which provider-specific commands, customizations, and session features are available.
-* **Permissions**: which approval modes and tool permission settings the harness supports.
+* **Tools**: which built-in, extension-provided, [MCP](/docs/agent-customization/mcp-servers.md), or provider-specific integrations the agent supports.
+* **Customizations and workflows**: which instructions, commands, and session features it uses.
+* **Permissions**: which approval modes and tool permission settings it supports.
+* **Model options**: which models it offers and how it prepares their requests.
 
-The harness choice does not by itself determine where the language model runs or whether code changes go into a folder or worktree. Those choices depend on the models, execution environments, and isolation options that the harness supports.
+For a model supported by both {% data variables.product.prodname_copilot_short %} and {% data variables.product.prodname_anthropic_claude_short %} harnesses, these configurations still use different agent implementations:
+
+| Configuration | Model | Tools, customizations, and approval handling |
+|---------------|-------|---------------------------------------------|
+| **{% data variables.product.prodname_copilot_short %} harness** with a {% data variables.product.prodname_anthropic_claude_short %} model | The selected {% data variables.product.prodname_anthropic_claude_short %} model. | Provided by the {% data variables.product.prodname_copilot_short %} harness. |
+| **{% data variables.product.prodname_anthropic_claude_short %} harness** with the same model | The same {% data variables.product.prodname_anthropic_claude_short %} model. | Provided by the {% data variables.product.prodname_anthropic_claude_short %} harness. |
+
+Selecting a {% data variables.product.prodname_anthropic_claude_short %} model in a {% data variables.product.prodname_copilot_short %} session does not switch to the {% data variables.product.prodname_anthropic_claude_short %} harness. If you change harnesses, check that the tools and customizations your task needs are supported, rather than assuming they carry over.
+
+## Follow a turn through an agent harness
+
+Consider this request, with the failing test output attached as context:
+
+```prompt
+Find the cause of this failing test.
+```
+
+The harness coordinates the investigation:
+
+1. **Prepare context.** The harness sends the model your request, the test output, applicable instructions, and definitions of the available tools.
+1. **Ask the model.** The model returns a response or a tool request, such as a request to read the test file. It does not read the file itself.
+1. **Apply permissions and call the tool.** The harness applies the configured permission rules, requests your approval if needed, and invokes the tool in the environment where the file is available.
+1. **Return the result.** The harness adds the file contents to the context for the next model request. The model uses that information to request another tool or explain the cause.
+1. **Present the response.** The harness shows the model's answer or request for input in {% data variables.product.prodname_vscode_shortname %}.
+
+When the model requests more tools, steps two through four repeat. A direct response skips the tool steps. The model decides which action to request next; the harness coordinates its execution. This repeated process is the [agent loop](/docs/agents/concepts/agents.md#agent-loop).
+
+Throughout the turn, the harness keeps messages and tool results associated with the conversation. This ongoing state provides context for later model requests.
+
+![Diagram showing a request flowing through the harness to a language model, with a permission-checked tool loop, results returning as context, and a direct response path.](../images/concepts/agent-harness-turn-2026121901.svg)
+
+The blue cards show different responsibilities of the same harness. The tool loop returns file contents as model context, while the response path returns an answer through the harness to you. These are responsibilities, not deployment boundaries: the model and tools can run in different locations from the harness.
+
+## How a harness differs from other agent concepts
+
+These choices work together, but changing one does not automatically change the others:
+
+| Concept | What it determines | Example |
+|---------|--------------------|---------|
+| **Language model** | How the agent reasons and generates responses. | Selecting a {% data variables.product.prodname_anthropic_claude_short %} model within a {% data variables.product.prodname_copilot_short %} chat keeps the {% data variables.product.prodname_copilot_short %} harness. |
+| **Agent role** | The task-specific instructions, tools, and behavior within a harness. | Choosing Ask rather than Agent changes the role, not the harness. |
+| **Interface** | Where you interact with the chat. | Opening a supported chat in the {% data variables.copilot.agents_window %} instead of the {% data variables.copilot.chat_view %} keeps its harness. |
+| **Execution environment** | Where workspace tools run and code changes are made. | A session can work on your machine, a connected host, or managed cloud compute, depending on harness support. |
+
+### Harness and host
+
+The harness determines agent behavior. A host runs the harness and manages its sessions. The {% data variables.copilot.chat_view %} and {% data variables.copilot.agents_window %} are interfaces, not harnesses or execution environments.
+
+For process boundaries and what happens when you close an editor window, see [Agent Host architecture](/docs/agents/concepts/agent-host.md#process-architecture).
+
+### Model access
+
+Model access determines which account, subscription, or credentials provide the model and how usage is billed. Each harness supports particular models and access options. Signing in to one service does not give you access to every harness.
+
+See [model access, hosting, and BYOK](/docs/agents/concepts/language-models.md#model-access-hosting-and-byok) for the concepts, or [harness setup requirements](/docs/agents/run/agent-harnesses.md#requirements-and-setup) to configure access.
 
 <a name="map-session-targets-to-harnesses"></a>
 
-## Map Session Target choices to harnesses
+## Harness names and execution targets
 
-The **Session Target** UI control presents harnesses and the Cloud execution target together. Two names need special care:
+Two names in the interface can cause confusion:
 
 * **Local** `feature(local-harness)` is a harness name, not the only way to run agents on your machine. Other harnesses can also work with local files.
+
 * **Cloud** is an execution target, not a separate harness. It uses the {% data variables.product.prodname_copilot_short %} harness in a managed environment, even when you select a model from another provider.
 
-For the available choices and setup requirements, see [compare agent harnesses](/docs/agents/run/agent-harnesses.md#compare-agent-harnesses).
-
-> [!NOTE]
-> Claude and Codex harness integrations are disabled when [{% data variables.product.prodname_copilot_short %} enterprise-managed settings apply](/docs/enterprise/manage-ai-settings.md#claude-and-codex-availability), unless your administrator explicitly permits them. Contact the IT team that deployed the settings to discuss access. Selecting a Claude or OpenAI model in the Copilot harness is a separate choice and does not switch harnesses.
+In the {% data variables.copilot.chat_view %}, **Session Target** presents harnesses and Cloud together. The desktop {% data variables.copilot.agents_window %} has separate environment and harness controls by default. Follow the [selection steps for your interface](/docs/agents/run/agent-harnesses.md#select-a-harness).
 
 ## Relate execution environments and code isolation
 
-The execution environment determines where the harness runs workspace tools and changes code. A Dev Container can run on your machine or on a connected host:
+Execution location does not tell you where the language model runs. An agent working with files on your machine can still send model requests to a hosted service. Running locally does not necessarily mean working offline.
 
-* **Your machine**: the harness works with a local folder or Git worktree and can access local context, such as test results and terminal output.
-* **A connected host**: the harness runs next to the source code on an SSH, Tunnel, or WSL host. Learn more about [remote agent sessions](/docs/agents/run/remote-agent-sessions.md).
-* **A Dev Container**: the agent runs workspace tools inside the project's container and uses its configured tools and dependencies. The container can be on your machine or on a supported SSH, Tunnel, or WSL host.
-* **Cloud infrastructure**: the harness works in a managed environment rather than your local {% data variables.product.prodname_vscode_shortname %} workspace. [Cloud sessions](/docs/agents/run/cloud-sandbox-sessions.md) `feature(cloud-sessions)` support interactive work and reconnection.
+To change where workspace tools run, see [remote sessions](/docs/agents/run/remote-agent-sessions.md), [Dev Containers](/docs/agents/run/dev-containers.md), or [cloud sessions](/docs/agents/run/cloud-sandbox-sessions.md) `feature(cloud-sessions)`. Harness availability depends on the selected environment.
 
-![Diagram showing session execution options grouped by your machine, a connected SSH, Tunnel, or WSL host, and provider-managed cloud infrastructure. Both your machine and a connected host can run sessions directly on the host or inside a Dev Container.](../images/concepts/session-execution-options.svg)
-
-The diagram shows where sessions work on code, not where you connect from or where the language model runs. See [remote sessions and browser access](/docs/agents/run/remote-agent-sessions.md) for connection steps. Harness availability depends on the selected environment.
-
-Selecting a Dev Container changes the execution environment, not the harness. For supported hosts, interfaces, and setup, see [Work with agents in Dev Containers](/docs/agents/run/dev-containers.md).
-
-For sessions that offer folder and worktree options, code isolation controls which working directory receives changes. Folder isolation applies edits directly to your current workspace. Worktree isolation gives the session a separate working directory based on committed Git state. For the comparison, requirements, and setup in either interface, see [Work with agents in worktrees](/docs/agents/run/worktrees.md).
+Code isolation is another choice: which working directory receives the changes. For supported sessions, folder isolation applies edits to your current workspace, while worktree isolation uses a separate working directory based on committed Git state. See [folder and worktree isolation](/docs/agents/run/worktrees.md#choose-folder-or-worktree-isolation).
 
 A worktree is a Git code-isolation boundary, not a security boundary. It does not restrict commands, network access, or access to files outside the worktree. Use [agent sandboxing](/docs/agents/run/agent-sandboxing.md) for operating system-level file system and network restrictions.
 
