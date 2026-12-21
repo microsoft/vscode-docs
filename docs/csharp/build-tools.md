@@ -1,6 +1,6 @@
 ---
 ContentId: 1d35afc9-2439-48bf-84e5-547446d89239
-DateApproved: 6/6/2023
+DateApproved: 12/21/2026
 MetaDescription: C# Build Tools for Visual Studio
 ---
 # Build Tools
@@ -9,7 +9,7 @@ This document is an overview of how to build your C# projects and solutions in t
 
 ## Building a solution
 
-When C# Dev Kit has loaded your projects, it provides several tasks that operate on the solution and the projects contained in it. To build a specific solution, project, or folder of projects, right-click the solution file, project file, or folder in the Explorer view and select **Build**, **Rebuild**, **Clean**, or **Restore**. You can also right-click a project in the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view). To build your entire solution, use the `.NET: Build` command:
+When C# Dev Kit has loaded your projects, it provides several tasks that operate on the solution and the projects contained in it. To build a specific solution, project, or folder of projects, right-click the solution file, project file, or folder in the Explorer view and select **Build**, **Rebuild**, **Clean**, or **Restore**. You can also right-click a project, the solution or workspace node, or a solution folder in the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view). To build your entire solution, use the `.NET: Build` command:
 
 ![Screenshot showing the Command Palette filtered to .NET: Build, with the .NET: Build command highlighted.](images/build-tools/net-build-command-2026121601.png)
 

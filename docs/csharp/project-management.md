@@ -1,6 +1,6 @@
 ---
 ContentId: 90d72255-dbe2-402a-aecc-a6edd12aadba
-DateApproved: 12/7/2026
+DateApproved: 12/21/2026
 MetaDescription: Learn how C# Dev Kit loads your C# projects in solution mode or workspace development mode, and how to manage projects and solutions in {% data variables.product.prodname_vscode %}.
 ---
 # Project management
@@ -74,6 +74,8 @@ The **C# Project Details** view in the Explorer shows the projects that C# Dev K
 ![Screenshot showing the C# Project Details view with the Bank project Packages node expanded to Serilog 4.3.0 and the Add NuGet Package action.](images/project-management/project-details-packages.png)
 
 Right-click a project in the C# Project Details view to build, debug, or publish it, create a new file, add or remove project references, manage NuGet packages from the **C# Package Management** submenu, or manage user secrets. Select **Reveal in Explorer** to locate the project in the Explorer view.
+
+The view also shows the open solution, or the workspace in workspace development mode, as a root node. Right-click the root node or a solution folder to build, rebuild, clean, or restore the projects it contains, or to add a project. When a solution file is open, you can also add an existing project, create, rename, or remove solution folders, and select **Switch Solution** to open a different solution if your workspace has more than one.
 
 To manage NuGet packages inline, hover over a project's package dependencies folder and select **Add NuGet Package**, or hover over an individual package and select **Update NuGet Package** or **Remove NuGet Package**. If any of the project's packages have known vulnerabilities, the package dependencies folder also shows a **Fix vulnerabilities with Copilot** action that asks {% data variables.product.prodname_copilot_short %} to resolve them. For more information, see [NuGet in {% data variables.product.prodname_vscode_shortname %}](/docs/csharp/package-management.md).
 
