@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-delete-dynamic-config",
+  "storyboard": "build/media/storyboards/csharp-delete-dynamic-config.json",
+  "outputs": [
+    {
+      "id": "delete-dynamic-config",
+      "base": "docs/csharp/images/debugging/delete-dynamic-config",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {"x": 520, "y": 0, "width": 885, "height": 210}
+      },
+      "assets": ["docs/csharp/images/debugging/delete-dynamic-config-2026121601.png"]
+    }
+  ]
+}

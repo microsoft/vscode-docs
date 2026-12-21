@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-run-and-debug",
+  "storyboard": "build/media/storyboards/csharp-run-and-debug.json",
+  "outputs": [
+    {
+      "id": "run-and-debug",
+      "base": "docs/csharp/images/debugging/run-and-debug",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {"x": 0, "y": 44, "width": 1110, "height": 436}
+      },
+      "assets": ["docs/csharp/images/debugging/run-and-debug-2026121601.png"]
+    }
+  ]
+}

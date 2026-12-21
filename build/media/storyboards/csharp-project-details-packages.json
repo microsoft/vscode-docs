@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "csharp-project-details-packages",
+  "article": "docs/csharp/project-management.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "global.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "sidebar": {
+      "selector": ".part.sidebar"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "sidebar",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "sidebar",
+      "text": "C# Project Details",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "sidebar",
+      "text": "Packages",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "sidebar",
+      "text": "Serilog",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "sidebar",
+      "text": "4.3.0",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "project-details-packages.png",
+    "alt": "Screenshot showing the C# Project Details view with the Bank project Packages node expanded to Serilog 4.3.0 and the Add NuGet Package action."
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

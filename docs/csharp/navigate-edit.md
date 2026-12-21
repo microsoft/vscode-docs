@@ -1,6 +1,6 @@
 ---
 ContentId: 2061194e-c34d-4ab0-a135-088bee575314
-DateApproved: 6/6/2023
+DateApproved: 12/21/2026
 MetaDescription: C# language features such as Go to Definition and Smart selection in {% data variables.product.prodname_vscode %}
 ---
 # Navigate and Edit
@@ -9,7 +9,9 @@ The navigation and editing tools described in this overview are enabled by the [
 
 ## Code Navigation
 
-With the [Outline view](/docs/editing/getting-started/userinterface.md#outline-view), you can conveniently navigate the members within the current file. Installing the C# Dev Kit extension also gives you the [Solution Explorer view](/docs/csharp/project-management.md). This view helps you add, manage, and modify your projects contained within a larger solution without switching between the command line and the editor.
+With the [Outline view](/docs/editing/getting-started/userinterface.md#outline-view), you can conveniently navigate the members within the current file. C# Dev Kit also adds the [C# Project Details view](/docs/csharp/project-management.md#chash-project-details-view), which shows your projects and their dependencies and lets you manage projects without switching between the command line and the editor.
+
+To open a file by name, use **Go to File** (`kb(workbench.action.quickOpen)`). To jump to any type or member in your workspace, use **Go to Symbol in Workspace** (`kb(workbench.action.showAllSymbols)`). For more information, see [Open symbol by name](/docs/editing/editingevolved.md#open-symbol-by-name).
 
 ## Go To Definition
 

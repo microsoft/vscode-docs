@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-launch-profiles-debug",
+  "storyboard": "build/media/storyboards/csharp-launch-profiles-debug.json",
+  "outputs": [
+    {
+      "id": "launch-profiles-debug",
+      "base": "docs/csharp/images/debugging/launch-profiles-debug",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {"x": 520, "y": 0, "width": 885, "height": 465}
+      },
+      "assets": ["docs/csharp/images/debugging/launch-profiles-debug-2026121701.png"]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-show-dotnet-tasks",
+  "storyboard": "build/media/storyboards/csharp-show-dotnet-tasks.json",
+  "outputs": [
+    {
+      "id": "show-dotnet-tasks",
+      "base": "docs/csharp/images/build-tools/show-dotnet-tasks",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {"x": 520, "y": 0, "width": 885, "height": 245}
+      },
+      "assets": ["docs/csharp/images/build-tools/show-dotnet-tasks-2026121601.png"]
+    }
+  ]
+}

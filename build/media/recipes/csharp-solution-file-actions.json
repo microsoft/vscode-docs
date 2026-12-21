@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "csharp-solution-file-actions",
+  "storyboard": "build/media/storyboards/csharp-solution-file-actions.json",
+  "outputs": [
+    {
+      "id": "solution-file-management",
+      "base": "docs/csharp/images/project-management/solution-file-actions",
+      "source": "screenshot",
+      "prepare": {
+        "format": "png",
+        "crop": {
+          "x": 55,
+          "y": 125,
+          "width": 1170,
+          "height": 510
+        },
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "background": "#1F1F1F"
+      },
+      "assets": [
+        "docs/csharp/images/project-management/solution-file-actions.png"
+      ]
+    }
+  ]
+}
