@@ -68,12 +68,12 @@ The extension then performs the following operations:
 
 1. Synchronize your workspace with Azure Files.
 
-1. Trigger the Azure Container Appjob using the commands specified in `./infra/fintuning.config.json`.
+1. Trigger the Azure Container Appjob using the commands specified in `./infra/finetuning.config.json`.
 
 QLoRA will be used for fine-tuning, and the finetune process will create LoRA adapters for the model to use during inference.
 
 The results of the fine-tuning will be stored in the Azure Files.
-To explore the output files in the Azure File share, you can navigate to the Azure portal using the link provided in the output panel. Alternatively, you can directly access the Azure portal and locate the storage account named `STORAGE_ACCOUNT_NAME` as defined in `./infra/fintuning.config.json` and the file share named `FILE_SHARE_NAME` as defined in `./infra/fintuning.config.json`.
+To explore the output files in the Azure File share, you can navigate to the Azure portal using the link provided in the output panel. Alternatively, you can directly access the Azure portal and locate the storage account named `STORAGE_ACCOUNT_NAME` as defined in `./infra/finetuning.config.json` and the file share named `FILE_SHARE_NAME` as defined in `./infra/finetuning.config.json`.
 
 ![file-share](./images/finetune/log-finetuning-files.png)
 
