@@ -135,7 +135,7 @@ To connect to a remote Jupyter server:
 
 1. Run the **Jupyter: Specify local or remote Jupyter server for connections** command from the Command Palette (`kb(workbench.action.showCommands)`).
 2. Select how you would like to connect to a Jupyter server.
-    ![Prompt to supply a Jupyter server URI](images/jupyter/local-remote-connections.png)
+    ![Jupyter connection picker showing Default, Azure ML Compute Instances, and Existing](images/jupyter/local-remote-connections.png)
 3. If working remotely, provide the server's URI (hostname) with the authentication token included with a `?token=` URL parameter when prompted. (If you start the server in the {% data variables.product.prodname_vscode_shortname %} terminal with an authentication token enabled, the URL with the token typically appears in the terminal output from where you can copy it.) Alternatively, you can specify a username and password after providing the URI.
 
     ![Prompt to supply a Jupyter server URI](images/jupyter/enter-url-auth-token.png)
