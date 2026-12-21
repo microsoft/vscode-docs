@@ -242,7 +242,7 @@ Now you're ready to start stepping through the code.
 1. Press **Step over** again to execute the `cout` statement. (Note that the C++ extension does not print any output to the **Debug Console** until the last cout executes.)
 1. If you like, you can keep pressing **Step over** until all the words in the vector have been printed to the console. But if you are curious, try pressing the **Step Into** button to step through source code in the C++ standard library!
 
-   ![Breakpoint in gcc standard library header](images/cpp/gcc-system-header-stepping.png)
+   ![Screenshot showing the debugger paused at line 803 in a GCC standard library header after Step Into.](images/cpp/gcc-system-header-stepping.png)
 
    To return to your own code, one way is to keep pressing **Step over**. Another way is to set a breakpoint in your code by switching to the `helloworld.cpp` tab in the code editor, putting the insertion point somewhere on the `cout` statement inside the loop, and pressing `kb(editor.debug.action.toggleBreakpoint)`. A red dot appears in the gutter on the left to indicate that a breakpoint has been set on this line.
 
@@ -276,7 +276,7 @@ There are cases where you'd want to customize your debug configuration, such as 
 
 To create `launch.json`, choose **Add Debug Configuration** from the play button drop-down menu.
 
-![Add debug configuration play button menu](images/playbutton/add-debug-configuration.png)
+![Screenshot showing the Add Debug Configuration tooltip for the gear icon beside the play button.](images/playbutton/add-debug-configuration.png)
 
 You'll then see a dropdown for various predefined debugging configurations. Choose **g++ build and debug active file**.
 
