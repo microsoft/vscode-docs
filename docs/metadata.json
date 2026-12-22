@@ -1,11 +1,10 @@
 {
 	"OrgSettings": [
-		"chat.agent.allowedNetworkDomains",
-		"chat.agent.deniedNetworkDomains",
+		"chat.agent.sandbox.network.allowedDomains",
+		"chat.agent.sandbox.network.deniedDomains",
 		"chat.agent.enabled",
 		"chat.agent.networkFilter",
-		"chat.agent.sandbox.allowAutoApprove",
-		"chat.agent.sandbox.allowNetwork",
+		"chat.agent.sandbox.network.allowNetwork",
 		"chat.agent.sandbox.allowUnsandboxedCommands",
 		"chat.agent.sandbox.enabled",
 		"chat.agentHost.claudeAgent.enabled",
@@ -27,7 +26,6 @@
 		"chat.mcp.access",
 		"chat.plugins.enabled",
 		"chat.plugins.enabledPlugins",
-		"chat.plugins.strictMarketplaces",
 		"chat.sessionSync.enabled",
 		"chat.tools.eligibleForAutoApproval",
 		"chat.tools.global.autoApprove",
