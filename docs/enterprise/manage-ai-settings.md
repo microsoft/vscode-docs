@@ -472,7 +472,6 @@ Use the following VS Code device policies to govern [agent plugins](/docs/agent-
 
 * `ChatEnabledPlugins` force-enables or force-disables named plugins.
 * `ChatExtraMarketplaces` adds plugin marketplaces.
-* `ChatStrictMarketplaces` restricts plugin installation to approved marketplace sources. An empty list blocks installation from all marketplaces.
 * `ChatCustomizationMarketplace` controls the unified **Browse** discovery surface. When disabled, marketplace discovery remains available in the existing customization management pages.
 * `ChatCopilotConnectors` controls connector discovery and whether connected connector MCP servers are available to {% data variables.product.prodname_copilot_short %} sessions.
 
@@ -484,7 +483,7 @@ Enterprise-managed plugin settings only require or block plugins. They don't set
 
 For optional project-specific plugins, use [repository defaults](/docs/agent-customization/agent-plugins.md#workspace-plugin-recommendations). Members can turn off these defaults unless managed policy requires the plugin.
 
-The enterprise-managed `strictKnownMarketplaces` setting also disables built-in marketplaces. Configure the permitted sources explicitly.
+To restrict plugin installation to approved marketplace sources, use the enterprise-managed `strictKnownMarketplaces` setting. An empty list blocks installation from all marketplaces. The setting also disables built-in marketplaces, so configure the permitted sources explicitly.
 
 ### Configure agent tool approvals
 
