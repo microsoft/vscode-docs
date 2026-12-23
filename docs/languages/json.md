@@ -85,7 +85,7 @@ The following excerpt from User [Settings](/docs/configure/settings.md) shows ho
 ]
 ```
 
->**Tip:** In addition to defining a schema for `.babelrc`, also make sure that `.babelrc` is associated to the JSON language mode. This is also done in the settings using the `files.association` array setting.
+>**Tip:** In addition to defining a schema for `.babelrc`, also make sure that `.babelrc` is associated to the JSON language mode. This is also done in the settings using the `files.associations` setting.
 
 ### Mapping to a schema in the workspace
 
