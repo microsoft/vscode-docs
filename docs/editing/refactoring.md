@@ -21,7 +21,7 @@ In {% data variables.product.prodname_vscode_shortname %}, Code Actions can prov
 
 If you prefer to only see refactorings without Quick Fixes, then you can use the **Refactor** command (`kb(editor.action.refactor)`).
 
->**Note:** You can completely disable Code Action lightbulbs in the editor with the `editor.lightbulb.enable` [setting](/docs/configure/settings.md). You can still open Quick Fixes through **Quick Fix** command and `kb(editor.action.quickFix)` keyboard shortcut.
+>**Note:** You can completely disable Code Action lightbulbs in the editor with the `editor.lightbulb.enabled` [setting](/docs/configure/settings.md). You can still open Quick Fixes through **Quick Fix** command and `kb(editor.action.quickFix)` keyboard shortcut.
 
 ### Code Actions on save
 
