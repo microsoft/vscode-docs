@@ -1,12 +1,10 @@
 ---
 ContentId: 9a8f0a40-f4f9-4d2b-b7b2-c1d54ef4c001
-DateApproved: 11/25/2026
+DateApproved: 12/2/2026
 MetaDescription: Learn how harness, model, context, tools, and prompt work together for effective agent-first development in VS Code.
 MetaSocialImage: ../images/shared/agent-first-development-social.png
 ---
 # Introduction to agent-first development
-
-[![Watch Video for introduction to agent-first development on YouTube (opens in new tab).](images/introduction-to-agent-first-development/youtube-uu4sf8z9n8c.jpg)](https://www.youtube.com/watch?v=uu4sf8z9n8c)
 
 How you write code is changing. You can still write every single line yourself, and that might be appropriate for specific use cases. But another pattern is emerging across the industry, using agents in programming, often called agentic programming or agent-first development.
 
@@ -30,7 +28,10 @@ Get all five right, and agents accomplish significantly more. Miss one, and resu
 
 ## The harness
 
-In VS Code, the GitHub Copilot Chat panel is your harness. The harness is the software layer that wraps around the model and handles everything except the thinking.
+The harness is the software layer that wraps around the model and handles everything except the thinking. In VS Code, you choose the harness with the **Session Target** control in the chat input. **Copilot** is the default. You can also choose **Claude** or **Codex**, or run a session in the cloud.
+
+> [!NOTE]
+> The Local harness is deprecated and will be removed in February 2027. This course uses the Copilot harness.
 
 You can think of the harness like a wiring harness in a car. The engine still does the work, but the harness connects it to the dashboard, controls, and sensors so that power becomes usable.
 
@@ -40,35 +41,44 @@ The harness gives the agent:
 * A terminal, so it can run commands and execute code.
 * Edit capabilities, so it can apply changes directly to your codebase.
 
-### Agent modes
+### Built-in agents
 
-The harness also controls how autonomous the agent gets through three modes.
+The agent you select in the chat input decides how your request is handled. The Copilot harness has three built-in agents.
 
-| Mode | Behavior |
+| Agent | Behavior |
 | --- | --- |
-| Ask | Back-and-forth conversation. No edits and no commands. |
-| Plan | Outlines what it would do, but waits for approval before acting. |
-| Agent | Full autonomy. It plans, executes, and iterates until the task is done. |
+| Ask | Back-and-forth conversation. It researches your codebase with read-only tools, and it can't edit files. |
+| Plan | Researches the task and creates an implementation plan for you to review before anything is implemented. Start it with `/plan`. |
+| Agent | Implements changes and validates the result. It plans, executes, and iterates until the task is done. |
 
-![Agent mode picker in VS Code chat showing the Ask, Plan, and Agent options.](../images/foundations/agent-picker.png)
+You can also select your own custom agents from the same picker. Autopilot is a mode, not another agent. It lets the agent keep working across turns until it decides the task is complete.
 
-If you are getting started, Ask or Plan is a good entry point. Once you are ready to implement, switch to Agent mode.
+![Screenshot showing the chat input with the Copilot session target, the Agent agent, the language model, and Manual permissions.](../images/foundations/chat-input-controls.png)
+
+If you are getting started, Ask or Plan is a good entry point. Once you are ready to implement, switch to Agent.
 
 ## The model
 
 GitHub Copilot gives you a choice of models through the model picker. The model is the AI that does the reasoning and generates the code.
 
-You can control how deeply the model thinks through thinking effort levels.
+You can control how deeply the model thinks through effort levels.
 
 * **Low**, less reasoning and faster responses. Best for formatting, boilerplate, and simple fixes.
 * **Medium**, balanced reasoning and speed. Good for refactoring, code reviews, and standard implementations.
-* **High**, maximum reasoning depth. Best for architecture decisions, multi-file refactors, and difficult debugging.
+* **High**, deeper reasoning. Best for architecture decisions, multi-file refactors, and difficult debugging.
 
-There's also **Auto**, which selects the best available model based on capacity and performance - reducing rate limiting, latency, and errors.
+The available levels depend on the model, and some models offer more, such as **Extra High** or **Max**. By default, the model also adapts how much it thinks to the complexity of each request.
 
-![Model picker in VS Code chat showing available AI models and thinking effort options.](../images/foundations/model-picker.png)
+There are also options that choose for you.
+
+* **Auto** selects a single model for each request based on task complexity and availability.
+* **Copilot Fusion** can orchestrate multiple models on a substantial task, for example drafting, reviewing, and revising. It takes longer and uses more AI credits.
+
+![Screenshot showing the effort level options for a model, from Low to Max.](../images/foundations/thinking-effort.png)
 
 Match thinking effort to the task. Simple work? Low. Standard coding? Medium. Hard problem? High.
+
+Each request uses AI credits from your GitHub Copilot plan, and higher effort levels use more of them. Learn more about [AI credits and model costs](https://code.visualstudio.com/docs/agents/concepts/language-models#ai-credits-and-model-costs).
 
 ## The prompt
 
@@ -93,43 +103,39 @@ Context is everything the agent uses to understand your codebase, files, convers
 The agent can gather context automatically by searching your workspace and reading files. You can also provide it yourself.
 
 * Select the `+` icon in the chat input to attach specific files or folders.
-* Type `#` to reference specific context sources such as `#codebase`, `#file`, or `#fetch`.
+* Type `#` to see the context sources and tools available in the current session, such as files and editor selections.
 
-Context is a balancing act. Too much information confuses the agent. Too little leaves out the specifics it needs. A dedicated guide covers [context strategies](/learn/foundations/reviewing-and-controlling-agent-changes.md) in more depth.
+Context is a balancing act. Too much information confuses the agent. Too little leaves out the specifics it needs. A dedicated guide covers [context strategies](https://code.visualstudio.com/docs/chat/copilot-chat-context) in more depth.
 
 ## Tools
 
-Tools are the actions an agent can execute. Every action you see the agent take, reading a file, writing code, or running a command, is a tool call. You can view all available tools by selecting the tools icon in the Chat input.
+Tools are the actions an agent can execute. Every action you see the agent take, reading a file, writing code, or running a command, is a tool call. To see and manage the available tools, select **Open Customizations** in the Chat view title bar, then select **Tools**.
 
-![Screenshot showing Configure Tools option in the Chat input.](../images/foundations/tools.png)
+![Screenshot showing the Customizations editor with Tools in the sidebar.](../images/foundations/customizations-tools.png)
 
-The built-in tools include:
+Common built-in capabilities include the following. Tool names can differ between harnesses.
 
-| Tool | What it does |
+| Capability | What it does |
 | --- | --- |
 | read | Read files in your workspace. |
 | edit | Edit files in your workspace. |
 | execute | Run commands and execute code on your machine. |
 | search | Search for files and symbols across your workspace. |
-| browser | Open and interact with web pages. |
 | web | Fetch information and documentation from the web. |
 | agent | Delegate tasks to sub-agents. |
-| vscode | Use VS Code features and commands. |
 | todo | Manage and track todo items for task planning. |
 
-![Tools picker in VS Code chat showing available agent tools that can be enabled for a session.](../images/foundations/tool-picker.png)
-
-Each tool has a checkbox, so you can enable or disable it per session. More tools mean more capability, but too many tools can confuse the agent about which ones to use. Keep the tool set selective for the task at hand.
+In the **Tools** tab, you can turn tool groups on or off. The selection persists for the harness across windows and profiles, so it also applies to your other Copilot sessions. More tools mean more capability, but every enabled tool adds its definition and output to the context window, and a long list makes it harder for the agent to pick the right one. Keep the tool set selective for the task at hand.
 
 You can extend this set by adding tools through MCP servers and VS Code extensions, which we will cover in a later guide.
 
 ## Approvals
 
-When the agent wants to run a terminal command for the first time, it pauses and asks for permission. The agent does not run commands on your machine without asking first.
+By default, the agent uses **Manual permissions**. When it wants to take an action that nothing has already approved, such as running a terminal command, it pauses and asks for permission. Manual permissions doesn't mean that every command prompts, because read-only or sandboxed commands can run without asking.
 
-![Approval prompt in VS Code chat asking permission before running a terminal command.](../images/foundations/approvals.png)
+![Screenshot showing a tool approval prompt in chat with Allow and Skip buttons and options for how long the approval lasts.](../images/foundations/approval-prompt.png)
 
-Review the command and select **Allow** if it looks right. If something looks off, select **Skip** and correct the direction.
+Review the action and select **Allow** if it looks right. If something looks off, select **Skip** and correct the direction.
 
 ## What's next
 
@@ -141,5 +147,6 @@ In the [next guide](/learn/foundations/approvals-autonomy-and-context-budget.md)
 
 * [Download VS Code](https://code.visualstudio.com)
 * [Set up GitHub Copilot in VS Code](https://code.visualstudio.com/docs/setup/copilot)
-* [Copilot Chat panel docs](https://code.visualstudio.com/docs/chat/chat-overview)
+* [Choose an agent harness](https://code.visualstudio.com/docs/agents/run/agent-harnesses)
+* [Chat overview in VS Code](https://code.visualstudio.com/docs/chat/chat-overview)
 * [Choosing an AI model for Copilot Chat](https://docs.github.com/copilot/using-github-copilot/ai-models/changing-the-ai-model-for-copilot-chat)
