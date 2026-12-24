@@ -270,7 +270,7 @@ This profile also sets the following settings:
     "git.enableSmartCommit": true,
     "window.commandCenter": true,
     "editor.renderWhitespace": "none",
-    "workbench.editor.untitled.hint": "hidden",
+    "workbench.editor.empty.hint": "hidden",
     "markdown.validate.enabled": true,
     "markdown.updateLinksOnFileMove.enabled": "prompt",
     "workbench.startupEditor": "none"
