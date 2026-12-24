@@ -109,7 +109,7 @@ A terminal's "status", if any, is signified by an icon that appears on the right
 
 ### Visual bell
 
-When the terminal's bell is triggered, a yellow bell icon is briefly shown. This can be disabled with `setting(terminal.integrated.enableBell)` and the duration can be configured with `setting(terminal.integrated.bellDuration)`.
+When the terminal's bell is triggered, a yellow bell icon can be briefly shown. This is off by default and can be enabled with `setting(terminal.integrated.enableVisualBell)`. The duration can be configured with `setting(terminal.integrated.bellDuration)`.
 
 ## Terminal colors
 
