@@ -106,24 +106,27 @@ After third-party coding agents are enabled for your account, return to VS Code 
 
 ## Choose the right permission mode
 
-Claude agent runs with one of three permission modes that you can pick from the chat input:
+Claude agent runs with one of the following permission modes that you can pick from **Approvals** in the chat input:
 
-* **Edit automatically**: Claude makes workspace changes autonomously as it works.
-* **Request approval**: Claude asks for your review before making changes.
-* **Plan**: Claude outlines its intended approach before starting work.
+* **Ask Before Edits** (default): Claude asks before it edits files.
+* **Edit Automatically**: Claude edits files without asking, but asks before it uses other tools.
+* **Plan Mode**: Claude outlines its intended approach before making changes.
+* **Auto Mode**: Claude decides which tool operations need your confirmation.
+* **Bypass Permissions**: Claude edits files, runs commands, and uses other tools without asking.
 
 Pick the mode that matches the task:
 
-* Use **Plan** when you are exploring an unfamiliar area or want to review the approach first.
-* Use **Request approval** when the agent can edit files, but you want to approve changes before they land.
-* Use **Edit automatically** for contained work where you are comfortable reviewing the final diff after the agent iterates.
+* Use **Plan Mode** when you are exploring an unfamiliar area or want to review the approach first.
+* Use **Ask Before Edits** when the agent can edit files, but you want to approve changes before they land.
+* Use **Edit Automatically** for contained work where you are comfortable reviewing the final diff after the agent iterates.
+* Use **Auto Mode** when you want fewer prompts and accept that Claude's assessment can make mistakes.
 
 For sensitive work, keep approval in the loop and combine the agent with sandboxing when possible.
 
 ![Screenshot showing Claude agent permission mode options.](../images/agents/claude-agent-permission-modes.png)
 
 > [!CAUTION]
-> The `setting(github.copilot.chat.claudeAgent.allowDangerouslySkipPermissions)` setting bypasses all permission checks. Only enable it in isolated sandbox environments with no internet access.
+> **Bypass Permissions** skips all permission checks. Only use it in isolated sandbox environments with no internet access.
 
 ## Compare the result
 
