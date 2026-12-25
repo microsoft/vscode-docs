@@ -132,19 +132,21 @@ Use a custom agent when the tool boundary is part of the role. For example, a pl
 
 ## Pick a permission level
 
-Next, decide how much review you want before tools run. The permissions picker controls how much autonomy the agent has during a session.
+Next, decide how much review you want before tools run. In a Copilot session, the permissions picker controls which tool calls need your approval.
 
-* **Default Approvals** asks before sensitive actions.
-* **Bypass Approvals** auto-approves tool calls.
-* **Autopilot** (Preview) auto-approves tool calls and continues working until the task is done.
+* **Manual permissions** (default) asks about actions that no approval rule, saved approval, or runtime decision already covers.
+* **Assisted permissions** uses a model to assess tool calls and asks you about those that need review.
+* **Allow all** runs tool calls without asking.
 
-Use the mode that matches the risk of the task:
+Use the level that matches the risk of the task:
 
-* Use **Default Approvals** while exploring unfamiliar code or when the agent can run commands you want to review.
-* Use **Bypass Approvals** for routine workflows in a trusted workspace after you know which tools will run.
-* Use **Autopilot** for contained tasks where the agent can keep iterating until it reaches a result you can review.
+* Use **Manual permissions** while exploring unfamiliar code or when the agent can run commands you want to review.
+* Use **Assisted permissions** for routine workflows when you want fewer prompts but still want to review riskier actions. The model can make mistakes.
+* Use **Allow all** only in a workspace you trust, after you know which tools will run.
 
-You can keep your preferred mode across sessions with `setting(chat.permissions.default)`. Autopilot is available when `setting(chat.autopilot.enabled)` is on.
+**Autopilot** is a mode, not a permission level. Select it from the mode picker for contained tasks where the agent can keep iterating until it reaches a result you can review. Your permission level still determines which tool calls need approval.
+
+To start new Copilot sessions with the same permission level, set `approvals` in `setting(chat.defaultConfiguration)`.
 
 > [!CAUTION]
 > Higher autonomy levels reduce the amount of review you do before tools run. Use them with care, especially when the agent can edit files or run terminal commands.
