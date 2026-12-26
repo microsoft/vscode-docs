@@ -707,7 +707,6 @@ For coloring inserted and removed text, use either a background or a border colo
 - `chat.requestBubbleHoverBackground`: Background color of the chat request bubble on hover.
 - `chat.checkpointSeparator`: Chat checkpoint separator color.
 - `chat.thinkingShimmer`: Shimmer highlight for thinking/working labels.
-- `chatManagement.sashBorder`: The color of the Chat Management editor splitview sash border.
 
 ## Agent sessions colors
 
@@ -1380,16 +1379,6 @@ The theme colors for symbol icons that appear in the Outline view, breadcrumb na
 
 - `simpleFindWidget.sashBorder`: Border color of the sash border.
 
-## Gauge colors
-
-- `gauge.background`: Gauge background color.
-- `gauge.foreground`: Gauge foreground color.
-- `gauge.border`: Gauge border color.
-- `gauge.warningBackground`: Gauge warning background color.
-- `gauge.warningForeground`: Gauge warning foreground color.
-- `gauge.errorBackground`: Gauge error background color.
-- `gauge.errorForeground`: Gauge error foreground color.
-
 ## Markdown
 
 - `markdownAlert.note.foreground`: Foreground color for note alerts in markdown.
@@ -1403,7 +1392,6 @@ The theme colors for symbol icons that appear in the Outline view, breadcrumb na
 - `agentSessionSelectedBadge.border`: Border color for the badges in selected agent session items.
 - `agentSessionSelectedUnfocusedBadge.border`: Border color for the badges in selected agent session items when the view is unfocused.
 - `agentStatusIndicator.background`: Background color of the agent status indicator in the titlebar.
-- `aiCustomizationManagement.sashBorder`: The color of the Chat Customization Management editor splitview sash border.
 
 ## Extension colors
 
