@@ -11,6 +11,9 @@ DateApproved: 11/25/2026
 
 > **Note:** Mounting the local file system is not supported in GitHub Codespaces. See [developing inside a container on a remote Docker host](/remote/advancedcontainers/develop-remote-host.md) for information on mounting remote folders in this scenario.
 
+> [!CAUTION]
+> A bind mount gives container processes access to the mounted host files. Mount only the narrow, non-sensitive folder that the container needs, and make the mount read-only unless the container must modify the files. Don't mount your entire home folder or credential folders such as `.ssh`.
+
 You can add a volume bound to any local folder by using the following appropriate steps, based on what you reference in `devcontainer.json`:
 
 * **Dockerfile or image**: Add the following to the `mounts` property (VS Code 1.41+) in this same file:
@@ -21,11 +24,11 @@ You can add a volume bound to any local folder by using the following appropriat
     ]
     ```
 
-    You can also reference local environment variables or the local path of the workspace. For example, this will bind mount `~` (`$HOME`) on macOS/Linux and the user's folder (`%USERPROFILE%`) on Windows and a sub-folder in the workspace to a different location:
+    You can also reference local environment variables or the local path of the workspace. For example, this bind mounts a non-sensitive `project-data` subfolder in the user's home folder as read-only, and a subfolder in the workspace to a different location:
 
     ```json
     "mounts": [
-        "source=${localEnv:HOME}${localEnv:USERPROFILE},target=/host-home-folder,type=bind,consistency=cached",
+        "source=${localEnv:HOME}${localEnv:USERPROFILE}/project-data,target=/host-project-data,type=bind,readonly,consistency=cached",
         "source=${localWorkspaceFolder}/app-data,target=/data,type=bind,consistency=cached"
     ]
     ```
@@ -44,7 +47,7 @@ You can add a volume bound to any local folder by using the following appropriat
       your-service-name-here:
         volumes:
           - /local/source/path/goes/here:/target/path/in/container/goes/here:cached
-          - ~:/host-home-folder:cached
+          - ~/project-data:/host-project-data:ro,cached
           - ./data-subfolder:/data:cached
          # ...
     ```

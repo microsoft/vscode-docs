@@ -285,7 +285,7 @@ SSHFS is the most convenient option and does not require any file sync'ing. Howe
 - Alpine Linux and non-glibc based Linux SSH hosts are not supported.
 - Older (community supported) Linux distributions require workarounds to install the [needed prerequisites](/docs/remote/linux.md).
 - PuTTY is not supported on Windows.
-- If you clone a Git repository using SSH and your SSH key has a passphrase, {% data variables.product.prodname_vscode_shortname %}'s pull and sync features may hang when running remotely. Either use an SSH key without a passphrase, clone using HTTPS, or run `git push` from the command line to work around the issue.
+- If you clone a Git repository using SSH and your SSH key has a passphrase, {% data variables.product.prodname_vscode_shortname %}'s pull and sync features may hang when running remotely. Keep the key passphrase. Add the key to your local SSH agent before opening the remote environment, clone using HTTPS with a credential helper, or run `git push` from the command line so SSH can prompt for the passphrase.
 - See [here for a list of active issues](https://aka.ms/vscode-remote/ssh/issues) related to SSH.
 
 ### Container Tools Extension limitations

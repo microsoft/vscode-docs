@@ -18,15 +18,13 @@ Pipe transport allows communication through a pipe program to a remote shell. Fo
     "pipeCwd": "/usr/bin",
     "pipeProgram": "/usr/bin/ssh",
     "pipeArgs": [
-        "-pw",
-        "<password>",
         "user@10.10.10.10"
     ],
     "debuggerPath": "/usr/bin/gdb"
 },
 ```
 
-The `pipeArgs` can be any set of arguments necessary to set up and authenticate the pipe connection. In the example, a password is used but you can also use an SSH key.
+The `pipeArgs` can be any set of arguments necessary to set up the pipe connection. The example authenticates through your SSH configuration or SSH agent. Use a passphrase-protected SSH key and load it into an SSH agent. Don't put a password in `pipeArgs`, because it is stored in `launch.json` and can appear in process information or logs.
 
 You may also need to add a `sourceFileMap` to map the path of where the code exists on the remote shell to where it is locally:
 

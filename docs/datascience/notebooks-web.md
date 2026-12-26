@@ -48,7 +48,7 @@ You can securely connect to a remote machine without the requirement of SSH by i
 
 ## Connect to a remote Jupyter server
 
-You can also connect to any remote Jupyter server by pasting the URL with the format:<br>`http://<ip-address>:<port>/?token=<token>`.
+You can also connect to any remote Jupyter server by pasting the URL with the format:<br>`https://<host>:<port>/?token=<token>`.
 
 To do so, select the **Jupyter: Specify Jupyter Server for Connections** command and then paste the URL for your remote Jupyter server.
 
@@ -64,10 +64,8 @@ To enter your remote Jupyter server URL with older versions of {% data variables
 
    ![Select Existing option from the Jupyter Server drop down](images/notebooks-web/select-existing-server.png)
 
-When you're starting your remote server, be sure to:
-
-1. Allow all origins (for example `--NotebookApp.allow_origin='*'`) to allow your servers to be accessed externally.
-2. Set the notebook to listen on all IPs (`--NotebookApp.ip='0.0.0.0'`).
+> [!WARNING]
+> A Jupyter server can execute code with the permissions of the account that runs it. Prefer binding the server to loopback and connecting through an authenticated SSH or {% data variables.product.prodname_vscode_shortname %} tunnel. If direct network access is required, use HTTPS and token authentication, restrict inbound traffic to trusted clients, and configure only the exact trusted web origins. Do not use a wildcard origin or listen on every network interface unless a firewall limits access to trusted clients. Treat the URL token as a credential and don't share or log it.
 
 ### Limitations
 

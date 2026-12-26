@@ -9,7 +9,10 @@ DateApproved: 11/25/2026
 ---
 # Use Docker or Kubernetes from a container
 
-While you can build, deploy, and debug your application inside a dev container, you may also need to test it by running it inside a set of production-like containers. Fortunately, by installing the needed Docker or Kubernetes CLIs and mounting your local Docker socket, you can build and deploy your app's container images from inside your dev container.
+While you can build, deploy, and debug your application inside a dev container, you might also need to test it by running it inside a set of production-like containers. Install the required Docker or Kubernetes CLIs, then choose whether to use an isolated container daemon or connect to the host daemon.
+
+> [!WARNING]
+> Connecting a development container to the host Docker daemon, including by mounting the Docker socket, gives processes in the container control of the host daemon. This access can be equivalent to administrator access on the host. Use Docker outside of Docker only with trusted repositories and container processes. Prefer Docker-in-Docker, rootless Docker, or an isolated virtual machine for untrusted workloads.
 
 Once the needed CLIs are in place, you can also work with the appropriate container cluster using the [Container Tools](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers) extension or the [Kubernetes](https://marketplace.visualstudio.com/items?itemName=ms-kubernetes-tools.vscode-kubernetes-tools) extension.
 
@@ -25,7 +28,7 @@ You'll be prompted to pick a pre-defined container configuration from our [first
 
 **Accessing an existing Docker or Minikube instance from a container**
 
-* [Docker outside of Docker](https://github.com/devcontainers/templates/tree/main/src/docker-outside-of-docker) - Illustrates how you can use the Docker (or Moby) CLI in your dev container to connect to your host's Docker daemon by bind mounting the Docker Unix socket. Lower overhead and can reuse your machine's cache, but has [bind mounting limitations](#mounting-host-volumes-with-docker-from-inside-a-container).
+* [Docker outside of Docker](https://github.com/devcontainers/templates/tree/main/src/docker-outside-of-docker) - Illustrates how you can use the Docker (or Moby) CLI in your dev container to connect to your host's Docker daemon by bind mounting the Docker Unix socket. This model has lower overhead and can reuse your machine's cache, but grants the container host-equivalent Docker access and has [bind mounting limitations](#mounting-host-volumes-with-docker-from-inside-a-container).
 
 * [Docker outside of Docker Compose](https://github.com/devcontainers/templates/tree/main/src/docker-outside-of-docker-compose) - Variation of Docker outside of Docker for situations where you are using Docker Compose instead of a single Dockerfile.
 
