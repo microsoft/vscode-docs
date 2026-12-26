@@ -103,7 +103,7 @@ See [Sharing Git credentials with your container](/remote/advancedcontainers/sha
 
 If you clone a Git repository using SSH and your SSH key has a passphrase, {% data variables.product.prodname_vscode_shortname %}'s pull and sync features may hang when running remotely.
 
-Either use an SSH key without a passphrase, clone using HTTPS, or run `git push` from the command line to work around the issue.
+Keep the key passphrase. Add the key to your local SSH agent before opening the container, clone using HTTPS with a credential helper, or run `git push` from the command line so SSH can prompt for the passphrase.
 
 ## Resolving errors about missing Linux dependencies
 
@@ -224,6 +224,9 @@ However, you may run into situations where this does not work in your environmen
 ### Using an SSH tunnel as a fallback option
 
 You can set up an SSH tunnel and forward the Docker socket from your remote host to your local machine.
+
+> [!WARNING]
+> Access to the forwarded Docker socket gives local processes control of the remote Docker daemon. Keep the local tunnel endpoint bound to loopback, and connect only to trusted remote hosts.
 
 Follow these steps:
 

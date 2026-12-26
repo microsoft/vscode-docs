@@ -137,6 +137,9 @@ The Agent Host doesn't forward Docker credentials, displays, or ports.
 
 To disable Git configuration, credential, SSH agent, and GPG agent forwarding for unsandboxed Dev Containers, turn off `setting(chat.agentHost.devContainer.credentialForwarding.enabled)` (Experimental, on by default). When this setting is off, Dev Container sessions receive only your Git `user.name` and `user.email`. Turning the setting off closes active forwarded connections immediately, and turning it back on takes effect the next time a Dev Container connects.
 
+> [!CAUTION]
+> Unsandboxed processes in the container can use forwarded credentials and agents while the connection is active. Leave credential forwarding enabled only for repositories and container configurations that you trust. For untrusted code, enable terminal sandboxing or turn off credential forwarding.
+
 > [!NOTE]
 > Sessions with [terminal sandboxing](/docs/agents/run/agent-sandboxing.md#use-sandboxing-in-dev-containers) receive only your Git `user.name` and `user.email`. Because all sessions in a container share its Agent Host environment, turning sandboxing on for any session in that container withholds Git credentials, SSH agent, and GPG agent forwarding from all sessions on that host.
 

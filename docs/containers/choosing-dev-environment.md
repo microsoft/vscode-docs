@@ -51,7 +51,10 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 ```
 
-Next, ensure that Docker socket is mapped into the development container (in `.devcontainer/devcontainer.json`):
+> [!WARNING]
+> Mounting the host Docker socket gives processes in the development container control of the host Docker daemon. This access can be equivalent to administrator access on the host. Use this configuration only with trusted repositories and container processes. For untrusted workloads, prefer an isolated Docker-in-Docker setup, rootless Docker, or a virtual machine.
+
+If a trusted development container must use the host Docker daemon, map the Docker socket in `.devcontainer/devcontainer.json`:
 
 ```json
     ...
