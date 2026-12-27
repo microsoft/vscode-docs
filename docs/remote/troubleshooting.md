@@ -288,11 +288,10 @@ If your remote host is behind a proxy, you may need to set the HTTP_PROXY or HTT
 ```bash
 export HTTP_PROXY=http://proxy.fqdn.or.ip:3128
 export HTTPS_PROXY=$HTTP_PROXY
-
-# Or if an authenticated proxy
-export HTTP_PROXY=http://username:password@proxy.fqdn.or.ip:3128
-export HTTPS_PROXY=$HTTP_PROXY
 ```
+
+> [!CAUTION]
+> Don't put proxy usernames or passwords in shell startup files or proxy URLs. The remote extension host and its child processes inherit these environment variables, and credentials might appear in process information, diagnostics, or logs. Ask your network administrator for your organization's supported secure proxy authentication method.
 
 **Work around `/tmp` mounted with `noexec`**
 
@@ -397,16 +396,17 @@ The agent should be running by default on macOS.
 
 An SSH Agent on your local machine allows the Remote - SSH extension to connect to your chosen remote system without repeatedly prompting for a passphrase, but tools like Git that run on the remote, don't have access to your locally-unlocked private keys.
 
-You can see this by opening the integrated terminal on the remote and running `ssh-add -l`. The command should list the unlocked keys, but instead reports an error about not being able to connect to the authentication agent. Setting `ForwardAgent yes` makes the local SSH Agent available in the remote environment, solving this problem.
+You can see this by opening the integrated terminal on the remote and running `ssh-add -l`. The command should list the unlocked keys, but instead reports an error about not being able to connect to the authentication agent. Setting `ForwardAgent yes` for a specific trusted host makes the local SSH Agent available in that remote environment.
 
 You can do this by editing your `.ssh/config` file (or whatever `Remote.SSH.configFile` is set to - use the **Remote-SSH: Open SSH Configuration File...** command to be sure) and adding:
 
 ```ssh-config
-Host *
+Host <trusted-host>
     ForwardAgent yes
 ```
 
-Note that you might want to be more restrictive and only set the option for particular named hosts.
+> [!CAUTION]
+> Don't enable agent forwarding for `Host *`. A process on the remote host can't read your private key, but it can use the forwarded agent to authenticate while the SSH connection is active. Forward the agent only to trusted hosts. Where supported, use a dedicated key with agent confirmation or a limited lifetime.
 
 ### Fixing SSH file permission errors
 
@@ -476,7 +476,7 @@ See the [Windows OpenSSH wiki](https://github.com/PowerShell/Win32-OpenSSH/wiki/
 
 If you clone a Git repository using SSH and your SSH key has a passphrase, {% data variables.product.prodname_vscode_shortname %}'s pull and sync features may hang when running remotely.
 
-Either use an SSH key without a passphrase, clone using HTTPS, or run `git push` from the command line to work around the issue.
+Keep the key passphrase. Add the key to your local SSH agent before opening the remote environment, clone using HTTPS with a credential helper, or run `git push` from the command line so SSH can prompt for the passphrase.
 
 ### Using SSHFS to access files on your remote host
 
@@ -800,7 +800,7 @@ Any password you enter when working with Git on the Windows side will now be ava
 
 If you clone a Git repository using SSH and your SSH key has a passphrase, {% data variables.product.prodname_vscode_shortname %}'s pull and sync features may hang when running remotely.
 
-Either use an SSH key without a passphrase, clone using HTTPS, or run `git push` from the command line to work around the issue.
+Keep the key passphrase. Add the key to your local SSH agent before opening the remote environment, clone using HTTPS with a credential helper, or run `git push` from the command line so SSH can prompt for the passphrase.
 
 ## GitHub Codespaces tips
 

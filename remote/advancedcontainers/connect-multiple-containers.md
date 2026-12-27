@@ -104,18 +104,20 @@ You can now interact with both containers from separate windows.
 
 If you want to [extend your Docker Compose file for development](/docs/devcontainers/create-dev-container.md#extend-your-docker-compose-file-for-development), you should use a single `docker-compose.yml` that extends **both** services (as needed) and is referenced in **both** `devcontainer.json` files.
 
+Use narrow, non-sensitive host folders for any additional bind mounts. Make a mount read-only when the container doesn't need to modify its contents.
+
 For example, consider this `docker-compose.devcontainer.yml` file:
 
 ```yaml
 services:
   python-api:
     volumes:
-      - ~:~/local-home-folder # Additional bind mount
+      - ./python-api-data:/workspace/python-api-data:ro # Additional bind mount
     # ...
 
   node-app:
     volumes:
-      - ~/some-folder:~/some-folder # Additional bind mount
+      - ./node-app-data:/workspace/node-app-data:ro # Additional bind mount
     # ...
 ```
 

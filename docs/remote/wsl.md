@@ -214,7 +214,7 @@ Firebase via node unusably slow only on WSL | [Microsoft/WSL#2657](https://githu
 
 ### Git limitations
 
-If you clone a Git repository using SSH and your SSH key has a passphrase, {% data variables.product.prodname_vscode_shortname %}'s pull and sync features may hang when running remotely. Either use an SSH key without a passphrase, clone using HTTPS, or run `git push` from the command line to work around the issue.
+If you clone a Git repository using SSH and your SSH key has a passphrase, {% data variables.product.prodname_vscode_shortname %}'s pull and sync features may hang when running remotely. Keep the key passphrase. Add the key to your local SSH agent before opening WSL, clone using HTTPS with a credential helper, or run `git push` from the command line so SSH can prompt for the passphrase.
 
 ### Container Tools Extension limitations
 

@@ -70,7 +70,7 @@ const taskProvider = vscode.tasks.registerTaskProvider('rake', {
 		if (task) {
 			// resolveTask requires that the same definition object be used.
 			const definition: RakeTaskDefinition = <any>_task.definition;
-			return new vscode.Task(definition, _task.scope ?? vscode.TaskScope.Workspace, definition.task, 'rake', new vscode.ShellExecution(`rake ${definition.task}`));
+			return new vscode.Task(definition, _task.scope ?? vscode.TaskScope.Workspace, definition.task, 'rake', new vscode.ProcessExecution('rake', [definition.task]));
 		}
 		return undefined;  }
 });
@@ -108,13 +108,13 @@ let task = new vscode.Task(
   vscode.workspace.workspaceFolders[0],
   'compile',
   'rake',
-  new vscode.ShellExecution('rake compile')
+  new vscode.ProcessExecution('rake', ['compile'])
 );
 ```
 
 For every task listed in the output, a corresponding VS Code task is created using the above pattern and then returns the array of all tasks from the `getRakeTasks` call.
 
-The `ShellExecution` executes the `rake compile` command in the shell that is specific for the OS (for example under Windows the command would be executed in PowerShell, under Ubuntu it'd be executed in bash). If the task should directly execute a process (without spawning a shell), `vscode.ProcessExecution` can be used. `ProcessExecution` has the advantage that the extension has full control over the arguments passed to the process. Using `ShellExecution` makes use of the shell command interpretation (like wildcard expansion under bash). If the `ShellExecution` is created with a single command line, then the extension needs to ensure proper quoting and escaping (for example to handle whitespace) inside the command.
+The `ProcessExecution` examples keep the task definition portable across operating systems by starting `rake` directly and passing the task name as a separate argument, without shell-specific quoting. By contrast, `ShellExecution` uses the operating system's shell, such as PowerShell on Windows or Bash on Linux. This is useful when a task needs shell features such as pipes or wildcard expansion. When a task doesn't require those features, use `ProcessExecution`, especially when arguments come from a task definition or workspace configuration. If you use `ShellExecution`, don't concatenate dynamic values into a command line. Validate the values and pass them as separate, correctly quoted arguments.
 
 ## CustomExecution
 

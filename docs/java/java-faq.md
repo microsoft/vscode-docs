@@ -73,9 +73,12 @@ This is done by configuring the `java.jdt.ls.vmargs` setting in {% data variable
 
 ```json
 {
-"java.jdt.ls.vmargs": "-Dhttp.proxyHost=webproxy.corp.net -Dhttp.proxyPort=proxyport -Dhttp.proxyUser=user -Dhttp.proxyPassword=password -Dhttps.proxyHost=webproxy.corp.net -Dhttps.proxyPort=proxyport -Dhttps.proxyUser=user -Dhttps.proxyPassword=password"
+"java.jdt.ls.vmargs": "-Dhttp.proxyHost=webproxy.corp.net -Dhttp.proxyPort=proxyport -Dhttps.proxyHost=webproxy.corp.net -Dhttps.proxyPort=proxyport"
 }
 ```
+
+> [!CAUTION]
+> Don't add proxy usernames or passwords to this setting. Credentials in settings and JVM arguments might be exposed through process information, diagnostics, or logs. Ask your network administrator for your organization's supported secure proxy authentication method.
 
 ## Will this be available for Visual Studio?
 

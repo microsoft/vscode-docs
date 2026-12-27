@@ -21,25 +21,17 @@ RUN apt-get update \
     && apt-get -y install --no-install-recommends apt-utils dialog 2>&1
 ```
 
-## Warning: apt-key output should not be parsed (stdout is not a terminal)
+## Warning: apt-key is deprecated
 
-This non-critical warning tells you not to parse the output of `apt-key`, so as long as your script doesn't, there's no problem. You can safely ignore it.
+The `apt-key` command adds keys to a global trust store for all APT repositories and is deprecated. Don't hide or suppress this warning.
 
-This occurs in Dockerfiles because the `apt-key` command is not running from a terminal. Unfortunately, this error cannot be eliminated completely, but can be hidden unless the `apt-key` command returns a non-zero exit code (indicating a failure).
+Use a repository-specific keyring instead:
 
-For example:
+1. Download the repository signing key over HTTPS into `/etc/apt/keyrings`.
+2. Verify the key fingerprint against a value published through an independent trusted source.
+3. Reference that key from only the corresponding repository by using the `signed-by=/etc/apt/keyrings/<repository>.asc` option in its source entry.
 
-```docker
-# (OUT=$(apt-key add - 2>&1) || echo $OUT) will only print the output with non-zero exit code is hit
-curl -sS https://dl.yarnpkg.com/debian/pubkey.gpg | (OUT=$(apt-key add - 2>&1) || echo $OUT)
-```
-
-You can also set the `APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE` environment variable to suppress the warning, but it looks a bit scary so be sure to add comments in your Dockerfile if you use it:
-
-```docker
-# Suppress an apt-key warning about standard out not being a terminal. Use in this script is safe.
-ENV APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE=DontWarn
-```
+Follow the repository publisher's current installation instructions for the exact key and source entry. Don't set `APT_KEY_DONT_WARN_ON_DANGEROUS_USAGE`.
 
 ## Information messages appearing in red
 

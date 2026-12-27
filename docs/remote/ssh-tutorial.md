@@ -199,12 +199,11 @@ In this step, you will create a simple Node.js application. You will use an appl
 
 ### Install Node.js and npm
 
-From the integrated terminal (`kb(workbench.action.terminal.toggleTerminal)`), update the packages in your Linux VM, then install Node.js, which includes npm, the Node.js package manager.
+From the integrated terminal (`kb(workbench.action.terminal.toggleTerminal)`), update the packages in your Linux VM, then install Node.js and npm from your Linux distribution's signed package repository.
 
 ```bash
 sudo apt-get update
-curl -sL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
-sudo apt-get install -y nodejs
+sudo apt-get install -y nodejs npm
 ```
 
 You can verify the installations by running:

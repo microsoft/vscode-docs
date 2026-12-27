@@ -242,6 +242,9 @@ Below are the available Workspace Trust settings:
 
 You can disable Workspace Trust via the {% data variables.product.prodname_vscode_shortname %} command line by passing `--disable-workspace-trust`. This switch only affects the current session.
 
+> [!WARNING]
+> This switch removes Restricted Mode protections from every workspace opened in that session. Use it only for controlled testing with workspace contents that you trust. Don't use it to open an unfamiliar repository. Close the session when testing is complete to restore Workspace Trust.
+
 <!-- ## Special configurations
 
 ### Remote extensions

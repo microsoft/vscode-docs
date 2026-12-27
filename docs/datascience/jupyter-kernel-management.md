@@ -36,14 +36,12 @@ The **Python Environments** category lists the Python environments that {% data 
 
 ## Existing Jupyter Server
 
-The **Existing Jupyter Server** category lists remote Jupyter servers previously connected. You can also use this option to connect to an existing Jupyter server running remotely or locally. Find the URL for your Jupyter server, for example, `http://<ip-address>:<port>/?token=<token>` and paste it in the **Enter the URL of the running Jupyter server** option to connect to the remote server and execute code against your notebook using that server.
+The **Existing Jupyter Server** category lists remote Jupyter servers previously connected. You can also use this option to connect to an existing Jupyter server running remotely or locally. Find the URL for your Jupyter server, for example, `https://<host>:<port>/?token=<token>` and paste it in the **Enter the URL of the running Jupyter server** option to connect to the remote server and execute code against your notebook using that server.
 
 ![Enter server URL](images/jupyter-kernel-management/select-enter-server-url.png)
 
-When you're starting your remote server, be sure to:
-
-1. Allow all origins (for example `--NotebookApp.allow_origin='*'`) to allow your servers to be accessed externally.
-2. Set the notebook to listen on all IPs (`--NotebookApp.ip='0.0.0.0'`).
+> [!WARNING]
+> A Jupyter server can execute code with the permissions of the account that runs it. Prefer binding the server to loopback and connecting through an authenticated SSH or {% data variables.product.prodname_vscode_shortname %} tunnel. If direct network access is required, use HTTPS and token authentication, restrict inbound traffic to trusted clients, and configure only the exact trusted web origins. Do not use a wildcard origin or listen on every network interface unless a firewall limits access to trusted clients. Treat the URL token as a credential and don't share or log it.
 
 Once connected, all active Jupyter sessions will appear on this list.
 

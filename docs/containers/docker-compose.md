@@ -51,6 +51,9 @@ If you want to debug in Docker Compose, run the command **Containers: Compose Up
 
 Create an **Attach** [launch configuration](/docs/debugtest/debugging-configuration.md#launch-configurations). This is a section in `launch.json`. The process is mostly manual, but in some cases, the Container Tools extension can help by adding a pre-configured launch configuration that you can use as a template and customize. The process for each platform (Node.js, Python, and .NET) is described in the following sections.
 
+> [!WARNING]
+> Debugger endpoints can execute code in the target process and usually don't require authentication. The examples below publish debugger ports only to the host loopback interface. If the container runs on a remote host, use an authenticated SSH tunnel instead of publishing the debugger port on a network interface.
+
 ### Node.js
 
 1. On the **Debug** tab, choose the **Configuration** dropdown, choose **New Configuration** and select the `Containers: Attach` configuration template **Containers: Attach to Node**.
@@ -68,7 +71,7 @@ Create an **Attach** [launch configuration](/docs/debugtest/debugging-configurat
           NODE_ENV: development
         ports:
           - 3000
-          - 9229:9229
+          - "127.0.0.1:9229:9229"
         command: node --inspect=0.0.0.0:9229 ./bin/www
     ```
 
@@ -147,7 +150,7 @@ For debugging Python with Docker Compose, follow these steps:
         command: ["sh", "-c", "pip install debugpy -t /tmp && python /tmp/debugpy --wait-for-client --listen 0.0.0.0:5678 manage.py runserver 0.0.0.0:8000 --nothreading --noreload"]
         ports:
           - 8000:8000
-          - 5678:5678
+          - "127.0.0.1:5678:5678"
     ```
 
 1. Once your container is built and running, attach the debugger by hitting `kb(workbench.action.debug.start)` with the **Python Debugger: Remote Attach** launch configuration selected.

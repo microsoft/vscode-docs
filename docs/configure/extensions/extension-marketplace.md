@@ -350,8 +350,8 @@ Yes, see the [Private Marketplace for Extensions](/docs/enterprise/extensions.md
 
 The {% data variables.product.prodname_vs_marketplace %} signs all extensions when they are published. {% data variables.product.prodname_vscode_shortname %} verifies this signature when you install an extension to check the integrity and the source of the extension package.
 
-> [!IMPORTANT]
-> When you install an extension, you might see the following error message: `Cannot install extension because {% data variables.product.prodname_vscode %} cannot verify the extension signature`. This error can have a variety of causes. If you encounter this error, exercise caution before deciding to install anyway. Disable extension signature verification with the `setting(extensions.verifySignature)` setting.
+> [!WARNING]
+> When you install an extension, you might see the following error message: `Cannot install extension because {% data variables.product.prodname_vscode %} cannot verify the extension signature`. Don't disable signature verification for any of the package integrity errors listed below. The extension package might be corrupted, tampered with, signed by an untrusted certificate, or signed by a revoked certificate.
 
 #### Package integrity issues
 
@@ -374,6 +374,8 @@ NotSigned
 #### Other issues
 
 For other issues like an unsupported environment or unknown reasons, [report an issue](https://github.com/microsoft/vscode/issues/new) with {% data variables.product.prodname_vscode_shortname %} by providing all necessary information and including the shared log: `kb(workbench.action.showCommands)` > **Open View...** > **Shared**.
+
+If you must test a trusted extension package in a controlled, isolated environment and have independently verified its source, you can temporarily disable extension signature verification with the `setting(extensions.verifySignature)` setting. Re-enable verification before installing any other extension. Don't use this workaround for a package integrity error.
 
 ### My extensions don't synchronize when connected to a remote window
 
