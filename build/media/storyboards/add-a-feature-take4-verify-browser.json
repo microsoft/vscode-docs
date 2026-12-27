@@ -1,0 +1,191 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "add-a-feature-take4-verify-browser",
+  "article": "docs/agents/guides/add-a-feature.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Copilot Fusion Max",
+    "requests": "No new model requests. Exercise the newly implemented author dropdown, combined destination search, and Clear filters empty state live in VS Code's Integrated Browser (whole-window camera).",
+    "tools": "None (read-only local browser verification of the SvelteKit dev server at http://localhost:5173/blog)."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "demo-travel-blog-capture",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "destinationInput": {
+      "surface": "browser",
+      "selector": "#destination"
+    },
+    "authorSelect": {
+      "surface": "browser",
+      "selector": "#author"
+    },
+    "storyCount": {
+      "surface": "browser",
+      "selector": ".search p[role='status']"
+    },
+    "emptyState": {
+      "surface": "browser",
+      "selector": ".empty-state"
+    },
+    "clearFiltersButton": {
+      "surface": "browser",
+      "role": "button",
+      "name": "Clear filters"
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "destinationInput",
+      "state": "visible"
+    },
+    {
+      "kind": "wait-for",
+      "target": "authorSelect",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "storyCount",
+      "text": "6 stories",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "file": "add-a-feature-take4-verify-browser.png",
+    "alt": "Screenshot showing the Travel Stories blog page with destination search and the new author dropdown in VS Code.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "add-a-feature-take4-verify-browser.webm",
+    "title": "Video showing testing the new author filter and Clear filters empty state in the Integrated Browser.",
+    "browserUrl": "http://localhost:5173/blog",
+    "browserCamera": "window",
+    "maxDurationSeconds": 30,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 600
+      },
+      {
+        "kind": "click",
+        "target": "destinationInput"
+      },
+      {
+        "kind": "key",
+        "target": "destinationInput",
+        "key": "Tab"
+      },
+      {
+        "kind": "key",
+        "target": "authorSelect",
+        "key": "ArrowDown"
+      },
+      {
+        "kind": "assert",
+        "target": "storyCount",
+        "text": "2 stories",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 900
+      },
+      {
+        "kind": "key",
+        "target": "authorSelect",
+        "key": "ArrowDown"
+      },
+      {
+        "kind": "pause",
+        "ms": 700
+      },
+      {
+        "kind": "click",
+        "target": "destinationInput"
+      },
+      {
+        "kind": "type",
+        "target": "destinationInput",
+        "text": "Iceland",
+        "delayMs": 70
+      },
+      {
+        "kind": "wait-for",
+        "target": "clearFiltersButton",
+        "state": "visible"
+      },
+      {
+        "kind": "assert",
+        "target": "emptyState",
+        "text": "No stories match your filters.",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 1100
+      },
+      {
+        "kind": "click",
+        "target": "clearFiltersButton"
+      },
+      {
+        "kind": "assert",
+        "target": "storyCount",
+        "text": "6 stories",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 800
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

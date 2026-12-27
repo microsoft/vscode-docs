@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "agents-workspace-editor",
+  "storyboard": "build/media/storyboards/agents-workspace-editor.json",
+  "outputs": [
+    {
+      "id": "dialog",
+      "base": "docs/agents/images/agents-window/agents-workspace-editor",
+      "source": "screenshot",
+      "prepare": {
+        "format": "png",
+        "crop": {
+          "x": 497,
+          "y": 317,
+          "width": 926,
+          "height": 448
+        }
+      },
+      "assets": [
+        "docs/agents/images/agents-window/agents-workspace-editor-2026120701.png"
+      ]
+    }
+  ]
+}

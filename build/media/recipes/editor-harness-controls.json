@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "editor-harness-controls",
+  "storyboard": "build/media/storyboards/editor-harness-controls.json",
+  "outputs": [
+    {
+      "id": "controls",
+      "base": "docs/agents/images/agent-harnesses/editor-harness-controls",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {
+          "x": 100,
+          "y": 884,
+          "width": 480,
+          "height": 158
+        }
+      },
+      "assets": [
+        "docs/agents/images/agent-harnesses/editor-harness-controls-2026121801.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "vscode-docs-article-checks",
+      "displayName": "Docs workflow",
+      "description": "Write documentation on a dedicated authoring page and review checks in a separate persistent findings inbox.",
+      "actions": [
+        {
+          "name": "status",
+          "description": "Load the private findings inbox and coverage, incorporating validated confirmed results without making review decisions."
+        },
+        {
+          "name": "inspect-report",
+          "description": "Inspect an owned execution receipt and report bundle without making review decisions. Use status for current evidence freshness.",
+          "inputSchema": {
+            "type": "object",
+            "properties": { "id": { "type": "string" } },
+            "required": ["id"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ]
+}

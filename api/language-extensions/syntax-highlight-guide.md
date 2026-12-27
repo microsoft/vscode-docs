@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 2bb06188-d394-4b98-872c-0bf26c8a674d
-DateApproved: 10/09/2025
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: A guide to syntax highlighting
@@ -51,6 +51,23 @@ Scopes nest so that each token is also associated with a list of parent scopes. 
 ![syntax highlighting scopes](images/syntax-highlighting/scopes.png)
 
 Parent scope information is also used for theming. When a theme targets a scope, all tokens with that parent scope will be colorized unless the theme also provides a more specific colorization for their individual scopes.
+
+### Configure bracket matching scopes
+
+Some languages include tokens that should not participate in bracket matching, even though they visually resemble brackets.
+
+There are two properties for configuring bracket matching behavior:
+
+- `balancedBracketScopes`: defines which scopes participate in bracket matching. By default, all scopes are included.
+- `unbalancedBracketScopes`: defines scopes that should be excluded from bracket matching.
+
+```json
+{
+  "unbalancedBracketScopes": [
+    "meta.scope.case-pattern.shell"
+  ]
+}
+```
 
 ### Contributing a basic grammar
 
@@ -181,7 +198,7 @@ To quickly create a new grammar extension, use [VS Code's Yeoman templates](/api
 Yeoman will walk you through some basic questions to scaffold the new extension. The important questions for creating a new grammar are:
 
 - `Language id` - A unique identifier for your language.
-- `Language name` - A human readable name for your language.
+- `Language name` - A human-readable name for your language.
 - `Scope names` - Root TextMate scope name for your grammar.
 
 ![Filling in the 'new language' questions](images/syntax-highlighting/yo-new-language-questions.png)
@@ -333,7 +350,7 @@ The [Color Theme guide](/api/extension-guides/color-theme#syntax-colors) describ
 
 VS Code's built-in scope inspector tool helps debug grammars and semantic tokens. It displays the scopes for the token and the semantic tokens at the current position in a file, along with metadata about which theme rules apply to that token.
 
-Trigger the scope inspector from the Command Palette with the `Developer: Inspect Editor Tokens and Scopes` command or [create a keybinding](/docs/getstarted/keybindings) for it:
+Trigger the scope inspector from the Command Palette with the `Developer: Inspect Editor Tokens and Scopes` command or [create a keybinding](/docs/configure/keybindings) for it:
 
 ```json
 {

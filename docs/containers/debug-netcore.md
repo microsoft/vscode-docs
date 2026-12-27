@@ -1,7 +1,7 @@
 ---
 ContentId: B1DF33C0-400C-413D-B60B-D1AA278F6DE3
 DateApproved: 12/14/2023
-MetaDescription: Debug a .NET app running in a container, using Visual Studio Code.
+MetaDescription: Debug a .NET app running in a container, using {% data variables.product.prodname_vscode %}.
 ---
 # Debug .NET within a container
 
@@ -9,7 +9,7 @@ MetaDescription: Debug a .NET app running in a container, using Visual Studio Co
 
 1. Install the [.NET SDK](https://www.microsoft.com/net/download), which includes support for attaching to the .NET debugger. With .NET SDK 7 or later, you have the option of debugging without a Dockerfile.
 
-1. Install the Visual Studio Code [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp), which includes support for attaching to the .NET debugger with VS Code.
+1. Install the {% data variables.product.prodname_vscode %} [C# extension](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp), which includes support for attaching to the .NET debugger with {% data variables.product.prodname_vscode_shortname %}.
 
 1. macOS users only: Add `/usr/local/share/dotnet/sdk/NuGetFallbackFolder` as a shared folder in your Docker preferences.
 
@@ -18,7 +18,7 @@ MetaDescription: Debug a .NET app running in a container, using Visual Studio Co
 ## Walkthrough
 
 - If needed, create a .NET project with `dotnet new`.
-- Open the project folder in VS Code.
+- Open the project folder in {% data variables.product.prodname_vscode_shortname %}.
 - Optionally, set a breakpoint.
 
 ## .NET SDK vs. Dockerfile Build
@@ -64,13 +64,13 @@ To enable SSL (using the HTTPS protocol), you will need to make a few changes to
 1. In the `.vscode/tasks.json` file, add `configureSsl: true` to the `netCore` section. Also, add an environment variable `ASPNETCORE_URLS` in the `dockerRun` section of the `docker-run: debug` task, with the same port numbers you defined in the Dockerfile:
 
    ```json
-   dockerRun: {
+   "dockerRun": {
        "env": {
           "ASPNETCORE_URLS": "https://+:5001;http://+:5000"
       }
-    }
-    netCore: {
-        "appProject": "${workspacefolder}/MyProject.csproj",
+    },
+    "netCore": {
+        "appProject": "${workspaceFolder}/MyProject.csproj",
         "enableDebugging": true,
         "configureSsl": true
     }
@@ -85,7 +85,7 @@ If you have a workspace folder with multiple .NET project files and you want to 
 1. Follow the steps in [.NET SDK Container Build](#net-sdk-container-build-debug-without-dockerfile) and keep the debug session live.
 1. Click on the `gear` icon in your debugger view.
 
-   ![dockerSharedFolders](images/debug/debugger-scaffolding.png)
+   ![Screenshot of the Run and Debug view with the gear icon for opening launch.json highlighted.](images/debug/debugger-scaffolding.png)
 
 1. Select **Containers: Debug in Container**
 1. Choose the project file associated with the project you want to debug

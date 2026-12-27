@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 8e03996d-35e9-4e9f-a60e-50d0962231b8
-DateApproved: 10/09/2025
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Theme Color reference that lists all themable colors in Visual Studio Code.
@@ -9,7 +9,7 @@ MetaDescription: Theme Color reference that lists all themable colors in Visual 
 
 # Theme Color
 
-You can customize your active Visual Studio Code [color theme](/docs/getstarted/themes) with the `workbench.colorCustomizations` user [setting](/docs/configure/settings).
+You can customize your active Visual Studio Code [color theme](/docs/configure/themes) with the `workbench.colorCustomizations` user [setting](/docs/configure/settings).
 
 ```json
 {
@@ -19,7 +19,7 @@ You can customize your active Visual Studio Code [color theme](/docs/getstarted/
 }
 ```
 
-**Note**: If you want to use an existing color theme, see [Color Themes](/docs/getstarted/themes) where you'll learn how to set the active color theme through the **Preferences: Color Theme** dropdown (`kb(workbench.action.selectTheme)`).
+**Note**: If you want to use an existing color theme, see [Color Themes](/docs/configure/themes) where you'll learn how to set the active color theme through the **Preferences: Color Theme** dropdown (`kb(workbench.action.selectTheme)`).
 
 Theme colors are available as CSS variables in [webviews](/api/extension-guides/webview), and [an extension](https://marketplace.visualstudio.com/items?itemName=connor4312.css-theme-completions) is available which provides IntelliSense for them.
 
@@ -60,6 +60,40 @@ The theme colors for VS Code window border.
 
 The window border colors are only supported on macOS and Linux (not Windows) and only when the custom title bar is enabled (`"window.titleBarStyle": "custom"`).
 
+## Modern UI colors
+
+These colors customize workbench surfaces and controls when the modern UI is enabled.
+
+- `surface.background`: Background color of framed container surfaces ("cards"), such as the floating workbench panels in the modern layout.
+- `surface.foreground`: Foreground color of framed container surfaces ("cards"), such as the floating workbench panels in the modern layout.
+- `surface.border`: Border color of framed container surfaces ("cards"), such as the floating workbench panels in the modern layout.
+- `editor.border`: Border color of the editor surface in the modern layout.
+- `modernPanel.border`: Border color of the panel surface when the modern UI is enabled.
+- `modernSash.gripForeground`: Color of the grip handles marking the resizable boundaries between workbench parts when the modern UI is enabled.
+- `modernTab.activeBackground`: Background color of active tabs when the modern tab style is enabled.
+- `modernTab.activeForeground`: Foreground color of active tabs when the modern tab style is enabled.
+- `modernTab.hoverBackground`: Background color of tabs when hovering and the modern tab style is enabled.
+- `modernTab.hoverForeground`: Foreground color of tabs when hovering and the modern tab style is enabled.
+- `modernEditorTab.activeBackground`: Background color of active editor tabs when the modern tab style is enabled.
+- `modernEditorTab.activeActionBackground`: Opaque background color of tab actions on active editor tabs when the modern tab style is enabled.
+- `modernEditorTab.activeForeground`: Foreground color of active editor tabs when the modern tab style is enabled.
+- `modernEditorTab.inactiveBackground`: Background color of inactive editor tabs when the modern tab style is enabled.
+- `modernEditorTab.hoverBackground`: Background color of editor tabs when hovering and the modern tab style is enabled.
+- `modernEditorTab.hoverActionBackground`: Opaque background color of tab actions on editor tabs when hovering and the modern tab style is enabled.
+- `modernEditorTab.hoverForeground`: Foreground color of editor tabs when hovering and the modern tab style is enabled.
+- `modernEditorTab.activeHoverBackground`: Background color of active editor tabs when hovering and the modern tab style is enabled.
+- `modernEditorTab.activeHoverActionBackground`: Opaque background color of tab actions on active editor tabs when hovering and the modern tab style is enabled.
+- `modernEditorTab.selectedActionBackground`: Opaque background color of tab actions on selected editor tabs when the modern tab style is enabled.
+- `modernActivityBar.background`: Background color of the Activity Bar in the default side position when the modern UI is enabled.
+- `modernActivityBar.inactiveBackground`: Background color of the Activity Bar in an inactive window when it is in the default side position and the modern UI is enabled.
+- `modernActivityBarItem.activeBackground`: Background color of active Activity Bar items in the default side position when the modern UI is enabled.
+- `modernActivityBarItem.activeForeground`: Foreground color of active Activity Bar items in the default side position when the modern UI is enabled.
+- `modernActivityBarItem.hoverBackground`: Background color of Activity Bar items in the default side position when hovering and the modern UI is enabled.
+- `modernActivityBarItem.hoverForeground`: Foreground color of Activity Bar items in the default side position when hovering and the modern UI is enabled.
+- `modernActivityBar.border`: Border color of the Activity Bar in the default side position when the modern UI is enabled.
+- `modernUI.shellBackground`: Background color of the shell visible around floating workbench surfaces when the modern UI is enabled.
+- `modernUI.inactiveShellBackground`: Background color of the shell visible around floating workbench surfaces when the window is inactive and the modern UI is enabled.
+
 ## Text colors
 
 Colors inside a text document, such as the welcome page.
@@ -71,6 +105,7 @@ Colors inside a text document, such as the welcome page.
 - `textLink.foreground`: Foreground color for links in text.
 - `textPreformat.foreground`: Foreground color for preformatted text segments.
 - `textPreformat.background`: Background color for preformatted text segments.
+- `textPreformat.border`: Border color for preformatted text segments.
 - `textSeparator.foreground`: Color for text separators.
 
 ## Action colors
@@ -99,6 +134,7 @@ A set of colors for button widgets such as **Open Folder** button in the Explore
 - `button.secondaryForeground`: Secondary button foreground color.
 - `button.secondaryBackground`: Secondary button background color.
 - `button.secondaryHoverBackground`: Secondary button background color when hovering.
+- `button.secondaryBorder`: Secondary button border color.
 - `checkbox.background`: Background color of checkbox widget.
 - `checkbox.foreground`: Foreground color of checkbox widget.
 - `checkbox.disabled.background`: Background of a disabled checkbox.
@@ -152,6 +188,7 @@ Colors for input controls such as in the Search view or the Find/Replace dialog.
 
 ## Scrollbar control
 
+- `scrollbar.background`: Scrollbar track background color.
 - `scrollbar.shadow`: Scrollbar slider shadow to indicate that the view is scrolled.
 - `scrollbarSlider.activeBackground`: Scrollbar slider background color when clicked on.
 - `scrollbarSlider.background`: Scrollbar slider background color.
@@ -210,7 +247,7 @@ Colors for list and trees like the File Explorer. An active list/tree has keyboa
 The Activity Bar is usually displayed either on the far left or right of the workbench and allows fast switching between views of the Side Bar.
 
 - `activityBar.background`: Activity Bar background color.
-- `activityBar.dropBorder`: Drag and drop feedback color for the activity bar items. The activity bar is showing on the far left or right and allows to switch between views of the side bar.
+- `activityBar.dropBorder`: Drag and drop feedback color for the activity bar items. The activity bar is showing on the far left or right and lets you switch between views of the side bar.
 - `activityBar.foreground`: Activity Bar foreground color (for example used for the icons).
 - `activityBar.inactiveForeground`: Activity Bar item foreground color when it is inactive.
 - `activityBar.border`: Activity Bar border color with the Side Bar.
@@ -219,12 +256,12 @@ The Activity Bar is usually displayed either on the far left or right of the wor
 - `activityBar.activeBorder`: Activity Bar active indicator border color.
 - `activityBar.activeBackground`: Activity Bar optional background color for the active element.
 - `activityBar.activeFocusBorder`: Activity bar focus border color for the active item.
-- `activityBarTop.foreground`: Active foreground color of the item in the Activity bar when it is on top. The activity allows to switch between views of the side bar.
-- `activityBarTop.activeBorder`: Focus border color for the active item in the Activity bar when it is on top. The activity allows to switch between views of the side bar.
-- `activityBarTop.inactiveForeground`: Inactive foreground color of the item in the Activity bar when it is on top. The activity allows to switch between views of the side bar.
-- `activityBarTop.dropBorder`: Drag and drop feedback color for the items in the Activity bar when it is on top. The activity allows to switch between views of the side bar.
+- `activityBarTop.foreground`: Active foreground color of the item in the Activity bar when it is on top. The Activity Bar lets you switch between views of the side bar.
+- `activityBarTop.activeBorder`: Focus border color for the active item in the Activity bar when it is on top. The Activity Bar lets you switch between views of the side bar.
+- `activityBarTop.inactiveForeground`: Inactive foreground color of the item in the Activity bar when it is on top. The Activity Bar lets you switch between views of the side bar.
+- `activityBarTop.dropBorder`: Drag and drop feedback color for the items in the Activity bar when it is on top. The Activity Bar lets you switch between views of the side bar.
 - `activityBarTop.background`: Background color of the activity bar when set to top / bottom.
-- `activityBarTop.activeBackground`: Background color for the active item in the Activity bar when it is on top / bottom. The activity allows to switch between views of the side bar.
+- `activityBarTop.activeBackground`: Background color for the active item in the Activity bar when it is on top / bottom. The Activity Bar lets you switch between views of the side bar.
 - `activityWarningBadge.foreground`: Foreground color of the warning activity badge
 - `activityWarningBadge.background`: Background color of the warning activity badge
 - `activityErrorBadge.foreground`: Foreground color of the error activity badge
@@ -345,7 +382,7 @@ Editor Groups are the containers of editors. There can be many editor groups. A 
 
 ## Editor colors
 
-The most prominent editor colors are the token colors used for syntax highlighting and are based on the language grammar installed. These colors are defined by the Color Theme but can also be customized with the `editor.tokenColorCustomizations` setting. See [Customizing a Color Theme](/docs/getstarted/themes#customizing-a-color-theme) for details on updating a Color Theme and the available token types.
+The most prominent editor colors are the token colors used for syntax highlighting and are based on the language grammar installed. These colors are defined by the Color Theme but can also be customized with the `editor.tokenColorCustomizations` setting. See [Customize a Color Theme](/docs/configure/themes.md#customize-a-color-theme) for details on updating a Color Theme and the available token types.
 
 All other editor colors are listed here:
 
@@ -422,11 +459,8 @@ The current line is typically shown as either background highlight or a border (
 ![Line Highlight](images/theme-color/line.png)
 
 - `editor.lineHighlightBackground`: Background color for the highlight of line at the cursor position.
+- `editor.inactiveLineHighlightBackground`: Background color for the highlight of line at the cursor position when the editor is not focused.
 - `editor.lineHighlightBorder`: Background color for the border around the line at the cursor position.
-
-The color for the editor watermark
-
-- `editorWatermark.foreground`: Foreground color for the labels in the editor watermark.
 
 The color for unicode highlights
 
@@ -505,6 +539,7 @@ Bracket matches:
 
 - `editorBracketMatch.background`: Background color behind matching brackets.
 - `editorBracketMatch.border`: Color for matching brackets boxes.
+- `editorBracketMatch.foreground`: Foreground color for matching brackets.
 
 Bracket pair colorization:
 
@@ -558,6 +593,7 @@ This ruler is located beneath the scroll bar on the right edge of the editor and
 - `editorOverviewRuler.bracketMatchForeground`: Overview ruler marker color for matching brackets.
 - `editorOverviewRuler.inlineChatInserted`: Overview ruler marker color for inline chat inserted content.
 - `editorOverviewRuler.inlineChatRemoved`: Overview ruler marker color for inline chat removed content.
+- `editorOverviewRuler.commentDraftForeground`: Editor overview ruler decoration color for comment threads with draft comments. This color should be opaque.
 
 Errors and warnings:
 
@@ -596,6 +632,7 @@ The gutter contains the glyph margins and the line numbers:
 - `editorGutter.foldingControlForeground`: Color of the folding control in the editor gutter.
 - `editorGutter.itemGlyphForeground`: Editor gutter decoration color for gutter item glyphs.
 - `editorGutter.itemBackground`: Editor gutter decoration color for gutter item background. This color should be opaque.
+- `editorGutter.commentDraftGlyphForeground`: Editor gutter decoration color for commenting glyphs for comment threads with draft comments.
 
 The editor comments widget can be seen when reviewing pull requests:
 
@@ -669,6 +706,43 @@ For coloring inserted and removed text, use either a background or a border colo
 - `chat.requestBubbleBackground`: Background color of the chat request bubble.
 - `chat.requestBubbleHoverBackground`: Background color of the chat request bubble on hover.
 - `chat.checkpointSeparator`: Chat checkpoint separator color.
+- `chat.thinkingShimmer`: Shimmer highlight for thinking/working labels.
+- `chatManagement.sashBorder`: The color of the Chat Management editor splitview sash border.
+
+## Agent sessions colors
+
+- `agents.background`: Background color of the agent sessions window shell and gradient base.
+- `agentsPanel.background`: Background color of the card panels (chat, files, terminal) in the agent sessions window.
+- `agentsPanel.foreground`: Foreground color of the card panels (chat, files, terminal) in the agent sessions window.
+- `agentsPanel.border`: Border color of the card panels (chat, files, terminal) in the agent sessions window.
+- `agentsCard.border`: Border color of the floating content card (sessions grid and custom view grid) in the agent sessions window.
+- `agentsBottomPanel.border`: Border color of the bottom panel in the agent sessions window.
+- `agentsGradient.tintColor`: Tint color used in the background gradient of the agent sessions window shell.
+- `agentFeedbackEditorWidget.background`: Background color of the agent feedback widget shown in the editor.
+- `agentFeedbackEditorWidget.border`: Border color of the agent feedback widget shown in the editor.
+- `agentFeedbackInputWidget.border`: Border color of the agent feedback input widget shown in the editor.
+- `agentsUpdateButton.downloadingBackground`: Background color of the update button to show download progress in the agent sessions window.
+- `agentsUpdateButton.downloadedBackground`: Background color of the update button when download is complete in the agent sessions window.
+- `agentsChatInput.background`: Background color of the chat input field in the agent sessions window.
+- `agentsChatInput.foreground`: Foreground color of the chat input field in the agent sessions window.
+- `agentsChatInput.border`: Border color of the chat input field in the agent sessions window.
+- `agentsChatInput.focusBorder`: Border color of the chat input field when focused in the agent sessions window.
+- `agentsChatInput.placeholderForeground`: Placeholder text color in the chat input field in the agent sessions window.
+- `agentsNewSessionButton.background`: Background color of the New Session button in the agent sessions sidebar.
+- `agentsNewSessionButton.foreground`: Foreground color of the New Session button in the agent sessions sidebar.
+- `agentsNewSessionButton.border`: Border color of the New Session button in the agent sessions sidebar.
+- `agentsNewSessionButton.hoverBackground`: Background color of the New Session button when hovered in the agent sessions sidebar.
+- `agentsBadge.background`: Background color of badges in the agent sessions window.
+- `agentsBadge.foreground`: Foreground color of badges in the agent sessions window.
+- `agentsUnreadBadge.background`: Background color of the unread sessions count badge on the sidebar toggle.
+- `agentsUnreadBadge.foreground`: Foreground color of the unread sessions count badge on the sidebar toggle.
+- `activeSessionView.background`: Background color of an active session view in the agent sessions window.
+- `inactiveSessionView.background`: Background color of an inactive session view in the agent sessions window.
+- `activeSessionView.foreground`: Foreground color of an active session view in the agent sessions window.
+- `inactiveSessionView.foreground`: Foreground color of an inactive session view in the agent sessions window.
+- `agentsMobileDiff.addedForeground`: Foreground color used for added files and lines in the mobile changes list and diff overlay in the agent sessions window.
+- `agentsMobileDiff.modifiedForeground`: Foreground color used for modified files in the mobile changes list in the agent sessions window.
+- `agentsMobileDiff.deletedForeground`: Foreground color used for deleted files and removed lines in the mobile changes list and diff overlay in the agent sessions window.
 
 ## Inline Chat colors
 
@@ -932,6 +1006,7 @@ The banner appears below the title bar and spans the entire width of the workben
 - `extensionButton.foreground`: Button foreground color for extension actions.
 - `extensionButton.hoverBackground`: Button background hover color for extension actions.
 - `extensionButton.separator`: Button separator color for extension actions.
+- `extensionButton.border`: Button border color for extension actions.
 - `extensionBadge.remoteBackground`: Background color for the remote badge in the extensions view.
 - `extensionBadge.remoteForeground`: Foreground color for the remote badge in the extensions view.
 - `extensionIcon.starForeground`: The icon color for extension ratings.
@@ -1025,7 +1100,7 @@ The following customizations are available:
 - `terminalSymbolIcon.aliasForeground`: The foreground color for an alias icon. These icons will appear in the terminal suggest widget
 - `terminalSymbolIcon.branchForeground`: The foreground color for a branch icon. These icons will appear in the terminal suggest widget.
 - `terminalSymbolIcon.commitForeground`: The foreground color for a commit icon. These icons will appear in the terminal suggest widget.
-- `terminalSymbolIcon.flagForeground`: The foreground color for an flag icon. These icons will appear in the terminal suggest widget
+- `terminalSymbolIcon.flagForeground`: The foreground color for a flag icon. These icons will appear in the terminal suggest widget
 - `terminalSymbolIcon.optionForeground`: The foreground color for an option icon. These icons will appear in the terminal suggest widget.
 - `terminalSymbolIcon.optionValueForeground`: The foreground color for an enum member icon. These icons will appear in the terminal suggest widget.
 - `terminalSymbolIcon.methodForeground`: The foreground color for a method icon. These icons will appear in the terminal suggest widget.
@@ -1037,6 +1112,7 @@ The following customizations are available:
 - `terminalSymbolIcon.pullRequestForeground`: The foreground color for a pull request icon. These icons will appear in the terminal suggest widget.
 - `terminalSymbolIcon.remoteForeground`: The foreground color for a remote icon. These icons will appear in the terminal suggest widget.
 - `terminalSymbolIcon.stashForeground`: The foreground color for a stash icon. These icons will appear in the terminal suggest widget.
+- `terminalSymbolIcon.symbolText`: The foreground color for a plaintext suggestion. These icons will appear in the terminal suggest widget.
 - `terminalSymbolIcon.symbolicLinkFileForeground`: The foreground color for a symbolic link file icon. These icons will appear in the terminal suggest widget.
 - `terminalSymbolIcon.symbolicLinkFolderForeground`: The foreground color for a symbolic link folder icon. These icons will appear in the terminal suggest widget.
 - `terminalSymbolIcon.tagForeground`: The foreground color for a tag icon. These icons will appear in the terminal suggest widget.
@@ -1186,7 +1262,7 @@ The theme colors for snippets:
 
 ## Symbol Icons colors
 
-The theme colors for symbol icons that appears in the Outline view, breadcrumb navigation, and suggest widget:
+The theme colors for symbol icons that appear in the Outline view, breadcrumb navigation, and suggest widget:
 
 - `symbolIcon.arrayForeground`: The foreground color for array symbols.
 - `symbolIcon.booleanForeground`: The foreground color for boolean symbols.
@@ -1313,6 +1389,21 @@ The theme colors for symbol icons that appears in the Outline view, breadcrumb n
 - `gauge.warningForeground`: Gauge warning foreground color.
 - `gauge.errorBackground`: Gauge error background color.
 - `gauge.errorForeground`: Gauge error foreground color.
+
+## Markdown
+
+- `markdownAlert.note.foreground`: Foreground color for note alerts in markdown.
+- `markdownAlert.tip.foreground`: Foreground color for tip alerts in markdown.
+- `markdownAlert.important.foreground`: Foreground color for important alerts in markdown.
+- `markdownAlert.warning.foreground`: Foreground color for warning alerts in markdown.
+- `markdownAlert.caution.foreground`: Foreground color for caution alerts in markdown.
+
+## Agent Session colors
+- `agentSessionReadIndicator.foreground`: Foreground color for the read indicator in an agent session.
+- `agentSessionSelectedBadge.border`: Border color for the badges in selected agent session items.
+- `agentSessionSelectedUnfocusedBadge.border`: Border color for the badges in selected agent session items when the view is unfocused.
+- `agentStatusIndicator.background`: Background color of the agent status indicator in the titlebar.
+- `aiCustomizationManagement.sashBorder`: The color of the Chat Customization Management editor splitview sash border.
 
 ## Extension colors
 

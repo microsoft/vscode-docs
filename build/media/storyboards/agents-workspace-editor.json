@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "agents-workspace-editor",
+  "article": "docs/agents/run/agents-window.md",
+  "channel": "insiders",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "sample.txt",
+    "environment": "sample"
+  },
+  "targets": {
+    "workspaceEditor": {
+      "selector": ".session-workspace-editor"
+    },
+    "defaultTag": {
+      "selector": ".session-workspace-editor-default-tag:not([hidden])",
+      "first": true
+    },
+    "addFolderButton": {
+      "selector": ".session-workspace-editor-add-folder"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "workspaceEditor",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "defaultTag",
+      "text": "Default",
+      "match": "equals"
+    },
+    {
+      "kind": "assert",
+      "target": "addFolderButton",
+      "text": "Add Folder",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "agents",
+    "file": "agents-workspace-editor.png",
+    "alt": "Screenshot showing the New Workspace dialog in the Agents window with a workspace name, icon, color options, and two folders with the default folder marked."
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

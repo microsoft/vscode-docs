@@ -1,10 +1,10 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 8CEBCDF8-4F0A-4C81-A904-3DEA43480EA6
-DateApproved: 10/09/2025
+DateApproved: 02/04/2026
 
-VSCodeCommitHash: 72f7c60cfcc01d4e8a437f4a1704b8bbd3229411
-VSCodeVersion: 1.105.0
+VSCodeCommitHash: fe7fbeb4f45333484fdc51dac4c1a2b532cb33a2
+VSCodeVersion: 1.151.0
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Visual Studio Code extensions (plug-in) API Reference.

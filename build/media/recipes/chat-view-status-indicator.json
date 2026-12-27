@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "chat-view-status-indicator",
+  "storyboard": "build/media/storyboards/chat-view-status-indicator.json",
+  "outputs": [
+    {
+      "id": "indicator",
+      "base": "docs/agents/images/chat-view/chat-view-status-indicator",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 420
+        }
+      },
+      "assets": [
+        "docs/agents/images/chat-view/chat-view-status-indicator-2026113001.png"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 ContentId: F0C800DD-C477-492D-9545-745F570FE042
 DateApproved: 12/21/2022
-MetaDescription: How to configure and troubleshoot debugging of Node.js apps running in a container, using Visual Studio Code.
+MetaDescription: How to configure and troubleshoot debugging of Node.js apps running in a container, using {% data variables.product.prodname_vscode %}.
 ---
 # Debug Node.js within a container
 
@@ -9,7 +9,7 @@ When adding Docker files to a Node.js project, tasks and launch configurations a
 
 ## Configuring the container entry point
 
-The Container Tools extension infers the entry point of the container--that is, the command line for starting the application in a debug mode within the container--via properties of `package.json`.  The extension first looks for the `start` script in the `scripts` object; if found and, if it starts with a `node` or `nodejs` command, it uses that to build the command line for starting the application in debug mode.  If not found or, if not a recognized `node` command, the `main` property in the `package.json` is used. If neither is found or recognized, then you need to explicitly set the `dockerRun.command` property of the `docker-run` task used to start the container.
+The Container Tools extension infers the entry point of the container--that is, the command line for starting the application in debug mode within the container--via properties of `package.json`.  The extension first looks for the `start` script in the `scripts` object; if found and if it starts with a `node` or `nodejs` command, it uses that to build the command line for starting the application in debug mode.  If not found or if not a recognized `node` command, the `main` property in the `package.json` is used. If neither is found or recognized, then you need to explicitly set the `dockerRun.command` property of the `docker-run` task used to start the container.
 
 Some Node.js application frameworks include CLIs for managing the application and are used to start the application in the `start` script, which obscure the underlying `node` commands. In these cases, the Container Tools extension cannot infer the start command and you must explicitly configure the start command.
 
@@ -174,7 +174,7 @@ The corresponding `uriFormat` in the debug launch configuration (in `launch.json
 
 ## Mapping container source files to the local workspace
 
-By default, the Container Tools extension assumes the application source files in the running container are located in an `/usr/src/app` folder, and the debugger then maps those files back to the root of the opened workspace, in order to translate breakpoints from the container back to Visual Studio Code.
+By default, the Container Tools extension assumes the application source files in the running container are located in an `/usr/src/app` folder, and the debugger then maps those files back to the root of the opened workspace, in order to translate breakpoints from the container back to {% data variables.product.prodname_vscode %}.
 
 If the application source files are in a different location (for example, different Node.js frameworks have different conventions), either within the container or within the opened workspace, then one or both of the `localRoot` and `remoteRoot` properties of the [node](/docs/containers/debug-common.md#node-object-properties) object of the debug launch configuration should be set the root source locations within the workspace and the container, respectively.
 

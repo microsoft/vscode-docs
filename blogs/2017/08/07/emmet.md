@@ -1,4 +1,5 @@
 ---
+Tags: [Editor, Languages]
 Order:
 TOCTitle: Emmet 2.0
 PageTitle: Emmet 2.0 in Visual Studio Code
@@ -19,7 +20,7 @@ Its features include:
 * Multi-cursor support for most [Emmet actions](https://docs.emmet.io/actions/).
 * Updated support for custom Emmet snippets.
 
-![Emmet in suggestion/auto-completion list](emmet.gif)
+<video src="emmet.mp4" title="Video showing Emmet in suggestion/auto-completion list." autoplay loop controls muted></video>
 
 As part of this update, we have re-written all of the Emmet actions using new npm modules from [@emmetio](https://www.npmjs.com/~emmetio).
 
@@ -31,7 +32,7 @@ Read on to learn about the Emmet 2.0 changes in Visual Studio Code.
 
 ## New modular approach to Emmet
 
-Previously, the [Emmet library](https://github.com/emmetio/emmet) was a single monolithic codebase that was used for every [Emmet action](https://docs.emmet.io/actions/). The author of Emmet, [Sergey Chikuyonok](https://github.com/sergeche), envisioned a new world for Emmet 2.0 with smaller, re-usable modules.
+Previously, the [Emmet library](https://github.com/emmetio/emmet) was a single monolithic codebase that was used for every [Emmet action](https://docs.emmet.io/actions/). The author of Emmet, [Sergey Chikuyonok](https://github.com/sergeche), envisioned a new world for Emmet 2.0 with smaller, reusable modules.
 
 There are now separate npm modules from [@emmetio](https://github.com/emmetio) for the different parts of the pipeline required to expand an Emmet abbreviation. These include steps such as:
 
@@ -76,7 +77,7 @@ There are a few other changes that we have documented in the new Emmet [page](/d
 * Changes to how you write [custom snippets in Emmet](/docs/languages/emmet.md#using-custom-emmet-snippets)
 * Changes to available [Emmet settings](/docs/languages/emmet.md#emmet-configuration)
 * To wrap individual lines in a single selection in separate tags, use the command **Emmet: Wrap Individual Lines with Abbreviation** instead of **Emmet: Wrap with Abbreviation**.
-* [Known issues in Emmet 2.0](/docs/languages/emmet.md#known-issues-in-emmet-20) that we are working on in August 2017
+* Known issues in Emmet 2.0 that we are working on in August 2017
 
 ## People who made Emmet 2.0 happen
 

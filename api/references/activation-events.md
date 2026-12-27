@@ -1,10 +1,10 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: C83BB647-A37E-45CE-BA4C-837B397C2ABE
-DateApproved: 10/09/2025
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
-MetaDescription: To support lazy activation of Visual Studio Code extensions (plug-ins), your extension controls when it should be loaded through a set of Activation Events.
+MetaDescription: Control when {% data variables.product.prodname_vscode_shortname %} extensions load with activation events for commands, languages, views, and other features.
 ---
 
 # Activation Events
@@ -143,7 +143,7 @@ This activation event is emitted just before the `provideDebugConfigurations` me
 
 ## onView
 
-This activation event is emitted and interested extensions will be activated whenever a view of the specified id is expanded in the VS Code sidebar. Built-in views do not emit an activation event.
+This activation event is emitted and interested extensions will be activated whenever a view of the specified id is expanded in the {% data variables.product.prodname_vscode_shortname %} sidebar. Built-in views generally do not emit this event. The Timeline view supports `onView:timeline` to activate [Timeline providers](/api/extension-guides/timeline.md).
 
 The activation event below will fire whenever a view with the `nodeDependencies` id is visible:
 
@@ -154,6 +154,8 @@ The activation event below will fire whenever a view with the `nodeDependencies`
 ```
 
 > **Note**: Beginning with VS Code 1.74.0, views contributed by your extension do not require a corresponding `onView` activation event declaration for your extension to be activated.
+
+For the built-in Timeline view, explicitly declare `"activationEvents": ["onView:timeline"]` in your extension manifest.
 
 ## onUri
 
@@ -213,7 +215,7 @@ For example, the declaration of `onAuthenticationRequest` below:
 ]
 ```
 
-will cause the extension to be activated when VS Code needs retrieve an `AuthenticationSession` of type `github`.
+will cause the extension to be activated when VS Code needs to retrieve an `AuthenticationSession` of type `github`.
 
 > **Note**: Beginning with VS Code 1.74.0, authentication providers contributed by your extension do not require a corresponding `onAuthenticationRequest` activation event declaration for your extension to be activated.
 
@@ -229,7 +231,7 @@ This activation event is emitted and interested extensions will be activated **s
 
 ## onTaskType
 
-`onTaskType:type` is emitted emitted whenever tasks of a certain type need to be listed or resolved.
+`onTaskType:type` is emitted whenever tasks of a certain type need to be listed or resolved.
 
 ```json
 "activationEvents": [
@@ -343,6 +345,8 @@ This activation event is emitted when the issue reporter is opened (for example,
 ## onChatParticipant
 
 An activation event emitted when the specified chat participant is invoked.
+
+Chat participants are deprecated and are not supported in the Copilot harness. This event remains relevant for Local harness compatibility. See [Replace chat participants](/docs/agent-customization/migrate-customizations.md#replace-chat-participants).
 
 ```json
 "activationEvents": [

@@ -6,7 +6,7 @@ MetaSocialImage:
 ---
 # Debugging
 
-You can debug C# applications in Visual Studio Code using the [Microsoft C#](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) extension.
+You can debug C# applications in {% data variables.product.prodname_vscode %} using the [Microsoft C#](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp) extension.
 
 ## Run and Debug
 
@@ -18,7 +18,7 @@ To run and debug without C# Dev Kit, see [Microsoft C# extension's GitHub page](
 
 With the C# Dev Kit extension installed and no debug configurations available to select in the Debug view, you can start debugging your project by having a `.cs` file opened and then pressing `kb(workbench.action.debug.start)`. The debugger will automatically find your project and start debugging. If you have multiple projects, it will prompt for which project you would like to start debugging.
 
-You can also start a debugging session from the **Run and Debug** view from the side bar of VS Code. See more at [Debugging in VS Code](/docs/debugtest/debugging.md).
+You can also start a debugging session from the **Run and Debug** view from the side bar of {% data variables.product.prodname_vscode_shortname %}. See more at [Debugging in {% data variables.product.prodname_vscode_shortname %}](/docs/debugtest/debugging.md).
 
 ![Debugging using Run and Debug](images/debugging/run-and-debug.gif)
 
@@ -44,7 +44,7 @@ Note: This adds a launch configuration entry to your debug dropdown list.
 
 ### Debug with dynamic (in-memory) launch configurations
 
-With the C# Dev Kit extension installed, you can create dynamic launch configurations. How you create them depends if your project has an existing `launch.json` file.
+With the C# Dev Kit extension installed, you can create dynamic launch configurations. How you create them depends on whether your project has an existing `launch.json` file.
 
 #### Existing launch.json
 
@@ -88,7 +88,7 @@ You can attach to a C# process using with the Command Palette `kb(workbench.acti
 
 ## Configuration options
 
-There are many options and settings available to configure the debugger. You can use `launchSettings.json`, VS Code [User Settings](/docs/configure/settings) to modify your debug options, or directly modify your `launch.json`.
+There are many options and settings available to configure the debugger. You can use `launchSettings.json`, {% data variables.product.prodname_vscode_shortname %} [User Settings](/docs/configure/settings) to modify your debug options, or directly modify your `launch.json`.
 
 ### launchSettings.json
 
@@ -104,8 +104,8 @@ If you have settings that you wish to change while using the C# debugger, you ca
 
 * `csharp.debug.stopAtEntry` - If true, the debugger should stop at the entry point of the target. This option defaults to `false`.
 * `csharp.debug.console` - When launching console projects, indicates which console the target program should be launched into. **Note:** This option is only used for the 'dotnet' debug configuration type.
-  * `internalConsole` [Default] - VS Code's Debug Console. This mode allows you to see messages from both the debugger and the target program in one place. Refer to [full documentation](/docs/csharp/debugger-settings.md#console-terminal-window) for more details.
-  * `integratedTerminal` - VS Code's integrated terminal.
+  * `internalConsole` [Default] - {% data variables.product.prodname_vscode_shortname %}'s Debug Console. This mode allows you to see messages from both the debugger and the target program in one place. Refer to [full documentation](/docs/csharp/debugger-settings.md#console-terminal-window) for more details.
+  * `integratedTerminal` - {% data variables.product.prodname_vscode_shortname %}'s integrated terminal.
   * `externalTerminal` - External terminal that can be configured via user settings.
 * `csharp.debug.sourceFileMap` - Maps build-time paths to local source locations. All instances of build-time path will be replaced with the local source path. <br> &emsp; Example: <br> &emsp; &emsp; `{\"<build-path>\":\"<local-source-path>\"}`
 * `csharp.debug.justMyCode` - When enabled (the default), the debugger only displays and steps into user code (\"My Code\"), ignoring system code and other code that is optimized or that does not have debugging symbols. [More information](/docs/csharp/debugger-settings.md#just-my-code).
@@ -135,6 +135,9 @@ This property is ignored unless `mode` is set to `loadOnlyIncluded`
 * `csharp.experimental.debug.hotReload` - When true, the debugger will enable applying changes while debugging if the target application supports hot reload.
 * `csharp.debug.hotReloadOnSave` - When true (the default state), the debugger will automatically apply code changes when the file is saved.
 * `csharp.debug.hotReloadVerbosity` - Controls the logging verbosity for the **C# Hot Reload** Output window. It can be set from `minimal` (default), `detailed` or `diagnostic`. It is recommended to increase the verbosity level if hot reload starts behaving unexpectedly.
+* `csharp.debug.terminateChildProcesses` - When the debug session ends, if this is set to `true`, the debugger will terminate the debuggee and all child processes it spawned. If set to `false`, only the debuggee itself is terminated and child processes are left running. This option defaults to `false`.
+  - On Windows, child processes are tracked using a Job Object. Processes that need to outlive the debug session can opt out by passing the `CREATE_BREAKAWAY_FROM_JOB` flag when calling `CreateProcess`.,
+
 
 ## Breakpoints
 
@@ -182,7 +185,7 @@ A triggered breakpoint is a breakpoint that is automatically enabled once anothe
 
 Triggered breakpoints can be set by right-clicking on the glyph margin, selecting **Add Triggered Breakpoint**, and then choosing which other breakpoint enables the breakpoint.
 
-<video src="../editor/images/debugging/debug-triggered-breakpoint.mp4" autoplay loop controls muted></video>
+<video src="../debugtest/images/debugging/debug-triggered-breakpoint.mp4" autoplay loop controls muted></video>
 
 ## Stopping on exceptions
 
@@ -195,6 +198,8 @@ Note that the **BREAKPOINTS** section will be missing these entries until the fi
 Checking **All Exceptions** will configure the debugger to stop when an exception is thrown. If [Just My Code](/docs/csharp/debugger-settings.md#just-my-code) is enabled (which it is by default), the debugger will not break if an exception is internally thrown and caught in library code. However, if the exception is thrown in library code and returned to user code, the debugger will break.
 
 Checking **User-Unhandled Exceptions** will configure the debugger to stop when an exception is caught in non-user code after having been thrown in user code or traveled through user code. Exceptions that become user-unhandled aren't always a bug in the process being debugged -- it could be that user code is implementing an API and is expected to raise an exception. In many cases there is an actual problem, so, by default, the debugger will stop when an exception becomes user-unhandled.
+
+When the debugger stops on an unexpected exception, [use the exception details and call stack to trace the cause with an agent](/docs/agents/guides/fix-a-bug-with-agents.md).
 
 ### Exception Conditions
 
@@ -256,4 +261,4 @@ Once a Hot Reload session starts and new changes are made, you can apply these c
 
 Read on to find out about:
 
-* [Debugging](/docs/debugtest/debugging.md) - Find out how to use the debugger in VS Code with your project for any language.
+* [Debugging](/docs/debugtest/debugging.md) - Find out how to use the debugger in {% data variables.product.prodname_vscode_shortname %} with your project for any language.

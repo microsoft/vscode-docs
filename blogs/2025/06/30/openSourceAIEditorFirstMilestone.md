@@ -1,9 +1,10 @@
 ---
+Tags: [AI, GitHub Copilot, Community]
 Order: 102
 TOCTitle: "Open Source AI Editor: First Milestone"
 PageTitle: "Open Source AI Editor: First Milestone"
 MetaDescription: We are open sourcing the GitHub Copilot Chat extension. It’s the first milestone in making VS Code an open source AI editor.
-MetaSocialImage: open_source_ai_editor.png
+MetaSocialImage: open_source_ai_editor.webp
 Date: 2025-06-30
 Author: The VS Code team
 ---
@@ -12,7 +13,7 @@ Author: The VS Code team
 
 June 30th, 2025 by the VS Code Team
 
-Last month we shared our plan to make [**VS Code an open source AI editor**]( https://code.visualstudio.com/blogs/2025/05/19/openSourceAIEditor). Today we reached the first milestone: the GitHub Copilot Chat extension is now [open source on GitHub](http://github.com/microsoft/vscode-copilot-chat) under the MIT license.
+Last month we shared our plan to make [**VS Code an open source AI editor**]( https://code.visualstudio.com/blogs/2025/05/19/openSourceAIEditor). Today we reached the first milestone: the GitHub Copilot Chat extension is now [open source on GitHub](https://github.com/microsoft/vscode-copilot-chat) under the MIT license.
 
 ## Why open source?
 

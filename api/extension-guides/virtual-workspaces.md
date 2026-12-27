@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: c64264b1-09cd-4680-b0dc-9f0f7803e451
-DateApproved: 10/09/2025
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Learn how to support virtual workspaces in extensions
@@ -9,7 +9,7 @@ MetaDescription: Learn how to support virtual workspaces in extensions
 
 # Virtual Workspaces
 
-Extensions like the [GitHub Repositories](https://marketplace.visualstudio.com/items?itemName=GitHub.remotehub) extension open VS Code on one or more folders backed by a [file system provider](/api/extension-guides/virtual-documents#file-system-api). When an extension implements a file system provider, workspace resources may not be located on the local disk, but be **virtual**, located on a server or the cloud, and editing operations happen there.
+Extensions like the [GitHub Repositories](https://marketplace.visualstudio.com/items?itemName=GitHub.remotehub) extension open VS Code on one or more folders backed by a [file system provider](/api/references/vscode-api.md#FileSystemProvider). When an extension implements a file system provider, workspace resources may not be located on the local disk, but be **virtual**, located on a server or the cloud, and editing operations happen there.
 
 This configuration is called a **virtual workspace**. When a virtual workspace is open in a VS Code window, this is indicated by a label in the remote indicator in the lower left corner, similar to other [remote development](/docs/remote/remote-overview) windows.
 
@@ -19,7 +19,7 @@ Not all extensions are able to work with virtual resources and may require resou
 
 In general, users want as many extensions as possible to work in virtual workspaces and to have a good user experience when browsing and editing remote resources. This guide shows how extensions can test against virtual workspaces, describes modifications to allow them to work in virtual workspaces, and introduces the `virtualWorkspaces` capability property.
 
-Modifying an extension to work with virtual workspaces is also an important step for working well in [VS Code for the Web](/docs/setup/vscode-web). VS Code for the Web runs entirely inside a browser and workspaces are virtual due to the browser sandbox. See the [Web Extensions](/api/extension-guides/web-extensions) guide for more details.
+Modifying an extension to work with virtual workspaces is also an important step for working well in [VS Code for the Web](/docs/remote/vscode-web). VS Code for the Web runs entirely inside a browser and workspaces are virtual due to the browser sandbox. See the [Web Extensions](/api/extension-guides/web-extensions) guide for more details.
 
 ## Is my extension affected?
 
@@ -35,7 +35,7 @@ This opens a VS Code window for a virtual workspace where all resources are virt
 
 ## Review that the extension code is ready for virtual resources
 
-The VS Code API support for virtual file systems has been around for quite a while. You can check out the [file system provider API](/api/extension-guides/virtual-documents#file-system-api).
+The VS Code API support for virtual file systems has been around for quite a while. You can check out the [file system provider API](/api/references/vscode-api.md#FileSystemProvider).
 
 A file system provider is registered for a new URI scheme (for example, `vscode-vfs`) and resources on that file system will be represented by URIs using that schema (`vscode-vfs://github/microsoft/vscode/package.json`)
 
@@ -190,7 +190,7 @@ If your extension provides both grammars and rich language support that needs to
 
 You can see this approach with the built-in language extensions, such as JSON, which consists of a JSON extension and a JSON language feature extension.
 
-This separation also helps with [Untrusted Workspaces](/api/extension-guides/workspace-trust) running in [Restricted Mode](/docs/editor/workspace-trust#restricted-mode). Rich language extensions often require trust while basic language features can run in any setup.
+This separation also helps with [Untrusted Workspaces](/api/extension-guides/workspace-trust) running in [Restricted Mode](/docs/editing/workspaces/workspace-trust#restricted-mode). Rich language extensions often require trust while basic language features can run in any setup.
 
 ### Language selectors
 

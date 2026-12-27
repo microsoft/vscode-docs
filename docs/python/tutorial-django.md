@@ -1,13 +1,13 @@
 ---
 ContentId: 3c0948f9-85a5-4dd4-a461-59788dbfce4c
-DateApproved: 10/09/2025
-MetaDescription: Python Django tutorial demonstrating IntelliSense, code navigation, and debugging for both code and templates in Visual Studio Code, the best Python IDE.
+DateApproved: 02/04/2026
+MetaDescription: Python Django tutorial demonstrating IntelliSense, code navigation, and debugging for both code and templates in {% data variables.product.prodname_vscode %}, the best Python IDE.
 ---
-# Django Tutorial in Visual Studio Code
+# Django Tutorial in {% data variables.product.prodname_vscode %}
 
 Django is a high-level Python framework designed for rapid, secure, and scalable web development. Django includes rich support for URL routing, page templates, and working with data.
 
-In this Django tutorial, you create a simple Django app with three pages that use a common base template. You create this app in the context of Visual Studio Code in order to understand how to work with Django in the VS Code terminal, editor, and debugger. This tutorial does not explore various details about Django itself, such as working with data models and creating an administrative interface. For guidance on those aspects, refer to the Django documentation links at the end of this tutorial.
+In this Django tutorial, you create a simple Django app with three pages that use a common base template. You create this app in the context of {% data variables.product.prodname_vscode %} in order to understand how to work with Django in the {% data variables.product.prodname_vscode_shortname %} terminal, editor, and debugger. This tutorial does not explore various details about Django itself, such as working with data models and creating an administrative interface. For guidance on those aspects, refer to the Django documentation links at the end of this tutorial.
 
 The completed code project from this Django tutorial can be found on GitHub: [python-sample-vscode-django-tutorial](https://github.com/microsoft/python-sample-vscode-django-tutorial).
 
@@ -31,58 +31,49 @@ To successfully complete this Django tutorial, you must do the following (which 
 
 In this section, you create a virtual environment in which Django is installed. Using a virtual environment avoids installing Django into a global Python environment and gives you exact control over the libraries used in an application. A virtual environment also makes it easy to [Create a requirements.txt file for the environment](#create-a-requirementstxt-file-for-the-environment).
 
+The [Python Environments extension](/docs/python/environments.md) supports multiple environment types including venv, conda, poetry, and others. This tutorial uses **venv** because it's built into Python and requires no additional tools. The steps for other environment types are similar — see [Create environments](/docs/python/environments.md#create-environments) for details.
+
 1. On your file system, create a project folder for this tutorial, such as `hello_django`.
 
-1. In that folder, use the following command (as appropriate to your computer) to create a virtual environment named `.venv` based on your current interpreter:
+1. Open the project folder in {% data variables.product.prodname_vscode_shortname %} by running `code .`, or by running {% data variables.product.prodname_vscode_shortname %} and using the **File** > **Open Folder** command.
 
-    ```bash
-    # Linux
-    sudo apt-get install python3-venv    # If needed
-    python3 -m venv .venv
-    source .venv/bin/activate
+1. Create a virtual environment using the **Python: Create Environment** command:
 
-    # macOS
-    python3 -m venv .venv
-    source .venv/bin/activate
+    1. Open the Command Palette (`kb(workbench.action.showCommands)`)
+    2. Search for and select **Python: Create Environment**
+    3. Select **Venv** to create a venv environment
+    4. Select a Python interpreter to use for the environment
 
-    # Windows
-    py -3 -m venv .venv
-    .venv\scripts\activate
-    ```
+    {% data variables.product.prodname_vscode_shortname %} creates a `.venv` folder in your workspace and automatically selects the new environment.
 
-    > **Note**: Use a stock Python installation when running the above commands. If you use `python.exe` from an Anaconda installation, you see an error because the ensurepip module isn't available, and the environment is left in an unfinished state.
+    > [!TIP]
+    > You can also create environments by using the **Python** sidebar. Expand **Environment Managers** and select the **+** button for Quick Create, which uses sensible defaults.
 
-1. Open the project folder in VS Code by running `code .`, or by running VS Code and using the **File** > **Open Folder** command.
+1. The selected environment appears on the right side of the {% data variables.product.prodname_vscode_shortname %} status bar, with the **('.venv': venv)** indicator showing that you're using a virtual environment:
 
-1. In VS Code, open the Command Palette (**View** > **Command Palette** or (`kb(workbench.action.showCommands)`)). Then select the **Python: Select Interpreter** command:
+    ![Screenshot showing the selected Python virtual environment in the Status Bar.](images/shared/environment-in-status-bar.png)
 
-    ![Django tutorial: opening the Command Palette in VS Code](images/shared/command-palette.png)
+    If the status bar shows a different interpreter, run **Python: Select Interpreter** from the Command Palette and select the interpreter in your project's `.venv` folder.
 
-1. The command presents a list of available interpreters that VS Code can locate automatically (your list will vary; if you don't see the desired interpreter, see [Configuring Python environments](/docs/python/environments.md)). From the list, select the virtual environment in your project folder that starts with `./.venv` or `.\.venv`:
+    ![Screenshot showing the Command Palette with Python: Select Interpreter highlighted.](images/shared/command-palette.png)
 
-    ![Django tutorial: Selecting the virtual environment for Python](images/shared/select-virtual-environment.png)
+1. Install Django in the virtual environment using one of these methods:
 
-1. Run [**Terminal: Create New Terminal**](/docs/terminal/basics.md) (`kb(workbench.action.terminal.new)`) from the Command Palette, which creates a terminal and automatically activates the virtual environment by running its activation script.
+    **Using the Package Management UI:**
 
-    > **Note**: On Windows, if your default terminal type is PowerShell, you may see an error that it cannot run activate.ps1 because running scripts is disabled on the system. The error provides a link for information on how to allow scripts. Otherwise, use **Terminal: Select Default Profile** to set "Command Prompt" or "Git Bash" as your default instead.
+    1. In the **Python** sidebar, expand **Environment Managers**
+    2. Right-click on your `.venv` environment and select **Manage Packages**
+    3. Search for `django` and select **Install**
 
-1. The selected environment appears on the right side of the VS Code status bar, and notices the **('.venv': venv)** indicator that tells you that you're using a virtual environment:
+    **Using the terminal:**
 
-    ![Django tutorial: selected environment showing in the VS Code status bar](images/shared/environment-in-status-bar.png)
-
-1. Update pip in the virtual environment by running the following command in the VS Code Terminal:
-
-   ```bash
-   python -m pip install --upgrade pip
-   ```
-
-1. Install Django in the virtual environment by running the following command in the VS Code Terminal:
+    Run [**Terminal: Create New Terminal**](/docs/terminal/basics.md) (`kb(workbench.action.terminal.new)`) from the Command Palette, which creates a terminal and automatically activates the virtual environment. Then run:
 
     ```bash
     python -m pip install django
     ```
 
-You now have a self-contained environment ready for writing Django code. VS Code activates the environment automatically when you use [**Terminal: Create New Terminal**](/docs/terminal/basics.md)  (`kb(workbench.action.terminal.new)`). If you open a separate command prompt or terminal, activate the environment by running `source .venv/bin/activate` (Linux/macOS) or `.venv\Scripts\Activate.ps1` (Windows).  You know the environment is activated when the command prompt shows **(.venv)** at the beginning.
+You now have a self-contained environment ready for writing Django code. {% data variables.product.prodname_vscode_shortname %} activates the environment automatically when you open a new terminal. If you open a separate command prompt or terminal outside {% data variables.product.prodname_vscode_shortname %}, activate the environment by running `source .venv/bin/activate` (Linux/macOS) or `.venv\Scripts\Activate.ps1` (Windows). You know the environment is activated when the command prompt shows **(.venv)** at the beginning.
 
 ## Create and run a minimal Django app
 
@@ -92,7 +83,7 @@ To create a minimal Django app, then, it's necessary to first create the Django 
 
 ### Create the Django project
 
-1. In the VS Code Terminal where your virtual environment is activated, run the following command:
+1. In the {% data variables.product.prodname_vscode_shortname %} Terminal where your virtual environment is activated, run the following command:
 
     ```bash
     django-admin startproject web_project .
@@ -115,7 +106,7 @@ To create a minimal Django app, then, it's necessary to first create the Django 
     python manage.py migrate
     ```
 
-    When you run the server the first time, it creates a default SQLite database in the file `db.sqlite3` that is intended for development purposes, but can be used in production for low-volume web apps. For additional information about databases, see the [Types of databases](#types-of-databases) section.
+    Running `python manage.py migrate` applies Django's initial migrations and creates the default SQLite database file, `db.sqlite3`. It is intended for development purposes, but can be used in production for low-volume web apps. For additional information about databases, see the [Types of databases](#types-of-databases) section.
 
 1. To verify the Django project, make sure your virtual environment is activated, then start Django's development server using the command `python manage.py runserver`. The server runs on the default port 8000, and you see output like the following output in the terminal window:
 
@@ -134,15 +125,15 @@ To create a minimal Django app, then, it's necessary to first create the Django 
 
     If you want to use a different port than the default 8000, specify the port number on the command line, such as `python manage.py runserver 5000`.
 
-1. `kbstyle(Ctrl+click)` the `http://127.0.0.1:8000/` URL in the terminal output window to open your default browser to that address. If Django is installed correctly and the project is valid, you see the default page shown below. The VS Code terminal output window also shows the server log.
+1. `kbstyle(Ctrl+click)` the `http://127.0.0.1:8000/` URL in the terminal output window to open your default browser to that address. If Django is installed correctly and the project is valid, you see the default page shown below. The {% data variables.product.prodname_vscode_shortname %} terminal output window also shows the server log.
 
-    ![Django tutorial: default view of empty Django project](images/django-tutorial/django-empty-project-success.png)
+    ![Screenshot showing Django's default success page for a new project.](images/django-tutorial/django-empty-project-success.png)
 
-1. When you're done, close the browser window and stop the server in VS Code using `kbstyle(Ctrl+C)` as indicated in the terminal output window.
+1. When you're done, close the browser window and stop the server in {% data variables.product.prodname_vscode_shortname %} using `kbstyle(Ctrl+C)` as indicated in the terminal output window.
 
 ### Create a Django app
 
-1. In the VS Code Terminal with your virtual environment activated, run the administrative utility's `startapp` command in your project folder (where `manage.py` resides):
+1. In the {% data variables.product.prodname_vscode_shortname %} Terminal with your virtual environment activated, run the administrative utility's `startapp` command in your project folder (where `manage.py` resides):
 
     ```bash
     python manage.py startapp hello
@@ -184,21 +175,21 @@ To create a minimal Django app, then, it's necessary to first create the Django 
 
 1. Save all modified files.
 
-1. In the VS Code Terminal, again with the virtual environment activated, run the development server with `python manage.py runserver` and open a browser to  `http://127.0.0.1:8000/` to see a page that renders "Hello, Django".
+1. In the {% data variables.product.prodname_vscode_shortname %} Terminal, again with the virtual environment activated, run the development server with `python manage.py runserver` and open a browser to  `http://127.0.0.1:8000/` to see a page that renders "Hello, Django".
 
-    ![Django tutorial: the basic Django app running in a browser](images/django-tutorial/app-in-browser-01.png)
+    ![Screenshot showing the basic Django app displaying Hello, Django in a browser.](images/django-tutorial/app-in-browser-01.png)
 
 ## Create a debugger launch profile
 
-You're probably already wondering if there's an easier way to run the server and test the app without typing `python manage.py runserver` each time. Fortunately, there is! You can create a customized launch profile in VS Code, which is also used for the inevitable exercise of debugging.
+You're probably already wondering if there's an easier way to run the server and test the app without typing `python manage.py runserver` each time. Fortunately, there is! You can create a customized launch profile in {% data variables.product.prodname_vscode_shortname %}, which is also used for the inevitable exercise of debugging.
 
-1. Switch to **Run** view in VS Code (using the left-side activity bar or `kb(workbench.action.debug.start)`). You may see the message "To customize Run and Debug create a launch.json file". This means that you don't yet have a `launch.json` file containing debug configurations. VS Code can create that for you if you click on the **create a launch.json file** link:
+1. Switch to **Run** view in {% data variables.product.prodname_vscode_shortname %} (using the left-side activity bar or `kb(workbench.action.debug.start)`). You may see the message "To customize Run and Debug create a launch.json file". This means that you don't yet have a `launch.json` file containing debug configurations. {% data variables.product.prodname_vscode_shortname %} can create that for you if you click on the **create a launch.json file** link:
 
-    ![Django tutorial: initial view of the debug panel](images/shared/debug-panel-initial-view.png)
+    ![Screenshot showing the Run and Debug view before a launch configuration is created.](images/shared/debug-panel-initial-view.png)
 
-1. Select the link and VS Code will prompt for a debug configuration. Select **Django** from the dropdown and VS Code will populate a new `launch.json` file with a Django run configuration. The `launch.json` file contains a number of debugging configurations, each of which is a separate JSON object within the `configuration` array.
+1. Select the link and {% data variables.product.prodname_vscode_shortname %} will prompt for a debug configuration. Select **Django** from the dropdown and {% data variables.product.prodname_vscode_shortname %} will populate a new `launch.json` file with a Django run configuration. The `launch.json` file contains a number of debugging configurations, each of which is a separate JSON object within the `configuration` array.
 
-1. Scroll down to and examine the configuration with the name "Python: Django":
+1. Find the **Python Debugger: Django** configuration in `launch.json`. The `name` property sets the label in the **Run and Debug** dropdown. The screenshots in this tutorial show the shorter label **Python: Django**.
 
     ```json
     {
@@ -222,11 +213,11 @@ You're probably already wondering if there's an easier way to run the server and
     }
     ```
 
-    This configuration tells VS Code to run `"${workspaceFolder}/manage.py"` using the selected Python interpreter and the arguments in the `args` list. Launching the VS Code debugger with this configuration, then, is the same as running `python manage.py runserver` in the VS Code Terminal with your activated virtual environment. (You can add a port number like `"5000"` to `args` if desired.) The `"django": true` entry also tells VS Code to enable debugging of Django page templates, which you see later in this tutorial.
+    This configuration tells {% data variables.product.prodname_vscode_shortname %} to run `"${workspaceFolder}/manage.py"` using the selected Python interpreter and the arguments in the `args` list. Launching the {% data variables.product.prodname_vscode_shortname %} debugger with this configuration, then, is the same as running `python manage.py runserver` in the {% data variables.product.prodname_vscode_shortname %} Terminal with your activated virtual environment. (You can add a port number like `"5000"` to `args` if desired.) The `"django": true` entry also tells {% data variables.product.prodname_vscode_shortname %} to enable debugging of Django page templates, which you see later in this tutorial.
 
 1. Test the configuration by selecting the **Run** > **Start Debugging** menu command, or selecting the green **Start Debugging** arrow next to the list (`kb(workbench.action.debug.continue)`):
 
-    ![Django tutorial: start debugging/continue arrow on the debug toolbar](images/django-tutorial/debug-continue-arrow.png)
+    ![Screenshot showing the Python: Django launch configuration and its Start Debugging button.](images/django-tutorial/debug-continue-arrow.png)
 
 1. `kbstyle(Ctrl+click)` the `http://127.0.0.1:8000/` URL in the terminal output window to open the browser and see that the app is running properly.
 
@@ -286,29 +277,35 @@ Debugging gives you the opportunity to pause a running program on a particular l
 
     The breakpoint appears as a red dot in the left margin:
 
-    ![Django tutorial: a breakpoint set on the first line of the hello_there function](images/django-tutorial/debug-breakpoint-set.png)
+    ![Screenshot showing a breakpoint set in the hello_there function.](images/django-tutorial/debug-breakpoint-set.png)
 
 1. Start the debugger by selecting the **Run** > **Start Debugging** menu command, or selecting the green **Start Debugging** arrow next to the list (`kb(workbench.action.debug.continue)`):
 
-    ![Django tutorial: start debugging/continue arrow on the debug toolbar](images/django-tutorial/debug-continue-arrow.png)
+    ![Screenshot showing the Python: Django launch configuration and its Start Debugging button.](images/django-tutorial/debug-continue-arrow.png)
 
     Observe that the status bar changes color to indicate debugging:
 
-    ![Django tutorial: appearance of the debugging status bar](images/django-tutorial/debug-status-bar.png)
+    ![Screenshot showing the Status Bar while the Python Django debugger is running.](images/django-tutorial/debug-status-bar.png)
 
-    A debugging toolbar (shown below) also appears in VS Code containing commands in the following order: Pause (or Continue, `kb(workbench.action.debug.continue)`), Step Over (`kb(workbench.action.debug.stepOver)`), Step Into (`kb(workbench.action.debug.stepInto)`), Step Out (`kb(workbench.action.debug.stepOut)`), Restart (`kb(workbench.action.debug.restart)`), and Stop (`kb(workbench.action.debug.stop)`). See [VS Code debugging](/docs/debugtest/debugging.md) for a description of each command.
+    A debugging toolbar (shown below) also appears in {% data variables.product.prodname_vscode_shortname %} containing commands in the following order: Pause (or Continue, `kb(workbench.action.debug.continue)`), Step Over (`kb(workbench.action.debug.stepOver)`), Step Into (`kb(workbench.action.debug.stepInto)`), Step Out (`kb(workbench.action.debug.stepOut)`), Restart (`kb(workbench.action.debug.restart)`), and Stop (`kb(workbench.action.debug.stop)`). See [{% data variables.product.prodname_vscode_shortname %} debugging](/docs/debugtest/debugging.md) for a description of each command.
 
-    ![Django tutorial: the VS Code debug toolbar](images/shared/debug-toolbar.png)
+    ![Screenshot showing the {% data variables.product.prodname_vscode_shortname %} debug toolbar controls.](images/shared/debug-toolbar.png)
 
-1. Output appears in a "Python Debug Console" terminal. Open a browser and navigate to `http://127.0.0.1:8000/hello/VSCode`. Before the page renders, VS Code pauses the program at the breakpoint you set. The small yellow arrow on the breakpoint indicates that it's the next line of code to run.
+1. Output appears in a "Python Debug Console" terminal. Open a browser and navigate to `http://127.0.0.1:8000/hello/VSCode`. Before the page renders, {% data variables.product.prodname_vscode_shortname %} pauses the program at the breakpoint you set. The small yellow arrow on the breakpoint indicates that it's the next line of code to run.
 
-    ![Django tutorial: VS Code paused at a breakpoint](images/django-tutorial/debug-program-paused.png)
+    ![Screenshot showing the debugger paused at a breakpoint in hello_there.](images/django-tutorial/debug-program-paused.png)
 
 1. Use Step Over to run the `now = datetime.now()` statement.
 
-1. On the left side of the VS Code window, you see a **Variables** pane that shows local variables, such as `now`, as well as arguments, such as `name`. Below that are panes for **Watch**, **Call Stack**, and **Breakpoints** (see [VS Code debugging](/docs/debugtest/debugging.md) for details). In the **Locals** section, try expanding different values. You can also double-click values (or use `kb(debug.setVariable)`) to modify them. Changing variables such as `now`, however, can break the program. Developers typically make changes only to correct values when the code didn't produce the right value to begin with.
+1. In the **Variables** pane, expand **Locals**. Before you edit any values, check that `request` shows `GET /hello/VSCode` and `name` is `'VSCode'`. Django passes the last part of the URL to `hello_there` as the `name` argument.
 
-    ![Django tutorial: local variables and arguments in VS Code during debugging](images/django-tutorial/debug-local-variables.png)
+    To try a different value, double-click `name` or use `kb(debug.setVariable)`. Changing `name` affects the greeting but leaves the original request path unchanged.
+
+    For example, the following screenshot shows a request to `/hello/luabud` with `name` changed to `'VSCode'`.
+
+    ![Screenshot showing the name variable set to VSCode and the original request path /hello/luabud in Locals.](images/django-tutorial/debug-local-variables.png)
+
+    Below **Variables**, you can also explore **Watch**, **Call Stack**, and **Breakpoints**. For more information, see [Debugging](/docs/debugtest/debugging.md).
 
 1. When a program is paused, the **Debug Console** panel (which is different from the "Python Debug Console" in the Terminal panel) lets you experiment with expressions and try out bits of code using the current state of the program. For example, once you've stepped over the line `now = datetime.now()`, you might experiment with different date/time formats. In the editor, select the code that reads `now.strftime("%A, %d %B, %Y at %X")`, then right-click and select **Debug: Evaluate** to send that code to the debug console, where it runs:
 
@@ -332,23 +329,23 @@ Debugging gives you the opportunity to pause a running program on a particular l
 
 1. Step through a few more lines of code, if you'd like, then select Continue (`kb(workbench.action.debug.continue)`) to let the program run. The browser window shows the result:
 
-    ![Django tutorial: result of the modified program](images/django-tutorial/debug-run-result.png)
+    ![Screenshot showing the Django page with the formatted greeting and date.](images/django-tutorial/debug-run-result.png)
 
 1. Change the line in the code to use different datetime format, for example `now.strftime("%a, %d %b, %y at %X")`, and then save the file. The Django server will automatically reload, which means the changes will be applied without the need to restart the debugger. Refresh the page on the browser to see the update.
 
 1. Close the browser and stop the debugger when you're finished. To stop the debugger, use the Stop toolbar button (the red square) or the **Run** > **Stop Debugging** command (`kb(workbench.action.debug.stop)`).
 
-> **Tip**: To make it easier to repeatedly navigate to a specific URL like `http://127.0.0.1:8000/hello/VSCode`, output that URL using a `print` statement somewhere in a file like `views.py`. The URL appears in the VS Code Terminal where you can use `kbstyle(Ctrl+click)` to open it in a browser.
+> **Tip**: To make it easier to repeatedly navigate to a specific URL like `http://127.0.0.1:8000/hello/VSCode`, output that URL using a `print` statement somewhere in a file like `views.py`. The URL appears in the {% data variables.product.prodname_vscode_shortname %} Terminal where you can use `kbstyle(Ctrl+click)` to open it in a browser.
 
 ## Go to Definition and Peek Definition commands
 
-During your work with Django or any other library, you may want to examine the code in those libraries themselves. VS Code provides two convenient commands that navigate directly to the definitions of classes and other objects in any code:
+During your work with Django or any other library, you may want to examine the code in those libraries themselves. {% data variables.product.prodname_vscode_shortname %} provides two convenient commands that navigate directly to the definitions of classes and other objects in any code:
 
 - **Go to Definition** jumps from your code into the code that defines an object. For example, in `views.py`, right-click on `HttpResponse` in the `home` function and select **Go to Definition** (or use `kb(editor.action.revealDefinition)`), which navigates to the class definition in the Django library.
 
 - **Peek Definition** (`kb(editor.action.peekDefinition)`, also on the right-click context menu), is similar, but displays the class definition directly in the editor (making space in the editor window to avoid obscuring any code). Press `kbstyle(Escape)` to close the Peek window or use the **x** in the upper right corner.
 
-    ![Django tutorial: Peek Definition showing the Flask class inline](images/django-tutorial/peek-definition.png)
+    ![Screenshot showing Django's HttpResponse class in Peek Definition.](images/django-tutorial/peek-definition.png)
 
 ## Use a template to render a page
 
@@ -440,7 +437,7 @@ When switching to production, navigate to `settings.py`, set `DEBUG=False`, and 
 
     The reason for this extra subfolder is that when you deploy the Django project to a production server, you collect all the static files into a single folder that's then served by a dedicated static file server. The `static/hello` subfolder ensures that when the app's static files are collected, they're in an app-specific subfolder and won't collide with file from other apps in the same project.
 
-1. In the `static/hello` folder, create a file named `site.css` with the following contents. After entering this code, also observe the syntax highlighting that VS Code provides for CSS files, including a color preview.
+1. In the `static/hello` folder, create a file named `site.css` with the following contents. After entering this code, also observe the syntax highlighting that {% data variables.product.prodname_vscode_shortname %} provides for CSS files, including a color preview.
 
     ```css
     .message {
@@ -482,7 +479,7 @@ For production deployments, you typically collect all the static files from your
 
 Because most web apps have more than one page, and because those pages typically share many common elements, developers separate those common elements into a base page template that other page templates then extend. (This is also called template inheritance, meaning the extended pages inherit elements from the base page.)
 
-Also, because you'll likely create many pages that extend the same template, it's helpful to create a code snippet in VS Code with which you can quickly initialize new page templates. A snippet helps you avoid tedious and error-prone copy-paste operations.
+Also, because you'll likely create many pages that extend the same template, it's helpful to create a code snippet in {% data variables.product.prodname_vscode_shortname %} with which you can quickly initialize new page templates. A snippet helps you avoid tedious and error-prone copy-paste operations.
 
 The following sections walk through different parts of this process.
 
@@ -561,11 +558,11 @@ You can run the app at this point, but because you haven't made use of the base 
 
 Because the three pages you create in the next section extend `layout.html`, it saves time to create a **code snippet** to initialize a new template file with the appropriate reference to the base template. A code snippet provides a consistent piece of code from a single source, which avoids errors that can creep in when using copy-paste from existing code.
 
-1. In VS Code, select the **File** (Windows/Linux) or **Code** (macOS), menu, then select **Preferences** > **User snippets**.
+1. In {% data variables.product.prodname_vscode_shortname %}, select the **File** (Windows/Linux) or **Code** (macOS), menu, then select **Preferences** > **User snippets**.
 
 1. In the list that appears, select **html**. (The option may appear as "html.json" in the **Existing Snippets** section of the list if you've created snippets previously.)
 
-1. After VS code opens `html.json`, add the code below within the existing curly braces. (The explanatory comments, not shown here, describe details such as how the `$0` line indicates where VS Code places the cursor after inserting a snippet):
+1. After VS code opens `html.json`, add the code below within the existing curly braces. (The explanatory comments, not shown here, describe details such as how the `$0` line indicates where {% data variables.product.prodname_vscode_shortname %} places the cursor after inserting a snippet):
 
     ```json
     "Django Tutorial: template extending layout.html": {
@@ -585,7 +582,7 @@ Because the three pages you create in the next section extend `layout.html`, it 
 
 1. Save the `html.json` file (`kb(workbench.action.files.save)`).
 
-1. Now, whenever you start typing the snippet's prefix, such as `djext`, VS Code provides the snippet as an autocomplete option, as shown in the next section. You can also use the **Insert Snippet** command to choose a snippet from a menu.
+1. Now, whenever you start typing the snippet's prefix, such as `djext`, {% data variables.product.prodname_vscode_shortname %} provides the snippet as an autocomplete option, as shown in the next section. You can also use the **Insert Snippet** command to choose a snippet from a menu.
 
 For more information on code snippets in general, refer to [Creating snippets](/docs/editing/userdefinedsnippets.md).
 
@@ -595,17 +592,17 @@ With the code snippet in place, you can quickly create templates for the Home, A
 
 1. In the `templates/hello` folder, create a new file named `home.html`, Then start typing `djext` to see the snippet appear as a completion:
 
-    ![Django tutorial: autocompletion for the djextlayout code snippet](images/django-tutorial/autocomplete-for-code-snippet.png)
+    ![Screenshot showing the djextlayout code snippet in the completion list.](images/django-tutorial/autocomplete-for-code-snippet.png)
 
     When you select the completion, the snippet's code appears with the cursor on the snippet's insertion point:
 
-    ![Django tutorial: insertion of the djextlayout code snippet](images/django-tutorial/code-snippet-inserted.png)
+    ![Screenshot showing the boilerplate inserted by the djextlayout code snippet.](images/django-tutorial/code-snippet-inserted.png)
 
-1. At the insertion point in the "title" block, write `Home`, and in the "content" block, write `<p>Home page for the Visual Studio Code Django tutorial.</p>`, then save the file. These lines are the only unique parts of the extended page template:
+1. At the insertion point in the "title" block, write `Home`, and in the "content" block, write `<p>Home page for the {% data variables.product.prodname_vscode %} Django tutorial.</p>`, then save the file. These lines are the only unique parts of the extended page template:
 
-1. In the `templates/hello` folder, create `about.html`, use the snippet to insert the boilerplate markup, insert `About us` and `<p>About page for the Visual Studio Code Django tutorial.</p>` in the "title" and "content" blocks, respectively, then save the file.
+1. In the `templates/hello` folder, create `about.html`, use the snippet to insert the boilerplate markup, insert `About us` and `<p>About page for the {% data variables.product.prodname_vscode %} Django tutorial.</p>` in the "title" and "content" blocks, respectively, then save the file.
 
-1. Repeat the previous step to create `templates/hello/contact.html` using `Contact us` and `<p>Contact page for the Visual Studio Code Django tutorial.</p>`.
+1. Repeat the previous step to create `templates/hello/contact.html` using `Contact us` and `<p>Contact page for the {% data variables.product.prodname_vscode %} Django tutorial.</p>`.
 
 1. In the app's `urls.py`, add routes for the /about and /contact pages. Be mindful that the `name` argument to the `path` function defines the name with which you refer to the page in the `{% url %}` tags in the templates.
 
@@ -632,7 +629,7 @@ With the code snippet in place, you can quickly create templates for the Home, A
 
 With all the page templates in place, save `views.py`, run the app, and open a browser to the home page to see the results. Navigate between the pages to verify that the page templates are properly extending the base template.
 
-![Django tutorial: app rendering a common nav bar from the base template](images/django-tutorial/full-app.png)
+![Screenshot showing the Django app with a shared navigation bar from its base template.](images/django-tutorial/full-app.png)
 
 ## Work with data, data models, and migrations
 
@@ -644,7 +641,7 @@ With Django, you work with your database almost exclusively through the models y
 1. Run `python manage.py makemigrations` to generate scripts in the `migrations` folder that migrate the database from its current state to the new state.
 1. Run `python manage.py migrate` to apply the scripts to the actual database.
 
-The migration scripts effectively record all the incremental changes you make to your data models over time. By applying the migrations, Django updates the database to match your models. Because each incremental change has its own script, Django can automatically migrate *any* previous version of a database (including a new database) to the current version. As a result, you need concern yourself only with your models in `models.py`, never with the underlying database schema or the migration scripts. You let Django do that part!
+Migration files record schema changes over time. Django applies them in order to bring a database up to the state described by the migration history. Keep migration files with the project, and review them when you change models, especially when a migration also needs to transform existing data or when you deploy to production.
 
 In code, too, you work exclusively with your model classes to store and retrieve data; Django handles the underlying details. The one exception is that you can write data into your database using the Django administrative utility [loaddata command](https://docs.djangoproject.com/en/3.1/ref/django-admin/#loaddata). This utility is often used to initialize a data set after the `migrate` command has initialized the schema.
 
@@ -658,9 +655,9 @@ For these reasons, consider using a production-level data store such as [Postgre
 
 ### Define models
 
-A Django model is again a Python class derived from `django.db.model.Models`, which you place in the app's `models.py` file. In the database, each model is automatically given a unique ID field named `id`. All other fields are defined as properties of the class using types from `django.db.models` such as `CharField` (limited text), `TextField` (unlimited text), `EmailField`, `URLField`, `IntegerField`, `DecimalField`, `BooleanField`. `DateTimeField`, `ForeignKey`, and `ManyToMany`, among others. (See the [Model field reference](https://docs.djangoproject.com/en/3.1/ref/models/fields/) in the Django documentation for details.)
+A Django model is a Python class derived from `django.db.models.Model`, which you place in the app's `models.py` file. In the database, each model is automatically given a unique ID field named `id`. Other fields are defined as class attributes using types from `django.db.models`, such as `CharField`, `TextField`, `EmailField`, `URLField`, `IntegerField`, `DecimalField`, `BooleanField`, `DateTimeField`, `ForeignKey`, and `ManyToManyField`. See the [Model field reference](https://docs.djangoproject.com/en/3.1/ref/models/fields/) in the Django documentation for details.
 
-Each field takes some attributes, like `max_length`. The `blank=True` attribute means the field is optional; `null=true` means that a value is optional. There is also a `choices` attribute that limits values to values in an array of data value/display value tuples.
+Each field takes attributes such as `max_length`. `blank=True` controls whether a field can be empty in forms and validation. `null=True` controls whether the database stores an empty value as `NULL`. The `choices` attribute limits a field's values to a list of value and display-value pairs.
 
 For example, add the following class in `models.py` to define a data model that represents dated entries in a simple message log:
 
@@ -682,7 +679,7 @@ A model class can include methods that return values computed from other class p
 
 ### Migrate the database
 
-Because you changed your data models by editing `models.py`, you need to update the database itself. In VS Code, open a Terminal with your virtual environment activated (use the **Terminal: Create New Terminal** command, `kb(workbench.action.terminal.new)`)), navigate to the project folder, and run the following commands:
+Because you changed your data models by editing `models.py`, you need to update the database itself. In {% data variables.product.prodname_vscode_shortname %}, open a Terminal with your virtual environment activated (use the **Terminal: Create New Terminal** command, `kb(workbench.action.terminal.new)`)), navigate to the project folder, and run the following commands:
 
 ```bash
 python manage.py makemigrations
@@ -772,7 +769,7 @@ With your models in place and the database migrated, you can store and retrieve 
 
 1. Run the app and open a browser to the home page. Select the **Log Message** link on the nav bar, which should display the message logging page:
 
-    ![Django tutorial: the message logging page added to the app](images/django-tutorial/message-logging-page.png)
+    ![Screenshot showing the Django app's message logging form.](images/django-tutorial/message-logging-page.png)
 
 1. Enter a message, select **Log**, and you should be taken back to the home page. The home page doesn't yet show any of the logged messages yet (which you remedy in a moment). Feel free to log a few more messages as well. If you want, peek in the database using a tool like SQLite Browser to see that records have been created. Open the database as read-only, or otherwise remember to close the database before using the app, otherwise the app will fail because the database is locked.
 
@@ -869,7 +866,7 @@ With your models in place and the database migrated, you can store and retrieve 
 
 1. Start the app and open a browser to the home page, which should now display messages:
 
-    ![Django tutorial: app home page displaying message from the database](images/django-tutorial/app-with-message-list.png)
+    ![Screenshot showing the Django home page with messages retrieved from the database.](images/django-tutorial/app-with-message-list.png)
 
 1. Stop the app when you're done.
 
@@ -877,15 +874,15 @@ With your models in place and the database migrated, you can store and retrieve 
 
 As shown in the previous section, page templates can contain procedural directives like `{% for message in message_list %}` and `{% if message_list %}`, rather than only passive, declarative elements like `{% url %}` and `{% block %}`. As a result, you can have programming errors inside templates as with any other procedural code.
 
-Fortunately, the Python Extension for VS Code provides template debugging when you have `"django": true` in the debugging configuration (as you do already). The following steps demonstrate this capability:
+Fortunately, the Python Extension for {% data variables.product.prodname_vscode_shortname %} provides template debugging when you have `"django": true` in the debugging configuration (as you do already). The following steps demonstrate this capability:
 
 1. In `templates/hello/home.html`, set breakpoints on both the `{% if message_list %}` and `{% for message in message_list %}` lines, as indicated by the yellow arrows in the image below:
 
-    ![Django tutorial: breakpoints set in a Django page template](images/django-tutorial/template-breakpoints.png)
+    ![Screenshot showing breakpoints set on conditional and loop tags in a Django template.](images/django-tutorial/template-breakpoints.png)
 
-1. Run the app in the debugger and open a browser to the home page. (If you're already running the debugger, you don't have to restart the app after setting breakpoints; just refresh the page.) Observe that VS Code breaks into the debugger in the template on the `{% if %}` statement and shows all the context variables in the **Variables** pane:
+1. Run the app in the debugger and open a browser to the home page. (If you're already running the debugger, you don't have to restart the app after setting breakpoints; just refresh the page.) Observe that {% data variables.product.prodname_vscode_shortname %} breaks into the debugger in the template on the `{% if %}` statement and shows all the context variables in the **Variables** pane:
 
-    ![Django tutorial: debugger stopped at breakpoints in the page template](images/django-tutorial/template-debugger.png)
+    ![Screenshot showing the debugger paused at a conditional in a Django template.](images/django-tutorial/template-debugger.png)
 
 1. Use the Step Over (`kb(workbench.action.debug.stepOver)`) command to step through the template code. Observe that the debugger steps over all declarative statements and pauses at any procedural code. For example, stepping through the `{% for message in message_list %}` loops lets you examine each value in `message` and lets you step to lines like `<td>\{{ message.log_date | date:'d M Y' }}</td>`.
 
@@ -895,7 +892,7 @@ Fortunately, the Python Extension for VS Code provides template debugging when y
 
 ## Optional activities
 
-The following sections describe additional steps that you might find helpful in your work with Python and Visual Studio Code.
+The following sections describe additional steps that you might find helpful in your work with Python and {% data variables.product.prodname_vscode %}.
 
 ### Create a requirements.txt file for the environment
 
@@ -919,7 +916,7 @@ By default, Django provides an administrative interface for a web app that's pro
 
 Perform the following steps to enable the administrative interface:
 
-1. Create a superuser account in the app by opening a Terminal in VS Code for your virtual environment, then running the command `python manage.py createsuperuser --username=<username> --email=<email>`, replacing `<username>` and `<email>`, of course, with your personal information. When you run the command, Django prompts you to enter and confirm your password.
+1. Create a superuser account in the app by opening a Terminal in {% data variables.product.prodname_vscode_shortname %} for your virtual environment, then running the command `python manage.py createsuperuser --username=<username> --email=<email>`, replacing `<username>` and `<email>`, of course, with your personal information. When you run the command, Django prompts you to enter and confirm your password.
 
     Be sure to remember your username and password combination. These are the credentials you use to authenticate with the app.
 
@@ -934,17 +931,17 @@ Perform the following steps to enable the administrative interface:
 
 1. A login page appears, courtesy of `django.contrib.auth`. Enter your superuser credentials.
 
-    ![Django tutorial: default Django login prompt](images/django-tutorial/login-prompt.png)
+    ![Screenshot showing the Django administration login form.](images/django-tutorial/login-prompt.png)
 
 1. Once you're authenticated, you see the default administration page, through which you can manage users and groups:
 
-    ![Django tutorial: the default Django administrative interface](images/django-tutorial/default-admin-interface.png)
+    ![Screenshot showing the Django administration page with Groups and Users.](images/django-tutorial/default-admin-interface.png)
 
 You can customize the administrative interface as much as you like. For example, you could provide capabilities to edit and remove entries in the database. For more information on making customizations, refer to the [Django admin site documentation](https://docs.djangoproject.com/en/3.1/ref/contrib/admin/).
 
 ### Create a container for a Django app using the Container Tools extension
 
-The [Container Tools extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers) makes it easy to build, manage, and deploy containerized applications from Visual Studio Code. If you're interested in learning how to create a Python container for the Django app developed in this tutorial, check out the [Python in a container](/docs/containers/quickstart-python.md) tutorial, which will walk you through how to:
+The [Container Tools extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers) makes it easy to build, manage, and deploy containerized applications from {% data variables.product.prodname_vscode %}. If you're interested in learning how to create a Python container for the Django app developed in this tutorial, check out the [Python in a container](/docs/containers/quickstart-python.md) tutorial, which will walk you through how to:
 
 - Create a `Dockerfile` file describing a simple Python container.
 - Build, run, and verify the functionality of a [Django](https://www.djangoproject.com/) app.
@@ -952,15 +949,15 @@ The [Container Tools extension](https://marketplace.visualstudio.com/items?itemN
 
 ## Next steps
 
-Congratulations on completing this walkthrough of working with Django in Visual Studio Code!
+Congratulations on completing this walkthrough of working with Django in {% data variables.product.prodname_vscode %}!
 
 The completed code project from this tutorial can be found on GitHub: [python-sample-vscode-django-tutorial](https://github.com/microsoft/python-sample-vscode-django-tutorial).
 
 In this tutorial, we've only scratched the surface of everything Django can do. Be sure to visit the [Django documentation](https://docs.djangoproject.com/en/3.1/) and the [official Django tutorial](https://docs.djangoproject.com/en/3.1/intro/tutorial01/) for many more details on views, templates, data models, URL routing, the administrative interface, using other kinds of databases, deployment to production, and more.
 
-To try your app on a production website, check out the tutorial [Deploy Python apps to Azure App Service using Docker Containers](https://learn.microsoft.com/azure/developer/python/tutorial-deploy-containers-01). Azure also offers a standard container, [App Service on Linux](https://learn.microsoft.com/azure/developer/python/configure-python-web-app-local-environment), to which you deploy web apps from within VS Code.
+To try your app on a production website, check out the tutorial [Deploy Python apps to Azure App Service using Docker Containers](https://learn.microsoft.com/azure/developer/python/tutorial-deploy-containers-01). Azure also offers a standard container, [App Service on Linux](https://learn.microsoft.com/azure/developer/python/configure-python-web-app-local-environment), to which you deploy web apps from within {% data variables.product.prodname_vscode_shortname %}.
 
-You may also want to review the following articles in the VS Code docs that are relevant to Python:
+You may also want to review the following articles in the {% data variables.product.prodname_vscode_shortname %} docs that are relevant to Python:
 
 - [Editing Python code](/docs/python/editing.md)
 - [Linting](/docs/python/linting.md)

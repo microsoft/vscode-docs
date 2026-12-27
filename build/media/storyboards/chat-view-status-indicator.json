@@ -1,0 +1,73 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "chat-view-status-indicator",
+  "article": "docs/agents/run/chat-view.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "package.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "agentStatus": {
+      "selector": ".agent-status-container"
+    },
+    "compactPill": {
+      "selector": ".agent-status-pill.compact-mode"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "agentStatus",
+      "state": "visible"
+    },
+    {
+      "kind": "wait-for",
+      "target": "compactPill",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "agentStatus",
+      "text": "demo-travel-blog-capture",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "chat-view-status-indicator.png",
+    "alt": "Screenshot showing the compact agent status indicator highlighted in the title-bar command center.",
+    "highlights": {
+      "strokeWidth": 2,
+      "targets": [
+        {
+          "target": "agentStatus",
+          "padding": 4
+        }
+      ]
+    }
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

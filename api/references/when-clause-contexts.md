@@ -1,9 +1,9 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 38af73fd-ca95-48e3-9965-81f4cfe29996
-DateApproved: 10/09/2025
+DateApproved: 12/15/2026
 
-MetaDescription: Visual Studio Code when clause context reference.
+MetaDescription: Use when-clause contexts in {% data variables.product.prodname_vscode_shortname %} to control keybindings, commands, menus, and views.
 ---
 # when clause contexts
 
@@ -157,6 +157,7 @@ Context name | True when
 `isLinux` | True when the OS is Linux.
 `isMac` | True when the OS is macOS.
 `isWindows` | True when the OS is Windows.
+`isChromeOS` | True when accessing the editor from a web browser on ChromeOS.
 `isWeb` | True when accessing the editor from the Web.
 **List contexts** |
 `listFocus` | A list has focus.
@@ -183,10 +184,18 @@ Context name | True when
 `filesExplorerFocus` | True if File Explorer section has keyboard focus.
 `openEditorsFocus` | True if OPEN EDITORS section has keyboard focus.
 `explorerResourceIsFolder` | True if a folder is selected in the Explorer.
+**Source control contexts** |
+`scmProvider` | True when the Source Control provider ID matches.<br>Example: `"scmProvider == git"`.
+`scmResourceGroup` | True when the Source Control resource group ID matches.<br>Example: `"scmResourceGroup == merge"`.
+`originalResourceScheme` | True when the original resource scheme in a Quick Diff editor matches.<br>Example: `"originalResourceScheme == git"`.
 **Editor widget contexts** |
 `findWidgetVisible` | Editor Find widget is visible.
 `suggestWidgetVisible` | Suggestion widget (IntelliSense) is visible.
 `suggestWidgetMultipleSuggestions` | Multiple suggestions are displayed.
+`hasOtherSuggestions` | An accepted tab completion has alternative suggestions that you can cycle through.
+`hasSnippetCompletions` | A matching snippet completion is available when `editor.tabCompletion` is set to `onlySnippets`.
+`inlineSuggestionVisible` | True when an inline suggestion (ghost text) is visible.
+`inlineSuggestionHasIndentation` | True when the inline suggestion starts with whitespace indentation.
 `renameInputVisible` | Rename input text box is visible.
 `referenceSearchVisible` | Peek References peek window is open.
 `inReferenceSearchEditor` | The Peek References peek window editor has focus.
@@ -203,14 +212,26 @@ Context name | True when
 **Integrated terminal contexts** |
 `terminalFocus` | An integrated terminal has focus.
 `terminalIsOpen` | An integrated terminal is opened.
+**Task execution contexts** |
+`shellExecutionSupported` | True when VS Code can run `ShellExecution` tasks.
+`processExecutionSupported` | True when VS Code can run `ProcessExecution` tasks.
+`customExecutionSupported` | True when VS Code can run `CustomExecution` tasks.
 **Timeline view contexts** |
 `timelineFollowActiveEditor` | True if the Timeline view is following the active editor.
+`timelineForWorkspace` | True when the Timeline view shows the whole workspace's history rather than a file or folder timeline. See [Workspace timeline providers](/api/extension-guides/timeline.md#provide-workspace-history).
 **Timeline view item contexts** |
-`timelineItem` | True when the timeline item's context value matches.<br>Example: `"timelineItem =~ /git:file:commit\\b/"`.
+`timelineItem` | The item's `TimelineItem.contextValue`, used to target [Timeline item actions](/api/extension-guides/timeline.md#add-timeline-actions).<br>Example: `"timelineItem == saveHistoryEntry"`.
 **Extension contexts** |
 `extension` | True when the extension's ID matches.<br>Example: `"extension == eamodio.gitlens"`.
 `extensionStatus` | True when the extension is installed.<br>Example: `"extensionStatus == installed"`.
 `extensionHasConfiguration` | True if the extension has configuration.
+**Testing contexts** |
+`testId` | True when the current Testing item ID matches.
+`controllerId` | True when the current Testing controller ID matches.
+`testing.testItemHasUri` | True when the current Testing item is associated with a URI.
+**Workspace contexts** |
+`virtualWorkspace` | True when the current workspace uses a virtual file system.
+`isWorkspaceTrusted` | True when the current workspace is trusted.
 **Global UI contexts** |
 `notificationFocus` | Notification has keyboard focus.
 `notificationCenterVisible` | Notification Center is visible at the bottom right of VS Code.
@@ -227,6 +248,7 @@ Context name | True when
 `view` | For `view/title` and `view/item/context`, the view to display the command in.<br>Example: `"view == myViewsExplorerID"`.
 `viewItem` | For `view/item/context`, the `contextValue` from the tree item.<br>Example:  `"viewItem == someContextValue"`.
 `webviewId` | For `webview/context`, the webview ID to display the command in.<br>Example: `"webviewId == catCoding"`.
+`webviewSection` | For `webview/context`, the section of the webview to display the command in.<br>Example: `"webviewSection == 'editor'"`.
 `isFullscreen` | True when window is in fullscreen.
 `focusedView` | The identifier of the currently focused view.
 `canNavigateBack` | True if it is possible to navigate back.
@@ -246,7 +268,7 @@ Context name | True when
 `activeEditorIsNotPreview` | True when the active editor in a group is not in preview mode.
 `activeEditorIsPinned` | True when the active editor in a group is pinned.
 `inSearchEditor` | True when focus is inside a search editor.
-`activeWebviewPanelId` | The id of the currently active [webview panel](/api/extension-guides/webview).
+`activeWebviewPanelId` | The view type of the currently active [webview panel](/api/extension-guides/webview); this matches the first argument to `window.createWebviewPanel`. See [editor title actions](/api/extension-guides/webview#editor-title-actions).
 `activeCustomEditorId` | The id of the currently active [custom editor](/api/extension-guides/custom-editors).
 **Configuration settings contexts** |
 `config.editor.minimap.enabled` | True when the setting `editor.minimap.enabled` is `true`.

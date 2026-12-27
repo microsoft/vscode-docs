@@ -1,0 +1,221 @@
+{
+  "startHere": [
+    {
+      "icon": "codicon-desktop-download",
+      "title": "Set up VS Code",
+      "description": "Install the editor and open your first project.",
+      "link": "/docs/getstarted/overview"
+    },
+    {
+      "icon": "codicon-mortar-board",
+      "title": "Learn the editor",
+      "description": "Build and debug a small app. No AI required.",
+      "link": "/docs/editing/getting-started/editor-tutorial"
+    },
+    {
+      "icon": "codicon-sparkle",
+      "title": "Build your first app with AI",
+      "description": "Build, test, and review a small app with an agent.",
+      "link": "/docs/agents/quickstart"
+    }
+  ],
+  "topics": [
+    {
+      "icon": "codicon-hubot",
+      "title": "AI in VS Code",
+      "description": "Work with agents, choose models, and tailor AI to your project.",
+      "link": "/docs/agents/overview",
+      "links": [
+        {
+          "title": "Set up GitHub Copilot",
+          "link": "/docs/setup/copilot"
+        },
+        {
+          "title": "Agent guides",
+          "link": "/docs/agents/guides/overview"
+        },
+        {
+          "title": "Customize agents",
+          "link": "/docs/agent-customization/overview"
+        }
+      ]
+    },
+    {
+      "icon": "codicon-code",
+      "title": "Editor",
+      "description": "Edit, navigate, and refactor code, and configure the editor to fit your workflow.",
+      "link": "/docs/editing/getting-started/overview",
+      "links": [
+        {
+          "title": "User Interface",
+          "link": "/docs/editing/getting-started/userinterface"
+        },
+        {
+          "title": "Basic Editing",
+          "link": "/docs/editing/codebasics"
+        },
+        {
+          "title": "Extensions",
+          "link": "/docs/configure/extensions/extensions"
+        }
+      ]
+    },
+    {
+      "icon": "codicon-source-control",
+      "title": "Source control",
+      "description": "Commit, branch, and collaborate with Git and GitHub from the editor.",
+      "link": "/docs/sourcecontrol/overview",
+      "links": [
+        {
+          "title": "Source control quickstart",
+          "link": "/docs/sourcecontrol/quickstart"
+        },
+        {
+          "title": "Branches and worktrees",
+          "link": "/docs/sourcecontrol/branches-worktrees"
+        },
+        {
+          "title": "Merge conflicts",
+          "link": "/docs/sourcecontrol/merge-conflicts"
+        }
+      ]
+    },
+    {
+      "icon": "codicon-debug-alt",
+      "title": "Run, debug, and test",
+      "description": "Debug your app, run tests, and automate build tasks.",
+      "link": "/docs/debugtest/debugging",
+      "links": [
+        {
+          "title": "Debugging quickstart",
+          "link": "/docs/debugtest/quickstart"
+        },
+        {
+          "title": "Testing",
+          "link": "/docs/debugtest/testing"
+        },
+        {
+          "title": "Tasks",
+          "link": "/docs/debugtest/tasks"
+        }
+      ]
+    },
+    {
+      "icon": "codicon-terminal",
+      "title": "Terminal",
+      "description": "Run shell commands in the editor and configure your shells.",
+      "link": "/docs/terminal/getting-started",
+      "links": [
+        {
+          "title": "Terminal basics",
+          "link": "/docs/terminal/basics"
+        },
+        {
+          "title": "Terminal profiles",
+          "link": "/docs/terminal/profiles"
+        },
+        {
+          "title": "Shell integration",
+          "link": "/docs/terminal/shell-integration"
+        }
+      ]
+    },
+    {
+      "icon": "codicon-symbol-namespace",
+      "title": "Languages",
+      "description": "Set up editing, running, and debugging for your language.",
+      "link": "/docs/languages/overview",
+      "links": [
+        {
+          "title": "Python",
+          "link": "/docs/languages/python"
+        },
+        {
+          "title": "JavaScript and TypeScript",
+          "link": "/docs/languages/javascript"
+        },
+        {
+          "title": "C++",
+          "link": "/docs/languages/cpp"
+        }
+      ]
+    },
+    {
+      "icon": "codicon-remote-explorer",
+      "title": "Remote development",
+      "description": "Develop in containers, on remote machines, or in WSL.",
+      "link": "/docs/remote/remote-overview",
+      "links": [
+        {
+          "title": "SSH",
+          "link": "/docs/remote/ssh"
+        },
+        {
+          "title": "Dev Containers",
+          "link": "/docs/remote/dev-containers"
+        },
+        {
+          "title": "WSL",
+          "link": "/docs/remote/wsl"
+        }
+      ]
+    },
+    {
+      "icon": "codicon-organization",
+      "title": "For organizations",
+      "description": "Deploy VS Code and manage policies, extensions, and AI access.",
+      "link": "/docs/enterprise/overview",
+      "links": [
+        {
+          "title": "Deploy to managed devices",
+          "link": "/docs/enterprise/deployment"
+        },
+        {
+          "title": "Manage AI settings",
+          "link": "/docs/enterprise/manage-ai-settings"
+        },
+        {
+          "title": "Enterprise policies",
+          "link": "/docs/enterprise/policies"
+        }
+      ]
+    }
+  ],
+  "secondaryLinks": [
+    {
+      "title": "Network setup",
+      "link": "/docs/setup/network"
+    },
+    {
+      "title": "Extension API",
+      "link": "/api"
+    },
+    {
+      "title": "FAQ",
+      "link": "/docs/supporting/faq"
+    }
+  ],
+  "latest": [
+    {
+      "type": "release",
+      "title": "VS Code 1.151 release",
+      "description": "Share sessions through GitHub environments, keep automations running after disconnecting, hand off between agents, and edit Markdown visually.",
+      "link": "/updates/v1_151",
+      "image": "/assets/updates/1_151/release-highlights.webp"
+    },
+    {
+      "type": "documentation",
+      "title": "Continue agents across apps",
+      "description": "Start an agent task in VS Code, then continue the same conversation in your terminal with Copilot CLI.",
+      "link": "/docs/agents/cloud-continuity-tutorial",
+      "image": "/assets/docs/agents/cloud-continuity-tutorial/connect-cloud-session.png"
+    },
+    {
+      "type": "blog",
+      "title": "VS Code Sweeper: reviewing 25,000 issues",
+      "description": "Learn how the VS Code team used AI to review 25,000 open issues and what it took before a bot could close one.",
+      "link": "/blogs/2026/12/10/vscode-sweeper",
+      "image": "/assets/blogs/2026/12/10/vscode-sweeper-social-image.png"
+    }
+  ]
+}

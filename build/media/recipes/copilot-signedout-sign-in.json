@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "copilot-signedout-sign-in",
+  "storyboard": "build/media/storyboards/copilot-signedout-sign-in.json",
+  "outputs": [
+    {
+      "id": "sign-in-titlebar",
+      "base": "docs/setup/images/copilot/copilot-signedout-sign-in",
+      "source": "highlighted",
+      "prepare": {
+        "format": "png",
+        "crop": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 360
+        }
+      },
+      "assets": [
+        "docs/setup/images/copilot/copilot-signedout-sign-in-2026120101.png"
+      ]
+    }
+  ]
+}

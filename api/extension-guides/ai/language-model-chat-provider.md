@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 7f90ee4f-cac1-4b99-aee6-c99e088789d0
-DateApproved: 10/09/2025
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Learn how to implement a LanguageModelChatProvider to contribute custom language models to VS Code's chat experience for extensions.
@@ -11,8 +11,8 @@ MetaDescription: Learn how to implement a LanguageModelChatProvider to contribut
 
 The Language Model Chat Provider API enables you to contribute your own language models to chat in Visual Studio Code.
 
-> [!IMPORTANT]
-> Models provided through this API are currently only available to users on [individual GitHub Copilot plans](https://docs.github.com/en/copilot/concepts/billing/individual-plans).
+> [!NOTE]
+> If you are a Copilot Business or Enterprise user, your administrator can disable the **Bring Your Own Language Model Key** policy in the [Copilot policy settings](https://github.com/settings/copilot/features) on GitHub.com for models provided through this API.
 
 ## Overview
 
@@ -226,4 +226,4 @@ You can get started with a [basic example project](https://github.com/microsoft/
 
 - [VS Code API Reference](/api/references/vscode-api)
 - [Language Model API Guide](/api/extension-guides/ai/language-model)
-- [Chat API Extension](/api/extension-guides/ai/chat)
+* [AI extensibility options](/api/extension-guides/ai/ai-extensibility-overview.md)

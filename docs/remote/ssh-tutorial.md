@@ -1,11 +1,11 @@
 ---
 ContentId: beb86509-a36f-4e3b-a32e-b3d8c3966dd7
-MetaDescription: Connect over SSH with Visual Studio Code
-DateApproved: 10/09/2025
+MetaDescription: Create an Azure Linux VM, set up SSH key authentication, and connect with {% data variables.product.prodname_vscode %} Remote - SSH to edit and debug remote code.
+DateApproved: 12/15/2026
 ---
 # Remote development over SSH
 
-This tutorial walks you through creating and connecting to a virtual machine (VM) on Azure using the Visual Studio Code [Remote - SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) extension. You'll create a Node.js Express web app to show how you can edit and debug on a remote machine with VS Code just like you could if the source code was local.
+This tutorial walks you through creating and connecting to a virtual machine (VM) on Azure using the {% data variables.product.prodname_vscode %} [Remote - SSH](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) extension. You'll create a Node.js Express web app to show how you can edit and debug on a remote machine with {% data variables.product.prodname_vscode_shortname %} just like you could if the source code was local.
 
 > **Note**: Your Linux VM can be hosted anywhere - on your local host, on premise, in Azure, or in any other cloud, as long as the chosen Linux distribution meets these [prerequisites](/docs/remote/linux.md#local-linux-prerequisites).
 
@@ -14,7 +14,7 @@ This tutorial walks you through creating and connecting to a virtual machine (VM
 To get started, you need to have done the following steps:
 
 1. Install an [OpenSSH compatible SSH client](/docs/remote/troubleshooting.md#installing-a-supported-ssh-client) (PuTTY is not supported).
-2. Install [Visual Studio Code](https://code.visualstudio.com).
+2. Install [{% data variables.product.prodname_vscode %}](https://code.visualstudio.com).
 3. Have an Azure subscription (If you don't have an Azure subscription, create a [free account](https://azure.microsoft.com/free/?WT.mc_id=A261C142F) before you begin).
 
 ### Install the extension
@@ -31,7 +31,7 @@ With the Remote - SSH extension installed, you will see a new Status bar item at
 
 ![Remote Status bar item](images/ssh-tutorial/remote-status-bar.png)
 
-The Remote Status bar item can quickly show you in which context VS Code is running (local or remote) and clicking on the item will bring up the Remote - SSH commands.
+The Remote Status bar item can quickly show you in which context {% data variables.product.prodname_vscode_shortname %} is running (local or remote) and clicking on the item will bring up the Remote - SSH commands.
 
 ![Remote - SSH commands](images/ssh-tutorial/remote-ssh-commands.png)
 
@@ -43,7 +43,7 @@ If you don't have an existing Linux virtual machine, you can create a new VM thr
 
 ![Create a virtual machine](images/ssh-tutorial/create-vm.png)
 
-Now you can specify details of your VM, such as the name, the size, and the base image. Choose Ubuntu Server 18.04 LTS for this example, but you can choose recent versions of other Linux distros and look at VS Code's [supported SSH servers](/docs/remote/troubleshooting.md#installing-a-supported-ssh-server).
+Now you can specify details of your VM, such as the name, the size, and the base image. Choose Ubuntu Server 18.04 LTS for this example, but you can choose recent versions of other Linux distros and look at {% data variables.product.prodname_vscode_shortname %}'s [supported SSH servers](/docs/remote/troubleshooting.md#installing-a-supported-ssh-server).
 
 ![Virtual machine instance details](images/ssh-tutorial/vm-instance-details.png)
 
@@ -56,20 +56,21 @@ There are several authentication methods into a VM, including an SSH public/priv
 If you don't have an SSH key pair, open a bash shell or the command line and type in:
 
 ```bash
-ssh-keygen -t ed25519
+ssh-keygen -t rsa -b 4096
 ```
 
-This will generate the SSH key. Press `kbstyle(Enter)` at the following prompt to save the key in the default location (under your user directory as a folder named `.ssh`).
+This command generates a 4096-bit RSA key pair, which works with the Azure portal and with most SSH servers. At the `Enter file in which to save the key` prompt, press `kbstyle(Enter)` to save the key in the default location, a `.ssh` folder in your user directory, with the file name `id_rsa`. If you enter a different file name, use it in the next steps, and add `-i <path-to-private-key>` to the `ssh user@hostname` commands in this tutorial. Before you connect with Remote - SSH, add the host by running **Remote-SSH: Add New SSH Host** and entering `ssh -i <path-to-private-key> user@hostname`, as described in [Remember hosts and advanced settings](/docs/remote/ssh.md#remember-hosts-and-advanced-settings).
 
-![ssh-keygen output](images/ssh-tutorial/ssh-keygen.png)
+![Screenshot showing a terminal running ssh-keygen -t rsa -b 4096 and prompting for the file in which to save the key.](images/ssh-tutorial/ssh-keygen-rsa-2026120801.png)
 
-You will then be prompted to enter a secure passphrase, but you can leave that blank. You should now have a `id_ed25519.pub` file which contains your new public SSH key.
+You're then prompted to enter a passphrase. A passphrase protects your private key if someone copies it. When the command finishes, it prints the location of your public key, for example `.ssh/id_rsa.pub`. The public key file always has the private key file name followed by `.pub`.
 
->**Note**: If you are using a legacy system that doesn't support the Ed25519 algorithm, you can use rsa instead: `ssh-keygen -t rsa -b 4096`.
+> [!IMPORTANT]
+> RSA keys aren't post-quantum. If both your local machine and your VM run OpenSSH 10.6 or later, you can add a hybrid post-quantum key after you create the VM. For more information, see [Use post-quantum algorithms](#use-post-quantum-algorithms-optional).
 
 ## Add SSH key to your VM
 
-In the previous step, you generated an SSH key pair. Select **Use existing public key** in the dropdown for **SSH public key source** so that you can use the public key you just generated. Take the public key and paste it into your VM setup, by copying the entire contents of the `id_ed25519.pub` in the **SSH public key**. You also want to allow your VM to accept inbound SSH traffic by selecting **Allow selected ports** and choosing **SSH (22)** from the **Select inbound ports** dropdown list.
+In the previous step, you generated an SSH key pair. Select **Use existing public key** in the dropdown for **SSH public key source** so that you can use the public key you just generated. Take the public key and paste it into your VM setup, by copying the entire contents of the public key file (`id_rsa.pub` if you used the default file name) into **SSH public key**. Never share the private key file, which has no `.pub` extension. You also want to allow your VM to accept inbound SSH traffic by selecting **Allow selected ports** and choosing **SSH (22)** from the **Select inbound ports** dropdown list.
 
 ![Add SSH public key to VM](images/ssh-tutorial/add-ssh-public-key.png)
 
@@ -87,7 +88,7 @@ Once the deployment is finished (it may take several minutes), go to the new res
 
 Now that you've created an SSH host, let's connect to it!
 
-You'll have noticed an indicator on the bottom-left corner of the Status bar. This indicator tells you in which context VS Code is running (local or remote). Click on the indicator to bring up a list of Remote extension commands.
+You'll have noticed an indicator on the bottom-left corner of the Status bar. This indicator tells you in which context {% data variables.product.prodname_vscode_shortname %} is running (local or remote). Click on the indicator to bring up a list of Remote extension commands.
 
 ![Remote extension commands](images/ssh-tutorial/remote-commands-simple.png)
 
@@ -99,6 +100,14 @@ The `user` is the username you set when adding the SSH public key to your VM. Fo
 
 Before connecting in Remote - SSH, you can verify you're able to connect to your VM via a command prompt using `ssh user@hostname`.
 
+The first time you connect, SSH shows the fingerprint of the VM's host key and asks whether to continue. The host key proves that you're connected to your VM and not to another server. Before you enter `yes`, compare the fingerprint with the fingerprints on the VM. To get them without SSH, open your VM in the Azure portal, select **Operations** > **Run command** > **RunShellScript**, and run:
+
+```bash
+for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$f"; done
+```
+
+Only continue if one of the fingerprints matches. SSH saves the host key and warns you if it changes later. Don't turn off host key checking to get past this prompt.
+
 > Note: If you run into an error `ssh: connect to host <host ip> port 22: Connection timed out`, you may need to delete NRMS-Rule-106 from the Networking tab of your VM:
 
    ![Virtual machine list of NRMS rules](images/ssh-tutorial/vm-nrms-rules.png)
@@ -107,9 +116,9 @@ Set the user and hostname in the connection information text box.
 
 ![Set user and host name](images/ssh-tutorial/set-user-host.png)
 
-VS Code will now open a new window (instance). You'll then see a notification that the "VS Code Server" is initializing on the SSH Host. Once the VS Code Server is installed on the remote host, it can run extensions and talk to your local instance of VS Code.
+{% data variables.product.prodname_vscode_shortname %} will now open a new window (instance). You'll then see a notification that the "{% data variables.product.prodname_vscode_shortname %} Server" is initializing on the SSH Host. Once the {% data variables.product.prodname_vscode_shortname %} Server is installed on the remote host, it can run extensions and talk to your local instance of {% data variables.product.prodname_vscode_shortname %}.
 
-![Initializing VS Code Server](images/ssh-tutorial/init-vs-code-server.png)
+![Initializing {% data variables.product.prodname_vscode_shortname %} Server](images/ssh-tutorial/init-vs-code-server.png)
 
 You'll know you're connected to your VM by looking at the indicator in the Status bar. It shows the hostname of your VM.
 
@@ -126,6 +135,63 @@ Once you're connected to your SSH host, you can interact with files and open fol
 You can use the bash shell to browse the file system on the VM. You can also browse and open folders on the remote home directory with **File** > **Open Folder**.
 
 ![Remote open folder](images/ssh-tutorial/remote-open-folder.png)
+
+### Use post-quantum algorithms (optional)
+
+Post-quantum algorithms are designed to resist attacks from large-scale quantum computers. Common public-key algorithms, such as RSA and elliptic-curve cryptography, are vulnerable to these attacks, and attackers can record encrypted traffic today to decrypt it later. For an introduction to post-quantum cryptography, see the Microsoft [Quantum-safe overview](https://quantum.microsoft.com/vision/quantum-cryptography-overview).
+
+An SSH connection uses separate algorithms for different jobs. The key exchange protects the data of the session, the host key proves the identity of the VM, and your user key proves your identity. OpenSSH supports hybrid post-quantum algorithms, which combine a post-quantum algorithm with a classical one:
+
+* Key exchange `mlkem768x25519-sha256`: requires OpenSSH 9.9 or later on both your local machine and the VM. OpenSSH 10.0 and later use it by default.
+* User key `mldsa44-ed25519`: requires OpenSSH 10.6 or later on both your local machine and the VM.
+
+Other SSH clients and servers, and older OpenSSH versions, might not support these algorithms. For details, see the OpenSSH [post-quantum cryptography](https://www.openssh.com/pq.html) page and [release notes](https://www.openssh.com/releasenotes.html).
+
+To use a post-quantum key and require post-quantum key exchange:
+
+1. Check your local OpenSSH version with `ssh -V`. The `ssh -Q key` and `ssh -Q kex` commands list the algorithms that your local client supports, not the algorithms that a connection uses.
+
+1. Generate a post-quantum key pair and press `kbstyle(Enter)` to accept the default file name, `id_mldsa44_ed25519`:
+
+    ```bash
+    ssh-keygen -t mldsa44-ed25519
+    ```
+
+1. Add the public key to the VM. In a bash shell, run the following command, which connects with your existing RSA key:
+
+    ```bash
+    cat ~/.ssh/id_mldsa44_ed25519.pub | ssh user@hostname "cat >> ~/.ssh/authorized_keys"
+    ```
+
+1. Run **Remote-SSH: Open SSH Configuration File** from the Command Palette, choose your SSH configuration file, and add a host entry. Replace `<hostname>` and `<user>` with the values for your VM:
+
+    ```text
+    Host my-vm
+        HostName <hostname>
+        User <user>
+        IdentityFile ~/.ssh/id_mldsa44_ed25519
+        IdentitiesOnly yes
+        KexAlgorithms mlkem768x25519-sha256
+    ```
+
+    With these settings, the connection fails instead of falling back to classical algorithms if either side doesn't support post-quantum key exchange.
+
+1. Check which algorithms the connection uses:
+
+    ```bash
+    ssh -v my-vm exit
+    ```
+
+    In the output, check these lines:
+
+    * `remote software version` shows the OpenSSH version of the VM.
+    * `kex: algorithm: mlkem768x25519-sha256` confirms the post-quantum key exchange.
+    * `Server accepts key:` with `MLDSA44-ED25519`, followed by `Authenticated to <hostname> ([<ip-address>]:22) using "publickey".` with no other `Offering public key` line in between, confirms that you signed in with your post-quantum key.
+    * `kex: host key algorithm:` shows the host key type of the VM. Most VMs use classical host keys, such as `ssh-ed25519` or `rsa-sha2-512`. If your VM also has an `ssh-mldsa44-ed25519` host key, add `HostKeyAlgorithms ssh-mldsa44-ed25519` to the host entry to require it. If SSH asks you to confirm a new host key, compare its fingerprint with the `MLDSA44-ED25519` fingerprint on the VM first.
+
+1. Choose **my-vm** when you run **Remote-SSH: Connect to Host**.
+
+Keep your RSA key in the VM's `authorized_keys` file until the `ssh -v` check confirms that you signed in with your post-quantum key.
 
 ## Create your Node.js application
 
@@ -203,7 +269,7 @@ The server will now forward traffic on port 3000 to your local machine. When you
 
 ## Edit and debug
 
-From the Visual Studio Code File Explorer (`kb(workbench.view.explorer)`), navigate to your new `myExpressApp` folder and double-click the `app.js` file to open it in the editor.
+From the {% data variables.product.prodname_vscode %} File Explorer (`kb(workbench.view.explorer)`), navigate to your new `myExpressApp` folder and double-click the `app.js` file to open it in the editor.
 
 ### IntelliSense
 
@@ -227,13 +293,13 @@ The app will start, and you'll hit the breakpoint. You can inspect variables, cr
 
 Press `kb(workbench.action.debug.stepOver)` to step or `kb(workbench.action.debug.start)` again to finish your debugging session.
 
-![VS Code debug view](images/ssh-tutorial/debug-view.png)
+![{% data variables.product.prodname_vscode_shortname %} debug view](images/ssh-tutorial/debug-view.png)
 
-You get the full development experience of Visual Studio Code connected over SSH.
+You get the full development experience of {% data variables.product.prodname_vscode %} connected over SSH.
 
 ### Ending your SSH connection
 
-You can end your session over SSH and go back to running VS Code locally with **File** > **Close Remote Connection**.
+You can end your session over SSH and go back to running {% data variables.product.prodname_vscode_shortname %} locally with **File** > **Close Remote Connection**.
 
 ### Congratulations
 

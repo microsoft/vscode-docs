@@ -1,0 +1,145 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "fix-a-bug-take4-verify-browser",
+  "article": "docs/agents/guides/fix-a-bug-with-agents.md",
+  "channel": "insiders",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Claude Sonnet 5.5",
+    "requests": "No new model requests. Verify the fixed Travel Stories blog page live in VS Code's Integrated Browser (whole-window camera), filtering destinations without crashing on the guest post missing a location.",
+    "tools": "None (read-only local browser verification of the SvelteKit dev server at http://localhost:5173/blog)."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "fix-a-bug-sample",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "destinationInput": {
+      "surface": "browser",
+      "selector": "#destination"
+    },
+    "storyCount": {
+      "surface": "browser",
+      "selector": ".search p[role='status']"
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "destinationInput",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "storyCount",
+      "text": "7 stories",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "file": "fix-a-bug-take4-verify-browser.png",
+    "alt": "Screenshot showing the fixed Travel Stories blog page displaying all 7 stories in VS Code's Integrated Browser.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "fix-a-bug-take4-verify-browser.webm",
+    "title": "Video showing filtering the fixed blog page without crashing in VS Code's Integrated Browser.",
+    "browserUrl": "http://localhost:5173/blog",
+    "browserCamera": "window",
+    "maxDurationSeconds": 30,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 600
+      },
+      {
+        "kind": "click",
+        "target": "destinationInput"
+      },
+      {
+        "kind": "type",
+        "target": "destinationInput",
+        "text": "Japan",
+        "delayMs": 80
+      },
+      {
+        "kind": "assert",
+        "target": "storyCount",
+        "text": "1 story",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 1100
+      },
+      {
+        "kind": "click",
+        "target": "destinationInput"
+      },
+      {
+        "kind": "key",
+        "target": "destinationInput",
+        "key": "Control+a"
+      },
+      {
+        "kind": "key",
+        "target": "destinationInput",
+        "key": "Backspace"
+      },
+      {
+        "kind": "assert",
+        "target": "storyCount",
+        "text": "7 stories",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 1000
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

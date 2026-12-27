@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: A010AEDF-EF37-406E-96F5-E129408FFDE1
-DateApproved: 10/09/2025
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Visual Studio Code built-in commands reference.
@@ -45,7 +45,7 @@ let success = await commands.executeCommand('vscode.openFolder', uri);
 
 * _showOptions_ - Show Options
 * _resource_ - Interactive resource Uri
-* _controllerId_ - Notebook controller Id
+* _controllerId_ - Notebook controller ID
 * _title_ - Interactive editor title
 * _(returns)_ - Notebook and input URI
 
@@ -305,13 +305,6 @@ let success = await commands.executeCommand('vscode.openFolder', uri);
 * _value_ - The context key value
 * _(returns)_ - no result
 
-`vscode.executeMappedEditsProvider` - Execute Mapped Edits Provider
-
-* _uri_ - Uri of a text document
-* _string_array_ - Array of string,
-* _MappedEditsContext_ - Mapped Edits Context
-* _(returns)_ - A promise that resolves to a workspace edit or null
-
 `cursorMove` - Move cursor to a logical position in the view
 
 * _Cursor move argument object_ - Property-value pairs that can be passed through this argument:
@@ -364,7 +357,7 @@ let success = await commands.executeCommand('vscode.openFolder', uri);
 
 * _Fold editor argument_ - Property-value pairs that can be passed through this argument:
   * 'levels': Number of levels to fold.
-  * 'direction': If 'up', folds given number of levels up otherwise folds down.
+  * 'direction': If 'up', folds the given number of levels up. Otherwise, folds down.
   * 'selectionLines': Array of the start lines (0-based) of the editor selections to apply the fold action to. If not set, the active selection(s) will be used.
   If no levels or direction is set, folds the region at the locations or if already collapsed, the first uncollapsed parent instead.
 
@@ -444,7 +437,7 @@ let success = await commands.executeCommand('vscode.openFolder', uri);
 
 * _showOptions_ - Show Options
 * _resource_ - Interactive resource Uri
-* _controllerId_ - Notebook controller Id
+* _controllerId_ - Notebook controller ID
 * _title_ - Notebook editor title
 
 `interactive.execute` - Execute the Contents of the Input Box
@@ -463,12 +456,12 @@ let success = await commands.executeCommand('vscode.openFolder', uri);
 
 * _Open new Search Editor args_ -
 
-`vscode.openFolder` - Open a folder or workspace in the current window or new window depending on the newWindow argument. Note that opening in the same window will shutdown the current extension host process and start a new one on the given folder/workspace unless the newWindow parameter is set to true.
+`vscode.openFolder` - Open a folder or workspace in the current window or new window depending on the newWindow argument. Note that opening in the same window will shut down the current extension host process and start a new one on the given folder/workspace unless the newWindow parameter is set to true.
 
 * _uri_ - (optional) Uri of the folder or workspace file to open. If not provided, a native dialog will ask the user for the folder
 * _options_ - (optional) Options. Object with the following properties: `forceNewWindow`: Whether to open the folder/workspace in a new window or the same. Defaults to opening in the same window. `forceReuseWindow`: Whether to force opening the folder/workspace in the same window.  Defaults to false. `noRecentEntry`: Whether the opened URI will appear in the 'Open Recent' list. Defaults to false. Note, for backward compatibility, options can also be of type boolean, representing the `forceNewWindow` setting.
 
-`vscode.newWindow` - Opens an new window depending on the newWindow argument.
+`vscode.newWindow` - Opens a new window depending on the newWindow argument.
 
 * _options_ - (optional) Options. Object with the following properties: `reuseWindow`: Whether to open a new window or the same. Defaults to opening in a new window.
 
@@ -504,7 +497,7 @@ let success = await commands.executeCommand('vscode.openFolder', uri);
 
 `workbench.extensions.uninstallExtension` - Uninstall the given extension
 
-* _Id of the extension to uninstall_ -
+* _ID of the extension to uninstall_ -
 
 `workbench.extensions.search` - Search for a specific extension
 

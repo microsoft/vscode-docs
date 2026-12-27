@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "chat-view-overview",
+  "article": "docs/agents/run/chat-view.md",
+  "channel": "stable",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "package.json",
+    "environment": "sample"
+  },
+  "targets": {
+    "sessionsList": {
+      "selector": ".agent-sessions-viewer"
+    },
+    "chatInput": {
+      "selector": ".interactive-input-part"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "sessionsList",
+      "state": "visible"
+    },
+    {
+      "kind": "wait-for",
+      "target": "chatInput",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "chatInput",
+      "text": "Agent",
+      "match": "contains"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "chat-view-overview.png",
+    "alt": "Screenshot showing the Chat view in side-by-side layout with the sessions list, conversation, and chat input controls."
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

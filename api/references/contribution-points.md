@@ -1,10 +1,10 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 2F27A240-8E36-4CC2-973C-9A1D8069F83F
-DateApproved: 10/09/2025
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
-MetaDescription: To extend Visual Studio Code, your extension (plug-in) declares which of the various Contribution Points it is using in its package.json Extension Manifest file.
+MetaDescription: Extend {% data variables.product.prodname_vscode_shortname %} with contribution points for commands, menus, views, settings, and other features.
 ---
 
 # Contribution Points
@@ -13,6 +13,10 @@ MetaDescription: To extend Visual Studio Code, your extension (plug-in) declares
 
 - [`authentication`](/api/references/contribution-points#contributes.authentication)
 - [`breakpoints`](/api/references/contribution-points#contributes.breakpoints)
+- [`chatAgents`](/api/references/contribution-points#contributes.chatAgents)
+- [`chatInstructions`](/api/references/contribution-points#contributes.chatInstructions)
+- [`chatPromptFiles`](/api/references/contribution-points#contributes.chatPromptFiles)
+- [`chatSkills`](/api/references/contribution-points#contributes.chatSkills)
 - [`colors`](/api/references/contribution-points#contributes.colors)
 - [`commands`](/api/references/contribution-points#contributes.commands)
 - [`configuration`](/api/references/contribution-points#contributes.configuration)
@@ -25,7 +29,13 @@ MetaDescription: To extend Visual Studio Code, your extension (plug-in) declares
 - [`jsonValidation`](/api/references/contribution-points#contributes.jsonValidation)
 - [`keybindings`](/api/references/contribution-points#contributes.keybindings)
 - [`languages`](/api/references/contribution-points#contributes.languages)
+- [`languageModelChatProviders`](/api/references/contribution-points#contributes.languageModelChatProviders)
+- [`languageModelTools`](/api/references/contribution-points#contributes.languageModelTools)
+- [`localizations`](/api/references/contribution-points#contributes.localizations)
+- [`mcpServerDefinitionProviders`](/api/references/contribution-points#contributes.mcpServerDefinitionProviders)
 - [`menus`](/api/references/contribution-points#contributes.menus)
+- [`notebookRenderer`](/api/references/contribution-points#contributes.notebookRenderer)
+- [`notebooks`](/api/references/contribution-points#contributes.notebooks)
 - [`problemMatchers`](/api/references/contribution-points#contributes.problemMatchers)
 - [`problemPatterns`](/api/references/contribution-points#contributes.problemPatterns)
 - [`productIconThemes`](/api/references/contribution-points#contributes.productIconThemes)
@@ -79,6 +89,132 @@ Usually a debugger extension will also have a `contributes.breakpoints` entry wh
   }
 }
 ```
+
+## contributes.chatAgents
+
+Contributes [custom agents](/docs/agent-customization/custom-agents.md) for Copilot Chat. Custom agents are pre-configured AI personas with specific instructions and tool restrictions. Use this contribution point to bundle reusable custom agents with your extension so they appear alongside user-defined agents in the agents dropdown.
+
+Each entry requires a `path` to a `.agent.md` file relative to the extension root. You can optionally specify a `when` clause to conditionally enable the agent. Specify the agent's `name`, `description`, and other metadata inside the `.agent.md` frontmatter rather than in the contribution point.
+
+```json
+{
+  "contributes": {
+    "chatAgents": [
+      {
+        "path": "./agents/planner.agent.md"
+      }
+    ]
+  }
+}
+```
+
+### chatAgents properties
+
+| Property | Type | Required | Description |
+| -------- | ---- | -------- | ----------- |
+| `path` | `string` | Yes | Path to the `.agent.md` file relative to the extension root. The path must resolve to a location inside the extension. |
+| `when` | `string` | No | A [when clause](/api/references/when-clause-contexts) condition that must be true for this entry to be enabled. |
+| `sessionTypes` | `string[]` | No | The chat session types where this agent should be offered. |
+
+See [Custom agents in VS Code](/docs/agent-customization/custom-agents.md) for the required `.agent.md` file format, including the `name`, `description`, `tools`, and `model` frontmatter fields.
+
+## contributes.chatInstructions
+
+Contributes [instructions files](/docs/agent-customization/custom-instructions.md) for Copilot Chat. Instructions files provide custom guidelines that are automatically included in chat requests to steer the behavior of Copilot. Use this contribution point to bundle reusable instructions with your extension, such as coding conventions, framework-specific guidelines, or domain-specific rules.
+
+Copilot automatically applies contributed instructions when the user's chat request is relevant to the instructions' use case. You do not need to manually attach them.
+
+Each entry requires a `path` to a Markdown file relative to the extension root. You can optionally specify a `when` clause to control when the instructions are enabled. Specify the `name` and `description` metadata inside the Markdown file itself rather than in the contribution point.
+
+```json
+{
+  "contributes": {
+    "chatInstructions": [
+      {
+        "path": "./prompts/textMateGuidelines.instructions.md"
+      }
+    ]
+  }
+}
+```
+
+You can use an optional `when` clause to conditionally enable the instructions based on context:
+
+```json
+{
+  "contributes": {
+    "chatInstructions": [
+      {
+        "path": "./prompts/textMateGuidelines.instructions.md",
+        "when": "resourceExtname == .tmLanguage"
+      }
+    ]
+  }
+}
+```
+
+### chatInstructions properties
+
+| Property | Type | Required | Description |
+| -------- | ---- | -------- | ----------- |
+| `path` | `string` | Yes | Path to the Markdown file relative to the extension root. The path must resolve to a location inside the extension. |
+| `when` | `string` | No | A [when clause](/api/references/when-clause-contexts) condition that must be true for this entry to be enabled. |
+
+See the [`chatPromptFiles`](/api/references/contribution-points#contributes.chatPromptFiles) contribution point for contributing reusable prompt files.
+
+## contributes.chatPromptFiles
+
+Contributes [prompt files](/docs/agent-customization/custom-instructions.md) for Copilot Chat. Prompt files are reusable chat prompts that users can invoke as slash commands in chat. Use this contribution point to bundle ready-made prompts with your extension.
+
+Each entry requires a `path` to a Markdown file relative to the extension root. You can optionally specify a `when` clause to conditionally enable the prompt. Specify the `name` and `description` metadata inside the Markdown file itself rather than in the contribution point.
+
+```json
+{
+  "contributes": {
+    "chatPromptFiles": [
+      {
+        "path": "./prompts/reviewAndCreateIssue.prompt.md"
+      }
+    ]
+  }
+}
+```
+
+### chatPromptFiles properties
+
+| Property | Type | Required | Description |
+| -------- | ---- | -------- | ----------- |
+| `path` | `string` | Yes | Path to the Markdown file relative to the extension root. The path must resolve to a location inside the extension. |
+| `when` | `string` | No | A [when clause](/api/references/when-clause-contexts) condition that must be true for this entry to be enabled. |
+
+See the [`chatInstructions`](/api/references/contribution-points#contributes.chatInstructions) contribution point for contributing reusable instructions files.
+
+## contributes.chatSkills
+
+Contributes [Agent Skills](/docs/agent-customization/agent-skills.md) for Copilot Chat. Agent Skills are folders of instructions, scripts, and resources that Copilot can load when relevant to perform specialized tasks. Use this contribution point to bundle reusable skills with your extension.
+
+Each entry requires a `path` to a `SKILL.md` file relative to the extension root. The `SKILL.md` file must follow the [Agent Skills specification](https://agentskills.io/specification), and its `name` field must match the parent directory name. You can optionally specify a `when` clause to conditionally enable the skill.
+
+```json
+{
+  "contributes": {
+    "chatSkills": [
+      {
+        "path": "./skills/my-skill/SKILL.md"
+      }
+    ]
+  }
+}
+```
+
+### chatSkills properties
+
+| Property | Type | Required | Description |
+| -------- | ---- | -------- | ----------- |
+| `path` | `string` | Yes | Path to the `SKILL.md` file relative to the extension root. The path must resolve to a location inside the extension, and the parent directory name must match the `name` field in `SKILL.md`. |
+| `when` | `string` | No | A [when clause](/api/references/when-clause-contexts) condition that must be true for this entry to be enabled. |
+
+See [Contribute skills from extensions](/docs/agents/reference/agent-skills-reference.md#contribute-skills-from-extensions) for the required skill structure and `SKILL.md` format.
 
 ## contributes.colors
 
@@ -371,11 +507,13 @@ You can use any of the validation JSON Schema properties to describe other const
 
 Not supported in the configuration section are:
 
-- `$ref` and `definition`: The configuration schemas needs to be self-contained and cannot make assumptions how the aggregated settings JSON schema document looks like.
+- `$ref` and `definition`: The configuration schemas need to be self-contained and cannot make assumptions about what the aggregated settings JSON schema document looks like.
 
 For more details on these and other features, see the [JSON Schema Reference](https://json-schema.org/overview/what-is-jsonschema).
 
 #### scope
+
+Configuration scopes determine when a setting is available to the user through the Settings editor and whether the setting is applicable. If no `scope` is declared, the default is `window`.
 
 A configuration setting can have one of the following possible scopes:
 
@@ -386,7 +524,25 @@ A configuration setting can have one of the following possible scopes:
 - `resource` - Resource settings, which apply to files and folders, and can be configured in all settings levels, even folder settings.
 - `language-overridable` - Resource settings that can be overridable at a language level.
 
-Configuration scopes determine when a setting is available to the user through the Settings editor and whether the setting is applicable. If no `scope` is declared, the default is `window`.
+The following table summarizes how each scope behaves with respect to overrides, multi-root workspaces, remote environments, and language-specific configuration:
+
+| Scope | Overridable in workspace | Overridable in workspace folder (multiroot) | Remote inherits local user settings | Overridable remotely | Overridable at language level |
+| --- | --- | --- | --- | --- | --- |
+| `application` | No | No | Yes | No | No |
+| `machine` | No | No | No | Yes (implicitly, as not inherited) | No |
+| `machine-overridable` | Yes | Yes | No | Yes (implicitly, as not inherited) | No |
+| `window` | Yes | No | Yes | Yes | No |
+| `resource` | Yes | Yes | Yes | Yes | No |
+| `language-overridable` | Yes | Yes | Yes | Yes | Yes |
+
+Column details:
+
+- **Overridable in workspace:** Whether the setting can be configured or overridden in workspace settings (or in folder settings for single-root workspaces).
+- **Overridable in workspace folder (multiroot):** Whether the setting can be customized per folder in a multi-root workspace scenario.
+- **Remote inherits local user settings:** Whether a remote window inherits the local user settings value when no remote value is set.
+- **Overridable remotely:** Whether the setting can be configured in remote settings.
+- **Overridable at language level:** Whether the setting supports language-specific overrides (for example, `"[typescript]": { ... }`).
+- **Settings Sync:** Settings marked with `machine` or `machine-overridable` scope are machine specific and excluded from Settings Sync by default.
 
 Below are example configuration scopes from the built-in Git extension:
 
@@ -652,7 +808,7 @@ See the [Syntax Highlight Guide](/api/language-extensions/syntax-highlight-guide
 
 ## contributes.icons
 
-Contribute a new icon by ID, along with a default icon. The icon ID can then be used by the extension (or any other extensions that depend on the extension) anywhere a `ThemeIcon` can be used `new ThemeIcon("iconId")`, in [Markdown strings](/api/references/icons-in-labels#icon-in-labels) (`$(iconId)`), and as icons in certain contribution points.
+Contribute a new icon by ID, along with a default icon. The icon ID can then be used by the extension (or any other extensions that depend on the extension) anywhere a `ThemeIcon` can be used `new ThemeIcon("iconId")`, in [Markdown strings](/api/references/icons-in-labels#icons-in-labels) (`$(iconId)`), and as icons in certain contribution points.
 
 ```json
 {
@@ -722,7 +878,7 @@ Contribute a validation schema for a specific type of `json` file. The `url` val
 
 ## contributes.keybindings
 
-Contribute a key binding rule defining what command should be invoked when the user presses a key combination. See the [Key Bindings](/docs/getstarted/keybindings) topic where key bindings are explained in detail.
+Contribute a key binding rule defining what command should be invoked when the user presses a key combination. See the [Key Bindings](/docs/configure/keybindings) topic where key bindings are explained in detail.
 
 Contributing a key binding will cause the Default Keyboard Shortcuts to display your rule, and every UI representation of the command will now show the key binding you have added. And, of course, when the user presses the key combination the command will be invoked.
 
@@ -758,10 +914,10 @@ Contribute definition of a programming language. This will introduce a new langu
 The main effects of `contributes.languages` are:
 
 - Define a `languageId` that can be reused in other parts of VS Code API, such as `vscode.TextDocument.languageId` and the `onLanguage` Activation Events.
-  - You can contribute a human-readable using the `aliases` field. The first item in the list will be used as the human-readable label.
+  - You can contribute a human-readable label using the `aliases` field. The first item in the list will be used as the human-readable label.
 - Associate file name extensions (`extensions`), file names (`filenames`), file name [glob patterns](/docs/editor/glob-patterns) (`filenamePatterns`), files that begin with a specific line (such as hashbang) (`firstLine`), and `mimetypes` to that `languageId`.
 - Contribute a set of [Declarative Language Features](/api/language-extensions/overview#declarative-language-features) for the contributed language. Learn more about the configurable editing features in the [Language Configuration Guide](/api/language-extensions/language-configuration-guide).
-- Contribute an icon which can be used as in file icon themes if theme does not contain an icon for the language
+- Contribute an icon which can be used in file icon themes if the active theme does not contain an icon for the language. Learn more in [Language default icons](/api/extension-guides/file-icon-theme#language-default-icons).
 
 ### language example
 
@@ -785,6 +941,152 @@ The main effects of `contributes.languages` are:
   }
 }
 ```
+
+## contributes.languageModelChatProviders
+
+Contributes a language model chat provider to VS Code, enabling extensions to supply custom language models that users can select in the model picker. Each provider manages its own set of models and handles chat requests on their behalf.
+
+Register one entry per provider, giving it a unique `vendor` ID. Then use `vscode.lm.registerLanguageModelChatProvider` in your extension activation to wire up the implementation.
+
+```json
+{
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "my-provider",
+        "displayName": "My Provider"
+      }
+    ]
+  }
+}
+```
+
+To let users configure the provider (for example, to enter API keys), add a `configuration` schema. Mark sensitive fields with `"secret": true` so they are stored securely:
+
+
+### languageModelChatProviders properties
+
+| Property | Type | Required | Description |
+| -------- | ---- | -------- | ----------- |
+| `vendor` | `string` | Yes | Unique identifier for the provider, used as the first argument to `vscode.lm.registerLanguageModelChatProvider`. |
+| `displayName` | `string` | Yes | Human-readable name shown in the model picker UI. |
+| `configuration` | `object` | No | A JSON schema describing configuration options for the provider (for example, API keys). Properties can be marked `"secret": true` to store them securely. This is the recommended way to let users configure a provider. |
+| `managementCommand` | `string` | No | _Deprecated. Use `configuration` instead._ Command ID that opens a UI for managing this provider. Must be declared in `contributes.commands`. |
+| `when` | `string` | No | A [when clause](/api/references/when-clause-contexts) that controls whether this provider appears in the Manage Models list. |
+
+See the [Language Model Chat Provider API guide](/api/extension-guides/ai/language-model-chat-provider) for full implementation details.
+
+## contributes.languageModelTools
+
+Contributes [language model tools](/api/extension-guides/ai/tools) that the language model can invoke automatically as part of an agentic coding workflow. Tools extend agent mode with domain-specific capabilities such as querying databases, calling external APIs, or interacting with the editor.
+
+Define each tool in the `contributes.languageModelTools` section, then register the implementation with `vscode.lm.registerTool` in your extension activation.
+
+```json
+{
+  "contributes": {
+    "languageModelTools": [
+      {
+        "name": "my-extension_queryDatabase",
+        "displayName": "Query Database",
+        "modelDescription": "Executes a read-only SQL query against the project database and returns the results as JSON. Use this tool when the user asks about data stored in the database.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "queryDatabase",
+        "icon": "$(database)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "The SQL SELECT statement to execute."
+            }
+          },
+          "required": ["query"]
+        }
+      }
+    ]
+  }
+}
+```
+
+### languageModelTools properties
+
+| Property | Type | Required | Description |
+| -------- | ---- | -------- | ----------- |
+| `name` | `string` | Yes | Unique name of the tool used in the extension implementation. Use the `{verb}_{noun}` format and prefix with your extension name to avoid collisions. |
+| `displayName` | `string` | Yes | User-friendly name displayed in the UI. |
+| `modelDescription` | `string` | Yes | Description used by the language model to decide when and how to invoke the tool. Be precise: explain what the tool does, what it returns, and when it should or should not be used. |
+| `userDescription` | `string` | No | User-facing description displayed in the UI alongside the tool name. |
+| `canBeReferencedInPrompt` | `boolean` | No | Set to `true` to allow the tool to be used by agents or referenced via `#` in a chat prompt. When `true`, users can enable or disable the tool in the Chat view. |
+| `toolReferenceName` | `string` | No | The name users type after `#` to reference this tool in a chat prompt (for example, `#queryDatabase`). Required when `canBeReferencedInPrompt` is `true`. |
+| `icon` | `string` | No | Icon shown in the UI, using the [icon ID](/api/references/icons-in-labels) format (for example, `$(database)`). |
+| `inputSchema` | `object` | No | JSON Schema that describes the tool's input parameters. The schema must describe an `object` with typed properties. |
+| `when` | `string` | No | A [when clause](/api/references/when-clause-contexts) that controls when the tool is available. For example, restrict a debugging tool with `"debugState == 'running'"`. |
+| `tags` | `string[]` | No | Tags used to categorize or group the tool. |
+
+See the [Language Model Tool API guide](/api/extension-guides/ai/tools) for implementation details, including how to handle confirmations, stream results, and define typed input parameters.
+
+## contributes.localizations
+
+Contribute display language translations for VS Code or other extensions (commonly used in Language Pack extensions).
+
+Here is an example `localizations` contribution:
+
+```json
+{
+  "contributes": {
+    "localizations": [
+      {
+        "languageId": "es",
+        "languageName": "Spanish",
+        "localizedLanguageName": "Español",
+        "translations": [
+          {
+            "id": "vscode",
+            "path": "./translations/main.i18n.json"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Each entry in the `localizations` array supports the following properties:
+
+- `languageId` - (required) Identifier of the language into which the display strings are translated (for example, `"es"` or `"zh-cn"`).
+- `languageName` - Name of the language in English.
+- `localizedLanguageName` - Name of the language in the contributed language.
+- `translations` - (required) Array of translation entries associated with the language. Each item requires:
+  - `id` - Identifier of VS Code or the extension that the translation targets. Use `"vscode"` for VS Code itself, or `publisherId.extensionName` for an extension.
+  - `path` - Relative path to the JSON file containing the translations for the language.
+
+## contributes.mcpServerDefinitionProviders
+
+Contribute Model Context Protocol (MCP) server definition providers. Define each provider collection in `contributes.mcpServerDefinitionProviders`, then register its implementation with `vscode.lm.registerMcpServerDefinitionProvider` in your extension activation.
+
+Here is an example `mcpServerDefinitionProviders` contribution:
+
+```json
+{
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "exampleProvider",
+        "label": "Example MCP Server Provider"
+      }
+    ]
+  }
+}
+```
+
+Each entry in the `mcpServerDefinitionProviders` array supports the following properties:
+
+- `id` - (required) Unique identifier for the MCP server collection, matching the ID passed to `vscode.lm.registerMcpServerDefinitionProvider`.
+- `label` - (required) Human-readable display name for the collection.
+- `when` - (optional) A [when clause](/api/references/when-clause-contexts) controlling when the collection is enabled.
+
+See the [MCP extension guide](/api/extension-guides/ai/mcp#register-an-mcp-server-in-your-extension) for implementation details.
 
 ## contributes.menus
 
@@ -813,6 +1115,7 @@ Currently extension writers can contribute to:
 - `debug/hover/context` - Debug hover view context menu
 - `debug/createConfiguration` - Debug create configuration menu
 - `editor/context` - editor context menu
+- `editor/context/copy` - **Copy as** submenu in the editor context menu
 - `editor/lineNumber/context` - editor line number context menu
 - `editor/title` - editor title menu bar
 - `editor/title/context` - editor title context menu
@@ -830,24 +1133,47 @@ Currently extension writers can contribute to:
 - `scm/resourceFolder/context` - [SCM resource folders](/api/extension-guides/scm-provider#menus) menus
 - `scm/resourceState/context` - [SCM resources](/api/extension-guides/scm-provider#menus) menus
 - `scm/change/title` - [SCM change title](/api/extension-guides/scm-provider#menus) menus
+- `scm/repository` - [SCM repository menu](/api/extension-guides/scm-provider#menus)
 - `scm/sourceControl`- [SCM source control menu](/api/extension-guides/scm-provider#menus)
 - `terminal/context` - terminal context menu
 - `terminal/title/context` - terminal title context menu
 - `testing/item/context` - Test Explorer item context menu
 - `testing/item/gutter` - menu for a gutter decoration for a test item
-- `timeline/title` - Timeline view title menu bar
-- `timeline/item/context` - Timeline view item context menu
+- `timeline/title` - [Timeline view title menu](/api/extension-guides/timeline.md#add-timeline-actions)
+- `timeline/item/context` - [Timeline view item context menu](/api/extension-guides/timeline.md#add-timeline-actions)
 - `touchBar` - macOS Touch Bar
 - `view/title` - [View title menu](/api/references/contribution-points#contributes.views)
 - `view/item/context` - [View item context menu](/api/references/contribution-points#contributes.views)
 - `webview/context` - any [webview](/api/extension-guides/webview) context menu
 - Any [contributed submenu](/api/references/contribution-points#contributes.submenus)
 
-> **Note 1:** When a command is invoked from a (context) menu, VS Code tries to infer the currently selected resource and passes that as a parameter when invoking the command. For instance, a menu item inside the Explorer is passed the URI of the selected resource and a menu item inside an editor is passed the URI of the document.
-
-> **Note 2:** Commands of menu items contributed to `editor/lineNumber/context` are also passed the line number. Additionally these items can reference the `editorLineNumber` context key in their `when` clauses, for example by using the `in` or `not in` operators to test it against an array-valued context key managed by the extension.
-
 In addition to a title, a contributed command can specify the icon which VS Code will show when the invoking menu item is represented as a button, for example on a title menu bar.
+
+### Menu command arguments
+
+When you invoke an extension command from a menu, {% data variables.product.prodname_vscode_shortname %} passes context from that menu to the handler registered with `vscode.commands.registerCommand`. The arguments depend on the menu location:
+
+| Menu location | Arguments passed to the handler, in order |
+| --- | --- |
+| `editor/context` | The `Uri` of the document in which you opened the context menu. |
+| `editor/context/copy` | The `Uri` of the document in which you opened the context menu. |
+| `explorer/context` | The `Uri` of the file or folder on which you opened the context menu, followed by an array of selected resource URIs. If the target is part of a multiple selection, the array contains that selection. Otherwise, it contains only the target resource. |
+| `editor/title` | The editor's resource `Uri`, followed by an editor context object containing `groupId`. |
+| `editor/title/context` | The target editor's resource `Uri`, followed by an editor context object containing `groupId` and `editorIndex`. |
+| `timeline/title` | The `Uri` of the file or folder whose timeline is shown, or `undefined` for the workspace timeline. |
+| `timeline/item/context` | The `TimelineItem`, the timeline's resource `Uri` (or `undefined` for the workspace timeline), the provider ID, and the selected items from that provider when the target belongs to a multi-selection. Otherwise, the fourth argument is `undefined`. |
+
+The editor context identifies an editor group and, for a tab context menu, the editor's index in that group. A `groupId` is an internal group identifier, not a `ViewColumn`. Prefer the resource URI when your command operates on a document. For editors without a resource URI, the context object is the first argument.
+
+If you open the Explorer context menu on empty space, the first argument is the workspace folder URI when there is only one workspace folder, or an empty object otherwise. The selected resources array is empty. Check that the argument is a URI before using it as a resource.
+
+Commands contributed to `editor/lineNumber/context` receive an object with `uri` and `lineNumber` properties. The `uri` is the document URI and `lineNumber` is the one-based line number. These menu items can also reference the `editorLineNumber` context key in their `when` clauses, for example by using the `in` or `not in` operators with an array-valued context key managed by the extension.
+
+Other menus supply context specific to their feature. For example, `view/item/context` in an extension's [Tree View](/api/extension-guides/tree-view.md#view-actions) passes the tree element supplied by its `TreeDataProvider`. If the target belongs to a multiple selection, a second argument contains the selected elements. Otherwise, the second argument is `undefined`. For Source Control menu arguments, see [Source Control menus](/api/extension-guides/scm-provider.md#menus).
+
+Timeline item commands receive the provider extension's original items when handled by that extension. Other extensions receive read-only copies without the `command` property. See [Timeline actions](/api/extension-guides/timeline.md#add-timeline-actions) for examples and selection context keys.
+
+These menu arguments are not automatically supplied when you invoke the same command from the Command Palette or a keyboard shortcut. See [Command handler arguments](/api/extension-guides/command.md#command-handler-arguments) for the other invocation methods and an example that handles a missing resource.
 
 ### menu example
 
@@ -870,7 +1196,7 @@ Here's a command menu item:
 }
 ```
 
-![menus extension point example](images/contribution-points/menus.png)
+The `resourceLangId == markdown` condition matches the language of the editor's resource, so this menu item applies to Markdown source files. It does not identify a Markdown preview webview. To add an action to a webview panel's title, use `activeWebviewPanelId`; see [Editor title actions in the Webview guide](/api/extension-guides/webview#editor-title-actions).
 
 Similarly, here's a command menu item added to a particular view. The example below contributes to an arbitrary view like the terminal:
 
@@ -1018,6 +1344,77 @@ The order inside a group depends on the title or an order-attribute. The group-l
 }
 ```
 
+## contributes.notebookRenderer
+
+Contribute an output renderer for notebooks. Notebook renderers are responsible for taking cell output data with specific MIME types and displaying rich visual representations in notebook cells (ranging from plain text and images to interactive web components).
+
+Here is a basic `notebookRenderer` contribution:
+
+```json
+{
+  "contributes": {
+    "notebookRenderer": [
+      {
+        "id": "my-notebook-renderer",
+        "displayName": "My Custom Output Renderer",
+        "entrypoint": "./out/renderer.js",
+        "mimeTypes": [
+          "application/vnd.my-custom-format+json",
+          "text/x-custom-data"
+        ]
+      }
+    ]
+  }
+}
+```
+
+`notebookRenderer` is an array, so your extension can contribute multiple output renderers.
+
+- `id` - Unique identifier for the notebook renderer.
+- `displayName` - Human-readable name of the renderer, displayed in VS Code's UI (such as output format pickers).
+- `entrypoint` - Path to the script loaded in the webview to render output. Can be:
+  - A string path relative to the extension root (for example, `"./out/renderer.js"`).
+  - An object specifying `path` and `extends` to augment an existing renderer (for example, `{"extends": "vscode.markdown-it-renderer", "path": "./out/customMarkdown.js"}`).
+- `mimeTypes` - Array of MIME types that the renderer handles. Output with matching MIME types will be routed to this renderer.
+- `requiresMessaging` - (optional) Defines if communication with the extension host via `createRendererMessaging` is required. Possible values are `"always"`, `"optional"`, and `"never"` (default).
+
+You can learn more in the [Notebooks](/api/extension-guides/notebook#notebook-renderer) extension guide.
+
+## contributes.notebooks
+
+The `notebooks` contribution point is how your extension tells VS Code about the notebook document providers it supports. VS Code uses this to determine which notebook type to associate with matching files and how to identify your notebook in the UI.
+
+Here is a basic `notebooks` contribution:
+
+```json
+{
+  "contributes": {
+    "notebooks": [
+      {
+        "type": "my-custom-notebook",
+        "displayName": "My Custom Notebook",
+        "selector": [
+          {
+            "filenamePattern": "*.customnb"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+`notebooks` is an array, so your extension can contribute multiple notebook types.
+
+- `type` - Unique identifier for the notebook type. This is used in code when registering your notebook serializer with `vscode.workspace.registerNotebookSerializer` and controllers with `vscode.notebooks.createNotebookController`.
+- `displayName` - Human-readable name of the notebook type displayed in VS Code's UI.
+- `selector` - Specifies which files the notebook is enabled for. An array of objects containing:
+  - `filenamePattern` - A glob pattern matching file names or extensions (for example, `"*.customnb"` or `"**/notebooks/*.json"`).
+  - `excludeFileNamePattern` - (optional) A glob pattern specifying files to exclude from matching this notebook type.
+- `priority` - (optional, deprecated) Controls if the notebook editor is enabled automatically when opening a matching file. Possible values are `"default"` (attempt to use by default) and `"option"` (not default, but selectable by the user). Can be overridden by the user with the `workbench.editorAssociations` setting.
+
+You can learn more in the [Notebooks](/api/extension-guides/notebook) extension guide.
+
 ## contributes.problemMatchers
 
 Contribute problem matcher patterns. These contributions work in both the output panel runner and in the terminal runner. Below is an example to contribute a problem matcher for the gcc compiler in an extension:
@@ -1060,7 +1457,7 @@ This problem matcher can now be used in a `tasks.json` file via a name reference
 }
 ```
 
-Also see: [Defining a Problem Matcher](/docs/debugtest/tasks#_defining-a-problem-matcher)
+Also see: [Defining a Problem Matcher](/docs/debugtest/tasks.md#defining-a-problem-matcher)
 
 ## contributes.problemPatterns
 
@@ -1177,7 +1574,7 @@ See the [Semantic Highlighting Guide](/api/language-extensions/semantic-highligh
 
 ## contributes.snippets
 
-Contribute snippets for a specific language. The `language` attribute is the [language identifier](/docs/languages/identifiers) and the `path` is the relative path to the snippet file, which defines snippets in the [VS Code snippet format](/docs/editing/userdefinedsnippets#_snippet-syntax).
+Contribute snippets for a specific language. The `language` attribute is the [language identifier](/docs/languages/identifiers) and the `path` is the relative path to the snippet file, which defines snippets in the [VS Code snippet format](/docs/editing/userdefinedsnippets.md#snippet-syntax).
 
 The example below shows adding snippets for the Go language.
 
@@ -1219,7 +1616,7 @@ In addition to a title, commands can also define icons that VS Code will show in
 
 ## contributes.taskDefinitions
 
-Contributes and defines an object literal structure that allows to uniquely identify a contributed task in the system. A task definition has at minimum a `type` property but it usually defines additional properties. For example a task definition for a task representing a script in a package.json file looks like this:
+Contributes and defines an object literal structure for uniquely identifying a contributed task in the system. A task definition has at minimum a `type` property but it usually defines additional properties. For example a task definition for a task representing a script in a package.json file looks like this:
 
 ```json
 {
@@ -1559,7 +1956,7 @@ SVGs are recommended for images given their ability to scale and their support f
 
 ### Completion events
 
-By default, if no `completionEvents` events are provided, the step will be checked off when any of it's buttons are clicked, or if the step has no buttons, when it is opened. If finer control is required, a list of `completionEvents` can be provided.
+By default, if no `completionEvents` events are provided, the step will be checked off when any of its buttons are clicked, or if the step has no buttons, when it is opened. If finer control is required, a list of `completionEvents` can be provided.
 
 Available completion events include:
 

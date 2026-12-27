@@ -1,122 +1,99 @@
 ---
 ContentId: 164299e8-d27d-40b9-8b8d-a6e05df8ac69
-DateApproved: 10/03/2025
-MetaDescription: Build, test, and deploy AI applications with AI Toolkit for Visual Studio Code. Features model playground, prompt engineering, batch evaluation, fine-tuning, and multi-modal support for LLMs and SLMs.
+DateApproved: 03/12/2026
+MetaDescription: Build, test, and deploy AI apps and agents with Foundry Toolkit for {% data variables.product.prodname_vscode %}.
+MetaSocialImage: images/overview/initial-view.png
 ---
-# AI Toolkit for Visual Studio Code
+# Foundry Toolkit for {% data variables.product.prodname_vscode %}
 
-AI Toolkit for Visual Studio Code is a comprehensive extension that empowers developers and AI engineers to build, test, and deploy intelligent applications using generative AI models. Whether you're working locally or in the cloud, AI Toolkit provides an integrated development environment for the complete AI application lifecycle.
+Foundry Toolkit is an extension for building, testing, deploying, evaluating, and monitoring AI applications and agents in {% data variables.product.prodname_vscode %}. It brings local development tools and access to Microsoft Foundry resources into one workspace.
 
-AI Toolkit offers seamless integration with popular AI models from providers like OpenAI, Anthropic, Google, and GitHub, while also supporting local models through ONNX and Ollama. From model discovery and experimentation to prompt engineering and deployment, AI Toolkit streamlines your AI development workflow within VS Code.
+Use Toolkit to create agents, connect tools and knowledge, experiment with models, and investigate application behavior. This overview helps you choose a starting point and find the guide for your task, whether you are exploring an idea or working on an existing application.
 
-## Key features
+## Choose your starting point
 
-| Feature | Description | Screenshot |
-|---------|-------------|------------|
-| [Model Catalog](/docs/intelligentapps/models.md) | Discover and access AI models from multiple sources including GitHub, ONNX, Ollama, OpenAI, Anthropic, and Google. Compare models side-by-side and find the perfect fit for your use case. | ![Screenshot showing the AI Toolkit Model Catalog interface with various AI model options](./images/overview/catalog.png) |
-| [Playground](/docs/intelligentapps/playground.md) | Interactive chat environment for real-time model testing. Experiment with different prompts, parameters, and multi-modal inputs including images and attachments. | ![Screenshot showing the AI Toolkit Playground interface with chat messaging and model parameter controls](./images/overview/playground.png) |
-| [Agent Builder](/docs/intelligentapps/agentbuilder) | Streamlined prompt engineering and agent development workflow. Create sophisticated prompts, integrate MCP tools, and generate production-ready code with structured outputs. | ![Screenshot showing the Agent Builder interface for creating and managing AI agents](./images/overview/agent-builder.png) |
-| [Bulk Run](/docs/intelligentapps/bulkrun) | Execute batch prompt testing across multiple models simultaneously. Ideal for comparing model performance and testing at scale with various input scenarios. | ![Screenshot showing the Bulk Run interface for batch testing prompts across multiple AI models](./images/overview/bulk-run.png) |
-| [Model Evaluation](/docs/intelligentapps/evaluation) | Comprehensive model assessment using datasets and standard metrics. Measure performance with built-in evaluators (F1 score, relevance, similarity, coherence) or create custom evaluation criteria. | ![Screenshot showing the Model Evaluation interface with metrics and performance analysis tools](./images/overview/eval.png) |
-| [Fine-tuning](/docs/intelligentapps/finetune) | Customize and adapt models for specific domains and requirements. Train models locally with GPU support or leverage Azure Container Apps for cloud-based fine-tuning. | ![Screenshot showing the Fine-tuning interface with model adaptation and training controls](./images/overview/fine-tune.png) |
-| [Model Conversion](/docs/intelligentapps/modelconversion) | Convert, quantize, and optimize machine learning models for local deployment. Transform models from Hugging Face and other sources to run efficiently on Windows with CPU, GPU, or NPU acceleration. | ![Screenshot showing the Model Conversion interface with tools for optimizing and transforming AI models](./images/overview/conversion.png) |
-| [Tracing](/docs/intelligentapps/tracing) | Monitor and analyze the performance of your AI applications. Collect and visualize trace data to gain insights into model behavior and performance. | ![Screenshot showing the Tracing interface with tools for monitoring AI applications](./images/overview/tracing.png) |
+Start with the task that matches your project, whether you are creating an agent, exploring an idea, or investigating an existing application.
 
-## Who is AI Toolkit for?
+| Goal | Toolkit capabilities | Get started |
+| --- | --- | --- |
+| Build an application or agent. | Agent Builder, hosted-agent samples, and {% data variables.product.prodname_copilot_short %} tools and skills. | [Choose an agent development route](/docs/intelligentapps/create-agents.md). |
+| Connect an agent to information and actions. | Tool Catalog, configured connections, and knowledge resources. | [Discover and configure tools](/docs/intelligentapps/tool-catalog.md). |
+| Explore a model's capabilities. | Model Catalog, chat and image playgrounds, and model client samples. | [Discover and set up a model](/docs/intelligentapps/models.md). |
+| Investigate behavior and measure quality. | Agent Inspector, tracing, and dataset-based evaluation. | [Debug an agent](/docs/intelligentapps/agent-inspector.md) or [run evaluations](/docs/intelligentapps/evaluation.md). |
+| Deploy and test an agent in Foundry. | Hosted-agent deployment, remote playgrounds, and project resource management. | [Deploy a hosted agent](/docs/intelligentapps/hosted-agents.md#deploy-your-hosted-agent). |
 
-AI Toolkit is designed for anyone working with generative AI, from beginners to experts:
+## Build applications and agents
 
-### Developers
-* **App developers** building AI-powered applications who need to integrate language models
-* **Full-stack developers** looking to add intelligent features to web and desktop applications
-* **Mobile developers** prototyping AI functionality before production deployment
+An agent combines a model with instructions, tools, or application logic to complete a task. Toolkit provides different ways to create and iterate on that behavior:
 
-### AI engineers & data scientists
-* **AI engineers** fine-tuning models for specific domains and deploying to production
-* **Data scientists** evaluating model performance and comparing different approaches
-* **ML engineers** converting and optimizing models for efficient local deployment
+* Use [Agent Builder](/docs/intelligentapps/agentbuilder.md) to configure a prompt agent's instructions and supported tools. You maintain the configuration, connections, and saved versions without a hosted-agent code project.
+* Use [hosted-agent samples](/docs/intelligentapps/hosted-agents.md) or [{% data variables.product.prodname_copilot_short %}-assisted coding](/docs/intelligentapps/copilot-tools.md) when you need custom logic, dependencies, or code-based orchestration. You maintain the code, tests, packaging, and deployment configuration.
 
-### Researchers and educators
-* **AI researchers** experimenting with different models and prompt engineering techniques
-* **Educators** teaching AI concepts and demonstrating model capabilities
-* **Students** learning about generative AI and hands-on model interaction
+Connect agents to external information and actions through [Tool Catalog](/docs/intelligentapps/tool-catalog.md). Use the selected project's knowledge resources when the task requires retrieval from your data. Available integrations depend on the agent, model, service, and permissions.
 
-### Key use cases
-* Explore and evaluate models from providers like Anthropic, OpenAI, and GitHub
-* Run models locally using ONNX and Ollama for privacy and cost control
-* Build and test agents with prompt generation and MCP tool integrations
-* Convert and optimize models for deployment across different hardware configurations
+Samples and coding assistance are creation methods, while workflows coordinate steps or agents. Routines (Preview) schedule or trigger an existing agent. See [Create agents](/docs/intelligentapps/create-agents.md) for the distinctions and supported starting points.
+
+## Explore and customize models
+
+Use [Model Catalog](/docs/intelligentapps/models.md) to find and deploy Foundry models, connect provider-hosted endpoints, or add supported local models. The source you choose determines where inference runs and which credentials, deployments, or runtime components you maintain.
+
+In [Model Playground](/docs/intelligentapps/playground.md), test prompts and model-specific parameters, compare chat responses, or generate images with a supported image-generation deployment. Use its client code samples to integrate a model into an application. A client sample is not a complete agent project or a deployed service.
+
+For specialized model work, Toolkit also provides [fine-tuning](/docs/intelligentapps/finetune.md), [model conversion](/docs/intelligentapps/modelconversion.md), and [Model Profiling (Preview)](/docs/intelligentapps/profiling.md). These experiences have model-specific, runtime-specific, and hardware-specific requirements.
+
+## Test, evaluate, and monitor
+
+Use different tools to answer different development questions. An interactive test helps you inspect one execution; repeatable evaluations help you compare behavior across changes.
+
+* **[Agent Inspector](/docs/intelligentapps/agent-inspector.md):** Send requests to a locally running agent, inspect responses and tool calls, and debug its code. Available views depend on the agent's protocol and instrumentation.
+* **[Evaluation](/docs/intelligentapps/evaluation.md):** Assess models, prompts, and agents with datasets, built-in evaluators, or custom criteria. Choose local tests or Foundry evaluation based on your workflow.
+* **[Tracing](/docs/intelligentapps/tracing.md):** Collect local telemetry or inspect hosted-agent traces to investigate model calls, tool activity, latency, and failures. Live Inspector events and stored traces are separate data sources.
+
+Running your development tools or agent server locally does not mean every operation stays on your device. Requests to cloud models and live tools can consume quota, incur charges, or access external data.
+
+## Deploy and manage Foundry resources
+
+Select a Foundry project to work with its models, agents, tools, knowledge, and evaluations from Toolkit. The project provides the cloud context for resource operations, so confirm the target before creating or changing resources.
+
+For code-based agents, use [hosted-agent deployment](/docs/intelligentapps/hosted-agents.md#deploy-your-hosted-agent) to deploy source code or a container image. After deployment, use the Hosted Agent Playground to test the remote agent and inspect its behavior. Local test results do not replace verification of the deployed version and its access to dependencies.
+
+Saving a prompt-agent version, deploying hosted-agent code, and publishing an agent application are separate operations. Follow the [Foundry agent lifecycle](https://learn.microsoft.com/azure/foundry/agents/concepts/development-lifecycle) for service identity, permissions, publication, and production operations.
 
 ## Install and setup
 
-### Quick installation
-The fastest way to get started is by installing the extension through the Visual Studio Marketplace:
+Install the current public extension, then follow the prerequisites for your chosen workflow. Foundry Toolkit includes the capabilities previously provided by the separate Microsoft Foundry extension.
 
-> <a class="install-extension-btn" href="vscode:extension/ms-windows-ai-studio.windows-ai-studio">Install the AI Toolkit for VS Code</a>
+1. Install [{% data variables.product.prodname_vscode %}](/download) and the [.NET Runtime](https://learn.microsoft.com/dotnet/core/install/).
+2. In the Activity Bar, select **Extensions** and search for **Foundry Toolkit for {% data variables.product.prodname_vscode_shortname %}**.
+3. Select the [Foundry Toolkit extension published by Microsoft](https://marketplace.visualstudio.com/items?itemName=ms-windows-ai-studio.windows-ai-studio), then select **Install**.
+4. Open **Foundry Toolkit** from the Activity Bar.
+5. For cloud resources, [sign in and select a Foundry project](https://learn.microsoft.com/azure/foundry/how-to/develop/set-up-foundry-project-visual-studio-code). For local inference or an existing provider endpoint, follow the corresponding [model setup procedure](/docs/intelligentapps/models.md#add-or-connect-a-model).
 
-After successful installation, the AI Toolkit icon appears in the Activity Bar.
+Azure sign-in is required when you use Foundry resources, but not for every local development task. Agent frameworks, model runtimes, and tool connections have their own prerequisites, which are covered in their task guides.
 
-### Manual installation
+Under **Help And Feedback**, open **What's New** to review changes in your installed version. The [public changelog](https://microsoft.github.io/foundry-dev-tools/) identifies released features and previews.
 
-You can also install AI Toolkit extension manually from the Visual Studio Code Marketplace. Follow the steps detailed in [Install an extension](/docs/configure/extensions/extension-marketplace#_install-an-extension).
+## Explore Foundry Toolkit
 
-> [!TIP]
-   Alternatively, select the Extensions icon in the Activity Bar.
+The Toolkit sidebar separates the resources you have from the actions you can take.
 
-* Search for **AI Toolkit for Visual Studio Code** and select **Install** from search results.
+| Section | Use it to |
+| --- | --- |
+| **My Resources** | Open models, agents, tools, knowledge, and evaluations in the selected Foundry project, or manage local resources and recent items. |
+| **Developer Tools** | Discover models and tools, build and test applications, and inspect evaluations and telemetry. |
+| **Help And Feedback** | Ask Copilot, open getting-started material, read documentation and release notes, or report an issue. |
 
-   ![Screenshot showing the AI Toolkit extension in the VS Code Marketplace with the install button](./images/overview/install-2.png)
+The following example shows these three sections in the default lifecycle layout. Tool availability depends on your platform and installed runtime components.
 
-> [!TIP]
-> Check the **What's New** page after installation to see detailed features for each version.
-* After successful installation, the AI Toolkit icon appears in the Activity Bar.
+<!-- TODO: Have a human capture the current public Toolkit sidebar in VS Code Insiders and review or replace this image. Hide or redact account and resource details. -->
+![Screenshot showing the Foundry Toolkit sidebar with My Resources, Developer Tools, and Help And Feedback sections.](./images/overview/initial-view.png)
 
+In the default layout, **Developer Tools** groups actions under **Discover**, **Build**, and **Monitor**. Use the catalogs to find models and tools, the build tools to create and test agents or models, and the monitoring tools to investigate behavior and quality.
 
-## Explore AI Toolkit
-
-AI Toolkit opens in its own view, with the AI Toolkit icon now displayed on the VS Code Activity Bar. The extension has several main sections: My Resources, Model Tools, Agent and Workflow Tools, MCP Workflow, and Help and Feedback.
-
-![Screenshot showing the AI Toolkit Extension with highlighted sections."](./images/overview/initial-view.png)
-
-- **My Resources**: This section contains the resources you have access to in AI Toolkit. The **My Resources** section is the main view for interacting with your Azure AI resources. It contains the following subsections:
-  - **Models**: This section contains the models you can use to build and deploy for your AI applications. The **Models** view is where you can find your deployed models in AI Toolkit.
-  - **Agents**: This section contains your AI Toolkit deployed agents.
-  - **MCP Servers**: This section contains the MCP Servers you're working with in AI Toolkit.
-
-- **Model Tools**: This section contains the model tools you can use to build and deploy your AI applications. The **Model Tools** view is where you can find the tools available to deploy and then work with your deployed models. It contains the following subsections:
-    - **Model Catalog**: The model catalog lets you discover and access AI models from multiple sources including GitHub, ONNX, Ollama, OpenAI, Anthropic, and Google. Compare models side-by-side and find the right model for your use case.
-    - **Model Playground**: The model playground provides an interactive environment to experiment with generative AI models. Test various prompts, adjust model parameters, compare responses from different models and explore multi-modal capabilities by attaching different types of input files.
-    - **Conversion**: The model conversion tool helps you convert, quantize, optimize, and evaluate the pre-built machine learning models on your local Windows platform.
-   - **Fine-tuning**: This tool allows you to use your custom dataset to run fine-tuning jobs on a pre-trained model in a local computing environment with GPU or in the cloud (Azure Container Apps) with GPU.
-
-- **Agent and Workflow Tools**: This section is where you can find the tools available to deploy and then work with your deployed agents in AI Toolkit. It contains the following subsections:
-    - **Agent Builder**:  Create and deploy agents easily.
-    - **Bulk Run**: Test agents and prompts against multiple test cases in batch mode.
-    - **Evaluation**: Evaluate models, prompts, and agents by comparing their outputs to ground truth data and computing evaluation metrics.
-    - **Tracing**: Trace capabilities to help you monitor and analyze the performance of your AI applications.
-
-- **MCP Workflow**: This section contains tools you use to add an existing MCP server or to create a new one. It contains the following subsections:
-    - **Add MCP Server**: The link for adding and working with an existing MCP server.
-    - **Create new MCP Server**: The link for creating and deploying new MCP servers in AI Toolkit.
-
-- **Help and Feedback**: This section contains links to the Azure AI Foundry documentation, feedback, support, and the Microsoft Privacy Statement. It contains the following subsections:
-    - **Documentation**: The link to the Azure AI Foundry Extension documentation.
-    - **Resources**: The link to the AI Toolkit Tutorials Gallery, a collection of tutorials to help you get started with AI Toolkit.
-    - **Get Started**: The link to the getting started walkthrough to help you learn the basics of AI Toolkit.
-    - **What's New**: The link to the AI Toolkit release notes.
-    - **Report Issues on GitHub**: The link to the Azure AI Foundry extension GitHub repository issues page.
-
-## Get started with AI Toolkit
-
-The AI Toolkit has a getting started walkthrough that you can use to learn the basics of the AI Toolkit. The walkthrough takes you through the playground, where you can use chat to interact with AI models.
-
-1. Select the AI Toolkit view in the Activity Bar
-
-1. In the **Help and Feedback** section, select **Get Started** to open the walkthrough
-
-    ![Screenshot showing the AI Toolkit view in the Side Bar, and the getting started walkthrough.](./images/overview/get-started.png)
+For Foundry deployments, Toolkit uses your selected project as its default cloud context. Confirm that project before you create resources. The [Foundry project setup guide](https://learn.microsoft.com/azure/foundry/how-to/develop/set-up-foundry-project-visual-studio-code) covers sign-in, project selection, and switching projects.
 
 ## Next steps
 
-- Get more information about [adding generative AI models](/docs/intelligentapps/models.md) in AI Toolkit
-- Use the [model playground](/docs/intelligentapps/playground.md) to interact with models
+* [Choose an agent type and creation route](/docs/intelligentapps/create-agents.md).
+* [Experiment with models in the Playground](/docs/intelligentapps/playground.md).
+* [Evaluate models, prompts, and agents](/docs/intelligentapps/evaluation.md).

@@ -1,0 +1,31 @@
+{
+  "featured": {
+    "title": "Get to know VS Code",
+    "description": "Understand how projects, language tools, and optional AI fit together, then choose your first hands-on task.",
+    "link": "/docs/getstarted/what-is-vscode",
+    "image": "/assets/docs/getstarted/overview/vscode-overview.png"
+  },
+  "highlights": [
+    {
+      "type": "release",
+      "title": "Keep agent work moving across devices",
+      "description": "Share sessions through GitHub environments, keep automations running after disconnecting, hand off between agents, and edit Markdown visually.",
+      "link": "/updates/v1_151",
+      "image": "/assets/updates/1_151/release-highlights.webp"
+    },
+    {
+      "type": "blog",
+      "title": "VS Code Sweeper: reviewing 25,000 issues",
+      "description": "Learn how the VS Code team used AI to review 25,000 open issues and what it took before a bot could close one.",
+      "link": "/blogs/2026/12/10/vscode-sweeper",
+      "image": "/assets/blogs/2026/12/10/vscode-sweeper-social-image.png"
+    },
+    {
+      "type": "documentation",
+      "title": "Build your first app with AI",
+      "description": "Build a small web app with an AI agent, test it in the browser, and review the generated changes.",
+      "link": "/docs/agents/quickstart",
+      "image": "/assets/docs/agents/agents-quickstart/editor-integrated-browser-interaction.png"
+    }
+  ]
+}

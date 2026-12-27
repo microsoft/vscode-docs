@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "model-routers-editor",
+  "article": "docs/agent-customization/automatic-model-selection.md",
+  "channel": "insiders",
+  "execution": "attended",
+  "ai": "none",
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "entry": "sample.txt",
+    "environment": "sample"
+  },
+  "targets": {
+    "routersTree": {
+      "selector": ".model-routers-tree"
+    },
+    "addRouterButton": {
+      "selector": ".model-routers-add-button"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "routersTree",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "routersTree",
+      "text": "Daily Driver",
+      "match": "contains"
+    },
+    {
+      "kind": "wait-for",
+      "target": "addRouterButton",
+      "state": "visible"
+    }
+  ],
+  "capture": {
+    "mode": "prepared-session",
+    "surface": "editor",
+    "file": "model-routers-editor.png",
+    "alt": "Screenshot showing the Model Routers tab in the Language Models modal editor with a router, its routes, the Route switching toggle, and Add Router."
+  },
+  "privacy": {
+    "denyText": [
+      "@",
+      "Bearer ",
+      "ghp_",
+      "github_pat_"
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

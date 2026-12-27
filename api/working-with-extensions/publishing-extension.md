@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 7EA90618-43A3-4873-A9B5-61CC131CE4EE
-DateApproved: 10/09/2025
+DateApproved: 12/15/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: Learn how to publish Visual Studio Code extensions to the public Marketplace and share them with other developers.
@@ -61,34 +61,164 @@ The publishing tool checks the following constraints:
 
 Visual Studio Code uses [Azure DevOps](https://azure.microsoft.com/services/devops/) for its Marketplace services. This means that authentication, hosting, and management of extensions are provided through Azure DevOps.
 
-`vsce` can only publish extensions using [Personal Access Tokens](https://learn.microsoft.com/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate). You need to create at least one in order to publish an extension.
+> [!IMPORTANT]
+> On January 27, 2027, global Personal Access Tokens (PATs) in Azure DevOps are retired. To keep publishing extensions, use [secure automated publishing](#secure-automated-publishing-to-visual-studio-marketplace) with federated identity instead of PATs. For more information, see [Retirement of global Personal Access Tokens in Azure DevOps](https://devblogs.microsoft.com/devops/retirement-of-global-personal-access-tokens-in-azure-devops/).
 
-### Get a Personal Access Token
+### Secure automated publishing to Visual Studio Marketplace
 
-First off, follow the documentation to [create your own organization](https://learn.microsoft.com/azure/devops/organizations/accounts/create-organization) in Azure DevOps. In the following examples, the organization's name is `vscode`, you should use your new organization name as appropriate. Note that the organization's name doesn't necessarily have to be same as your publisher name.
+We recommend that extension publishing use federated identity to publish
+extensions without storing long-lived secrets such as Personal Access Tokens
+(PATs).
 
-1. From your organization's home page (for example: `https://dev.azure.com/vscode`), open the User settings dropdown menu next to your profile image and select **Personal access tokens**:
+| CI/CD provider | Secure publishing method |
+| -------------- | ------------------------ |
+| GitHub Actions | Publish with GitHub Actions and Trusted Publishing (see below). |
+| Azure Pipelines | Publish from Azure Pipelines with Microsoft Entra ID (see below). |
+| Other CI/CD providers | Marketplace Trusted Publishing isn't supported. |
 
-    ![Personal settings menu](images/publishing-extension/menu-pat.png)
+Marketplace Trusted Publishing doesn't currently support other OIDC providers.
+Support for additional providers might be added in the future.
 
-1. On the **Personal Access Tokens** page, select **New Token**:
+Both options remove stored publishing credentials and simplify credential
+management. For more information, see
+[Reduce PAT usage](https://devblogs.microsoft.com/devops/reducing-pat-usage-across-azure-devops/).
 
-    ![Create new token button](images/publishing-extension/new-token.png)
+#### Publish with GitHub Actions and Trusted Publishing
 
-1. In the Create a new personal access token modal, select the following details for the token:
+Trusted Publishing uses OpenID Connect (OIDC) to publish from GitHub Actions
+without storing a PAT as a repository secret.
 
-    - Name: any name you want for the token
-    - Organization: **All accessible organizations**
-    - Expiration (optional): set the desired expiration date for the token
-    - Scopes: **Custom defined**:
-      - click **Show all scopes** link below the **Scopes** section
-      - in the Scopes list, scroll to **Marketplace** and select **Manage** scope
+First, create a Trusted Publishing policy for the workflow:
 
-    ![Create personal access token](images/publishing-extension/create-token.png)
+1. Sign in to the
+   [Visual Studio Marketplace publisher management page](https://marketplace.visualstudio.com/manage).
+1. Open the publisher that owns your extension.
+1. Select **Trusted Publishing**.
+1. Expand **Create**, and enter the policy details:
+   - **Policy name**: A descriptive name, such as `Release workflow`.
+   - **Repository owner**: The exact GitHub organization or user login that
+     owns the repository, such as `contoso`.
+   - **Repository**: The repository name without the owner, such as
+     `sample-extension`.
+   - **Workflow**: The workflow filename under `.github/workflows`, such as
+     `publish.yml`.
+   - **Environment**: If the workflow uses a GitHub environment, enter its
+     exact name, such as `production`. Otherwise, leave this field empty.
+1. Select **Create**.
 
-1. Click **Create**.
+> [!NOTE]
+> For a private repository, run the configured workflow within 48 hours after
+> creating the policy. The first successful token exchange permanently
+> activates the policy.
 
-    You'll be presented with your newly created Personal Access Token. **Copy** it to the safe location, you'll need it to [create a publisher](#create-a-publisher).
+Next, grant the publishing job permission to request an OIDC token and publish
+with `vsce`:
+
+```yaml
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx @vscode/vsce publish --oidc
+```
+
+Trusted Publishing requires `@vscode/vsce` 4.0.0 or later, which requires Node.js 22 or later.
+
+The Marketplace credential expires after 15 minutes. Each GitHub OIDC token can
+be exchanged only once. For more information, see
+[Visual Studio Marketplace Trusted Publishing](https://aka.ms/vsm/trustedpublishing) and
+[Trusted Publishing in the `vscode-vsce` repository](https://github.com/microsoft/vscode-vsce#trusted-publishing).
+
+#### Publish from Azure Pipelines with Microsoft Entra ID
+
+1. Create a Service Connection (Azure DevOps)
+
+   - Navigate to **Project Settings → Service Connections**
+   - Create a new **Azure Resource Manager** connection
+   - Select **Workload Identity Federation (manual)**
+   - Save the connection in draft mode to collect required values later
+
+2. Create a Managed Identity (Azure)
+
+   - Create a **user-assigned managed identity** in Azure
+   - Assign the **Reader** role
+   - Record the following values: **Client ID**, **Tenant ID**, **Subscription** details
+
+3. Configure Federated Credentials
+
+   Establish link between Azure DevOps and Azure:
+
+   - Add a federated credential to the managed identity
+   - Exchange required values between systems:
+      * From Azure DevOps → Azure: **issuer and subject**
+      * From Azure → Azure DevOps: **client ID, tenant ID, subscription**
+   - In Azure DevOps, select **Verify and save**
+
+4. Grant Pipeline Access
+
+   - Open the service connection
+   - Grant access to the pipelines responsible for publishing
+
+5. Retrieve Managed Identity Resource ID (one-time)
+
+   - Run an Azure CLI task to retrieve the identity information:
+      ```yaml
+      steps:
+      - task: AzureCLI@2
+        displayName: 'Get identity details'
+        inputs:
+          azureSubscription: <ServiceConnectionName>
+          scriptType: pscore
+          scriptLocation: inlineScript
+          inlineScript: |
+            az rest -u https://app.vssps.visualstudio.com/_apis/profile/profiles/me --resource 499b84ac-1321-427f-aa17-267ca6975798
+      ```
+   - From the output JSON, capture the managed identity resource ID (the `id` field).
+
+6. Authorize the Identity in Visual Studio Marketplace
+
+   - Add the managed identity (using its resource ID) as a member of your publisher.
+   - Assign the **Contributor** role
+
+7. Configure the CI/CD Pipeline
+
+   - Set up your Azure Pipelines CI/CD workflow
+   - Replace PAT-based authentication with the identity-based approach
+
+8. Publish Using Managed Identity
+
+   - In your pipeline, generate a Microsoft Entra ID (AAD) access token via Azure CLI.
+   - Use the token with your publishing commands (for example: `vsce publish --azure-credential`).
+
+Sample YAML tasks.  Replace <ExtensionDirectory> with the extension directory path.
+
+```yaml
+# Install VS Code Extension Manager (vsce >= v2.26.1 needed) and dependencies
+- script: |
+    cd <ExtensionDirectory>
+    npm install -g @vscode/vsce
+    npm install
+  displayName: "Install vsce and dependencies"
+
+# Publish
+- task: AzureCLI@2
+  displayName: 'Publish using managed identity'
+  inputs:
+    azureSubscription: <ServiceConnectionName>
+    scriptType: pscore
+    scriptLocation: inlineScript
+    inlineScript: |
+      cd <ExtensionDirectory>
+      vsce publish --azure-credential
+```
 
 ### Create a publisher
 
@@ -97,7 +227,7 @@ A **publisher** is an identity that can publish extensions to the Visual Studio 
 To create a publisher:
 
 1. Go to the [Visual Studio Marketplace publisher management page](https://marketplace.visualstudio.com/manage).
-1. Log in with the same Microsoft account you used to create the [Personal Access Token](#get-a-personal-access-token) in the previous section.
+1. Log in with your Microsoft account. If you use a [Personal Access Token](#publish-an-extension-using-personal-access-tokens-not-recommended), sign in with the same account that created it.
 1. Click **Create publisher** in the pane on the left.
 1. In the new page, specify the mandatory parameters for a new publisher - identifier and name (**ID** and **Name** fields respectively):
 
@@ -195,35 +325,54 @@ In both cases, you will be prompted to confirm the removal by typing the extensi
 
 > [!NOTE]
 > When you remove an extension, the Marketplace also removes any extension statistics. You may want to unpublish your extension rather than remove it.
+> Important! Extension names are unique identifiers in the Visual Studio Code Marketplace. Once an extension is removed, its extension name is permanently reserved and cannot be reused, even by the original publisher. This helps protect users from impersonation and maintains trust in the Marketplace ecosystem. Before deleting an extension, ensure that you no longer need the name, as this action is irreversible.
+
+## Removing specific extension versions
+
+You can remove a specific extension version from the [Visual Studio Marketplace publisher management page](https://marketplace.visualstudio.com/manage) by selecting **More Actions > Reports**:
+
+![Screenshot showing the More Actions menu with the Reports option in the Marketplace publisher management page](images/publishing-extension/extension-manage.png)
+
+On the **Manage** tab, select **Delete this version**.
+
+![Screenshot showing the manage tab with the Delete this version button](images/publishing-extension/remove-version.png)
+
+You are prompted to confirm the removal by typing the extension name. This action is **irreversible**.
+
+> [!IMPORTANT]
+> Once deleted, you can't reuse this version number for a new publish. Additionally, you cannot delete the latest version of an extension.
 
 ## Deprecating extensions
 
-You can just deprecate an extension or deprecate in favor of another extension or a setting. The deprecated extension will be rendered with a dimmed strike-through text in the UI:
+You can deprecate an extension from the [{% data variables.product.prodname_vs_marketplace %} publisher management page](https://marketplace.visualstudio.com/manage) when it is no longer maintained, has been replaced, or is no longer needed because its functionality is built into {% data variables.product.prodname_vscode_shortname %}.
 
-![Rust extension shown as deprecated in extension search](images/publishing-extension/deprecated-extension.png)
+When you mark an extension as deprecated in the {% data variables.product.prodname_vs_marketplace %}, you can optionally include:
 
-Each deprecated extension has a yellow warning icon in the bottom right corner of the extension tile (see the screenshot above). When hovering over the extension tile, you can see deprecation details next to this icon, whether:
+* A replacement extension so users can navigate directly to the recommended alternative.
+* A custom message that explains what changed or points users to built-in {% data variables.product.prodname_vscode_shortname %} features or settings.
+* Both a replacement extension and a custom message, or neither.
 
-- The extension was deprecated without any alternatives:
+You can update the deprecation guidance or remove the deprecated status from the publisher management page at any time without publishing a new extension version. Existing {% data variables.product.prodname_vscode_shortname %} deprecation entries were carried over to the {% data variables.product.prodname_vs_marketplace %}, so you don't need to recreate them.
 
-  ![Deprecated extension without alternatives](images/publishing-extension/deprecated-with-no-alternatives.png)
+On the {% data variables.product.prodname_vs_marketplace %}, the extension page remains accessible and displays a deprecation notice with your guidance. In {% data variables.product.prodname_vscode_shortname %}, deprecated extensions appear with dimmed strikethrough text and a yellow warning icon in the Extensions view and on the extension details page:
 
-- The extension was deprecated in favor of another extension:
+![Screenshot showing a deprecated extension with dimmed strikethrough text and a yellow warning icon in extension search.](images/publishing-extension/deprecated-extension.png)
 
-  ![Deprecated extension with an alternative extension](images/publishing-extension/deprecated-with-alternative-extension.png)
+Hovering over the extension tile or opening its details page displays the deprecation notice, any custom message you provided, and a link to the replacement extension if specified:
 
-- The extension was deprecated in favor of a setting:
+* Without a replacement extension:
 
-  ![Deprecated extension with an alternative setting](images/publishing-extension/deprecated-with-alternative-setting.png)
+  ![Screenshot showing a hover tooltip for a deprecated extension without alternatives.](images/publishing-extension/deprecated-with-no-alternatives.png)
 
-VS Code will not automatically migrate or uninstall already installed deprecated extensions. If a deprecated extension has an alternative extension, or a setting, VS Code will show a **Migrate** button to help you quickly switch to the specified alternative:
+* With a replacement extension:
 
-![Deprecated extension with a migrate button](images/publishing-extension/deprecated-migrate-button.png)
+  ![Screenshot showing a hover tooltip for a deprecated extension with a replacement extension link.](images/publishing-extension/deprecated-with-alternative-extension.png)
 
-To mark your extension as deprecated, please leave a comment in the [Deprecated extensions](https://github.com/microsoft/vscode-discussions/discussions/1) discussion thread.
+{% data variables.product.prodname_vscode_shortname %} does not automatically uninstall or migrate already-installed deprecated extensions. When a replacement extension is specified, {% data variables.product.prodname_vscode_shortname %} shows a **Migrate** button to help users switch to the recommended extension:
 
-> [!NOTE]
-> For now, extensions are not rendered as deprecated in the Marketplace. This functionality will be available later.
+![Screenshot showing a deprecated extension with a Migrate button in the Extensions view.](images/publishing-extension/deprecated-migrate-button.png)
+
+In {% data variables.product.prodname_vscode_shortname %}, Marketplace deprecation is advisory. Users receive a confirmation prompt before installing a deprecated extension, and deprecation alone does not block automatic updates.
 
 ## Packaging extensions
 
@@ -288,6 +437,8 @@ You can use the `engines.vscode` property to ensure the extension only gets inst
 
 For example, imagine that the latest Stable version of VS Code is `1.8.0`. During the development of version `1.9.0`, a new API was introduced and made available in the Insider release through the version `1.9.0-insider`. If you want to publish an extension version that benefits from this API, you should indicate a version dependency of `^1.9.0`. In this way, your new extension version will only be available on VS Code `>=1.9.0` (in other words, users with the current Insiders release). Users with the VS Code Stable will only get the update when the Stable release reaches version `1.9.0`.
 
+To target an Insiders build by date, append a date tag in `YYYYMMDD` format to the version. VS Code 1.57 and later enforce the date tag. Earlier versions evaluate only the numeric portion of the version. For example, `^1.56.0-20210428` targets VS Code 1.56 or later builds created on or after 0:00 UTC on April 28, 2021.
+
 ## Advanced usage
 
 ### Marketplace integration
@@ -345,7 +496,7 @@ To verify a publisher:
 
    ![Validation submitted](images/publishing-extension/validation-submitted.png)
 
-   Once your TXT record has been validated, the Marketplace team will review your request and let you know the result within 5 business days. The validation includes, but is not limited to: domain, website and extensions [prerequisites for track record](#prerequisites), content eligibility, legitimacy, trust and positive reputation.
+   Once your TXT record has been validated, the Marketplace team will review your request and let you know the result within 5 business days. The validation includes, but is not limited to: domain, website and extensions [prerequisites for track record](#verify-a-publisher), content eligibility, legitimacy, trust and positive reputation.
 
 If validation is passed, you will see the corresponding badge next to your publisher name in the Visual Studio Marketplace publisher management page:
 
@@ -366,7 +517,7 @@ Eligible domains meet the following criteria:
 
 ### Extension pricing label
 
-You can opt-in to show a pricing label on your extension's Marketplace page to indicate that it is `Free` or `Free Trial`.
+You can opt in to show a pricing label on your extension's Marketplace page to indicate that it is `Free` or `Free Trial`.
 
 To show a pricing label, add the `pricing` property to your `package.json`. For example:
 
@@ -383,7 +534,7 @@ Allowed values are: `Free` and `Trial` (case-sensitive). When the `pricing` prop
 
 ### Extension Sponsor
 
-You can opt-in to sponsorship to give your users a way to support your work.
+You can opt in to sponsorship to give your users a way to support your work.
 
 To show a sponsor link, add the `sponsor` property to your `package.json`. For example:
 
@@ -467,9 +618,9 @@ Starting with version `1.61.0`, VS Code looks for the extension package that mat
 
 Platform-specific extensions are useful if your extension has platform-specific libraries or dependencies, so you can control the exact binaries that are included in a platform package. A common use case is the use of **native node modules**.
 
-Platform-specific extensions are published as separate packages containing platform-specific content. You can specify the target platform by passing the [`--target` flag](#publishing). If you don't pass this flag, that package will be used as a fallback for all platforms that have no platform-specific package.
+Platform-specific extensions are published as separate packages containing platform-specific content. You can specify the target platform by passing the `--target` flag, as shown below. If you don't pass this flag, that package will be used as a fallback for all platforms that have no platform-specific package.
 
-The currently available platforms are: `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `linux-armhf`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64` and `web`.
+The currently available platforms are: `win32-x64`, `win32-arm64`, `linux-x64`, `linux-arm64`, `alpine-x64`, `alpine-arm64`, `darwin-x64`, `darwin-arm64` and `web`.
 
 If you want a platform-specific extension to also support running in the browser as a [web extension](/api/extension-guides/web-extensions), it **must** target the `web` platform when publishing. The `web` platform respects the `browser` entry point in the `package.json`. To disable the extension capabilities that are not supported in the `web`, we recommend using `when` clauses in the `package.json` instead of shipping separate `package.json` for the web platform or removing parts of the VSIX that do not work in the `web`.
 
@@ -493,6 +644,44 @@ vsce publish --packagePath PATH_TO_WIN32X64_VSIX
 #### Continuous integration
 
 Managing multiple platform-specific VSIXs might get overwhelming, so we suggest automating your extension's build process with [continuous integration](/api/working-with-extensions/continuous-integration) (CI) tooling. For example, you can use [GitHub Actions](https://github.com/features/actions) to build your extensions. Our [platform-specific extension sample](https://github.com/microsoft/vscode-platform-specific-sample) can be used as a starting point for learning: its [workflow](https://github.com/microsoft/vscode-platform-specific-sample/blob/main/.github/workflows/ci.yml) enables the common scenario of using platform-specific extension support to distribute native node modules as dependencies across all supported VS Code targets.
+
+### Publish an extension using Personal Access Tokens (Not Recommended)
+
+> [!IMPORTANT]
+> Global PATs in Azure DevOps are retired on January 27, 2027. We recommend that you use [secure automated publishing](#secure-automated-publishing-to-visual-studio-marketplace) with Microsoft Entra ID instead of PATs. For more information, see [Retirement of global Personal Access Tokens in Azure DevOps](https://devblogs.microsoft.com/devops/retirement-of-global-personal-access-tokens-in-azure-devops/).
+
+#### Get a Personal Access Token
+
+You can create a Personal Access Token (PAT) through the Azure DevOps portal. For more information, see [Use Personal Access Tokens](https://learn.microsoft.com/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate).
+
+To create a PAT, follow these steps:
+
+1. If you don't have an Azure DevOps organization yet, follow the steps in the [Create an organization](https://learn.microsoft.com/azure/devops/organizations/accounts/create-organization) article.
+
+1. Go to the [Azure DevOps portal](https://go.microsoft.com/fwlink/?LinkId=307137), and select your organization.
+
+1. Open the User settings dropdown menu next to your profile image and select **Personal access tokens**:
+
+    ![Personal settings menu](images/publishing-extension/menu-pat.png)
+
+1. On the **Personal Access Tokens** page, select **New Token**:
+
+    ![Create new token button](images/publishing-extension/new-token.png)
+
+1. In the Create a new personal access token modal, select the following details for the token:
+
+    - Name: any name you want for the token
+    - Organization: **All accessible organizations**
+    - Expiration (optional): set the desired expiration date for the token
+    - Scopes: **Custom defined**:
+      - click **Show all scopes** link below the **Scopes** section
+      - in the Scopes list, scroll to **Marketplace** and select **Manage** scope
+
+    ![Create personal access token](images/publishing-extension/create-token.png)
+
+1. Click **Create**.
+
+    You'll be presented with your newly created Personal Access Token. **Copy** it to the safe location, you'll need it to [create a publisher](#create-a-publisher).
 
 ## Next steps
 

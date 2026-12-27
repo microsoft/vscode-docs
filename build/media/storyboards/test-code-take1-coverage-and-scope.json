@@ -1,0 +1,296 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schemaVersion": 2,
+  "id": "test-code-take1-coverage-and-scope",
+  "article": "docs/agents/guides/test-code-with-ai.md",
+  "channel": "insiders",
+  "execution": "attended",
+  "ai": "live-approved",
+  "liveAI": {
+    "provider": "GitHub Copilot",
+    "model": "Claude Sonnet 5.5",
+    "requests": "One read-only scoping request in test-code-sample after running Test Explorer coverage and attaching the Test Results coverage run via Add Context > Test Results..., asking Copilot to propose test cases for src/utils/filterPosts.js and src/services/postService.js and identify the external boundary to stub without editing files.",
+    "tools": "Read-only workspace file inspection and attached Test Results coverage summary (no file edits or terminal commands)."
+  },
+  "profile": {
+    "platform": "win32",
+    "theme": "Dark Modern",
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1,
+    "zoomLevel": 2,
+    "wideContent": false,
+    "fonts": "product-defaults"
+  },
+  "workspace": {
+    "name": "test-code-sample",
+    "entry": "package.json",
+    "environment": "sample",
+    "allowedChanges": [],
+    "excludedDirectories": [
+      "node_modules",
+      ".svelte-kit"
+    ]
+  },
+  "targets": {
+    "runCoverageButton": {
+      "scope": ".part.sidebar",
+      "role": "button",
+      "name": "Run Tests with Coverage",
+      "exact": false,
+      "first": true
+    },
+    "testExplorerTree": {
+      "selector": ".test-explorer-tree"
+    },
+    "coverageFilterPosts": {
+      "selector": ".test-coverage-list-item:has-text('filterPosts.js')",
+      "first": true
+    },
+    "inlineCoverageGutter": {
+      "scope": ".part.editor",
+      "selector": ".coverage-deco-gutter",
+      "first": true
+    },
+    "sessionTarget": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-session-target-picker-item"
+    },
+    "agentRole": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-mode-picker-item"
+    },
+    "permissionsPicker": {
+      "scope": ".interactive-input-part",
+      "selector": ".agent-host-permissions-button"
+    },
+    "modelPicker": {
+      "scope": ".interactive-input-part",
+      "selector": ".model-picker-split"
+    },
+    "addContextButton": {
+      "scope": ".interactive-input-part",
+      "role": "button",
+      "name": "Add Context",
+      "exact": false,
+      "first": true
+    },
+    "quickInputBox": {
+      "scope": ".quick-input-widget .quick-input-box",
+      "selector": "input.input",
+      "first": true
+    },
+    "quickPickTestResults": {
+      "scope": ".quick-input-widget",
+      "selector": ".quick-input-list-entry:has-text('Test Results')",
+      "first": true
+    },
+    "quickPickCoverageRun": {
+      "scope": ".quick-input-widget",
+      "selector": ".quick-input-list-entry:has-text('with coverage')",
+      "first": true
+    },
+    "testResultsPill": {
+      "scope": ".interactive-input-part",
+      "selector": ".chat-attached-context-attachment",
+      "first": true
+    },
+    "chatInputBox": {
+      "scope": ".interactive-input-part .chat-editor-container",
+      "selector": ".native-edit-context[role='textbox']"
+    },
+    "cancelRequest": {
+      "scope": ".interactive-input-part",
+      "selector": "a.action-label.codicon-stop-circle"
+    },
+    "chatTranscript": {
+      "selector": ".interactive-list"
+    },
+    "toolConfirmationCarousel": {
+      "selector": ".chat-tool-confirmation-carousel-container:not(.hidden) .chat-tool-confirmation-carousel"
+    },
+    "confirmationButtons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-buttons-container"
+    },
+    "confirmationWidget2Buttons": {
+      "selector": ".chat-confirmation-widget-container:not(.chat-plan-review-container) .chat-confirmation-widget-buttons"
+    },
+    "questionCarousel": {
+      "selector": ".chat-question-carousel-container"
+    },
+    "modalDialog": {
+      "selector": ".monaco-dialog-box"
+    }
+  },
+  "steps": [
+    {
+      "kind": "wait-for",
+      "target": "testExplorerTree",
+      "state": "visible"
+    },
+    {
+      "kind": "wait-for",
+      "target": "runCoverageButton",
+      "state": "visible"
+    },
+    {
+      "kind": "assert",
+      "target": "sessionTarget",
+      "text": "Copilot",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "agentRole",
+      "text": "Agent",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "permissionsPicker",
+      "text": "Assisted permissions",
+      "match": "contains"
+    },
+    {
+      "kind": "assert",
+      "target": "modelPicker",
+      "text": "Sonnet",
+      "match": "contains"
+    },
+    {
+      "kind": "wait-for",
+      "target": "addContextButton",
+      "state": "visible"
+    }
+  ],
+  "capture": {
+    "file": "test-code-take1-coverage-and-scope.png",
+    "alt": "Screenshot showing Test Explorer, filterPosts.js, and the Chat view ready to run test coverage and scope new test cases.",
+    "mode": "live-ai",
+    "surface": "editor"
+  },
+  "video": {
+    "file": "test-code-take1-coverage-and-scope.webm",
+    "title": "Video showing checking test coverage in Test Explorer, attaching Test Results, and scoping test cases in VS Code Chat.",
+    "maxDurationSeconds": 120,
+    "blockedTargets": [
+      "toolConfirmationCarousel",
+      "confirmationButtons",
+      "confirmationWidget2Buttons",
+      "questionCarousel",
+      "modalDialog"
+    ],
+    "steps": [
+      {
+        "kind": "pause",
+        "ms": 350
+      },
+      {
+        "kind": "click",
+        "target": "runCoverageButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "coverageFilterPosts",
+        "state": "visible"
+      },
+      {
+        "kind": "wait-for",
+        "target": "inlineCoverageGutter",
+        "state": "visible"
+      },
+      {
+        "kind": "pause",
+        "ms": 700
+      },
+      {
+        "kind": "click",
+        "target": "addContextButton"
+      },
+      {
+        "kind": "wait-for",
+        "target": "quickPickTestResults",
+        "state": "visible"
+      },
+      {
+        "kind": "type",
+        "target": "quickInputBox",
+        "text": "Test Results",
+        "delayMs": 40
+      },
+      {
+        "kind": "pause",
+        "ms": 300
+      },
+      {
+        "kind": "key",
+        "target": "quickInputBox",
+        "key": "Enter"
+      },
+      {
+        "kind": "wait-for",
+        "target": "quickPickCoverageRun",
+        "state": "visible"
+      },
+      {
+        "kind": "pause",
+        "ms": 450
+      },
+      {
+        "kind": "key",
+        "target": "quickInputBox",
+        "key": "Enter"
+      },
+      {
+        "kind": "wait-for",
+        "target": "testResultsPill",
+        "state": "visible"
+      },
+      {
+        "kind": "pause",
+        "ms": 400
+      },
+      {
+        "kind": "type",
+        "target": "chatInputBox",
+        "text": "Propose test cases for src/utils/filterPosts.js and src/services/postService.js (combined filters, missing metadata, HTTP errors) and what to stub. Don't edit files or run commands yet.",
+        "delayMs": 40
+      },
+      {
+        "kind": "key",
+        "target": "chatInputBox",
+        "key": "Enter"
+      },
+      {
+        "kind": "wait-for",
+        "target": "cancelRequest",
+        "state": "visible"
+      },
+      {
+        "kind": "wait-for",
+        "target": "cancelRequest",
+        "state": "hidden"
+      },
+      {
+        "kind": "assert",
+        "target": "chatTranscript",
+        "text": "fetchImpl",
+        "match": "contains"
+      },
+      {
+        "kind": "pause",
+        "ms": 900
+      }
+    ]
+  },
+  "privacy": {
+    "denyText": [
+      "ghp_",
+      "github_pat_",
+      "sk-",
+      "BEGIN PRIVATE KEY",
+      "Bearer "
+    ],
+    "humanVisualReviewRequired": true
+  }
+}

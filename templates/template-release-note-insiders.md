@@ -1,30 +1,58 @@
 ---
-Order:
-TOCTitle: <Month> <Year>
-PageTitle: Visual Studio Code <Month> <Year>
-MetaDescription: Learn what is new in the Visual Studio Code <Month> <Year> Release (1.<release number>).
-MetaSocialImage: 1_<release number>/release-highlights.png
+Order: <sequence number>
+TOCTitle: Insiders
+PageTitle: "Visual Studio Code 1.<release number> (Insiders)"
+MetaDescription: Learn what's new in Visual Studio Code 1.<release number> (Insiders)
+MetaSocialImage: 1_<release number>/release-highlights.webp
 Date: <YYYY-MM-DD>
 DownloadVersion: 1.<release number>.0
+Milestone: <milestone name (1.<release number>.0 or Month Year)>
+ProductEdition: Insiders
 ---
-# <Month> <Year> (version 1.<release number>)
+# Visual Studio Code 1.<release number> <!-- %IF INSIDERS % (Insiders) %ENDIF % -->
 
-_Release date: <release Month day, year>_
-
-<!-- DOWNLOAD_LINKS_PLACEHOLDER -->
+Follow us on [LinkedIn](https://www.linkedin.com/showcase/vs-code), [X](https://go.microsoft.com/fwlink/?LinkID=533687), [Bluesky](https://bsky.app/profile/vscode.dev), [Instagram](https://www.instagram.com/vscode) <!-- %IF INSIDERS % | Follow Insiders Changelog on [X](https://x.com/VSCodeChangelog) or [Bluesky](https://bsky.app/profile/vscodechangelog.bsky.social) %ENDIF % --> <!-- %IF IN_PRODUCT % | [View online](https://code.visualstudio.com/updates)%ENDIF % -->
 
 ---
 
-Welcome to the Insiders build. These are the preliminary notes for the <Month> 1.<release number> release of Visual Studio Code. As we get closer to the release date, you'll find details below about new features and important fixes.
+_Last updated: <Month day, year>_
 
-Until the <Month> milestone release notes are available, you can still track our progress:
+Welcome to the 1.<release number> <!-- %IF INSIDERS % Insiders %ENDIF % --> release of Visual Studio Code.
 
-* **[Commit log](https://github.com/Microsoft/vscode/commits/main)** - GitHub commits to the vscode open-source repository.
-* **[Closed issues](https://github.com/Microsoft/vscode/issues?q=is%3Aissue+is%3Aclosed+milestone%3A%22<Month>+<Year>%22)** - Resolved bugs and implemented feature requests in the milestone.
+<!-- %IF INSIDERS %
+These release notes cover the Insiders build of VS Code and continue to evolve as new features are added.
+
+You can still track our progress in the [Commit log](https://github.com/Microsoft/vscode/commits/main) and our list of [Closed issues](https://github.com/Microsoft/vscode/issues?q=is%3Aissue%20is%3Aclosed%20milestone%3A<milestone name>).
+%ENDIF % -->
+
+Happy Coding!
+
+---
+
+<!-- %IF STABLE %
+To try new features as soon as possible, [**download the nightly Insiders build**](https://code.visualstudio.com/insiders), which includes the latest updates as soon as they are available.
+
+---
+%ENDIF % -->
+
+<!-- TOC
+<div class="toc-nav-layout">
+  <nav id="toc-nav">
+    <div>In this update</div>
+    <ul>
+      <li><a href="#<month>-<day>-<year>"><Month> <day>, <year></a></li>
+    </ul>
+  </nav>
+  <div class="notes-main">
+Navigation End -->
+
+## <Month> <day>, <year>
+
+* Feature description with link to issue. _[#issue-number](https://github.com/microsoft/vscode/issues/issue-number)_
+
+---
 
 We really appreciate people trying our new features as soon as they are ready, so check back here often and learn what's new.
-
->If you'd like to read release notes for previous VS Code versions, go to [Updates](https://code.visualstudio.com/updates) on [code.visualstudio.com](https://code.visualstudio.com).
 
 <a id="scroll-to-top" role="button" title="Scroll to top" aria-label="scroll to top" href="#"><span class="icon"></span></a>
 <link rel="stylesheet" type="text/css" href="css/inproduct_releasenotes.css"/>
