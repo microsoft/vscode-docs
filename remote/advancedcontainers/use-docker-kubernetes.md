@@ -9,10 +9,10 @@ DateApproved: 11/25/2026
 ---
 # Use Docker or Kubernetes from a container
 
-While you can build, deploy, and debug your application inside a dev container, you might also need to test it by running it inside a set of production-like containers. Install the required Docker or Kubernetes CLIs, then choose whether to use an isolated container daemon or connect to the host daemon.
+While you can build, deploy, and debug your application inside a dev container, you might also need to test it by running it inside a set of production-like containers. Install the required Docker or Kubernetes CLIs, then choose whether to run Docker inside the development container or connect to the host daemon.
 
 > [!WARNING]
-> Connecting a development container to the host Docker daemon, including by mounting the Docker socket, gives processes in the container control of the host daemon. This access can be equivalent to administrator access on the host. Use Docker outside of Docker only with trusted repositories and container processes. Prefer Docker-in-Docker, rootless Docker, or an isolated virtual machine for untrusted workloads.
+> Connecting a development container to the host Docker daemon, including by mounting the Docker socket, gives processes in the container control of the host daemon. This access can be equivalent to administrator access on the host. Use Docker outside of Docker only with trusted repositories and container processes. Running untrusted code requires security hardening that is beyond the scope of this article.
 
 Once the needed CLIs are in place, you can also work with the appropriate container cluster using the [Container Tools](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers) extension or the [Kubernetes](https://marketplace.visualstudio.com/items?itemName=ms-kubernetes-tools.vscode-kubernetes-tools) extension.
 
