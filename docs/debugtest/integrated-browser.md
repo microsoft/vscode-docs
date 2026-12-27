@@ -96,7 +96,7 @@ To save a word to the browser dictionary, select **Add to Dictionary**. This act
 
 When you select the address bar, a suggestions picker opens to help you navigate. On a new browser tab, the picker opens automatically. Type a URL and press `kbstyle(Enter)` to navigate. As you type, the picker filters your favorites and other suggestions.
 
-To focus the address bar and open the picker at any time, run the **Browser: Focus URL Input** command or press `kb(browser.focusUrlInput)`.
+To focus the address bar and open the picker at any time, run the **Browser: Focus URL Input** command or press `kb(workbench.action.browser.focusUrlInput)`.
 
 ![Screenshot of a popup around the browser URL bar showing favorites and opened tabs.](images/integrated-browser/browser-url-bar.png)
 

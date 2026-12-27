@@ -59,7 +59,7 @@ Extension authors may refer to the ["For Extension Authors"](#for-extension-auth
 
 ## Output channel for telemetry events
 
-To review the telemetry events in {% data variables.product.prodname_vscode_shortname %} as they are sent, run the **Developer: Show Telemetry** command from the Command Palette (`kb(workbench.action.showTelemetry)`). This command enables tracing for telemetry events and opens the **Telemetry** output channel in the Output panel (`kb(workbench.action.output.toggleOutput)`). As telemetry events are sent, the output channel shows the event details.
+To review the telemetry events in {% data variables.product.prodname_vscode_shortname %} as they are sent, run the **Developer: Show Telemetry** command from the Command Palette (`kb(workbench.action.showCommands)`). This command enables tracing for telemetry events and opens the **Telemetry** output channel in the Output panel (`kb(workbench.action.output.toggleOutput)`). As telemetry events are sent, the output channel shows the event details.
 
 ![output panel log telemetry](images/telemetry/output-log-telemetry.png)
 

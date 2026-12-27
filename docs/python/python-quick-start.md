@@ -27,7 +27,7 @@ To further customize {% data variables.product.prodname_vscode_shortname %} for 
 
 If you have an existing Python project you wish to work on in {% data variables.product.prodname_vscode_shortname %}, you can begin by opening your folder or file from the {% data variables.product.prodname_vscode_shortname %} Welcome page or File Explorer view, or by selecting **File > Open Folder** (`kb(workbench.action.files.openFolder)`) or **File > Open File** (`kb(workbench.action.files.openFile)`).
 
-You can create a new Python file by selecting **New File** on the {% data variables.product.prodname_vscode_shortname %} Welcome page and then selecting **Python file**, or by navigating to **File > New File** (`kb(workbench.action.files.newFile)`).
+You can create a new Python file by selecting **New File** on the {% data variables.product.prodname_vscode_shortname %} Welcome page and then selecting **Python file**, or by navigating to **File > New File** (`kb(welcome.showNewFileEntries)`).
 
 To scaffold a new Python project, run **Python Envs: Create New Project from Template** from the Command Palette (`kb(workbench.action.showCommands)`) and choose a **Package** or **Script** template. For more details on templates and environment management, see [Create a project from a template](/docs/python/environments.md#create-a-project-from-a-template).
 
