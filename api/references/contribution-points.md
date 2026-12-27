@@ -1113,7 +1113,6 @@ Currently extension writers can contribute to:
 - `debug/variables/context` - Debug Variables view context menu
 - `debug/watch/context` - Debug watch view context menu
 - `debug/hover/context` - Debug hover view context menu
-- `debug/createConfiguration` - Debug create configuration menu
 - `editor/context` - editor context menu
 - `editor/context/copy` - **Copy as** submenu in the editor context menu
 - `editor/lineNumber/context` - editor line number context menu
