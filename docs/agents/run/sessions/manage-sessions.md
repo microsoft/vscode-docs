@@ -312,7 +312,7 @@ For sessions with multiple chats, progress and unread indicators belong to each 
 {% tabs id="chat-surface" %}
 {% tab label="{% data variables.copilot.agents_window %}" %}
 
-Select a nested session in the list or, in the **Multiple** presentation, select its chat tab. Use the **Chats** dropdown to show or hide chats. To reopen the last closed chat, press `kb(sessions.chatCompositeBar.reopenLastClosedChat)`.
+Select a nested session in the list or, in the **Multiple** presentation, select its chat tab. Use the **Chats** dropdown to show or hide chats. To reopen the last closed chat or session, press `kb(sessions.reopenLastClosedItem)`.
 
 To rename a chat, select **Rename** from its tab's context menu. Chat titles are independent of the session title.
 
