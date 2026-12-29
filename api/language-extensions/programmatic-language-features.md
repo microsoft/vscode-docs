@@ -191,7 +191,6 @@ vscode.languages.registerInlineCompletionItemProvider({ language: 'javascript' }
     provideInlineCompletionItems(document, position, context, token) {
         const result: vscode.InlineCompletionList = {
             items: [],
-            commands: [],
         };
 
         ...
@@ -703,7 +702,7 @@ class GoColorProvider implements vscode.DocumentColorProvider {
     ...
     }
     public provideColorPresentations(
-        color: Color, context: { document: TextDocument, range: Range }, token: vscode.CancellationToken):
+        color: vscode.Color, context: { document: vscode.TextDocument, range: vscode.Range }, token: vscode.CancellationToken):
         Thenable<vscode.ColorPresentation[]> {
     ...
     }
