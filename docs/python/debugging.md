@@ -531,7 +531,7 @@ The configuration dropdown provides various different options for general app ty
 
 Specific steps are also needed for remote debugging and Google App Engine. For details on debugging tests, see [Testing](/docs/python/testing.md).
 
-To debug an app that requires administrator privileges, use `"console": "externalTerminal"` and `"sudo": "True"`.
+To debug an app that requires administrator privileges, use `"console": "externalTerminal"` and `"sudo": true`.
 
 ### Flask debugging
 
