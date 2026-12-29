@@ -287,11 +287,11 @@ Follow these steps to create a `requirements.txt` file:
 1. Activate your virtual environment, if you haven’t already.
 
    ```bash
-   source venv/bin/activate  # On macOS/Linux
+   source .venv/bin/activate  # On macOS/Linux
    ```
 
    ```powershell
-   .\venv\Scripts\activate   # On Windows
+   .\.venv\Scripts\Activate.ps1   # On Windows
    ```
 
 2. Generate the `requirements.txt` file.
