@@ -19,7 +19,7 @@ function assertReviewSource(rootDirectory, expectedRevision) {
   });
   const topLevel = git(['rev-parse', '--show-toplevel']).trim();
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- These are the caller's root and Git's reported repository root.
-  if (fs.realpathSync(topLevel) !== fs.realpathSync(rootDirectory)) {
+  if (fs.realpathSync.native(topLevel) !== fs.realpathSync.native(rootDirectory)) {
     throw new Error('Review root must be the top level of the source worktree.');
   }
   const revision = git(['rev-parse', 'HEAD']).trim();
