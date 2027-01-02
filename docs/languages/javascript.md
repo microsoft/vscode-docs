@@ -158,7 +158,7 @@ The `setting(js/ts.updateImportsOnFileMove.enabled)` setting controls this behav
 
 {% data variables.product.prodname_vscode_shortname %}'s built-in JavaScript formatter provides basic code formatting with reasonable defaults.
 
-The `js/ts.format.*` [settings](/docs/configure/settings.md) configure the built-in formatter. Or, if the built-in formatter is getting in the way, set `"js/ts.format.enable"` to `false` to disable it.
+The `js/ts.format.*` [settings](/docs/configure/settings.md) configure the built-in formatter. Or, if the built-in formatter is getting in the way, set `"js/ts.format.enabled"` to `false` to disable it.
 
 For more specialized code formatting styles, try installing one of the JavaScript formatting extensions from the [Marketplace](https://marketplace.visualstudio.com/vscode).
 
@@ -176,7 +176,7 @@ You can use JSX syntax in both normal `*.js` files and in `*.jsx` files.
     Sorry, your browser doesn't support HTML 5 video.
 </video>
 
-Set `"js/ts.autoClosingTags"` to `false` to disable JSX tag closing.
+Set `"js/ts.autoClosingTags.enabled"` to `false` to disable JSX tag closing.
 
 ## Code navigation
 
@@ -450,9 +450,9 @@ Yes, you can. You can see this working using JavaScript source maps in the [Node
 <details>
 <summary>How do I disable Syntax Validation when using non-ES6 constructs?</summary>
 
-Some users want to use syntax constructs like the proposed pipeline (`|>`) operator. However, these are currently not supported by {% data variables.product.prodname_vscode_shortname %}'s JavaScript language service and are flagged as errors. For users who still want to use these future features, we provide the `setting(js/ts.validate.enable)` [setting](/docs/configure/settings.md).
+Some users want to use syntax constructs like the proposed pipeline (`|>`) operator. However, these are currently not supported by {% data variables.product.prodname_vscode_shortname %}'s JavaScript language service and are flagged as errors. For users who still want to use these future features, we provide the `setting(js/ts.validate.enabled)` [setting](/docs/configure/settings.md).
 
-With `js/ts.validate.enable: false`, you disable all built-in syntax checking. If you do this, we recommend that you use a linter like [ESLint](https://eslint.org) to validate your source code.
+With `"js/ts.validate.enabled": false`, you disable all built-in syntax checking. If you do this, we recommend that you use a linter like [ESLint](https://eslint.org) to validate your source code.
 
 </details>
 

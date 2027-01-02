@@ -154,7 +154,7 @@ Keep in mind that when using JSDoc for TypeScript code, you should not include t
     Sorry, your browser doesn't support HTML 5 video.
 </video>
 
-To disable JSDoc comment suggestions in TypeScript, set `"js/ts.suggest.completeJSDocs": false`.
+To disable JSDoc comment suggestions in TypeScript, set `"js/ts.suggest.jsdoc.enabled": false`.
 
 ## Code navigation
 
@@ -175,7 +175,7 @@ You can navigate via symbol search using the **Go to Symbol** commands from the 
 
 {% data variables.product.prodname_vscode_shortname %} includes a TypeScript formatter that provides basic code formatting with reasonable defaults.
 
-Use the `js/ts.format.*` [settings](/docs/configure/settings.md) to configure the built-in formatter, such as making braces appear on their own line. Or, if the built-in formatter is getting in the way, set `"js/ts.format.enable"` to `false` to disable it.
+Use the `js/ts.format.*` [settings](/docs/configure/settings.md) to configure the built-in formatter, such as making braces appear on their own line. Or, if the built-in formatter is getting in the way, set `"js/ts.format.enabled"` to `false` to disable it.
 
 For more specialized code formatting styles, try installing one of the formatting extensions from the {% data variables.product.prodname_vs_marketplace %}.
 
